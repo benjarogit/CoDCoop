@@ -45,6 +45,8 @@ Fehlt der Menüeintrag, öffne unter Windows **CoDCoop** oder `Start-CoD-Coop.ba
 
 Im Launcher ist **CoD + UO — Verbesserter Coop** vorausgewählt. Mit **Installation prüfen** überprüfst du die Suite und siehst ihre Version. Lass die Startmission leer, wenn du im Spielmenü eine Mission starten oder laden möchtest.
 
+Wähle **Erweiterte Startoptionen → Spiel im Fenster starten**, wenn du während des Spiels zwischen dem Spiel und anderen Fenstern wechseln möchtest. Ohne Häkchen verwendet der Launcher den gespeicherten Anzeigemodus des Spiels. Den Modus kannst du in den Grafikeinstellungen des Spiels ändern.
+
 <details>
 <summary>Start über Steam oder AnkerGames und andere Kampagnen auswählen</summary>
 

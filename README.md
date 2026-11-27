@@ -45,6 +45,8 @@ If the menu entry is missing, open **CoDCoop** or `Start-CoD-Coop.bat` in the Wi
 
 The launcher starts with **CoD + UO — Improved Coop** selected. Click **Check installation** to verify the suite and see its version. Keep the starting mission blank to start or load a game from the game menu.
 
+Use **Advanced launch options → Start the game in a window** to switch between the game and other windows during play. With the option off, the launcher uses the game's saved display mode. You can change that mode in the game's graphics settings.
+
 <details>
 <summary>Starting from Steam or AnkerGames and choosing other campaigns</summary>
 

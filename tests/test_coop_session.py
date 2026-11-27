@@ -133,7 +133,8 @@ class SessionRecoveryRegressionTests(unittest.TestCase):
                 def poll(self):
                     return self.returncode
 
-            def launch(*arguments):
+            def launch(*arguments, windowed=False):
+                self.assertTrue(windowed)
                 launches.append(arguments)
                 return ['fixture-game'], {}
 
@@ -178,7 +179,7 @@ class SessionRecoveryRegressionTests(unittest.TestCase):
                     return (request, True, '') if request else None
 
             args = argparse.Namespace(game=root, variant='cod1', host=None, hosting=True,
-                                      port=28960, difficulty=1, map_name='pathfinder', runner=None)
+                                      port=28960, difficulty=1, map_name='pathfinder', runner=None, windowed=True)
             with mock.patch.object(session, 'check_installation', return_value={'ok': True, 'errors': [], 'variants': {'uo': 'digest'}}), \
                  mock.patch.object(session, 'target_map_exists', return_value=True), \
                  mock.patch.object(session, 'launch_arguments', side_effect=launch), \
@@ -298,7 +299,7 @@ class AsyncVerificationTests(unittest.TestCase):
                 if clock[0] >= 21: controls.put({'action': 'stop'})
                 if clock[0] > 30: self.fail('stop control blocked behind verification')
             args = argparse.Namespace(game=root, variant='cod1', host=None, hosting=True,
-                                      port=28960, difficulty=1, map_name='training', runner=None)
+                                      port=28960, difficulty=1, map_name='training', runner=None, windowed=False)
             with mock.patch.object(session, 'check_installation', return_value={'ok': True}), \
                  mock.patch.object(session, 'InstallationVerifier', return_value=verifier), \
                  mock.patch.object(session, 'launch_arguments', return_value=(['fixture'], {})), \

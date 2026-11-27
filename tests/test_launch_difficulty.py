@@ -27,6 +27,14 @@ class DifficultyLaunchTests(unittest.TestCase):
         self.assertEqual(args[args.index('g_gameskill')+1],'1')
         self.assertEqual(args[args.index('g_player_maxhealth')+1],'600')
         self.assertNotIn('+spmap',args)
+        self.assertNotIn('r_fullscreen', args)
+
+    def test_windowed_join_sets_renderer_mode_before_join(self):
+        args, _ = fixtures.suite.launch_arguments(self.fixture.game, 'sp_improved',
+                                                  host='192.0.2.10:28960', windowed=True)
+        option = args.index('r_fullscreen')
+        self.assertEqual(args[option - 1:option + 2], ['+set', 'r_fullscreen', '0'])
+        self.assertLess(option, args.index('+coopjoin'))
 
     def test_no_extra_gimp_level_or_untrusted_difficulty_command(self):
         for difficulty in (-1,4,'difficultyGimp','2;quit',None):

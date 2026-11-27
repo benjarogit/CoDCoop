@@ -43,7 +43,7 @@ class CommittedRecoveryTests(unittest.TestCase):
                 def poll(self):
                     request,self.request=self.request,None
                     return (request,True,'') if request else None
-            def launch(*args):launches.append(args);return ['owned-fixture'],{}
+            def launch(*args, windowed=False):launches.append(args);return ['owned-fixture'],{}
             def spawn(*_args,**_kwargs):
                 self.assertFalse(any((game/(name+suffix)).exists() for name in ('codcoop.cmd','codcoop_join.cmd') for suffix in ('','.pending')))
                 if len(processes)>2:raise AssertionError('stale recovery restarted after resumed')
@@ -83,7 +83,7 @@ class CommittedRecoveryTests(unittest.TestCase):
                         if text=='coopswitchcancel':
                             (game/'coop/switch.json').write_text(json.dumps(dict(target,action='cancel')))
                 if turns[0]>20:raise AssertionError('control loop did not finish')
-            args=argparse.Namespace(game=game,variant='cod1',host=None,hosting=True,port=28960,difficulty=1,map_name='training',runner=None)
+            args=argparse.Namespace(game=game,variant='cod1',host=None,hosting=True,port=28960,difficulty=1,map_name='training',runner=None,windowed=False)
             with mock.patch.object(session,'check_installation',return_value={'ok':True}), \
                  mock.patch.object(session,'launch_arguments',side_effect=launch), \
                  mock.patch.object(session,'spawn_owned',side_effect=spawn), \

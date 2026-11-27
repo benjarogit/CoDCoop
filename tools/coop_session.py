@@ -296,7 +296,10 @@ def supervise(args):
             if restart is not None and not quit_sent and current is not None and current.poll() is None and time.monotonic() - commit_seen > 2:
                 quit_sent = send_command(game, "quit", bool(host))
             if awaiting_launch:
-                command, env = launch_arguments(game, variant, args.runner, host, next_map, hosting, port, difficulty, recovery.get("players", 1) if recovery else 1)
+                command, env = launch_arguments(
+                    game, variant, args.runner, host, next_map, hosting, port, difficulty,
+                    recovery.get("players", 1) if recovery else 1,
+                    windowed=getattr(args, "windowed", False))
                 clear_command_files(game)
                 (game / 'coop/runtime-state.json').unlink(missing_ok=True)
                 current = spawn_owned(command, cwd=game, env=env)
@@ -483,6 +486,7 @@ def main(argv=None):
     parser.add_argument('--port', type=int, default=28960)
     parser.add_argument('--map', dest='map_name')
     parser.add_argument('--runner')
+    parser.add_argument('--windowed', action='store_true')
     parser.add_argument('--difficulty', type=int, choices=range(4), default=1)
     args = parser.parse_args(argv)
     if args.host and args.hosting: parser.error('choose joining or hosting')

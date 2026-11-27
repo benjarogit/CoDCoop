@@ -54,6 +54,7 @@ TEXT = {
         "campaign_beginning": "Campaign beginning",
         "advanced": "Advanced launch options", "runner": "Wine / Proton command", "map": "Starting mission (optional)",
         "map_help": "Leave blank to select a mission or continue your save in the game.",
+        "windowed": "Start the game in a window",
         "start": "Start campaign", "join": "Join campaign", "check": "Check installation", "stop": "Leave session",
         "ready": "Ready to start or join.", "checking": "Checking the complete installation…",
         "valid": "Complete installation verified. Ready to play.", "launching": "Starting the campaign…",
@@ -97,6 +98,7 @@ TEXT = {
         "campaign_beginning": "Kampagnenanfang",
         "advanced": "Erweiterte Startoptionen", "runner": "Wine-/Proton-Befehl", "map": "Startmission (optional)",
         "map_help": "Leer lassen, um im Spiel eine Mission zu wählen oder einen Spielstand fortzusetzen.",
+        "windowed": "Spiel im Fenster starten",
         "start": "Kampagne starten", "join": "Kampagne beitreten", "check": "Installation prüfen", "stop": "Sitzung verlassen",
         "ready": "Bereit zum Starten oder Beitreten.", "checking": "Vollständige Installation wird geprüft…",
         "valid": "Vollständige Installation geprüft. Bereit zum Spielen.", "launching": "Kampagne wird gestartet…",
@@ -258,7 +260,7 @@ def main(argv=None):
         from PySide6.QtCore import QProcess, QSettings, QTimer, Qt
         from PySide6.QtGui import QIcon, QPixmap
         from PySide6.QtWidgets import (
-            QApplication, QComboBox, QDialog, QFileDialog, QFormLayout, QFrame, QHBoxLayout,
+            QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFormLayout, QFrame, QHBoxLayout,
             QLabel, QLayout, QLineEdit, QListWidget, QListWidgetItem, QMainWindow,
             QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QScrollArea, QSizePolicy,
             QStyle, QVBoxLayout, QWidget,
@@ -487,6 +489,9 @@ def main(argv=None):
             self.map_help.setWordWrap(True)
             self.map_help.setObjectName("muted")
             advanced_form.addRow("", self.map_help)
+            self.windowed = QCheckBox()
+            self.windowed.setChecked(self.settings.value("windowed", False, type=bool))
+            advanced_form.addRow("", self.windowed)
             self.advanced.hide()
             outer.addWidget(self.advanced)
 
@@ -567,6 +572,11 @@ def main(argv=None):
                 QLineEdit, QComboBox, QListWidget, QPlainTextEdit {
                     background: #fafbfa; border: 1px solid #b8c5c1; border-radius: 4px; padding: 8px;
                 }
+                QComboBox { combobox-popup: 0; }
+                QComboBox QAbstractItemView {
+                    background: #fafbfa; border: 1px solid #b8c5c1; padding: 2px;
+                    selection-background-color: #d6e5de; selection-color: #1f3d32;
+                }
                 QListWidget::item { padding: 12px 8px; border-radius: 3px; }
                 QListWidget::item:selected { background: #d6e5de; color: #1f3d32; }
                 QPushButton { border: 1px solid #b8c5c1; border-radius: 4px; padding: 9px 14px; background: #e8eeeb; }
@@ -601,6 +611,7 @@ def main(argv=None):
             self.set_retry_text()
             self.cancel_switch.setText(self.text("stop" if self.recovering else "cancel_switch"))
             self.campaigns.setAccessibleName(self.text("variant"))
+            self.windowed.setText(self.text("windowed"))
             self.mode.setItemText(0, self.text("hosting"))
             self.mode.setItemText(1, self.text("joining"))
             self.difficulty_label.setText(self.text("difficulty"))
@@ -926,7 +937,8 @@ def main(argv=None):
 
         def set_busy(self, value):
             self.busy = value
-            for widget in (self.folder, self.browse, self.campaigns, self.mode, self.runner, self.map, self.check, self.start):
+            for widget in (self.folder, self.browse, self.campaigns, self.mode,
+                           self.runner, self.map, self.windowed, self.check, self.start):
                 widget.setEnabled(not value)
             hosting = self.mode.currentData() == "hosting"
             self.campaigns.setEnabled(not value or (self.session and hosting and not self.switching))
@@ -1103,6 +1115,8 @@ def main(argv=None):
                         arguments += ["--map", self.map.text().strip()]
                     if os.name != "nt" and self.runner.text().strip():
                         arguments += ["--runner", self.runner.text().strip()]
+                    if self.windowed.isChecked():
+                        arguments.append("--windowed")
                     self.run_worker("session", arguments)
                     self.set_busy(True)
                     return
@@ -1158,6 +1172,7 @@ def main(argv=None):
             self.settings.setValue("game", self.folder.text().strip())
             self.settings.setValue("host", self.host.text().strip())
             self.settings.setValue("runner", self.runner.text().strip())
+            self.settings.setValue("windowed", self.windowed.isChecked())
             self.settings.setValue("difficulty", self.difficulty.currentData())
             self.settings.sync()
             if getattr(self, 'party_dialog', None) is not None:
