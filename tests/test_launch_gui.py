@@ -176,6 +176,45 @@ class LauncherBehavior(unittest.TestCase):
             return True
         self.run_window(operation, complete)
 
+    def test_skip_forwards_to_the_required_session_check(self):
+        worker_command = gui.worker_command
+        session_commands = []
+
+        def command(kind, arguments):
+            if kind == "suite":
+                return [sys.executable, "-c", "import time; time.sleep(30)"]
+            session_commands.append(arguments)
+            return worker_command(kind, arguments)
+
+        def operation(window):
+            window.folder.setText("/not-a-real-coop-installation")
+            window.process.started.connect(lambda: window.skip_check.click()
+                                           if window.skip_check.isVisible() else None)
+            window.validate(True)
+            self.assertTrue(window.skip_check.isVisible())
+
+        def complete(window):
+            if window.busy:
+                return False
+            self.assertEqual(len(session_commands), 1)
+            self.assertIn("--hosting", session_commands[0])
+            self.assertEqual(window.status_key, "failed")
+            self.assertIn("variants.json", window.details.toPlainText())
+            self.assertFalse(window.skip_check.isVisible())
+            return True
+
+        with mock.patch.object(gui, "worker_command", side_effect=command):
+            self.run_window(operation, complete)
+
+    def test_manual_verification_only_offers_cancel(self):
+        def operation(window):
+            window.folder.setText("/not-a-real-coop-installation")
+            window.validate(False)
+            self.assertTrue(window.stop.isVisible())
+            self.assertFalse(window.skip_check.isVisible())
+
+        self.run_window(operation, lambda window: not window.busy)
+
     def test_host_switch_is_explicit_and_uses_registered_variant_id(self):
         def operation(window):
             window.session = True

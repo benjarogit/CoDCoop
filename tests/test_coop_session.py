@@ -1,5 +1,6 @@
 import importlib.util
 import argparse
+import io
 import json
 import queue
 import subprocess
@@ -17,6 +18,28 @@ import coop_session as session
 from qa_coop import assess_liveness
 
 class SessionTests(unittest.TestCase):
+    def test_stop_during_required_launch_check_prevents_game_spawn(self):
+        with tempfile.TemporaryDirectory() as directory:
+            game = Path(directory)
+            (game / 'coop').mkdir()
+            args = argparse.Namespace(game=game, variant='cod1', host=None, hosting=True,
+                                      port=28960, difficulty=1, map_name=None, runner=None)
+            with mock.patch.object(session.threading, 'Thread') as reader, \
+                 mock.patch.object(session.sys, 'stdin', io.StringIO('{"action":"stop"}\n')), \
+                 mock.patch.object(session.signal, 'signal'), \
+                 mock.patch.object(session, 'check_installation', return_value={'ok': True}), \
+                 mock.patch.object(session, 'InstallationVerifier'), \
+                 mock.patch.object(session, 'launch_arguments') as launch, \
+                 mock.patch.object(session, 'spawn_owned') as spawn:
+                def finish_check(*_args, **_kwargs):
+                    reader.call_args.kwargs['target']()
+                    return ['fixture-game'], {}
+
+                launch.side_effect = finish_check
+                self.assertEqual(session.supervise(args), 0)
+                spawn.assert_not_called()
+            self.assertFalse((game / 'coop/session.lock').exists())
+
     def request(self, action='prepare', transaction=3):
         return {'action':action,'transaction':transaction,'variant':'uo','role':'host','port':28960,'host':''}
     def test_commit_requires_matching_preparation(self):

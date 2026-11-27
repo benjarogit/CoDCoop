@@ -68,7 +68,10 @@ TEXT = {
         "invalid": "This installation is incomplete or has changed. Run the installer to repair it, then check again.",
         "need_folder": "Choose the game folder first.", "need_host": "Enter the host's address before joining.",
         "details": "Details", "retry": "Retry", "continue_uf": "Continue to United Fronts", "language": "Language", "close_title": "Leave the session?",
-        "cancel_check": "Cancel check", "cancelled": "Installation check cancelled.",
+        "cancel_check": "Cancel check", "skip_check": "Skip preliminary check",
+        "skip_check_help": "Continue to game start. The required installation check still runs.",
+        "launch_check": "Checking the game files required to start…",
+        "cancelled": "Installation check cancelled.",
         "switch": "Switch campaign", "cancel_switch": "Cancel switch", "switching": "Preparing the campaign change with your squad…",
         "switch_waiting": "Campaign change is waiting. Retry or cancel; your squad stays together.",
         "reconnecting": "Reconnecting to the saved campaign. Wait for your squad, retry this session or leave it.",
@@ -113,7 +116,10 @@ TEXT = {
         "invalid": "Diese Installation ist unvollständig oder wurde verändert. Mit dem Installer reparieren und erneut prüfen.",
         "need_folder": "Zuerst den Spielordner auswählen.", "need_host": "Zum Beitreten zuerst die Host-Adresse eingeben.",
         "details": "Details", "retry": "Erneut versuchen", "continue_uf": "Weiter zu United Fronts", "language": "Sprache", "close_title": "Sitzung verlassen?",
-        "cancel_check": "Prüfung abbrechen", "cancelled": "Installationsprüfung abgebrochen.",
+        "cancel_check": "Prüfung abbrechen", "skip_check": "Vorprüfung überspringen",
+        "skip_check_help": "Mit dem Spielstart fortfahren. Die erforderliche Installationsprüfung läuft weiterhin.",
+        "launch_check": "Für den Start erforderliche Spieldateien werden geprüft…",
+        "cancelled": "Installationsprüfung abgebrochen.",
         "switch": "Kampagne wechseln", "cancel_switch": "Wechsel abbrechen", "switching": "Kampagnenwechsel wird mit deinem Trupp vorbereitet…",
         "switch_waiting": "Der Kampagnenwechsel wartet. Erneut versuchen oder abbrechen; dein Trupp bleibt zusammen.",
         "reconnecting": "Verbindung zur gespeicherten Kampagne wird hergestellt. Auf den Trupp warten, diese Sitzung erneut versuchen oder verlassen.",
@@ -282,6 +288,7 @@ def main(argv=None):
             self.stopping = False
             self.close_when_done = False
             self.pending_launch = False
+            self.skipping_check = False
             self.output = ""
             self.event_buffer = ""
             self.active_variant = None
@@ -521,6 +528,9 @@ def main(argv=None):
             self.stop = QPushButton()
             self.stop.clicked.connect(self.stop_session)
             self.stop.hide()
+            self.skip_check = QPushButton()
+            self.skip_check.clicked.connect(self.skip_preliminary_check)
+            self.skip_check.hide()
             self.switch = QPushButton()
             self.switch.clicked.connect(self.switch_campaign)
             self.switch.hide()
@@ -539,6 +549,7 @@ def main(argv=None):
             actions.addWidget(self.retry_session)
             actions.addWidget(self.cancel_switch)
             actions.addWidget(self.switch)
+            actions.addWidget(self.skip_check)
             actions.addWidget(self.stop)
             actions.addWidget(self.start)
             footer = QWidget()
@@ -612,6 +623,8 @@ def main(argv=None):
             self.cancel_switch.setText(self.text("stop" if self.recovering else "cancel_switch"))
             self.campaigns.setAccessibleName(self.text("variant"))
             self.windowed.setText(self.text("windowed"))
+            self.skip_check.setText(self.text("skip_check"))
+            self.skip_check.setToolTip(self.text("skip_check_help"))
             self.mode.setItemText(0, self.text("hosting"))
             self.mode.setItemText(1, self.text("joining"))
             self.difficulty_label.setText(self.text("difficulty"))
@@ -956,6 +969,8 @@ def main(argv=None):
             self.stop.setVisible(value and not self.recovering)
             self.stop.setEnabled(value and not self.stopping)
             self.stop.setText(self.text("stop" if self.session else "cancel_check"))
+            self.skip_check.setVisible(value and self.pending_launch and not self.session)
+            self.skip_check.setEnabled(not self.stopping and not self.skipping_check)
             self.progress.setVisible(value)
             self.mode_changed()
             self.refresh_equipment()
@@ -980,6 +995,7 @@ def main(argv=None):
                 self.host.setFocus()
                 return
             self.pending_launch = launch
+            self.skipping_check = False
             self.clear_authoritative_roster()
             self.session = False
             self.stopping = False
@@ -1101,24 +1117,10 @@ def main(argv=None):
                 valid = code == 0 and exit_status == QProcess.ExitStatus.NormalExit and result.get("ok") is True
                 self.verified_summary = result if valid and isinstance(result.get("suite_version"), str) else None
                 self.refresh_installation_info()
-                if valid and self.pending_launch and not self.stopping:
-                    self.session = True
-                    self.active_variant = self.campaigns.currentItem().data(Qt.ItemDataRole.UserRole)
-                    self.stop.setText(self.text("stop"))
-                    self.set_status("launching")
-                    arguments = ["--game", self.folder.text().strip(), "--variant", self.campaigns.currentItem().data(Qt.ItemDataRole.UserRole)]
-                    if self.mode.currentData() == "joining":
-                        arguments += ["--host", self.host.text().strip()]
-                    else:
-                        arguments += ["--hosting", "--difficulty", str(self.difficulty.currentData())]
-                    if self.mode.currentData() == "hosting" and self.map.text().strip():
-                        arguments += ["--map", self.map.text().strip()]
-                    if os.name != "nt" and self.runner.text().strip():
-                        arguments += ["--runner", self.runner.text().strip()]
-                    if self.windowed.isChecked():
-                        arguments.append("--windowed")
-                    self.run_worker("session", arguments)
-                    self.set_busy(True)
+                skipped = self.skipping_check and exit_status == QProcess.ExitStatus.CrashExit
+                self.skipping_check = False
+                if (valid or skipped) and self.pending_launch and not self.stopping:
+                    self.start_session(skipped)
                     return
                 self.set_status("cancelled" if self.stopping else "valid" if valid else "invalid")
             else:
@@ -1144,12 +1146,39 @@ def main(argv=None):
                 if self.close_when_done:
                     self.close()
 
+        def start_session(self, skipped):
+            self.session = True
+            self.active_variant = self.campaigns.currentItem().data(Qt.ItemDataRole.UserRole)
+            self.set_status("launch_check" if skipped else "launching")
+            arguments = ["--game", self.folder.text().strip(), "--variant", self.active_variant]
+            if self.mode.currentData() == "joining":
+                arguments += ["--host", self.host.text().strip()]
+            else:
+                arguments += ["--hosting", "--difficulty", str(self.difficulty.currentData())]
+                if self.map.text().strip():
+                    arguments += ["--map", self.map.text().strip()]
+            if os.name != "nt" and self.runner.text().strip():
+                arguments += ["--runner", self.runner.text().strip()]
+            if self.windowed.isChecked():
+                arguments.append("--windowed")
+            self.run_worker("session", arguments)
+            self.set_busy(True)
+
+        def skip_preliminary_check(self):
+            if (self.status_key != "checking" or not self.pending_launch
+                    or self.process.state() != QProcess.ProcessState.Running):
+                return
+            self.skipping_check = True
+            self.skip_check.setEnabled(False)
+            self.process.kill()
+
         def stop_session(self):
             if not self.busy or self.stopping:
                 return
             self.stopping = True
             self.set_status("stopping")
             self.stop.setEnabled(False)
+            self.skip_check.setEnabled(False)
             if self.session:
                 self.process.write(b'{"action":"stop"}\n')
             else:

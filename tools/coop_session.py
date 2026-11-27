@@ -242,7 +242,25 @@ def stop_owned(game, process, joining):
 
 def supervise(args):
     game = args.game.resolve()
+    controls = queue.Queue()
+    stopping = threading.Event()
+
+    def read_controls():
+        for line in sys.stdin:
+            try:
+                control = json.loads(line)
+            except ValueError:
+                event('error', error='invalid local control message')
+                continue
+            if isinstance(control, dict) and control.get('action') == 'stop':
+                stopping.set()
+                return
+            controls.put(control)
+
+    threading.Thread(target=read_controls, daemon=True).start()
     check = check_installation(game)
+    if stopping.is_set():
+        return 0
     if not check['ok']: raise ValueError('; '.join(check['errors']))
     lock_path = game / 'coop/session.lock'
     if lock_path.exists():
@@ -256,13 +274,6 @@ def supervise(args):
     requests = game / 'coop/switch.json'
     ack = game / 'coop/switch.ack'
     requests.unlink(missing_ok=True); ack.unlink(missing_ok=True)
-    controls = queue.Queue()
-    stopping = threading.Event()
-    def read_controls():
-        for line in sys.stdin:
-            try: controls.put(json.loads(line))
-            except ValueError: event('error', error='invalid local control message')
-    threading.Thread(target=read_controls, daemon=True).start()
     def stop_signal(*_): stopping.set()
     for signum in (signal.SIGINT, signal.SIGTERM): signal.signal(signum, stop_signal)
     variant = args.variant
@@ -302,6 +313,8 @@ def supervise(args):
                     windowed=getattr(args, "windowed", False))
                 clear_command_files(game)
                 (game / 'coop/runtime-state.json').unlink(missing_ok=True)
+                if stopping.is_set():
+                    return 0
                 current = spawn_owned(command, cwd=game, env=env)
                 recovery_wait = False
                 recovery_started = time.monotonic() if recovery is not None else None
