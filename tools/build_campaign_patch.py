@@ -127,10 +127,9 @@ def transform_menu(data, button=None, popup=None):
             edits.append((op + match.start(), op + match.end(), 'hideCvar { "1" }'))
     if button is None:
         button = (ROOT / 'ui' / 'coop_button.menu').read_text(encoding='utf-8')
-        # Reserve a row below the existing right-hand menu. Both known mods
-        # already use the original Coop button's y=310 row for other actions.
-        button = button.replace('rect 385 310 120 15', 'rect 385 450 120 15')
-        button = button.replace('rect 385 424 240 12', 'rect 20 450 340 12')
+        # The 15-unit row fits between Multiplayer and Options in SP Improved,
+        # and between Load Game and Options in United Fronts.
+        button = button.replace('rect 385 310 120 15', 'rect 385 305 120 15')
     if popup is None:
         popup = (ROOT / 'ui' / 'coop_popmenu.menu').read_text(encoding='utf-8')
     # Insert before the final top-level closing brace, not a nested action.

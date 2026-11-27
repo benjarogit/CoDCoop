@@ -13,24 +13,24 @@
 
 		itemDef
 		{
-			name window
-			rect 0 2 295 370
-			style WINDOW_STYLE_FILLED
-			border 1
-			bordercolor .5 .5 .5 .5
-			forecolor 1 1 1 1
-			backcolor 0 0 0 .5
-			visible 1
-			decoration
-		}
-		itemDef
-		{
 			name backimage2fade
 			style WINDOW_STYLE_SHADER
 			rect -176 -67 642 482
 			background "ui/assets/fadebox.tga"
 			forecolor 0 0 0 0.4
 			backcolor 0 0 0 0.4
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			name window
+			rect 0 2 295 370
+			style WINDOW_STYLE_FILLED
+			border 1
+			bordercolor .5 .5 .5 .5
+			forecolor 1 1 1 1
+			backcolor .05 .06 .06 .94
 			visible 1
 			decoration
 		}
