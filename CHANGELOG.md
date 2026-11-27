@@ -12,6 +12,10 @@
   fails, the completion page stays available.
 - **DE:** Das Setup schließt sich nach dem Öffnen von CoDCoop oder des
   Spielordners. Bei einem Fehler bleibt die Abschlussseite offen.
+- **EN:** The Windows setup can open CoDCoop when setup and Explorer already
+  share the same desktop sign-in and privilege level.
+- **DE:** Das Windows-Setup kann CoDCoop auch dann öffnen, wenn Setup und
+  Explorer bereits dieselbe Desktop-Anmeldung und dieselben Rechte nutzen.
 - **EN:** Setup lists detected Call of Duty folders with their source and
   accepts a manually selected folder. Look for `CoDSP.exe` and `Main/pak0.pk3`
   in that folder. You can open the CoDCoop Launcher after a successful install.

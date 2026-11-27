@@ -1450,6 +1450,39 @@ static std::wstring LauncherArguments(const std::wstring& dir)
     return L"--game \"" + dir + L"\\.\"";
 }
 
+static bool ReadLaunchContext(HANDLE process, TOKEN_STATISTICS& statistics,
+                              TOKEN_ELEVATION_TYPE& elevationType, TOKEN_ELEVATION& elevation)
+{
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(process, TOKEN_QUERY, &token)) return false;
+    DWORD size = 0;
+    const bool ok = GetTokenInformation(token, TokenStatistics, &statistics, sizeof(statistics), &size) &&
+        GetTokenInformation(token, TokenElevationType, &elevationType, sizeof(elevationType), &size) &&
+        GetTokenInformation(token, TokenElevation, &elevation, sizeof(elevation), &size);
+    CloseHandle(token);
+    return ok;
+}
+
+static bool SharesUnsplitDesktopContext()
+{
+    DWORD pid = 0;
+    HWND desktop = GetShellWindow();
+    if (!desktop || !GetWindowThreadProcessId(desktop, &pid) || !pid) return false;
+    HANDLE explorer = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!explorer) return false;
+    TOKEN_STATISTICS setup{}, shell{};
+    TOKEN_ELEVATION_TYPE setupType{}, shellType{};
+    TOKEN_ELEVATION setupElevation{}, shellElevation{};
+    const bool same = ReadLaunchContext(GetCurrentProcess(), setup, setupType, setupElevation) &&
+        ReadLaunchContext(explorer, shell, shellType, shellElevation) &&
+        setupType == TokenElevationTypeDefault && shellType == TokenElevationTypeDefault &&
+        setupElevation.TokenIsElevated == shellElevation.TokenIsElevated &&
+        setup.AuthenticationId.LowPart == shell.AuthenticationId.LowPart &&
+        setup.AuthenticationId.HighPart == shell.AuthenticationId.HighPart;
+    CloseHandle(explorer);
+    return same;
+}
+
 // The setup runs elevated. Ask the desktop shell to launch the installed UI in
 // the interactive user's context so Steam and the launcher share the same user.
 template<class T> struct ShellPointer {
@@ -1465,6 +1498,14 @@ static bool OpenInstalledLauncher(const std::wstring& dir)
 {
     const auto launcher = LauncherPath(dir);
     if (!Exists(launcher)) return false;
+    const auto parameters = LauncherArguments(dir);
+    // When setup already shares an unsplit desktop logon, no elevation handoff
+    // is needed. This also works when the shell automation service is absent.
+    if (SharesUnsplitDesktopContext()) {
+        const auto result = ShellExecuteW(nullptr, L"open", launcher.c_str(), parameters.c_str(),
+                                          dir.c_str(), SW_SHOWNORMAL);
+        return reinterpret_cast<INT_PTR>(result) > 32;
+    }
     ShellPointer<IShellWindows> windows;
     if (FAILED(CoCreateInstance(CLSID_ShellWindows, nullptr, CLSCTX_LOCAL_SERVER,
                                IID_PPV_ARGS(windows.Put())))) return false;
@@ -1488,7 +1529,6 @@ static bool OpenInstalledLauncher(const std::wstring& dir)
     ShellPointer<IShellDispatch2> shell;
     if (FAILED(app->QueryInterface(IID_PPV_ARGS(shell.Put())))) return false;
 
-    const auto parameters = LauncherArguments(dir);
     BSTR exe = SysAllocString(launcher.c_str());
     VARIANT args{}, working{}, operation{}, show{};
     args.vt = working.vt = operation.vt = VT_BSTR;
