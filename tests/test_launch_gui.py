@@ -111,6 +111,8 @@ class LauncherBehavior(unittest.TestCase):
             self.assertEqual(window.lan_label.text(), 'Home network (LAN)')
             self.assertEqual(window.internet_label.text(), 'Internet (public IPv4)')
             self.assertEqual(window.internet_value.text(), '—')
+            self.assertFalse(window.host.isVisible())
+            self.assertTrue(window.difficulty.isVisible())
             window.lan_copy.click()
             self.assertEqual(self.app.clipboard().text(), '192.168.1.9:28960')
             with mock.patch.object(window.address_process, 'readAllStandardOutput', return_value=b'8.8.8.8\n'):
@@ -120,6 +122,8 @@ class LauncherBehavior(unittest.TestCase):
             window.mode.setCurrentIndex(1)
             self.assertFalse(window.share_addresses.isVisible())
             self.assertTrue(window.host.isEnabled())
+            self.assertTrue(window.host.isVisible())
+            self.assertFalse(window.difficulty.isVisible())
         with mock.patch.object(gui, 'local_ipv4', return_value='192.168.1.9'):
             self.run_window(operation)
 

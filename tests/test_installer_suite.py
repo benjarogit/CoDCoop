@@ -25,6 +25,72 @@ class Response(io.BytesIO):
         self.headers = headers or {}
 
 
+class DiscoveryTests(unittest.TestCase):
+    @staticmethod
+    def make_game(path, executable='CoDSP.exe'):
+        main = path / 'mAiN'
+        main.mkdir(parents=True)
+        (path / executable).write_bytes(b'fixture')
+        (main / 'PAK0.PK3').write_bytes(b'base data')
+        return path
+
+    def test_discovery_labels_valid_games_by_source(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            home = root / 'home'
+            steam_apps = home / '.local/share/Steam/steamapps'
+            steam_apps.mkdir(parents=True)
+            library = root / 'External Steam Library'
+            (steam_apps / 'libraryfolders.vdf').write_text(f'"path" "{library}"\n')
+            library_apps = library / 'steamapps'
+            steam = self.make_game(library_apps / 'common' / 'Owned CoD')
+            (library_apps / 'appmanifest_2620.acf').write_text('"installdir" "Owned CoD"\n')
+
+            config = root / 'config/net.ankergames.launcher'
+            config.mkdir(parents=True)
+            custom = root / 'Another Disk'
+            anker = self.make_game(custom / 'AnkerGames/Games/Call of Duty (2003)-3278/Call of Duty')
+            downloads = root / 'Downloads Disk'
+            recent = self.make_game(downloads / 'AnkerGames/Games/Call of Duty (2003)-3278')
+            earlier = root / 'Old Downloads Disk'
+            moved = self.make_game(earlier / 'AnkerGames/Games/Call of Duty (2003)-3278')
+            (config / 'preferences.json').write_text(json.dumps({
+                'library_root': str(custom), 'downloads_root': str(downloads),
+                'earlier_downloads_roots': [str(earlier), 'invalid-relative-root'],
+            }))
+            registered = self.make_game(root / 'Registered CoD')
+            (config / 'library.json').write_text(json.dumps({'games': {
+                'registered': {'root': str(registered)},
+                'duplicate': {'root': str(anker.parent)},
+            }}))
+            standalone = self.make_game(home / 'Games/Call of Duty')
+            with mock.patch.object(Path, 'home', return_value=home), \
+                    mock.patch.object(Path, 'cwd', return_value=root), \
+                    mock.patch.dict(os.environ, {'XDG_DATA_HOME': str(home / '.local/share'),
+                                                 'XDG_CONFIG_HOME': str(config.parent)}):
+                detected = installer.discover_installations()
+                self.assertTrue(detected['Steam'])
+                self.assertTrue(detected['AnkerGames'])
+                self.assertEqual({item['path']: item['kind'] for item in detected['games']},
+                                 {str(steam): 'Steam', str(anker): 'AnkerGames',
+                                  str(recent): 'AnkerGames', str(moved): 'AnkerGames',
+                                  str(registered): 'AnkerGames', str(standalone): 'portable'})
+                self.assertEqual(installer.installation_info(anker)['kind'], 'AnkerGames')
+
+    def test_manual_selection_requires_original_game_data(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            multiplayer_only = self.make_game(root / 'mp', 'CoDMP.exe')
+            self.assertIsNone(installer.resolve_game_folder(multiplayer_only))
+            (multiplayer_only / 'CoDSP.exe').mkdir()
+            self.assertIsNone(installer.resolve_game_folder(multiplayer_only))
+            game = self.make_game(root / 'Wrapper/Call of Duty', 'codsp.EXE')
+            self.assertEqual(installer.resolve_game_folder(game.parent), game)
+            self.assertEqual(installer.resolve_game_folder(game), game)
+            (game / 'mAiN/PAK0.PK3').unlink()
+            self.assertIsNone(installer.resolve_game_folder(game))
+
+
 class InstallerTests(unittest.TestCase):
     def test_same_size_file_is_replaced_and_rollback_restores_original(self):
         with tempfile.TemporaryDirectory() as tmp:

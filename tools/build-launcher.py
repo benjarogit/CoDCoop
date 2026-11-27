@@ -131,7 +131,10 @@ def main(argv=None):
                "--paths", str(generated), "--hidden-import", "launcher_build_identity",
                "--paths", str(root / "tools"), "--hidden-import", "coop_suite", "--hidden-import", "coop_session", "--hidden-import", "coop_party", "--hidden-import", "party_native_bridge",
                "--add-data", str(catalog) + os.pathsep + ".",
-               str(root / "tools/launch-gui.py")]
+               "--add-data", str(root / "tools/codcoop-icon.png") + os.pathsep + "."]
+    if sys.platform == "win32":
+        command.extend(["--icon", str(root / "installer/codcoop.ico")])
+    command.append(str(root / "tools/launch-gui.py"))
     result = subprocess.run(command, cwd=root, check=False)
     if result.returncode:
         return result.returncode

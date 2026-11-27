@@ -88,6 +88,7 @@ jobs:
       - run: i686-w64-mingw32-g++ -std=c++17 -Wall -Wextra -Werror -O2 -static tests/test_asset_bootstrap.cpp -o build/test-asset-bootstrap.exe
       - run: i686-w64-mingw32-g++ -std=c++17 -O2 -s -static -municode -Wl,--no-insert-timestamp tests/native_download_probe.cpp -o build/native-download-probe.exe -lole32 -lshell32 -lurlmon -lcomctl32 -loleaut32 -luuid -ladvapi32
       - run: i686-w64-mingw32-g++ -std=c++17 -O2 -static tests/test_suite_identity.cpp -o build/native-identity.exe -ladvapi32
+      - run: i686-w64-mingw32-g++ -std=c++17 -O2 -static -municode tests/native_setup_discovery_probe.cpp -o build/native-setup-discovery.exe -lole32 -lshell32 -luuid -ladvapi32
       - name: Upload development binaries (not a gameplay certification)
         uses: actions/upload-artifact@v4
         with:
@@ -102,6 +103,7 @@ jobs:
             build/test-asset-bootstrap.exe
             build/native-download-probe.exe
             build/native-identity.exe
+            build/native-setup-discovery.exe
   native-checker-windows:
     needs: engine-build
     runs-on: windows-2022
@@ -119,6 +121,8 @@ jobs:
           path: build
       - name: Native receipt interoperability (no game or Windows 10/11 certification)
         run: python -m unittest discover -s tests -p test_installer_native.py -v
+      - name: Native setup discovery with fixture installations
+        run: ./build/native-setup-discovery.exe
       - name: Native 32-bit calling and hook fixtures (no game certification)
         run: |
           ./build/test-dobj-abi.exe

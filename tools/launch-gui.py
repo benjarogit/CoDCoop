@@ -40,24 +40,24 @@ def internet_ipv4():
 
 TEXT = {
     "en": {
-        "title": "Call of Duty Coop", "subtitle": "One campaign. Your whole squad.",
+        "title": "Call of Duty Coop",
         "folder": "Game folder", "browse": "Browse…", "browse_title": "Choose your complete CoD Coop installation",
         "variant": "Campaign variant", "mode": "Play as", "hosting": "Host a game", "joining": "Join a game",
         "host": "Host address", "host_help": "Use the host's IP address or steam: followed by their Steam ID.",
         "lan_address": "Home network (LAN)", "internet_address": "Internet (public IPv4)",
         "copy_address": "Copy", "lookup_address": "Find and copy", "looking_up": "Looking up…",
         "address_unavailable": "Unavailable", "address_copied": "Copied",
-        "address_help": "For direct-IP play over the internet, forward UDP 28960 to this PC and allow it in the firewall. The lookup uses ipify.org.",
+        "address_help": "For public IP play, forward UDP 28960 and allow it in the firewall.",
+        "lookup_help": "Find this computer’s public IPv4 using ipify.org.",
         "difficulty": "Difficulty", "difficulty_help": "For a new campaign. Saved games keep their own difficulty.",
-        "host_difficulty": "The host chooses the difficulty when you join.",
         "difficulty_0": "Recruit", "difficulty_1": "Regular", "difficulty_2": "Hardened", "difficulty_3": "Veteran",
         "campaign_beginning": "Campaign beginning",
         "advanced": "Advanced launch options", "runner": "Wine / Proton command", "map": "Starting mission (optional)",
         "map_help": "Leave blank to select a mission or continue your save in the game.",
         "start": "Start campaign", "join": "Join campaign", "check": "Check installation", "stop": "Leave session",
-        "ready": "Choose your campaign and start or join a game.", "checking": "Checking the complete installation…",
+        "ready": "Ready to start or join.", "checking": "Checking the complete installation…",
         "valid": "Complete installation verified. Ready to play.", "launching": "Starting the campaign…",
-        "installed": "Verified suite: {version}", "check_summary": "Check installation to see its version and local saves.",
+        "installed": "Verified suite: {version}",
         "no_saves": "No local saves for this campaign at the last check.",
         "latest_save": "Latest local save: {name} · {modified}",
         "saves_unavailable": "Local save information is unavailable.",
@@ -79,29 +79,28 @@ TEXT = {
         "sp_improved": "CoD + UO — Improved Coop", "united_fronts": "United Fronts",
         "cod1_desc": "Optional classic profile: the original Call of Duty campaign and CoD 1 engine, without SP Improved's changes.",
         "uo_desc": "The United Offensive campaign with YAP improvements and cooperative play.",
-        "sp_improved_desc": "Recommended main campaign: CoD 1, its original credits, then United Offensive in the UO engine. Preserves SP Improved 1.5's weapon, balance and AI improvements.",
+        "sp_improved_desc": "Call of Duty with SP Improved 1.5, then United Offensive.",
         "united_fronts_desc": "United Fronts missions, campaign order options and special weapons. Uses the UO engine.",
-        "notice": "All players need the complete, matching CoD Coop installation. Local language and graphics can differ.",
     },
     "de": {
-        "title": "Call of Duty Coop", "subtitle": "Eine Kampagne. Euer ganzer Trupp.",
+        "title": "Call of Duty Coop",
         "folder": "Spielordner", "browse": "Durchsuchen…", "browse_title": "Vollständige CoD-Coop-Installation auswählen",
         "variant": "Kampagnenvariante", "mode": "Spielweise", "hosting": "Spiel hosten", "joining": "Spiel beitreten",
         "host": "Host-Adresse", "host_help": "IP-Adresse des Hosts oder steam: mit seiner Steam-ID verwenden.",
         "lan_address": "Heimnetz (LAN)", "internet_address": "Internet (öffentliche IPv4)",
         "copy_address": "Kopieren", "lookup_address": "Ermitteln und kopieren", "looking_up": "Wird ermittelt…",
         "address_unavailable": "Nicht verfügbar", "address_copied": "Kopiert",
-        "address_help": "Für Direkt-IP übers Internet UDP 28960 an diesen PC weiterleiten und in der Firewall freigeben. Die Abfrage nutzt ipify.org.",
+        "address_help": "Für öffentliche IP UDP 28960 weiterleiten und in der Firewall freigeben.",
+        "lookup_help": "Öffentliche IPv4 dieses Rechners über ipify.org ermitteln.",
         "difficulty": "Schwierigkeit", "difficulty_help": "Für eine neue Kampagne. Spielstände behalten ihre eigene Schwierigkeit.",
-        "host_difficulty": "Beim Beitreten bestimmt der Host die Schwierigkeit.",
         "difficulty_0": "Rekrut", "difficulty_1": "Normal", "difficulty_2": "Schwer", "difficulty_3": "Veteran",
         "campaign_beginning": "Kampagnenanfang",
         "advanced": "Erweiterte Startoptionen", "runner": "Wine-/Proton-Befehl", "map": "Startmission (optional)",
         "map_help": "Leer lassen, um im Spiel eine Mission zu wählen oder einen Spielstand fortzusetzen.",
         "start": "Kampagne starten", "join": "Kampagne beitreten", "check": "Installation prüfen", "stop": "Sitzung verlassen",
-        "ready": "Kampagne auswählen und ein Spiel starten oder einem Spiel beitreten.", "checking": "Vollständige Installation wird geprüft…",
+        "ready": "Bereit zum Starten oder Beitreten.", "checking": "Vollständige Installation wird geprüft…",
         "valid": "Vollständige Installation geprüft. Bereit zum Spielen.", "launching": "Kampagne wird gestartet…",
-        "installed": "Geprüfter Paketstand: {version}", "check_summary": "Installation prüfen, um Paketstand und lokale Spielstände zu sehen.",
+        "installed": "Geprüfter Paketstand: {version}",
         "no_saves": "Bei der letzten Prüfung keine lokalen Spielstände für diese Kampagne.",
         "latest_save": "Letzter lokaler Spielstand: {name} · {modified}",
         "saves_unavailable": "Lokale Spielstandinformationen sind nicht verfügbar.",
@@ -124,9 +123,8 @@ TEXT = {
         "sp_improved": "CoD + UO — Verbesserter Coop", "united_fronts": "United Fronts",
         "cod1_desc": "Optionales klassisches Profil: die originale Call-of-Duty-Kampagne und CoD-1-Engine ohne die Änderungen von SP Improved.",
         "uo_desc": "Die United-Offensive-Kampagne mit YAP-Verbesserungen und kooperativem Spiel.",
-        "sp_improved_desc": "Empfohlene Hauptkampagne: CoD 1, der Original-Abspann und anschließend United Offensive in der UO-Engine. Waffen-, Balance- und KI-Verbesserungen von SP Improved 1.5 bleiben erhalten.",
+        "sp_improved_desc": "Call of Duty mit SP Improved 1.5, danach United Offensive.",
         "united_fronts_desc": "United-Fronts-Missionen, wählbare Kampagnenreihenfolge und Spezialwaffen. Verwendet die UO-Engine.",
-        "notice": "Alle Spieler brauchen den vollständigen, gleichen CoD-Coop-Stand. Sprache und Grafik dürfen sich unterscheiden.",
     },
 }
 VARIANTS = ("cod1", "uo", "sp_improved", "united_fronts")
@@ -258,11 +256,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         from PySide6.QtCore import QProcess, QSettings, QTimer, Qt
+        from PySide6.QtGui import QIcon, QPixmap
         from PySide6.QtWidgets import (
             QApplication, QComboBox, QDialog, QFileDialog, QFormLayout, QFrame, QHBoxLayout,
             QLabel, QLayout, QLineEdit, QListWidget, QListWidgetItem, QMainWindow,
             QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QScrollArea, QSizePolicy,
-            QVBoxLayout, QWidget,
+            QStyle, QVBoxLayout, QWidget,
         )
     except ImportError:
         print("PySide6 is required for the source launcher. Use the packaged launcher or install the GUI dependencies.", file=sys.stderr)
@@ -324,9 +323,13 @@ def main(argv=None):
             root = QWidget()
             outer = QVBoxLayout(root)
             outer.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
-            outer.setContentsMargins(24, 24, 24, 24)
-            outer.setSpacing(16)
+            outer.setContentsMargins(20, 16, 20, 12)
+            outer.setSpacing(12)
             head = QHBoxLayout()
+            brand = QLabel()
+            brand.setPixmap(QPixmap(str(icon_path)).scaled(34, 34, Qt.AspectRatioMode.KeepAspectRatio,
+                                                         Qt.TransformationMode.SmoothTransformation))
+            head.addWidget(brand)
             self.title = QLabel()
             self.title.setObjectName("title")
             head.addWidget(self.title, 1)
@@ -340,9 +343,6 @@ def main(argv=None):
             self.language_label.setBuddy(self.language)
             head.addWidget(self.language)
             outer.addLayout(head)
-            self.subtitle = QLabel()
-            self.subtitle.setObjectName("subtitle")
-            outer.addWidget(self.subtitle)
 
             form = QFormLayout()
             form.setHorizontalSpacing(16)
@@ -350,8 +350,9 @@ def main(argv=None):
             folder_row = QHBoxLayout()
             default_game = str(args.game or self.settings.value("game", os.environ.get("CODCOOP_GAME", "")))
             self.folder = QLineEdit(default_game)
-            self.folder.setMinimumWidth(320)
+            self.folder.setMinimumWidth(210)
             self.browse = QPushButton()
+            self.browse.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_DirOpenIcon))
             self.browse.clicked.connect(self.browse_folder)
             folder_row.addWidget(self.folder, 1)
             folder_row.addWidget(self.browse)
@@ -364,7 +365,7 @@ def main(argv=None):
             self.campaigns = QListWidget()
             self.campaigns.setMinimumWidth(220)
             self.campaigns.setMaximumWidth(300)
-            self.campaigns.setMinimumHeight(200)
+            self.campaigns.setMinimumHeight(160)
             for variant in VARIANTS:
                 item = QListWidgetItem()
                 item.setData(Qt.ItemDataRole.UserRole, variant)
@@ -380,9 +381,6 @@ def main(argv=None):
             self.description = QLabel()
             self.description.setWordWrap(True)
             self.description.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-            self.notice = QLabel()
-            self.notice.setWordWrap(True)
-            self.notice.setObjectName("muted")
             info.addWidget(self.variant_label)
             info.addWidget(self.description)
             self.installation_info = QLabel()
@@ -410,14 +408,13 @@ def main(argv=None):
             self.roster_note = QLabel()
             self.roster_note.setWordWrap(True)
             info.addWidget(self.roster_note)
-            info.addStretch(1)
-            info.addWidget(self.notice)
             campaign_row.addLayout(info, 1)
             outer.addLayout(campaign_row)
 
             options = QFormLayout()
+            self.mode_form = options
             options.setHorizontalSpacing(16)
-            options.setVerticalSpacing(12)
+            options.setVerticalSpacing(8)
             self.mode_label = QLabel()
             self.mode = QComboBox()
             self.mode.addItem("", "hosting")
@@ -436,10 +433,6 @@ def main(argv=None):
             self.difficulty.setCurrentIndex(difficulty if 0 <= difficulty <= 3 else 1)
             self.difficulty_label.setBuddy(self.difficulty)
             options.addRow(self.difficulty_label, self.difficulty)
-            self.difficulty_help = QLabel()
-            self.difficulty_help.setWordWrap(True)
-            self.difficulty_help.setObjectName("muted")
-            options.addRow("", self.difficulty_help)
             self.host_label = QLabel()
             self.host = QLineEdit(self.settings.value("host", ""))
             self.host_label.setBuddy(self.host)
@@ -475,7 +468,9 @@ def main(argv=None):
             self.advanced_toggle.setCheckable(True)
             self.advanced_toggle.toggled.connect(lambda checked: self.advanced.setVisible(checked))
             self.advanced_toggle.toggled.connect(self.campaigns.setVisible)
-            outer.addWidget(self.advanced_toggle, 0, Qt.AlignmentFlag.AlignLeft)
+            secondary = QHBoxLayout()
+            secondary.addWidget(self.advanced_toggle)
+            outer.addLayout(secondary)
             self.advanced = QWidget()
             advanced_form = QFormLayout(self.advanced)
             advanced_form.setContentsMargins(0, 0, 0, 0)
@@ -495,28 +490,26 @@ def main(argv=None):
             self.advanced.hide()
             outer.addWidget(self.advanced)
 
-            line = QFrame()
-            line.setFrameShape(QFrame.Shape.HLine)
-            outer.addWidget(line)
             self.status = QLabel()
             self.status.setWordWrap(True)
-            outer.addWidget(self.status)
+            self.status.setObjectName("muted")
             self.progress = QProgressBar()
             self.progress.setTextVisible(False)
             self.progress.setRange(0, 0)
             self.progress.setFixedHeight(6)
             self.progress.hide()
-            outer.addWidget(self.progress)
             self.details_toggle = QPushButton()
             self.details_toggle.setCheckable(True)
             self.details_toggle.toggled.connect(lambda checked: self.details.setVisible(checked))
-            outer.addWidget(self.details_toggle, 0, Qt.AlignmentFlag.AlignLeft)
+            secondary.addWidget(self.details_toggle)
+            secondary.addStretch()
             self.details = QPlainTextEdit()
             self.details.setReadOnly(True)
             self.details.setMaximumBlockCount(2000)
             self.details.setMaximumHeight(180)
             self.details.hide()
             outer.addWidget(self.details)
+            outer.addStretch()
             actions = QHBoxLayout()
             self.check = QPushButton()
             self.check.clicked.connect(lambda: self.validate(False))
@@ -544,8 +537,13 @@ def main(argv=None):
             actions.addWidget(self.stop)
             actions.addWidget(self.start)
             footer = QWidget()
-            actions.setContentsMargins(24, 12, 24, 12)
-            footer.setLayout(actions)
+            footer.setObjectName("footer")
+            footer_layout = QVBoxLayout(footer)
+            footer_layout.setContentsMargins(20, 10, 20, 12)
+            footer_layout.setSpacing(8)
+            footer_layout.addWidget(self.status)
+            footer_layout.addWidget(self.progress)
+            footer_layout.addLayout(actions)
             scroll = QScrollArea()
             self.content_scroll = scroll
             scroll.setWidgetResizable(True)
@@ -558,14 +556,14 @@ def main(argv=None):
             container_layout.addWidget(scroll, 1)
             container_layout.addWidget(footer)
             self.setCentralWidget(container)
-            self.setMinimumSize(760, 600)
-            self.resize(840, 800)
+            self.setMinimumSize(590, 460)
+            self.resize(740, 585)
             self.setStyleSheet("""
                 QWidget { background: #f4f6f6; color: #202927; font-size: 14px; }
                 QLabel#title { font-size: 26px; font-weight: 700; }
-                QLabel#subtitle { font-size: 16px; color: #52635e; }
                 QLabel#variantTitle { font-size: 19px; font-weight: 600; }
                 QLabel#muted { color: #52635e; }
+                QWidget#footer { border-top: 1px solid #d2dcd8; }
                 QLineEdit, QComboBox, QListWidget, QPlainTextEdit {
                     background: #fafbfa; border: 1px solid #b8c5c1; border-radius: 4px; padding: 8px;
                 }
@@ -593,12 +591,11 @@ def main(argv=None):
         def translate(self):
             self.setWindowTitle(self.text("title"))
             self.title.setText(self.text("title"))
-            self.subtitle.setText(self.text("subtitle"))
             for name, key in (("folder_label", "folder"), ("browse", "browse"), ("mode_label", "mode"),
                               ("host_label", "host"), ("host_help", "host_help"), ("advanced_toggle", "advanced"),
                               ("runner_label", "runner"), ("map_label", "map"), ("map_help", "map_help"),
                               ("details_toggle", "details"), ("check", "check"), ("stop", "stop"),
-                              ("language_label", "language"), ("notice", "notice")):
+                              ("language_label", "language")):
                 getattr(self, name).setText(self.text(key))
             self.switch.setText(self.text("switch"))
             self.set_retry_text()
@@ -633,12 +630,12 @@ def main(argv=None):
         def mode_changed(self):
             joining = self.mode.currentData() == "joining"
             self.host.setEnabled(joining and not self.busy)
-            self.host_label.setEnabled(joining)
+            self.mode_form.setRowVisible(self.host, joining)
             self.host_help.setVisible(joining)
             self.share_addresses.setVisible(not joining)
             self.difficulty.setEnabled(not joining and (not self.busy or (self.session and not self.switching)))
-            self.difficulty_label.setEnabled(not joining)
-            self.difficulty_help.setText(self.text("host_difficulty" if joining else "difficulty_help"))
+            self.mode_form.setRowVisible(self.difficulty, not joining)
+            self.difficulty.setToolTip(self.text("difficulty_help"))
             self.map.setEnabled(not joining and (not self.busy or (self.session and not self.switching)))
             self.start.setText(self.text("join" if joining else "start"))
             self.refresh_installation_info()
@@ -652,6 +649,7 @@ def main(argv=None):
             self.lan_copy.setText(self.text('copy_address'))
             self.lan_copy.setEnabled(bool(self.local_address))
             self.internet_lookup.setText(self.text('lookup_address'))
+            self.internet_lookup.setToolTip(self.text('lookup_help'))
             self.internet_lookup.setEnabled(self.lookup_status != 'looking_up')
             self.address_help.setText(self.text('address_help'))
 
@@ -889,8 +887,10 @@ def main(argv=None):
             if not hasattr(self, "installation_info"):
                 return
             result = self.verified_summary
+            self.installation_info.setVisible(bool(result))
+            self.save_info.setVisible(bool(result))
             if not result:
-                self.installation_info.setText(self.text("check_summary"))
+                self.installation_info.clear()
                 self.save_info.clear()
                 return
             self.installation_info.setText(self.text("installed").format(version=result["suite_version"]))
@@ -919,8 +919,10 @@ def main(argv=None):
         def set_status(self, key):
             self.status_key = key
             self.status.setText(self.text(key))
-            if key in {"invalid", "failed", "worker_error", "need_folder", "need_host", "reconnecting", "recovery_waiting"}:
-                self.content_scroll.ensureWidgetVisible(self.status)
+            if key in {"need_folder", "need_host"}:
+                field = self.folder if key == "need_folder" else self.host
+                self.content_scroll.ensureWidgetVisible(field)
+                field.setFocus()
 
         def set_busy(self, value):
             self.busy = value
@@ -1167,7 +1169,9 @@ def main(argv=None):
 
     app = QApplication.instance() or QApplication([sys.argv[0]])
     app.setApplicationName("CoD Coop")
+    icon_path = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "codcoop-icon.png"
     window = Launcher()
+    window.setWindowIcon(QIcon(str(icon_path)))
     window.show()
     if args.smoke_screenshot:
         def screenshot_and_exit():

@@ -27,7 +27,7 @@ fi
     --hidden-import ssl --hidden-import hashlib --hidden-import shlex --hidden-import subprocess \
     --hidden-import tempfile --hidden-import json --hidden-import shutil --hidden-import struct \
     --add-data "$ROOT/tools/install-linux.py:." --add-data "$ROOT/tools/coop_suite.py:." \
-    --add-data "$ROOT/tools/extract_installer.py:." "$ROOT/tools/install-gui.py"
+    --add-data "$ROOT/tools/extract_installer.py:." --add-data "$ROOT/tools/codcoop-icon.png:." "$ROOT/tools/install-gui.py"
 APPDIR=build/CoDCoop-Setup.AppDir
 # This is a generated build tree; do not retain removed dependencies between builds.
 rm -rf -- "$APPDIR"
@@ -57,9 +57,7 @@ Icon=codcoop-setup
 Categories=Game;
 Terminal=false
 DESKTOP
-cat > "$APPDIR/codcoop-setup.svg" <<'SVG'
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120" rx="22" fill="#263b31"/><path d="M32 44h64v46H32z" fill="none" stroke="#fff" stroke-width="7"/><path d="M64 22v44m-15-15 15 15 15-15" fill="none" stroke="#e8bd57" stroke-width="7"/></svg>
-SVG
+cp "$ROOT/tools/codcoop-icon.png" "$APPDIR/codcoop-setup.png"
 # Match license and distro notices to the actual interpreter and collected ELF
 # dependencies, including setup-specific Qt plugins. No host-specific paths.
 "$PYTHON" - "$ROOT" <<'PYNOTICE'

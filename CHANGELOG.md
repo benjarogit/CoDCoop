@@ -2,6 +2,28 @@
 
 [English](#061--english) · [Deutsch](#061--deutsch)
 
+## 0.6.4 · Unreleased / In Entwicklung
+
+- **EN:** Setup lists detected Call of Duty folders with their source and
+  accepts a manually selected folder. Look for `CoDSP.exe` and `Main/pak0.pk3`
+  in that folder. You can open the CoDCoop Launcher after a successful install.
+- **DE:** Das Setup zeigt erkannte Call-of-Duty-Ordner mit ihrer Herkunft an
+  und lässt dich einen Ordner selbst wählen. Darin müssen `CoDSP.exe` und
+  `Main/pak0.pk3` liegen. Nach der Installation kannst du den CoDCoop Launcher
+  direkt öffnen.
+- **EN:** Open the CoDCoop Launcher for the combined campaign. You can still
+  start the original campaign through a configured AnkerGames or Steam entry.
+  The UO Map Pack adds standard multiplayer maps. The Coop campaigns are
+  included independently of that add-on.
+- **DE:** Öffne den CoDCoop Launcher für die kombinierte Kampagne. Die
+  Originalkampagne kannst du weiterhin über einen eingerichteten Eintrag in
+  AnkerGames oder Steam starten. Das UO-Kartenpaket ergänzt den normalen
+  Mehrspielermodus. Die Coop-Kampagnen sind unabhängig davon enthalten.
+- **EN:** The launcher groups controls by host or guest and keeps the
+  primary action and status visible at smaller window sizes.
+- **DE:** Der Launcher zeigt die passenden Felder für Host oder Mitspieler.
+  Die Startschaltfläche und der Status bleiben auch bei kleinerem Fenster sichtbar.
+
 ## 0.6.3
 
 - **EN:** Players can join the in-game lobby before the host starts or loads a

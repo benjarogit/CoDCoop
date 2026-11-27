@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import json
 import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -203,71 +204,164 @@ def repair_config_sum(game):
     say("config.cfg: no sys_configSum yet (the game writes it on the first start)")
 
 
-def steam_apps_dirs():
-    """steamapps folders of the local Steam installation (all libraries)."""
-    home = os.path.expanduser("~")
-    out = []
-    for base in (os.path.join(home, ".local/share/Steam"), os.path.join(home, ".steam/steam")):
-        out.append(os.path.join(base, "steamapps"))
-        vdf = os.path.join(base, "steamapps/libraryfolders.vdf")
+def unique_paths(paths):
+    resolved = {}
+    for path in paths:
         try:
-            with open(vdf, errors="replace") as f:
-                for line in f:
-                    m = re.search(r'"path"\s+"([^"]+)"', line)
-                    if m:
-                        out.append(os.path.join(m.group(1), "steamapps"))
-        except OSError:
-            pass
-    return out
+            resolved[Path(path).expanduser().resolve()] = None
+        except (OSError, RuntimeError, ValueError):
+            continue
+    return list(resolved)
+
+
+def steam_roots():
+    home = Path.home()
+    data = Path(os.environ.get("XDG_DATA_HOME") or home / ".local/share")
+    return unique_paths((data / "Steam", home / ".local/share/Steam",
+                         home / ".steam/steam", home / ".steam/root",
+                         home / ".steam/debian-installation",
+                         home / ".var/app/com.valvesoftware.Steam/.local/share/Steam"))
+
+
+def vdf_values(file, field):
+    try:
+        with file.open(encoding="utf-8", errors="replace") as stream:
+            text = stream.read(2**20)
+    except OSError:
+        return []
+    return re.findall(r'^\s*"' + field + r'"\s+"([^"\r\n]+)"', text, re.MULTILINE | re.IGNORECASE)
+
+
+def steam_apps_dirs():
+    """Find regular and Flatpak Steam libraries, including custom library locations."""
+    directories = []
+    for root in steam_roots():
+        apps = root / "steamapps"
+        directories.append(apps)
+        for library in vdf_values(apps / "libraryfolders.vdf", "path"):
+            if Path(library).is_absolute():
+                directories.append(Path(library) / "steamapps")
+    return unique_paths(directories)
+
+
+def steam_common_dirs():
+    found = []
+    for apps in steam_apps_dirs():
+        common = apps / "common"
+        found.append(common / "Call of Duty")
+        for folder in vdf_values(apps / "appmanifest_2620.acf", "installdir"):
+            if folder not in (".", "..") and Path(folder).name == folder:
+                found.append(common / folder)
+    return unique_paths(found)
+
+
+def anker_config():
+    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "net.ankergames.launcher"
+
+
+def read_discovery_json(path):
+    try:
+        with path.open(encoding="utf-8-sig") as stream:
+            value = json.loads(stream.read(2**20))
+    except (OSError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def named_game_folders(directory):
+    """Check only local folders with the Call of Duty title, without a recursive search."""
+    try:
+        return sorted(path for path in directory.iterdir()
+                      if re.fullmatch(r"Call of Duty(?: \(2003\)(?:-\d+)?)?", path.name, re.IGNORECASE)
+                      and path.is_dir())
+    except OSError:
+        return []
 
 
 def ankergames_dirs():
-    """Game folders from the AnkerGames launcher library (games.<id>.root)."""
-    out = []
-    base = os.path.join(os.path.expanduser("~"), ".config", "net.ankergames.launcher")
-    try:
-        with open(os.path.join(base, "library.json"), encoding="utf-8") as f:
-            data = json.load(f)
-    except (OSError, ValueError):
-        return out
-    games = data.get("games") if isinstance(data, dict) else None
-    if isinstance(games, dict):
-        entries = games.values()
-    elif isinstance(games, list):
-        entries = games
-    else:
-        entries = []
-    for g in entries:
-        root = g.get("root") if isinstance(g, dict) else None
-        if isinstance(root, str) and root:
-            out.append(root)
-    return out
+    """Find registered installs and common/default or configured AnkerGames libraries."""
+    config = anker_config()
+    data = read_discovery_json(config / "library.json").get("games")
+    entries = data.values() if isinstance(data, dict) else data if isinstance(data, list) else []
+    roots = []
+    home = Path.home()
+    libraries = []
+    default_libraries = [directory / "AnkerGames/Games" for directory in
+                         (home, home / "Games", home / "Downloads", home / ".local/share")]
+    preferences = read_discovery_json(config / "preferences.json")
+    preferred_roots = [preferences.get(key) for key in ("library_root", "downloads_root")]
+    earlier_roots = preferences.get("earlier_downloads_roots")
+    if isinstance(earlier_roots, list):
+        preferred_roots.extend(earlier_roots)
+    for entry in entries:
+        if not isinstance(entry, dict) or entry.get("uninstalling"):
+            continue
+        for key in ("root", "library_root"):
+            path = entry.get(key)
+            if isinstance(path, str) and Path(path).expanduser().is_absolute():
+                (roots if key == "root" else libraries).append(Path(path).expanduser())
+    libraries.extend(Path(path).expanduser() for path in preferred_roots
+                     if isinstance(path, str) and Path(path).expanduser().is_absolute())
+    for directory in unique_paths(libraries):
+        for library in (directory, directory / "Games", directory / "AnkerGames/Games"):
+            roots.extend(named_game_folders(library))
+    for directory in default_libraries:
+        roots.extend(named_game_folders(directory))
+    return unique_paths(roots)
+
+
+def is_game_folder(path):
+    executable = find(path, "CoDSP.exe")
+    main = find(path, "Main")
+    data = find(main, "pak0.pk3") if main and os.path.isdir(main) else None
+    return bool(executable and os.path.isfile(executable) and data and os.path.isfile(data))
+
+
+def resolve_game_folder(path):
+    """Accept an installation, or the single recognized game inside its outer folder."""
+    path = Path(path).expanduser().resolve()
+    if is_game_folder(path):
+        return path
+    candidates = [candidate for candidate in named_game_folders(path) if is_game_folder(candidate)]
+    return candidates[0].resolve() if len(candidates) == 1 else None
+
+
+def installed_desktop_entry(name):
+    data = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+    system = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+    directories = [data, data / "flatpak/exports/share", Path("/var/lib/flatpak/exports/share")]
+    directories.extend(Path(path) for path in system.split(os.pathsep) if path)
+    return any((path / "applications" / name).is_file() for path in directories)
+
+
+def discover_installations():
+    """Collect validated roots in source order and report detected clients separately."""
+    roots_by_source = (
+        ("Steam", steam_common_dirs()),
+        ("AnkerGames", ankergames_dirs()),
+        ("portable", [Path.cwd(), *named_game_folders(Path.cwd()),
+                      *named_game_folders(Path.home() / "Games")]),
+    )
+    installations = {}
+    package = (Path(__file__).parent / "game").resolve()
+    for kind, roots in roots_by_source:
+        for root in roots:
+            game = resolve_game_folder(root)
+            if game is not None and not game.is_relative_to(package):
+                installations.setdefault(game, kind)
+    return {
+        "games": [{"path": str(path), "kind": kind} for path, kind in installations.items()],
+        "Steam": bool("Steam" in installations.values() or shutil.which("steam") or
+                      any(root.is_dir() for root in steam_roots()) or installed_desktop_entry("steam.desktop") or
+                      installed_desktop_entry("com.valvesoftware.Steam.desktop")),
+        "AnkerGames": bool("AnkerGames" in installations.values() or shutil.which("ankergames") or
+                           shutil.which("ankergames-launcher") or anker_config().is_dir() or
+                           installed_desktop_entry("net.ankergames.launcher.desktop")),
+    }
 
 
 def detect_games():
-    """Folders that contain CoDSP.exe: Steam (all libraries), AnkerGames and the current folder."""
-    found = []
-    for apps in steam_apps_dirs():
-        found.append(os.path.join(apps, "common", "Call of Duty"))
-    found += ankergames_dirs()
-    found.append(os.getcwd())
-    # the ready package itself has game/CoDSP.exe - that is not an installation
-    package = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "game"))
-    out = []
-    for d in found:
-        d = os.path.abspath(os.path.expanduser(d))
-        if not os.path.isdir(d):
-            continue
-        # the launcher root may be one level above the game folder (…/Call of Duty (2003)-3278/Call of Duty)
-        for cand in [d] + [os.path.join(d, n) for n in sorted(os.listdir(d))]:
-            cand = os.path.abspath(cand)
-            if cand == package or cand.startswith(package + os.sep):
-                continue
-            if os.path.isdir(cand) and find(cand, "CoDSP.exe") and cand not in out:
-                out.append(cand)
-    # a real installation has the game data; put those first (the package folder has only the exe)
-    out.sort(key=lambda p: 0 if os.path.isdir(os.path.join(p, "Main")) else 1)
-    return out
+    return [entry["path"] for entry in discover_installations()["games"]]
 
 
 def spacewar_installed():
@@ -821,10 +915,6 @@ def system_info():
             "quality": auto_quality(ram, gpu)}
 
 
-def steam_common_dirs():
-    return {os.path.abspath(os.path.join(a, "common", "Call of Duty")) for a in steam_apps_dirs()}
-
-
 def installation_info(path):
     exe = find(path, "CoDSP.exe")
     size = os.path.getsize(exe) if exe else 0
@@ -841,16 +931,9 @@ def installation_info(path):
             german = any("german" in n.lower() for n in os.listdir(uo))
         except OSError:
             pass
-    kind = "portable"
-    absolute = os.path.abspath(path)
-    if absolute in steam_common_dirs():
-        kind = "Steam"
-    else:
-        for d in ankergames_dirs():
-            d = os.path.abspath(os.path.expanduser(d))
-            if absolute == d or absolute.startswith(d + os.sep):
-                kind = "AnkerGames"
-                break
+    absolute = str(Path(path).expanduser().resolve())
+    kind = next((item["kind"] for item in discover_installations()["games"]
+                 if item["path"] == absolute), "portable")
     return {
         "path": path,
         "kind": kind,
@@ -1959,7 +2042,7 @@ def suite_main(argv=None):
             parser.error('specify --game; found %d installations' % len(detected))
         args.game = detected[0]
     game = Path(args.game).expanduser().resolve()
-    if not game.is_dir() or not find(str(game), 'CoDSP.exe'):
+    if not os.path.isfile(find(game, 'CoDSP.exe') or ''):
         parser.error('--game must contain an existing CoDSP.exe')
     if args.rollback:
         try:
