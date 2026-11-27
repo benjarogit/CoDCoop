@@ -51,7 +51,7 @@ def main(argv=None):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         return module.main(['launch'] + remaining)
-    from PySide6.QtCore import QLocale, QProcess, QProcessEnvironment, Qt
+    from PySide6.QtCore import QLocale, QProcess, QProcessEnvironment, QTimer, Qt
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import (
         QApplication, QCheckBox, QComboBox, QFileDialog, QFormLayout,
@@ -450,9 +450,24 @@ def main(argv=None):
 
     def open_installed(command):
         try:
-            subprocess.Popen(command, env=installer.external_environment(), start_new_session=True)
+            opened = subprocess.Popen(command, env=installer.external_environment(), start_new_session=True)
         except OSError as error:
             QMessageBox.warning(window, 'CoDCoop', str(error))
+            return
+        for button in (primary, game_folder, back):
+            button.setEnabled(False)
+
+        def finish_open():
+            code = opened.poll()
+            if code is None or code == 0:
+                window.close()
+                return
+            for button in (primary, game_folder, back):
+                button.setEnabled(True)
+            QMessageBox.warning(window, 'CoDCoop', tr(
+                'Could not open the selected item.', 'Das ausgewählte Ziel konnte nicht geöffnet werden.'))
+
+        QTimer.singleShot(400, finish_open)
 
     def next_step():
         page = pages.currentIndex()

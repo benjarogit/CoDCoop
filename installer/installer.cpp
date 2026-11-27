@@ -2436,15 +2436,23 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
                 g_state = S_IDLE;
                 ShowSetupPage(dlg, g_rollbackMode ? SetupPage::Folder : SetupPage::Settings);
             } else if (g_state == S_DONE && g_showLauncher) {
-                if (!OpenInstalledLauncher(g_job.dir))
+                if (OpenInstalledLauncher(g_job.dir))
+                    EndDialog(dlg, 0);
+                else
                     MessageBoxW(dlg, L("Der Launcher konnte nicht geöffnet werden. Öffne CoDCoop oder Start-CoD-Coop.bat im Spielordner.",
                                        "Could not open the launcher. Open CoDCoop or Start-CoD-Coop.bat in the game folder."),
                                 TITLE, MB_ICONWARNING);
             } else if (g_state == S_DONE) EndDialog(dlg, 0);
             return TRUE;
         case IDC_OPEN_FOLDER:
-            if (g_state == S_DONE && !g_rollbackMode)
-                ShellExecuteW(dlg, L"open", g_job.dir.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+            if (g_state == S_DONE && !g_rollbackMode) {
+                const auto result = ShellExecuteW(dlg, L"open", g_job.dir.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+                if (reinterpret_cast<INT_PTR>(result) > 32)
+                    EndDialog(dlg, 0);
+                else
+                    MessageBoxW(dlg, L("Der Spielordner konnte nicht geöffnet werden.",
+                                       "Could not open the game folder."), TITLE, MB_ICONWARNING);
+            }
             return TRUE;
         case IDC_ROLLBACK:
             if (g_state == S_IDLE && g_page == SetupPage::Folder) OnRollback(dlg);
