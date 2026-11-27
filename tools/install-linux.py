@@ -137,6 +137,16 @@ def install_progress(english, german, percent=-1):
         say(english)
 
 
+def install_file_progress(english, german, index, total, name, size):
+    if not total:
+        return
+    percent = (index - 1) * 100 // total
+    previous_percent = (index - 2) * 100 // total
+    if index == 1 or index == total or size >= 64 * 1024 * 1024 or percent // 5 != previous_percent // 5:
+        amount = f'{index} / {total}'
+        install_progress(f'{english} · file {amount}\n{name}', f'{german} · Datei {amount}\n{name}', percent)
+
+
 def die(msg):
     say("ERROR: " + msg)
     sys.exit(2)
@@ -1770,6 +1780,7 @@ def rollback_installation(game, backup_id='latest'):
         if existed and (not saved.is_file() or not saved.resolve().is_relative_to(tx.root.resolve())):
             raise ValueError('backup file missing or unsafe: ' + rel)
     tx.rollback()
+    update_application_menu(game, rollback=True)
     say('Installation restored from backup: ' + journal.parent.name)
 
 
@@ -1799,13 +1810,23 @@ def safe_extract(path):
     try:
         root = Path(tmp).resolve()
         with zipfile.ZipFile(path) as archive:
-            for entry in archive.infolist():
+            entries = archive.infolist()
+            for entry in entries:
                 name = entry.filename.replace('\\', '/')
                 if not (root / name).resolve().is_relative_to(root) or ':' in name:
                     raise ValueError('unsafe archive entry: ' + name)
                 if (entry.external_attr >> 16) & 0o170000 == 0o120000:
                     raise ValueError('archive symlinks are not supported: ' + name)
-            archive.extractall(tmp)
+            total = sum(not entry.is_dir() for entry in entries)
+            index = 0
+            archive_name = Path(path).name
+            for entry in entries:
+                if not entry.is_dir():
+                    index += 1
+                    filename = Path(entry.filename.replace('\\', '/')).name
+                    install_file_progress(f'Extracting {archive_name}', f'{archive_name} wird entpackt',
+                                          index, total, filename, entry.file_size)
+                archive.extract(entry, tmp)
         return tmp
     except BaseException:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1833,6 +1854,70 @@ def write_suite_launchers(game, transaction):
                 'if not exist "%~dp0coop\\launcher\\CoD-Coop-Launcher.exe" (echo Windows launcher is missing. Repair with a Windows 0.6 package. & exit /b 2)\r\n'
                 'start "" "%~dp0coop\\launcher\\CoD-Coop-Launcher.exe" --game "%~dp0." --variant ' + variant + '\r\n')
         transaction.remember(stem + '.bat').write_bytes(text.encode('ascii'))
+
+
+def application_menu_entry(game):
+    data = Path(os.environ.get('XDG_DATA_HOME') or '')
+    if not data.is_absolute():
+        data = Path.home() / '.local/share'
+    folder = str(game)
+    if any(ord(char) < 32 for char in folder):
+        raise ValueError('The game path contains a control character')
+    # Keep the game path out of Exec, where percent codes are expanded.
+    folder = folder.replace('\\', '\\\\').replace(' ', '\\s')
+    entry = ('[Desktop Entry]\nType=Application\nName=CoDCoop\n'
+             'Comment=Play the Call of Duty campaigns in co-op\n'
+             'Comment[de]=Call-of-Duty-Kampagnen gemeinsam spielen\n'
+             'Exec=sh ./Start-CoD-Coop.sh\n'
+             f'Path={folder}\n'
+             'Icon=codcoop\nCategories=Game;\nTerminal=false\n'
+             'X-CoDCoop-Managed=true\n')
+    return data, entry
+
+
+def update_application_menu(game, *, rollback=False):
+    try:
+        data, entry = application_menu_entry(game)
+        path = data / 'applications/codcoop.desktop'
+        if path.is_symlink():
+            return
+        existing = path.read_text(encoding='utf-8') if path.exists() else ''
+        if rollback:
+            if existing == entry and not (game / 'Start-CoD-Coop.sh').is_file():
+                path.unlink(missing_ok=True)
+            return
+        if path.exists() and 'X-CoDCoop-Managed=true' not in existing.splitlines():
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        icon = Path(__file__).with_name('codcoop-icon.png')
+        if icon.is_file():
+            icon_dest = data / 'icons/hicolor/256x256/apps/codcoop.png'
+            icon_dest.parent.mkdir(parents=True, exist_ok=True)
+            atomic_menu_file(icon_dest, icon.read_bytes())
+        atomic_menu_file(path, entry.encode('utf-8'))
+        say('CoDCoop added to the application menu.')
+    except (OSError, ValueError) as exc:
+        say(f'CoDCoop application menu: {exc}')
+
+
+def atomic_menu_file(path, content):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temporary:
+        staged = Path(temporary.name)
+        try:
+            temporary.write(content)
+            temporary.close()
+            staged.chmod(0o644)
+            staged.replace(path)
+        finally:
+            staged.unlink(missing_ok=True)
+
+
+def application_menu_ready(game):
+    try:
+        data, entry = application_menu_entry(game)
+        return (data / 'applications/codcoop.desktop').read_text(encoding='utf-8') == entry
+    except (OSError, ValueError):
+        return False
 
 
 RETIRED_TRIGGER_BASENAMES = ('zzzzz_codcoop_triggers.pk3', 'zzzzz_coop_triggers.pk3')
@@ -2137,9 +2222,9 @@ def suite_main(argv=None):
         remove_obsolete_owned_files(game, overlay, tx)
         remove_known_invalid_placeholder(game, overlay, tx)
         sources.append(overlay)  # Always replace old 0.5 binaries with the pinned 0.6 payload last.
-        install_progress('Copying the game files', 'Spieldateien werden kopiert')
         # Materialize only package-owned files; never import user saves/configs.
         for source in sources:
+            files = []
             for path in sorted(source.rglob('*')):
                 if not path.is_file():
                     continue
@@ -2148,6 +2233,14 @@ def suite_main(argv=None):
                     raise ValueError('package symlink is not allowed: ' + rel)
                 if rel.startswith(('coop/backups/', 'coop/install.json', 'coop/profile.ini')):
                     continue
+                files.append((path, rel))
+            english, german_text = (
+                ('Checking and copying Co-op files', 'Coop-Dateien prüfen und kopieren')
+                if source == overlay else
+                ('Checking and copying game files', 'Spieldateien prüfen und kopieren')
+            )
+            for index, (path, rel) in enumerate(files, 1):
+                install_file_progress(english, german_text, index, len(files), path.name, path.stat().st_size)
                 tx.copy(path, rel)
         english_files = canonical_english_files(game)
         if args.language == 'de' and (english_files is not None or not german_installed(str(game))):
@@ -2161,6 +2254,7 @@ def suite_main(argv=None):
             german = find_german_tree(extracted)
             if not german:
                 raise ValueError('German archive contains no language files')
+            install_progress('Installing the German language pack', 'Deutsches Sprachpaket wird installiert')
             if english_files is not None:
                 remove_active_localizations(game, tx)
             for path in sorted(Path(german).rglob('*.pk3')):
@@ -2175,6 +2269,7 @@ def suite_main(argv=None):
             marker.parent.mkdir(parents=True, exist_ok=True)
             marker.write_text('de\n')
         if args.language == 'en' and english_files is not None:
+            install_progress('Installing English language files', 'Englische Sprachdateien werden installiert')
             remove_active_localizations(game, tx)
             for path, relative in english_files:
                 tx.copy(path, relative, preserve=False)
@@ -2200,6 +2295,7 @@ def suite_main(argv=None):
         if run_suite_validator('seal', game) != 0:
             raise ValueError('full-suite validation failed; no successful installation receipt was accepted')
         tx.complete()
+        update_application_menu(game)
         say('INSTALLATION COMPLETE: required suite files verified. Gameplay acceptance is tracked separately.')
         return 0
     except (Exception, KeyboardInterrupt) as exc:

@@ -267,6 +267,9 @@ def main(argv=None):
     result.addWidget(status_label)
     progress = QProgressBar()
     result.addWidget(progress)
+    progress_hint = label(tr('The progress bar tracks the current operation.',
+                             'Der Balken zeigt den Fortschritt des aktuellen Schritts.'), secondary=True)
+    result.addWidget(progress_hint)
     guidance = label(secondary=True)
     result.addWidget(guidance)
     output = QPlainTextEdit(readOnly=True)
@@ -297,7 +300,6 @@ def main(argv=None):
     operation, target, succeeded = '', None, False
     resolved_game = None
     check_target = None
-    target_kind = 'portable'
 
     def update_actions():
         page = pages.currentIndex()
@@ -379,7 +381,7 @@ def main(argv=None):
                                         'Das Setup behält Spielstände und vorhandene Einstellungen standardmäßig bei.'))
 
     def start(mode):
-        nonlocal operation, target, succeeded, target_kind
+        nonlocal operation, target, succeeded
         selected = resolved_game if mode == 'install' else check_target
         if selected is None:
             return
@@ -405,8 +407,8 @@ def main(argv=None):
         output.clear()
         details.setChecked(False)
         guidance.clear()
+        progress_hint.show()
         operation, target, succeeded = mode, selected, False
-        target_kind = detected.get(str(target), 'portable')
         pages.setCurrentIndex(2)
         progress_labels = {
             'check': ('Verifying the installation', 'Installation wird geprüft'),
@@ -423,6 +425,7 @@ def main(argv=None):
     def ended(code, status):
         nonlocal succeeded
         read_output()
+        progress_hint.hide()
         rest = bytes(process.readAllStandardOutput()).decode('utf-8', 'replace').strip()
         if rest:
             output.appendPlainText(rest)
@@ -431,14 +434,12 @@ def main(argv=None):
             show_progress('Finished', 'Fertig', 100)
             if operation == 'install':
                 guidance.setText(tr(
-                    'Use Open CoDCoop for the combined campaign and Coop setup. Start-CoD-Coop.sh is in your game folder.',
-                    'Nutze CoDCoop öffnen für die kombinierte Kampagne und die Coop-Einrichtung. Start-CoD-Coop.sh liegt im Spielordner.'
+                    'Click Open CoDCoop to play. Next time, search for CoDCoop in your application menu.',
+                    'Klicke zum Spielen auf CoDCoop öffnen. Beim nächsten Mal findest du CoDCoop im Anwendungsmenü.'
+                ) if installer.application_menu_ready(target) else tr(
+                    'Click Open CoDCoop to play. You can also open Start-CoD-Coop.sh in your game folder.',
+                    'Klicke zum Spielen auf CoDCoop öffnen. Im Spielordner findest du auch Start-CoD-Coop.sh.'
                 ))
-                if target_kind in ('AnkerGames', 'Steam'):
-                    guidance.setText(guidance.text() + '\n\n' + tr(
-                        f'For the original campaign through {target_kind}, use its Play button after setting up the documented Wine/Proton options.',
-                        f'Für die Originalkampagne über {target_kind} nutze dort Spielen, nachdem du die dokumentierten Wine-/Proton-Optionen eingerichtet hast.'
-                    ))
         else:
             show_progress('Setup failed. See the installation details.', 'Setup fehlgeschlagen. Die Installationsdetails zeigen mehr.', 0)
             progress.hide()

@@ -39,10 +39,9 @@ Das Setup lädt bei Bedarf fehlende United-Offensive-Daten oder das deutsche Spr
 
 ## CoDCoop starten
 
-| System | Im installierten Spielordner öffnen |
-| --- | --- |
-| Windows | Verknüpfung **CoDCoop** oder `Start-CoD-Coop.bat` |
-| Linux | `Start-CoD-Coop.sh` |
+Klicke am Ende der Installation auf **CoDCoop öffnen**. Beim nächsten Mal findest du **CoDCoop** im Windows-Startmenü oder im Linux-Anwendungsmenü.
+
+Fehlt der Menüeintrag, öffne unter Windows **CoDCoop** oder `Start-CoD-Coop.bat` im Spielordner. Unter Linux startest du dort `Start-CoD-Coop.sh`.
 
 Im Launcher ist **CoD + UO — Verbesserter Coop** vorausgewählt. Mit **Installation prüfen** überprüfst du die Suite und siehst ihre Version. Lass die Startmission leer, wenn du im Spielmenü eine Mission starten oder laden möchtest.
 
@@ -57,7 +56,7 @@ Wenn **Spielen** die Datei `CoDSP.exe` öffnet, startet **Call of Duty — Origi
 
 1. Alle öffnen dieselbe Kampagne. Für die erste Partie lasst ihr **CoD + UO — Verbesserter Coop** ausgewählt.
 2. Der Host wählt im Launcher **Spiel hosten → Kampagne starten**. Sobald das Spiel offen ist, könnt ihr euch im **Co-op**-Menü in der Lobby treffen oder einer bereits laufenden Mission beitreten.
-3. Die Mitspieler folgen dem passenden Verbindungsweg. Lasst den Launcher für automatische Kampagnenwechsel offen.
+3. Bei einer Verbindung per Adresse kopiert der Host die Adresse samt Port und schickt sie an die Mitspieler. Sie wählen **Spiel beitreten**, fügen sie unter **Host-Adresse** ein und klicken auf **Kampagne beitreten**. Für Einladungen folgt ihr den Steam-Schritten unten. Lasst den Launcher für automatische Kampagnenwechsel offen.
 
 [Lobby eröffnen oder Mission beitreten](docs/connect.de.md#hosten-und-beitreten) · [Heimnetz](docs/connect.de.md#im-selben-heimnetz) · [Öffentliche IP](docs/connect.de.md#über-das-internet-per-direkt-ip) · [Steam](docs/connect.de.md#steam) · [Tailscale](docs/connect.de.md#über-tailscale)
 

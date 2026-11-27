@@ -39,10 +39,9 @@ Setup may download missing United Offensive data or the German language pack. It
 
 ## Start CoDCoop
 
-| System | Open from the installed game folder |
-| --- | --- |
-| Windows | **CoDCoop** shortcut or `Start-CoD-Coop.bat` |
-| Linux | `Start-CoD-Coop.sh` |
+Click **Open CoDCoop** when setup finishes. To play again, search for **CoDCoop** in the Windows Start menu or the Linux application menu.
+
+If the menu entry is missing, open **CoDCoop** or `Start-CoD-Coop.bat` in the Windows game folder, or run `Start-CoD-Coop.sh` from the Linux game folder.
 
 The launcher starts with **CoD + UO — Improved Coop** selected. Click **Check installation** to verify the suite and see its version. Keep the starting mission blank to start or load a game from the game menu.
 
@@ -57,7 +56,7 @@ If the **Play** button opens `CoDSP.exe`, that starts **Call of Duty — origina
 
 1. Everyone opens the same campaign. For the first session, keep the default **CoD + UO — Improved Coop**.
 2. The host chooses **Host a game → Start campaign** in the launcher. Once the game opens, you can meet in its **Co-op** lobby or join after the host starts a mission.
-3. Friends follow the instructions for their connection. Keep the launcher open for automatic campaign changes.
+3. For an address-based connection, the host copies and shares the address with its port. Friends choose **Join a game**, paste the address into **Host address** and click **Join campaign**. For invitations, follow the Steam steps below. Keep the launcher open for automatic campaign changes.
 
 [Host a lobby or join a mission](docs/connect.md#host-and-join) · [Same network](docs/connect.md#on-the-same-home-network) · [Public IP](docs/connect.md#direct-ip-over-the-internet) · [Steam](docs/connect.md#steam) · [Tailscale](docs/connect.md#over-tailscale)
 

@@ -67,7 +67,7 @@ enum {
     IDC_MAP = 124, IDC_EXNOTE,
     IDC_PROGRESS, IDC_STATUS, IDC_INSTALL, IDC_QUIT, IDC_CONFIGURE = 130, IDC_ROLLBACK = 131,
     IDC_OPEN_FOLDER, IDC_DONE_TITLE, IDC_DONE_GUIDE, IDC_SUMMARY,
-    IDC_STEP = 137, IDC_PATH_LABEL, IDC_PATH, IDC_BACK, IDC_SAVE_HINT
+    IDC_STEP = 137, IDC_PATH_LABEL, IDC_PATH, IDC_BACK, IDC_SAVE_HINT, IDC_PROGRESS_HINT
 };
 
 enum { L_DE = 0, L_EN = 1 };
@@ -1062,9 +1062,11 @@ static bool UnzipBuiltin(const std::wstring& zip, const std::wstring& dir, const
 
 static bool ExtractZip(const std::wstring& zip, const std::wstring& dir, const std::wstring& label)
 {
-    Say(label, 0);
+    const auto caption = label + L"\r\n" + zip.substr(zip.find_last_of(L"\\/") + 1);
+    Say(caption, 0);
     CreateDirectoryW(dir.c_str(), nullptr);
-    if (UnzipBuiltin(zip, dir, label)) return true;
+    if (UnzipBuiltin(zip, dir, caption)) return true;
+    Say(caption);
     if (RunAndWait(L"tar.exe -xf \"" + zip + L"\" -C \"" + dir + L"\"")) return true;
     if (RunAndWait(L"powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"Expand-Archive -LiteralPath '" +
                    zip + L"' -DestinationPath '" + dir + L"' -Force\""))
@@ -1124,6 +1126,12 @@ static bool ExtractZip(const std::wstring& zip, const std::wstring& dir, const s
 
 struct CopyStats { int copied = 0, kept = 0, failed = 0; std::wstring error; };
 
+static bool SkipCopyDirectory(const std::wstring& name)
+{
+    return _wcsicmp(name.c_str(), L"save") == 0 || _wcsicmp(name.c_str(), L"saves") == 0 ||
+           _wcsicmp(name.c_str(), L"players") == 0 || _wcsicmp(name.c_str(), L"backups") == 0;
+}
+
 static void CountTree(const std::wstring& src, int& files, unsigned long long& bytes)
 {
     WIN32_FIND_DATAW fd;
@@ -1134,7 +1142,7 @@ static void CountTree(const std::wstring& src, int& files, unsigned long long& b
         if (name == L"." || name == L"..") continue;
         std::wstring s = src + L"\\" + name;
         if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-            CountTree(s, files, bytes);
+            if (!SkipCopyDirectory(name)) CountTree(s, files, bytes);
             continue;
         }
         ++files;
@@ -1153,7 +1161,8 @@ static void Backup(const std::wstring& path)
 }
 
 static void CopyTree(const std::wstring& src, const std::wstring& dst, CopyStats& st, int total, int& done,
-                     const std::wstring& keepTarget = {})
+                     const std::wstring& keepTarget = {},
+                     const wchar_t* phase = nullptr)
 {
     CreateDirectoryW(dst.c_str(), nullptr);
     WIN32_FIND_DATAW fd;
@@ -1164,13 +1173,23 @@ static void CopyTree(const std::wstring& src, const std::wstring& dst, CopyStats
         if (name == L"." || name == L"..") continue;
         std::wstring s = src + L"\\" + name, d = dst + L"\\" + name;
         if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-            std::wstring lower=name;
-            for (wchar_t& c:lower) c=(wchar_t)towlower(c);
-            if (lower==L"save" || lower==L"saves" || lower==L"players" || lower==L"backups") continue;
+            if (SkipCopyDirectory(name)) continue;
             CreateDirectoryW(d.c_str(), nullptr);
-            CopyTree(s, d, st, total, done, keepTarget);
+            CopyTree(s, d, st, total, done, keepTarget, phase);
             continue;
         }
+        if (total > 0 && g_dlg) {
+            const int percent = done * 100 / total;
+            const int nextPercent = (done + 1) * 100 / total;
+            if (done == 0 || nextPercent != percent ||
+                (((unsigned long long)fd.nFileSizeHigh << 32) | fd.nFileSizeLow) >= (64ull << 20)) {
+                const std::wstring caption = phase ? phase :
+                    L("Spieldateien werden verarbeitet", "Processing game files");
+                Say(caption + L" · " + std::to_wstring(done + 1) + L" / " +
+                    std::to_wstring(total) + L(" Dateien", " files") + L"\r\n" + name, percent);
+            }
+        }
+        ++done;
         std::wstring low = name;
         for (wchar_t& c : low) c = (wchar_t)towlower(c);
         bool user = low == L"config.cfg" || low == L"config_mp.cfg" || low == L"uoconfig.cfg" || low == L"autoexec.cfg" ||
@@ -1196,14 +1215,6 @@ static void CopyTree(const std::wstring& src, const std::wstring& dst, CopyStats
                 if (st.error.empty()) st.error = d;
             } else {
                 ++st.copied;
-            }
-        }
-        if (total > 0 && g_dlg) {
-            int pct = (++done) * 100 / total;
-            static int lastPct = -1;
-            if (pct != lastPct) {
-                lastPct = pct;
-                Say(L("Spieldateien werden kopiert...", "Copying the game files..."), pct);
             }
         }
     } while (FindNextFileW(h, &fd));
@@ -1546,7 +1557,7 @@ static bool OpenInstalledLauncher(const std::wstring& dir)
     return opened;
 }
 
-static bool WriteLauncherShortcut(const std::wstring& dir)
+static bool WriteLauncherShortcut(const std::wstring& dir, const std::wstring& shortcut)
 {
     IShellLinkW* link = nullptr;
     HRESULT result = CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER,
@@ -1557,15 +1568,38 @@ static bool WriteLauncherShortcut(const std::wstring& dir)
     result = link->SetPath(launcher.c_str());
     if (SUCCEEDED(result)) result = link->SetArguments(args.c_str());
     if (SUCCEEDED(result)) result = link->SetWorkingDirectory(dir.c_str());
+    if (SUCCEEDED(result)) result = link->SetDescription(L"CoDCoop");
     IPersistFile* file = nullptr;
     if (SUCCEEDED(result)) result = link->QueryInterface(IID_IPersistFile, reinterpret_cast<void**>(&file));
     if (SUCCEEDED(result)) {
-        result = file->Save((dir + L"\\CoDCoop.lnk").c_str(), TRUE);
+        result = file->Save(shortcut.c_str(), TRUE);
         file->Release();
     }
     link->Release();
     return SUCCEEDED(result);
 }
+
+static std::wstring StartMenuShortcut()
+{
+    // The elevated setup may run under a different account than Explorer.
+    const auto programs = KnownFolder(FOLDERID_CommonPrograms);
+    return programs.empty() ? L"" : programs + L"\\CoDCoop.lnk";
+}
+
+static bool StartMenuShortcutMatches(const std::wstring& shortcut, const std::wstring& dir)
+{
+    ShellPointer<IShellLinkW> link;
+    ShellPointer<IPersistFile> file;
+    if (shortcut.empty() ||
+        FAILED(CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(link.Put()))) ||
+        FAILED(link->QueryInterface(IID_PPV_ARGS(file.Put()))) ||
+        FAILED(file->Load(shortcut.c_str(), STGM_READ))) return false;
+    wchar_t target[32768]{};
+    return SUCCEEDED(link->GetPath(target, ARRAYSIZE(target), nullptr, SLGP_RAWPATH)) &&
+        _wcsicmp(target, LauncherPath(dir).c_str()) == 0;
+}
+
+static std::atomic<bool> g_startMenuReady{false};
 
 static bool InstallExtras(const std::wstring& dir, bool sp, bool uf, std::wstring& err)
 {
@@ -1893,7 +1927,8 @@ static bool RunInstall(std::wstring& err)
         CountTree(payload, total, bytes);
         int done = 0;
         CopyStats st;
-        CopyTree(payload, dir, st, total, done, dir + UO_MAP_PATH);
+        CopyTree(payload, dir, st, total, done, dir + UO_MAP_PATH,
+                 L("Spieldateien prüfen und kopieren", "Checking and copying game files"));
         if (st.failed) {
             err = L("Datei konnte nicht kopiert werden:\n", "Could not copy a file:\n") + st.error +
                   L("\n\nLaeuft das Spiel noch? Bitte schliessen und noch einmal versuchen.",
@@ -1949,7 +1984,9 @@ static bool RunInstall(std::wstring& err)
         // resources must never replace the pinned development core.
         {
             CopyStats overlayStats; int total=0, done=0; unsigned long long bytes=0;
-            CountTree(overlay,total,bytes); CopyTree(overlay,dir,overlayStats,total,done,dir + UO_MAP_PATH);
+            CountTree(overlay,total,bytes);
+            CopyTree(overlay,dir,overlayStats,total,done,dir + UO_MAP_PATH,
+                     L("Coop-Dateien prüfen und kopieren", "Checking and copying Co-op files"));
             if (!ApplyOptionalUoMaps(dir, g_job.mapSource)) {
                 err = L("Das optionale UO-Mehrspieler-Kartenpaket konnte nicht geprüft oder kopiert werden.",
                         "The optional UO multiplayer map pack could not be verified or copied.");
@@ -1976,7 +2013,7 @@ static bool RunInstall(std::wstring& err)
         DeleteFileW((dir + L"\\__CoDUOSP").c_str());
 
         RememberFile(dir + L"\\CoDCoop.lnk");
-        if (WriteLauncherShortcut(dir))
+        if (WriteLauncherShortcut(dir, dir + L"\\CoDCoop.lnk"))
             Line(L("\r\nZum Spielen CoDCoop im Spielordner oeffnen.",
                    "\r\nTo play, open CoDCoop in the game folder."));
         else
@@ -2023,6 +2060,18 @@ static DWORD WINAPI Worker(LPVOID)
             catch (const std::exception& e) { err=Widen(e.what()); ok=false; RollbackFiles(); }
         }
     } else if(ok) g_summary=L("Letzte Installation zurueckgenommen. Aktuelle Einstellungen und Spielstaende wurden behalten.","Last installation rolled back. Current settings and saves were retained.");
+    if (ok && SUCCEEDED(com)) {
+        const auto shortcut = StartMenuShortcut();
+        if (g_rollbackMode) {
+            if (!Exists(LauncherPath(g_job.dir)) && StartMenuShortcutMatches(shortcut, g_job.dir))
+                DeleteFileW(shortcut.c_str());
+        } else if (!shortcut.empty() && Exists(LauncherPath(g_job.dir))) {
+            g_startMenuReady = WriteLauncherShortcut(g_job.dir, shortcut);
+            if (!g_startMenuReady)
+                g_summary += L("\r\nDie Startmenü-Verknüpfung konnte nicht angelegt werden.",
+                               "\r\nCould not create the Start menu shortcut.");
+        }
+    }
     std::wstring* msg = new std::wstring(ok ? g_summary : err);
     PostMessageW(g_dlg, WM_APP_DONE, ok ? 1 : 0, (LPARAM)msg);
     if (SUCCEEDED(com)) CoUninitialize();
@@ -2093,6 +2142,7 @@ static void ShowSetupPage(HWND dlg, SetupPage page)
     ShowControl(dlg, IDC_MAP, settings && !g_localMapSource.empty());
     for (int id : {IDC_PROGRESS, IDC_STATUS})
         ShowControl(dlg, id, install);
+    ShowControl(dlg, IDC_PROGRESS_HINT, install && running);
     for (int id : {IDC_DONE_TITLE, IDC_DONE_GUIDE, IDC_SUMMARY})
         ShowControl(dlg, id, install && (done || failed));
     ShowControl(dlg, IDC_OPEN_FOLDER, install && done && !g_rollbackMode);
@@ -2124,20 +2174,16 @@ static void CompletePage(HWND dlg, const std::wstring& summary)
     g_showLauncher = installed;
     std::wstring guide;
     if (installed) {
-        guide = L("Für die Coop-Kampagnen den CoDCoop-Launcher öffnen.",
-                  "Open the CoDCoop launcher for the co-op campaigns.");
-        if (Exists(g_job.dir + L"\\CoDCoop.lnk"))
-            guide += L(" Die Verknüpfung CoDCoop liegt im Spielordner.",
-                       " The CoDCoop shortcut is in the game folder.");
+        guide = L("Klicke zum Spielen auf CoDCoop öffnen.", "Click Open CoDCoop to play.");
+        if (g_startMenuReady)
+            guide += L(" Beim nächsten Mal findest du CoDCoop im Startmenü.",
+                       " Next time, search for CoDCoop in the Start menu.");
+        else if (Exists(g_job.dir + L"\\CoDCoop.lnk"))
+            guide += L(" Im Spielordner findest du auch die Verknüpfung CoDCoop.",
+                       " You can also open the CoDCoop shortcut in the game folder.");
         else
             guide += L(" Im Spielordner findest du Start-CoD-Coop.bat.",
                        " Start-CoD-Coop.bat is in the game folder.");
-        if (g_job.source == Source::Anker)
-            guide += L("\r\nAnkerGames startet den dort eingerichteten Spieleintrag. Startet dieser CoDSP.exe, öffnet sich die Originalkampagne.",
-                       "\r\nAnkerGames uses its configured game entry. An entry that starts CoDSP.exe opens the original campaign.");
-        else if (g_job.source == Source::Steam)
-            guide += L("\r\nSteam startet den dort eingerichteten Spieleintrag. CoDSP.exe öffnet die Originalkampagne. Für das Overlay über Steam starten.",
-                       "\r\nSteam uses its configured game entry. CoDSP.exe opens the original campaign. Launch through Steam to use the overlay.");
     } else if (g_rollbackMode) {
         guide = L("Die Dateien der letzten Installation wurden wiederhergestellt.",
                   "Files from before the last installation were restored.");
@@ -2160,6 +2206,9 @@ static void ApplyLanguage(HWND dlg)
     SetDlgItemTextW(dlg, IDC_ST_TARGET, L("Call-of-Duty-Installationen", "Call of Duty installations"));
     SetDlgItemTextW(dlg, IDC_PATH_LABEL, L("Spielordner", "Game folder"));
     SetDlgItemTextW(dlg, IDC_BACK, L("Zurück", "Back"));
+    SetDlgItemTextW(dlg, IDC_PROGRESS_HINT,
+                    L("Der Balken zeigt den Fortschritt des aktuellen Schritts.",
+                      "The progress bar tracks the current operation."));
     SetDlgItemTextW(dlg, IDC_SAVE_HINT, L("Das Setup behält Spielstände und vorhandene Einstellungen standardmäßig bei.",
                                          "Setup keeps existing settings and saved games by default."));
     SetWindowTextW(GetDlgItem(dlg, IDC_BROWSE), L("Durchsuchen …", "Browse …"));
@@ -2520,8 +2569,14 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
         return TRUE;
     case WM_APP_STATUS: {
         std::wstring* text = (std::wstring*)lParam;
+        const int percent = (int)wParam;
+        if (percent >= 0 && text->find(L'%') == std::wstring::npos) {
+            const auto line = text->find(L"\r\n");
+            text->insert(line == std::wstring::npos ? text->size() : line,
+                         L" (" + std::to_wstring(percent) + L"%)");
+        }
         SetWindowTextW(GetDlgItem(dlg, IDC_STATUS), text->c_str());
-        SetProgress(dlg, (int)wParam);
+        SetProgress(dlg, percent);
         delete text;
         return TRUE;
     }

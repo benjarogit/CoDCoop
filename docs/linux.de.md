@@ -25,7 +25,8 @@ für die Suite und die Sicherungen des Setups.
 ### Grafisches AppImage
 
 Mache das AppImage ausführbar und öffne es. Wähle im Setup den Spielordner.
-Die enthaltene Suite ist bereits ausgewählt. Öffne nach der Installation
+Die enthaltene Suite ist bereits ausgewählt. Klicke am Ende auf
+**CoDCoop öffnen**. Danach findest du **CoDCoop** im Anwendungsmenü oder
 `Start-CoD-Coop.sh` im Spielordner.
 [AppImage herunterladen](https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Linux-x86_64.AppImage)
 

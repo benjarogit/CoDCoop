@@ -16,6 +16,14 @@
   share the same desktop sign-in and privilege level.
 - **DE:** Das Windows-Setup kann CoDCoop auch dann öffnen, wenn Setup und
   Explorer bereits dieselbe Desktop-Anmeldung und dieselben Rechte nutzen.
+- **EN:** Setup reports the current operation on both platforms, including
+  downloads, archive extraction, file checks and copying, and final verification.
+- **DE:** Das Setup zeigt auf beiden Plattformen den aktuellen Vorgang:
+  Download, Entpacken, Prüfen und Kopieren der Dateien sowie die Abschlussprüfung.
+- **EN:** Search for **CoDCoop** in the Windows Start menu or Linux application
+  menu after installing. Setup also offers **Open CoDCoop** when it finishes.
+- **DE:** Nach der Installation findest du **CoDCoop** im Windows-Startmenü
+  oder im Linux-Anwendungsmenü. Am Ende bietet das Setup **CoDCoop öffnen** an.
 - **EN:** Setup lists detected Call of Duty folders with their source and
   accepts a manually selected folder. Look for `CoDSP.exe` and `Main/pak0.pk3`
   in that folder. You can open the CoDCoop Launcher after a successful install.
