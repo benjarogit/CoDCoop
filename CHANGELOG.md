@@ -4,6 +4,10 @@
 
 ## 0.6.4 · Unreleased / In Entwicklung
 
+- **EN:** Windows and Linux setup guide you through the same three steps:
+  choose the game folder, review settings, and install.
+- **DE:** Das Setup führt unter Windows und Linux in drei Schritten durch
+  Spielordner, Einstellungen und Installation.
 - **EN:** Setup lists detected Call of Duty folders with their source and
   accepts a manually selected folder. Look for `CoDSP.exe` and `Main/pak0.pk3`
   in that folder. You can open the CoDCoop Launcher after a successful install.

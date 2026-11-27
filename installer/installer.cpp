@@ -62,11 +62,12 @@ static const wchar_t* READY_FOLDER = L"Call of Duty - UO Coop Ready";
 enum {
     IDC_HEAD = 100, IDC_ST_TARGET, IDC_LIST, IDC_BROWSE, IDC_INFO,
     IDC_ST_LANG, IDC_DE, IDC_EN, IDC_LANGNOTE,
-    IDC_ST_SET, IDC_ST_NAME, IDC_NAME, IDC_ST_RES, IDC_RES, IDC_FULL,
-    IDC_ST_FOV, IDC_FOV, IDC_FOVNOTE, IDC_ST_Q, IDC_Q,
-    IDC_FIXNOTE, IDC_ST_EXTRAS, IDC_MAP = 124, IDC_EXNOTE,
+    IDC_ST_NAME = 110, IDC_NAME, IDC_ST_RES, IDC_RES, IDC_FULL,
+    IDC_ST_FOV, IDC_FOV, IDC_ST_Q = 118, IDC_Q,
+    IDC_MAP = 124, IDC_EXNOTE,
     IDC_PROGRESS, IDC_STATUS, IDC_INSTALL, IDC_QUIT, IDC_CONFIGURE = 130, IDC_ROLLBACK = 131,
-    IDC_OPEN_FOLDER, IDC_DONE_TITLE, IDC_DONE_GUIDE, IDC_SUMMARY
+    IDC_OPEN_FOLDER, IDC_DONE_TITLE, IDC_DONE_GUIDE, IDC_SUMMARY,
+    IDC_STEP = 137, IDC_PATH_LABEL, IDC_PATH, IDC_BACK, IDC_SAVE_HINT
 };
 
 enum { L_DE = 0, L_EN = 1 };
@@ -2018,19 +2019,66 @@ static void UpdateMapOption(HWND dlg, const std::wstring& dir)
                       "\r\nThe separate UO multiplayer map pack is optional for multiplayer.");
     }
     SetWindowTextW(GetDlgItem(dlg, IDC_EXNOTE), info.c_str());
-    ShowWindow(GetDlgItem(dlg, IDC_MAP), g_localMapSource.empty() ? SW_HIDE : SW_SHOW);
     CheckDlgButton(dlg, IDC_MAP, g_localMapSource.empty() ? BST_UNCHECKED : BST_CHECKED);
 }
 
+enum class SetupPage { Folder, Settings, Install };
+static SetupPage g_page = SetupPage::Folder;
 static bool g_showLauncher = false;
+static HFONT g_headingFont = nullptr;
+static HFONT g_stepFont = nullptr;
+
+static void ShowControl(HWND dlg, int id, bool visible)
+{
+    ShowWindow(GetDlgItem(dlg, id), visible ? SW_SHOW : SW_HIDE);
+}
+
+static void ShowSetupPage(HWND dlg, SetupPage page)
+{
+    g_page = page;
+    const bool folder = page == SetupPage::Folder;
+    const bool settings = page == SetupPage::Settings;
+    const bool install = page == SetupPage::Install;
+    const bool running = g_state == S_RUNNING;
+    const bool done = g_state == S_DONE;
+    const bool failed = g_state == S_FAILED;
+
+    for (int id : {IDC_ST_TARGET, IDC_LIST, IDC_PATH_LABEL, IDC_PATH, IDC_BROWSE,
+                  IDC_INFO, IDC_EXNOTE, IDC_ROLLBACK})
+        ShowControl(dlg, id, folder);
+    for (int id : {IDC_ST_LANG, IDC_DE, IDC_EN, IDC_LANGNOTE, IDC_ST_NAME, IDC_NAME,
+                  IDC_ST_RES, IDC_RES, IDC_FULL, IDC_ST_FOV, IDC_FOV, IDC_ST_Q, IDC_Q,
+                  IDC_CONFIGURE, IDC_SAVE_HINT, IDC_BACK})
+        ShowControl(dlg, id, settings);
+    ShowControl(dlg, IDC_MAP, settings && !g_localMapSource.empty());
+    for (int id : {IDC_PROGRESS, IDC_STATUS})
+        ShowControl(dlg, id, install);
+    for (int id : {IDC_DONE_TITLE, IDC_DONE_GUIDE, IDC_SUMMARY})
+        ShowControl(dlg, id, install && (done || failed));
+    ShowControl(dlg, IDC_OPEN_FOLDER, install && done && !g_rollbackMode);
+    ShowControl(dlg, IDC_QUIT, !settings && (!done || g_showLauncher));
+    EnableWindow(GetDlgItem(dlg, IDC_QUIT), !running);
+    ShowControl(dlg, IDC_INSTALL, !running);
+    const bool hasCandidate = SendDlgItemMessageW(dlg, IDC_LIST, CB_GETCURSEL, 0, 0) != CB_ERR;
+    EnableWindow(GetDlgItem(dlg, IDC_INSTALL), !folder || hasCandidate);
+    EnableWindow(GetDlgItem(dlg, IDC_ROLLBACK), hasCandidate);
+
+    SetDlgItemTextW(dlg, IDC_STEP, folder ? L("1 von 3 · Spielordner wählen", "1 of 3 · Choose game folder")
+                                          : settings ? L("2 von 3 · Spiel einrichten", "2 of 3 · Game settings")
+                                                     : L("3 von 3 · Installation", "3 of 3 · Installation"));
+    SetDlgItemTextW(dlg, IDC_INSTALL, folder ? L("Weiter", "Next")
+                                          : settings ? L("Installieren", "Install")
+                                          : failed ? L("Zurück", "Back")
+                                          : g_showLauncher ? L("CoDCoop öffnen", "Open CoDCoop")
+                                                           : L("Schließen", "Close"));
+    SetDlgItemTextW(dlg, IDC_QUIT, install ? L("Schließen", "Close") : L("Beenden", "Quit"));
+    if (folder) SetFocus(GetDlgItem(dlg, hasCandidate ? IDC_LIST : IDC_BROWSE));
+    else if (settings) SetFocus(GetDlgItem(dlg, g_game == L_DE ? IDC_DE : IDC_EN));
+    else if (!running) SetFocus(GetDlgItem(dlg, IDC_INSTALL));
+}
 
 static void CompletePage(HWND dlg, const std::wstring& summary)
 {
-    for (int id : {IDC_ST_TARGET, IDC_LIST, IDC_BROWSE, IDC_INFO, IDC_ST_LANG, IDC_DE, IDC_EN,
-                  IDC_LANGNOTE, IDC_ST_SET, IDC_ST_NAME, IDC_NAME, IDC_ST_RES, IDC_RES, IDC_FULL,
-                  IDC_ST_FOV, IDC_FOV, IDC_FOVNOTE, IDC_ST_Q, IDC_Q, IDC_FIXNOTE, IDC_CONFIGURE,
-                  IDC_ST_EXTRAS, IDC_MAP, IDC_EXNOTE}) ShowWindow(GetDlgItem(dlg, id), SW_HIDE);
-
     const auto launcher = LauncherPath(g_job.dir);
     const bool installed = !g_rollbackMode && Exists(launcher);
     g_showLauncher = installed;
@@ -2062,31 +2110,18 @@ static void CompletePage(HWND dlg, const std::wstring& summary)
     SetWindowTextW(GetDlgItem(dlg, IDC_DONE_GUIDE), guide.c_str());
     const std::wstring details = g_job.dir + L"\r\n\r\n" + summary;
     SetWindowTextW(GetDlgItem(dlg, IDC_SUMMARY), details.c_str());
-    for (int id : {IDC_DONE_TITLE, IDC_DONE_GUIDE, IDC_SUMMARY}) ShowWindow(GetDlgItem(dlg, id), SW_SHOW);
-    ShowWindow(GetDlgItem(dlg, IDC_OPEN_FOLDER), g_rollbackMode ? SW_HIDE : SW_SHOW);
-    ShowWindow(GetDlgItem(dlg, IDC_ROLLBACK), g_rollbackMode ? SW_HIDE : SW_SHOW);
-    EnableWindow(GetDlgItem(dlg, IDC_ROLLBACK), !g_rollbackMode);
-    SetWindowTextW(GetDlgItem(dlg, IDC_INSTALL), installed
-                  ? L("CoDCoop-Launcher öffnen", "Open CoDCoop launcher")
-                  : L("Schließen", "Close"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_QUIT), L("Schließen", "Close"));
-    if (!installed) ShowWindow(GetDlgItem(dlg, IDC_QUIT), SW_HIDE);
-    SetFocus(GetDlgItem(dlg, IDC_INSTALL));
-}
-
-static void EnableInputs(HWND dlg, BOOL on)
-{
-    for (int id : {IDC_LIST, IDC_BROWSE, IDC_DE, IDC_EN, IDC_NAME, IDC_RES, IDC_FULL,
-                   IDC_FOV, IDC_Q, IDC_MAP, IDC_CONFIGURE, IDC_ROLLBACK, IDC_OPEN_FOLDER})
-        EnableWindow(GetDlgItem(dlg, id), on);
+    ShowSetupPage(dlg, SetupPage::Install);
 }
 
 static void ApplyLanguage(HWND dlg)
 {
     SetWindowTextW(dlg, L"Call of Duty Coop - Setup");
-    SetWindowTextW(GetDlgItem(dlg, IDC_HEAD),
-                   L("Call of Duty + United Offensive - Co-op", "Call of Duty + United Offensive - Co-op"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_TARGET), L("Installation", "Installation"));
+    SetDlgItemTextW(dlg, IDC_HEAD, L("CoDCoop installieren", "Install CoDCoop"));
+    SetDlgItemTextW(dlg, IDC_ST_TARGET, L("Call-of-Duty-Installationen", "Call of Duty installations"));
+    SetDlgItemTextW(dlg, IDC_PATH_LABEL, L("Spielordner", "Game folder"));
+    SetDlgItemTextW(dlg, IDC_BACK, L("Zurück", "Back"));
+    SetDlgItemTextW(dlg, IDC_SAVE_HINT, L("Das Setup behält Spielstände und vorhandene Einstellungen standardmäßig bei.",
+                                         "Setup keeps existing settings and saved games by default."));
     SetWindowTextW(GetDlgItem(dlg, IDC_BROWSE), L("Durchsuchen …", "Browse …"));
     SetWindowTextW(GetDlgItem(dlg, IDC_ST_LANG), L("Spielsprache", "Game language"));
     SetWindowTextW(GetDlgItem(dlg, IDC_DE), L("Deutsch (Text und Stimmen)", "German (texts and voices)"));
@@ -2096,27 +2131,17 @@ static void ApplyLanguage(HWND dlg)
                      "English ist im Paket schon enthalten.",
                      "German downloads the language pack once (~630 MB).\r\n"
                      "English is already in the package."));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_SET), L("Einstellungen", "Settings"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_NAME), L("Name:", "Name:"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_RES), L("Aufloesung:", "Resolution:"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_ST_NAME), L("Spielername", "Player name"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_ST_RES), L("Auflösung", "Resolution"));
     SetWindowTextW(GetDlgItem(dlg, IDC_FULL), L("Vollbild", "Fullscreen"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_FOV), L("FOV:", "FOV:"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_FOVNOTE), L("(Hor+ automatisch)", "(Hor+ automatic)"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_Q), L("Qualitaet:", "Quality:"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_FIXNOTE),
-                   L("Setzt automatisch die PCGamingWiki-Fixes: kein Intro, Multicore, maxfps 125,\r\n"
-                     "kein Maus-Lag, korrekte Helligkeit nach Alt+Tab, maximales Modell-Detail.",
-                     "Applies the PCGamingWiki fixes: no intro, multicore, maxfps 125,\r\n"
-                     "no mouse lag, correct brightness after Alt+Tab, max model detail."));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_EXTRAS), L("Coop-Kampagnen", "Co-op campaigns"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_ST_FOV), L("Sichtfeld (FOV)", "Field of view (FOV)"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_ST_Q), L("Grafikqualität", "Graphics quality"));
     SetWindowTextW(GetDlgItem(dlg, IDC_MAP), L("Lokale UO-Mehrspieler-Karten hinzufügen",
                                               "Add local UO multiplayer maps"));
     SetWindowTextW(GetDlgItem(dlg, IDC_OPEN_FOLDER), L("Spielordner öffnen", "Open game folder"));
-    if (g_state == S_IDLE) SetWindowTextW(GetDlgItem(dlg, IDC_INSTALL), L("Installieren", "Install"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_QUIT), L("Beenden", "Quit"));
     SetWindowTextW(GetDlgItem(dlg, IDC_ROLLBACK), L("Rückgängig …", "Roll back …"));
 
-    SetWindowTextW(GetDlgItem(dlg, IDC_CONFIGURE), L("Vorhandene Einstellungen aendern", "Change existing settings"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_CONFIGURE), L("Auf eine vorhandene Konfiguration anwenden", "Apply these settings to the existing configuration"));
     HWND q = GetDlgItem(dlg, IDC_Q);
     int sel = (int)SendMessageW(q, CB_GETCURSEL, 0, 0);
     SendMessageW(q, CB_RESETCONTENT, 0, 0);
@@ -2137,7 +2162,7 @@ static void UpdateFov(HWND dlg)
 // values of the selected installation -> name / resolution / FOV / quality
 static void LoadFromInstall(HWND dlg)
 {
-    int sel = (int)SendMessageW(GetDlgItem(dlg, IDC_LIST), LB_GETCURSEL, 0, 0);
+    int sel = (int)SendMessageW(GetDlgItem(dlg, IDC_LIST), CB_GETCURSEL, 0, 0);
     if (sel < 0 || sel >= (int)g_found.size()) return;
     const auto& entry = g_found[sel];
     const auto& dir = entry.path;
@@ -2174,11 +2199,11 @@ static void LoadFromInstall(HWND dlg)
     std::wstring fs = cfg.empty() ? L"" : ReadCvar(cfg, L"r_fullscreen");
     if (!fs.empty()) CheckDlgButton(dlg, IDC_FULL, _wtoi(fs.c_str()) ? BST_CHECKED : BST_UNCHECKED);
 
-    std::wstring info = SourceName(entry.source);
-    info += L"  ·  " + GameNames(entry.games);
+    std::wstring info = L("Call-of-Duty-Spieldateien gefunden.", "Call of Duty game files found.");
     if ((entry.games & COD1) && !(entry.games & UO))
         info += L("  ·  Setup ergänzt United Offensive.", "  ·  Setup adds United Offensive.");
-    SetWindowTextW(GetDlgItem(dlg, IDC_INFO), info.c_str());
+    SetDlgItemTextW(dlg, IDC_INFO, info.c_str());
+    SetDlgItemTextW(dlg, IDC_PATH, dir.c_str());
     auto const german = !main.empty() && (Exists(main + L"\\.cod-coop-german") ||
                                          !FindChild(main, L"localized_german_pak0.pk3").empty());
     g_game = german ? L_DE : L_EN;
@@ -2188,31 +2213,24 @@ static void LoadFromInstall(HWND dlg)
 
 static void PopulateList(HWND dlg, const std::wstring& select)
 {
-    HWND lb = GetDlgItem(dlg, IDC_LIST);
-    SendMessageW(lb, LB_RESETCONTENT, 0, 0);
-    int selected = -1, extent = 0;
-    HDC dc = GetDC(lb);
-    HFONT font = (HFONT)SendMessageW(lb, WM_GETFONT, 0, 0);
-    HGDIOBJ previous = dc && font ? SelectObject(dc, font) : nullptr;
+    HWND picker = GetDlgItem(dlg, IDC_LIST);
+    SendMessageW(picker, CB_RESETCONTENT, 0, 0);
+    int selected = -1;
     for (size_t i = 0; i < g_found.size(); ++i) {
         const auto& entry = g_found[i];
-        const std::wstring text = std::wstring(SourceName(entry.source)) + L"  |  " + entry.path;
-        SendMessageW(lb, LB_ADDSTRING, 0, (LPARAM)text.c_str());
-        SIZE size{};
-        if (dc && GetTextExtentPoint32W(dc, text.c_str(), (int)text.size(), &size))
-            extent = (std::max)(extent, (int)size.cx + 8);
+        std::wstring text = std::wstring(SourceName(entry.source)) + L"  ·  " + GameNames(entry.games);
+        if (g_found.size() > 1) text += L"  ·  " + entry.path;
+        SendMessageW(picker, CB_ADDSTRING, 0, (LPARAM)text.c_str());
         if (!select.empty() && !_wcsicmp(entry.path.c_str(), select.c_str())) selected = (int)i;
     }
-    if (previous) SelectObject(dc, previous);
-    if (dc) ReleaseDC(lb, dc);
-    SendMessageW(lb, LB_SETHORIZONTALEXTENT, extent, 0);
     if (selected < 0 && !g_found.empty()) selected = 0;
     EnableWindow(GetDlgItem(dlg, IDC_INSTALL), selected >= 0);
     EnableWindow(GetDlgItem(dlg, IDC_ROLLBACK), selected >= 0);
     if (selected >= 0) {
-        SendMessageW(lb, LB_SETCURSEL, selected, 0);
+        SendMessageW(picker, CB_SETCURSEL, selected, 0);
         LoadFromInstall(dlg);
     } else {
+        SetDlgItemTextW(dlg, IDC_PATH, L"");
         SetWindowTextW(GetDlgItem(dlg, IDC_INFO),
                        L("Keine Installation gefunden. Wähle den Spielordner über Durchsuchen.",
                          "No installation found. Use Browse to choose your game folder."));
@@ -2232,9 +2250,27 @@ static void AddResolution(HWND dlg, const std::wstring& res)
     SendMessageW(cb, CB_SETCURSEL, SendMessageW(cb, CB_GETCOUNT, 0, 0) - 1, 0);
 }
 
+static void BeginSetupWork(HWND dlg, const wchar_t* status)
+{
+    g_summary.clear();
+    g_state = S_RUNNING;
+    SetDlgItemTextW(dlg, IDC_STATUS, status);
+    SetProgress(dlg, -1);
+    ShowSetupPage(dlg, SetupPage::Install);
+    HANDLE worker = CreateThread(nullptr, 0, Worker, nullptr, 0, nullptr);
+    if (worker) {
+        CloseHandle(worker);
+    } else {
+        g_state = S_IDLE;
+        ShowSetupPage(dlg, g_rollbackMode ? SetupPage::Folder : SetupPage::Settings);
+        MessageBoxW(dlg, L("Setup konnte nicht gestartet werden.", "Could not start setup."),
+                    TITLE, MB_ICONERROR);
+    }
+}
+
 static void OnInstall(HWND dlg)
 {
-    int sel = (int)SendMessageW(GetDlgItem(dlg, IDC_LIST), LB_GETCURSEL, 0, 0);
+    int sel = (int)SendMessageW(GetDlgItem(dlg, IDC_LIST), CB_GETCURSEL, 0, 0);
     if (sel < 0 || sel >= (int)g_found.size()) {
         MessageBoxW(dlg, L("Bitte eine Installation in der Liste auswaehlen.",
                            "Please select an installation in the list."),
@@ -2282,22 +2318,38 @@ static void OnInstall(HWND dlg)
     g_job.configure = IsDlgButtonChecked(dlg, IDC_CONFIGURE) == BST_CHECKED;
     g_job.mapSource = IsDlgButtonChecked(dlg, IDC_MAP) == BST_CHECKED ? g_localMapSource : L"";
     g_job.source = g_found[sel].source;
-    g_summary.clear();
-    g_state = S_RUNNING;
-    EnableInputs(dlg, FALSE);
-    EnableWindow(GetDlgItem(dlg, IDC_QUIT), FALSE);
-    EnableWindow(GetDlgItem(dlg, IDC_INSTALL), FALSE);
-    SetWindowTextW(GetDlgItem(dlg, IDC_STATUS), L("Startet...", "Starting..."));
-    SetProgress(dlg, -1);
-    CloseHandle(CreateThread(nullptr, 0, Worker, nullptr, 0, nullptr));
+    BeginSetupWork(dlg, L("Installation wird vorbereitet …", "Preparing installation …"));
 }
 
-static void OnRollback(HWND dlg) {
-    int sel=(int)SendMessageW(GetDlgItem(dlg,IDC_LIST),LB_GETCURSEL,0,0);
-    if(sel<0||sel>=(int)g_found.size()){MessageBoxW(dlg,L("Bitte zuerst eine Installation auswaehlen.","Choose an installation first."),TITLE,MB_ICONWARNING);return;}
-    if(MessageBoxW(dlg,L("Dateien der letzten abgeschlossenen Installation wiederherstellen?\nAktuelle Einstellungen und Spielstaende werden behalten.\nVeraenderte Laufzeitdateien oder Sicherungen verhindern die Ruecknahme.","Restore files from the last completed installation?\nCurrent settings and saves are kept.\nChanged runtime files or backups prevent rollback."),TITLE,MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2)!=IDYES)return;
-    g_job.dir=g_found[sel].path;g_rollbackMode=true;g_state=S_RUNNING;g_summary.clear();EnableInputs(dlg,FALSE);EnableWindow(GetDlgItem(dlg,IDC_QUIT),FALSE);EnableWindow(GetDlgItem(dlg,IDC_INSTALL),FALSE);
-    SetWindowTextW(GetDlgItem(dlg,IDC_STATUS),L("Sicherung wird geprueft...","Checking backup..."));SetProgress(dlg,-1);CloseHandle(CreateThread(nullptr,0,Worker,nullptr,0,nullptr));
+static void OnRollback(HWND dlg)
+{
+    const int selected = (int)SendDlgItemMessageW(dlg, IDC_LIST, CB_GETCURSEL, 0, 0);
+    if (selected < 0 || selected >= (int)g_found.size()) return;
+    if (MessageBoxW(dlg, L("Dateien der letzten abgeschlossenen Installation wiederherstellen?\n"
+                           "Aktuelle Einstellungen und Spielstände werden behalten.",
+                           "Restore files from before the last completed installation?\n"
+                           "Current settings and saves are kept."),
+                    TITLE, MB_ICONQUESTION | MB_YESNO | MB_DEFBUTTON2) != IDYES) return;
+    g_job.dir = g_found[selected].path;
+    g_rollbackMode = true;
+    BeginSetupWork(dlg, L("Sicherung wird geprüft …", "Checking backup …"));
+}
+
+static void ApplySetupFonts(HWND dlg)
+{
+    const auto font = (HFONT)SendMessageW(dlg, WM_GETFONT, 0, 0);
+    LOGFONTW style{};
+    if (!font || !GetObjectW(font, sizeof(style), &style)) return;
+    style.lfWeight = FW_SEMIBOLD;
+    g_stepFont = CreateFontIndirectW(&style);
+    if (g_stepFont) {
+        for (int id : {IDC_STEP, IDC_DONE_TITLE})
+            SendDlgItemMessageW(dlg, id, WM_SETFONT, (WPARAM)g_stepFont, TRUE);
+    }
+    style.lfHeight = MulDiv(style.lfHeight, 18, 9);
+    g_headingFont = CreateFontIndirectW(&style);
+    if (g_headingFont)
+        SendDlgItemMessageW(dlg, IDC_HEAD, WM_SETFONT, (WPARAM)g_headingFont, TRUE);
 }
 
 static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam)
@@ -2312,8 +2364,8 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
         SendMessageW(dlg, WM_SETICON, ICON_SMALL,
             (LPARAM)LoadImageW(instance, MAKEINTRESOURCEW(IDI_SETUP), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON),
                               GetSystemMetrics(SM_CYSMICON), LR_SHARED));
-        for (int id : {IDC_OPEN_FOLDER, IDC_DONE_TITLE, IDC_DONE_GUIDE, IDC_SUMMARY})
-            ShowWindow(GetDlgItem(dlg, id), SW_HIDE);
+        ApplySetupFonts(dlg);
+        g_showLauncher = false;
 
         // language: German Windows or an already German installation -> German
         LANGID ui = GetUserDefaultUILanguage();
@@ -2336,14 +2388,14 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
 
         ApplyLanguage(dlg);
         PopulateList(dlg, L"");
-        SetFocus(GetDlgItem(dlg, g_found.empty() ? IDC_BROWSE : IDC_LIST));
+        ShowSetupPage(dlg, SetupPage::Folder);
         return FALSE;
     }
     case WM_COMMAND: {
         int id = LOWORD(wParam), code = HIWORD(wParam);
         switch (id) {
         case IDC_LIST:
-            if (code == LBN_SELCHANGE) LoadFromInstall(dlg);
+            if (code == CBN_SELCHANGE) LoadFromInstall(dlg);
             return TRUE;
         case IDC_BROWSE: {
             auto d = PickDir(dlg);
@@ -2370,9 +2422,20 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
         case IDC_RES:
             if (code == CBN_SELCHANGE) UpdateFov(dlg);
             return TRUE;
+        case IDC_BACK:
+            if (g_state == S_IDLE && g_page == SetupPage::Settings)
+                ShowSetupPage(dlg, SetupPage::Folder);
+            return TRUE;
         case IDC_INSTALL:
-            if (g_state == S_IDLE || g_state == S_FAILED) OnInstall(dlg);
-            else if (g_state == S_DONE && g_showLauncher) {
+            if (g_state == S_IDLE && g_page == SetupPage::Folder) {
+                if (SendDlgItemMessageW(dlg, IDC_LIST, CB_GETCURSEL, 0, 0) != CB_ERR)
+                    ShowSetupPage(dlg, SetupPage::Settings);
+            } else if (g_state == S_IDLE && g_page == SetupPage::Settings) {
+                OnInstall(dlg);
+            } else if (g_state == S_FAILED) {
+                g_state = S_IDLE;
+                ShowSetupPage(dlg, g_rollbackMode ? SetupPage::Folder : SetupPage::Settings);
+            } else if (g_state == S_DONE && g_showLauncher) {
                 if (!OpenInstalledLauncher(g_job.dir))
                     MessageBoxW(dlg, L("Der Launcher konnte nicht geöffnet werden. Öffne CoDCoop oder Start-CoD-Coop.bat im Spielordner.",
                                        "Could not open the launcher. Open CoDCoop or Start-CoD-Coop.bat in the game folder."),
@@ -2384,7 +2447,7 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
                 ShellExecuteW(dlg, L"open", g_job.dir.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
             return TRUE;
         case IDC_ROLLBACK:
-            if(g_state!=S_RUNNING)OnRollback(dlg);
+            if (g_state == S_IDLE && g_page == SetupPage::Folder) OnRollback(dlg);
             return TRUE;
         case IDC_QUIT:
         case IDCANCEL:
@@ -2394,6 +2457,15 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
         }
         return FALSE;
     }
+    case WM_CTLCOLORDLG:
+        return (INT_PTR)GetSysColorBrush(COLOR_WINDOW);
+    case WM_CTLCOLORSTATIC:
+        SetBkMode((HDC)wParam, TRANSPARENT);
+        return (INT_PTR)GetSysColorBrush(COLOR_WINDOW);
+    case WM_DESTROY:
+        if (g_headingFont) DeleteObject(g_headingFont);
+        if (g_stepFont) DeleteObject(g_stepFont);
+        return FALSE;
     case WM_CLOSE:
         if (g_state == S_RUNNING) return TRUE;
         EndDialog(dlg, 0);
@@ -2409,22 +2481,20 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
         std::wstring* text = (std::wstring*)lParam;
         bool ok = wParam != 0;
         g_state = ok ? S_DONE : S_FAILED;
-        EnableWindow(GetDlgItem(dlg, IDC_QUIT), TRUE);
-        EnableWindow(GetDlgItem(dlg, IDC_INSTALL), TRUE);
         SetProgress(dlg, ok ? 100 : 0);
-        SetWindowTextW(GetDlgItem(dlg, IDC_STATUS), ok ? L("Fertig.", "Done.") : L("Fehlgeschlagen.", "Failed."));
+        SetDlgItemTextW(dlg, IDC_STATUS, ok ? L("Fertig · 100 %", "Done · 100%")
+                                            : L("Fehlgeschlagen", "Failed"));
         if (ok) {
-            EnableWindow(GetDlgItem(dlg, IDC_OPEN_FOLDER), TRUE);
             CompletePage(dlg, *text);
         } else {
-            EnableInputs(dlg, TRUE);
-            if (!IsWindowVisible(GetDlgItem(dlg, IDC_LIST))) {
-                SetWindowTextW(GetDlgItem(dlg, IDC_INSTALL), L("Schließen", "Close"));
-                g_state = S_DONE;
-                g_showLauncher = false;
-                ShowWindow(GetDlgItem(dlg, IDC_QUIT), SW_SHOW);
-            } else SetWindowTextW(GetDlgItem(dlg, IDC_INSTALL), L("Erneut versuchen", "Retry setup"));
-            MessageBoxW(dlg, text->c_str(), TITLE, MB_ICONERROR);
+            SetDlgItemTextW(dlg, IDC_DONE_TITLE, g_rollbackMode
+                ? L("Rücknahme fehlgeschlagen", "Rollback failed")
+                : L("Installation fehlgeschlagen", "Installation failed"));
+            SetDlgItemTextW(dlg, IDC_DONE_GUIDE,
+                L("Lies die Details und gehe zurück, um die Auswahl zu prüfen.",
+                  "Read the details and go back to check your selection."));
+            SetDlgItemTextW(dlg, IDC_SUMMARY, text->c_str());
+            ShowSetupPage(dlg, SetupPage::Install);
         }
         delete text;
 
