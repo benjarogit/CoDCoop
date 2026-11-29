@@ -5,6 +5,7 @@ This does not publish game assets. The source game and saves are never modified.
 A successful payload build is not gameplay certification.
 """
 import argparse
+from contextlib import ExitStack
 import hashlib
 import io
 import json
@@ -15,8 +16,9 @@ import subprocess
 import tempfile
 import zipfile
 
-from build_campaign_patch import (build as build_campaign_patch, PROFILES,
+from build_campaign_patch import (build as build_campaign_patch, PROFILES, MARKER as CAMPAIGN_MENU_MARKER,
                                   build_trigger_patch, build_mainline_patch)
+from build_coop_localization import MENU_MESSAGES
 from coop_suite import canonical, sha256, resolve
 from runtime_protocol import require_runtime_protocol, required_feature_mask
 
@@ -44,6 +46,47 @@ def copy_reviewed_visual_patches(game, output, inventory, manifest):
         shutil.copy2(source,destination)
 
 
+def copy_english_localizations(game, bank, catalog, base_archive):
+    """Prefer exact local English assets and open the legacy archive only as needed."""
+    with ExitStack() as resources:
+        ready = None
+        for relative, item in catalog['files'].items():
+            size, digest = item['size'], item['sha256']
+            data = None
+            for name in (relative, 'coop/languages/en/' + relative):
+                source = resolve(game, name)
+                if source.is_file() and source.stat().st_size == size:
+                    data = source.read_bytes()
+                    if len(data) == size and hashlib.sha256(data).hexdigest() == digest:
+                        break
+                    data = None
+
+            if data is None and item['source'] == 'v0.5.4_ready':
+                if ready is None:
+                    pin = catalog['ready_archive']
+                    if (not base_archive.is_file() or base_archive.stat().st_size != pin['size']
+                            or sha256(base_archive) != pin['sha256']):
+                        raise ValueError('verified local English file or pinned Ready ZIP required: ' + relative)
+                    ready = resources.enter_context(zipfile.ZipFile(base_archive))
+                entries = [name for name in ready.namelist() if name.lower().endswith('/game/' + relative.lower())]
+                if len(entries) != 1:
+                    raise ValueError('English source missing or ambiguous in Ready ZIP: ' + relative)
+                data = ready.read(entries[0])
+                if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
+                    data = None
+
+            if data is None:
+                raise ValueError('unreviewed English localization: ' + relative)
+            evidence = catalog['content_evidence'].get(relative)
+            if evidence:
+                with zipfile.ZipFile(io.BytesIO(data)) as inner:
+                    if evidence['text'] not in inner.read(evidence['member']).decode('latin1'):
+                        raise ValueError('English content evidence failed: ' + relative)
+            target = bank / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+
+
 def laa_bytes(original):
     """Modify the one reviewed executable flag, never bypass YAP's prompt."""
     digest = hashlib.sha256(original).hexdigest()
@@ -65,9 +108,12 @@ def laa_bytes(original):
 def runtime_files(output):
     """Immutable banks are owned inputs; active approved locale is selectable."""
     output=Path(output)
-    return {path.relative_to(output).as_posix():sha256(path) for path in sorted(output.rglob('*'))
-            if path.is_file() and path.relative_to(output).as_posix() not in ('coop/runtime-lock.json','coop/install.json','coop/profile.ini') and not (path.name.lower().startswith('localized_') and path.suffix.lower()=='.pk3'
-                                       and not path.is_relative_to(output/'coop/languages'))}
+    generated = {'coop/runtime-lock.json', 'coop/install.json', 'coop/profile.ini',
+                 'coop/verification-cache.json'}
+    return {path.relative_to(output).as_posix(): sha256(path) for path in sorted(output.rglob('*'))
+            if path.is_file() and path.relative_to(output).as_posix() not in generated
+            and not (path.name.lower().startswith('localized_') and path.suffix.lower() == '.pk3'
+                     and not path.is_relative_to(output / 'coop/languages'))}
 
 
 def stage(game, output, yap_archive, yap_extras, include_base=False, launcher_source=None, base_archive=None, runtime_source=None, checker_prefix=None, source_graph=None):
@@ -97,7 +143,9 @@ def stage(game, output, yap_archive, yap_extras, include_base=False, launcher_so
             raise ValueError(f'{relative} is missing. Build it with tools/make_ui.py.')
         with zipfile.ZipFile(path) as archive:
             menu = archive.read('ui/main.menu') if 'ui/main.menu' in archive.namelist() else b''
-            if b'exec "coopinternet"' not in menu or b'cvar "ui_coop_join_status"' not in menu:
+            if (CAMPAIGN_MENU_MARKER.encode('ascii') not in menu or b'cvar "ui_coop_join_status"' not in menu
+                    or b'cvarTest "ui_coop_popup_open"' not in menu
+                    or any(f'text "@CODCOOP_{key}"'.encode('ascii') not in menu for key, _, _ in MENU_MESSAGES)):
                 raise ValueError(f'{relative} has an older Coop menu. Rebuild it with tools/make_ui.py.')
     temporary = Path(tempfile.mkdtemp(prefix='codcoop-stage-', dir=output.parent))
     try:
@@ -164,25 +212,7 @@ def stage(game, output, yap_archive, yap_extras, include_base=False, launcher_so
         # evidence, never filenames as a language detector.
         locale = json.loads((ROOT/'content/localizations.json').read_text())
         base_archive = Path(base_archive or ROOT/'run/base-ready-v054.zip')
-        if base_archive.stat().st_size != locale['ready_archive']['size'] or sha256(base_archive) != locale['ready_archive']['sha256']:
-            raise ValueError('English UO source must be the pinned v0.5.4 Ready ZIP')
-        with zipfile.ZipFile(base_archive) as archive:
-            for rel, item in locale['files'].items():
-                if item['source'] == 'v0.5.4_ready':
-                    matches = [n for n in archive.namelist() if n.lower().endswith('/game/'+rel.lower())]
-                    if len(matches) != 1: raise ValueError('English source missing/ambiguous: '+rel)
-                    data = archive.read(matches[0])
-                else:
-                    data = resolve(game,rel).read_bytes()
-                if hashlib.sha256(data).hexdigest() != item['sha256'] or len(data) != item['size']:
-                    raise ValueError('unreviewed English localization: '+rel)
-                evidence = locale['content_evidence'].get(rel)
-                if evidence:
-                    with zipfile.ZipFile(io.BytesIO(data)) as inner:
-                        if evidence['text'] not in inner.read(evidence['member']).decode('latin1'):
-                            raise ValueError('English content evidence failed: '+rel)
-                target = temporary/'coop/languages/en'/rel
-                target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+        copy_english_localizations(game, temporary/'coop/languages/en', locale, base_archive)
         from coop_localization import generate_banks
         generated=generate_banks(temporary,manifest)
         locale['files']['Main/localized_english_codcoop_ui.pk3']=generated
@@ -233,7 +263,7 @@ def main():
     parser.add_argument('--yap-extras',type=Path,default=ROOT/'run/yap-extras-r169.7z')
     parser.add_argument('--launcher-source',type=Path,help='native target-OS launcher bundle directory')
     parser.add_argument('--include-base',action='store_true',help='include base PK3s plus reviewed English localization for a local offline payload')
-    parser.add_argument('--base-archive',type=Path,default=ROOT/'run/base-ready-v054.zip',help='pinned v0.5.4 Ready ZIP supplying reviewed English UO files')
+    parser.add_argument('--base-archive',type=Path,default=ROOT/'run/base-ready-v054.zip',help='pinned Ready ZIP fallback for missing or different English UO files')
     parser.add_argument('--runtime-source',type=Path,help='immutable directory with the four reviewed build DLL/checker inputs; defaults to build/')
     parser.add_argument('--source-graph',type=Path,help='captured immutable launcher source graph used by both target-OS builds')
     parser.add_argument('--checker-prefix',type=Path,help='initialized isolated Wine prefix for native checker capabilities on Linux')

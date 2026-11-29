@@ -18,13 +18,16 @@ inline bool Same(const sockaddr_in& a, const sockaddr_in& b)
     return a.sin_addr.s_addr == b.sin_addr.s_addr && a.sin_port == b.sin_port;
 }
 
-// los nombres terminan en "set ..." por consola: sin comillas, ";" ni caracteres de control (otro comando)
+// Names can reach console commands and native text with inline color codes.
 inline void CleanName(const char* in, char out[NAME])
 {
     int k = 0;
     for (; in && in[k] && k < NAME - 1; ++k) {
-        char c = in[k];
-        out[k] = c == '"' || c == ';' ? '\'' : (unsigned char)c < 32 ? ' ' : c;
+        const unsigned char c = in[k];
+        if (c < 32 || c == 127) out[k] = ' ';
+        else if (c == '"' || c == ';' || c == '\\') out[k] = '\'';
+        else if (c == '^') out[k] = '~';
+        else out[k] = static_cast<char>(c);
     }
     out[k] = 0;
 }

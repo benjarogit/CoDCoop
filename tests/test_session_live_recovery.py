@@ -43,7 +43,7 @@ class CommittedRecoveryTests(unittest.TestCase):
                 def poll(self):
                     request,self.request=self.request,None
                     return (request,True,'') if request else None
-            def launch(*args, windowed=False):launches.append(args);return ['owned-fixture'],{}
+            def launch(*args, windowed=False, cancelled=None):launches.append(args);return ['owned-fixture'],{}
             def spawn(*_args,**_kwargs):
                 self.assertFalse(any((game/(name+suffix)).exists() for name in ('codcoop.cmd','codcoop_join.cmd') for suffix in ('','.pending')))
                 if len(processes)>2:raise AssertionError('stale recovery restarted after resumed')

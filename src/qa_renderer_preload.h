@@ -6,6 +6,18 @@
 namespace qa_preload {
 constexpr unsigned MAX_NAMES = 512;
 constexpr unsigned MAX_BYTES = 32768;
+// The native engine preserves the BSP spelling while loading the same asset
+// from its archive. Normalize engine names before validating the manifest.
+inline std::string NativeModelPath(std::string name) {
+    std::replace(name.begin(), name.end(), '\\', '/');
+    constexpr char prefix[] = "xmodel/";
+    constexpr size_t prefixSize = sizeof(prefix) - 1;
+    if (name.size() >= prefixSize &&
+        std::equal(prefix, prefix + prefixSize, name.begin(),
+                   [](char expected, unsigned char actual) { return expected == std::tolower(actual); }))
+        name.replace(0, prefixSize, prefix);
+    return name;
+}
 inline bool ValidName(const std::string& name) {
     if (name.size() <= 7 || name.size() >= 64 || name.compare(0, 7, "xmodel/") ||
         name.find("..") != std::string::npos || name.find("//") != std::string::npos || name.back() == '/') return false;

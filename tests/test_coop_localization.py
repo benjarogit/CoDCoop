@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 sys.path.insert(0,str(Path(__file__).parents[1]/'tools'))
-from build_coop_localization import build,package_bytes,string_resource,KEYS,RESOURCE_PATH,INSTALLED_PATH,MAX_DISPLAY_CHARS,MESSAGES
+from build_coop_localization import build,package_bytes,string_resource,KEYS,RESOURCE_PATH,INSTALLED_PATH,MAX_DISPLAY_CHARS,MESSAGES,MENU_MESSAGES
 from coop_suite import fingerprints
 
 ROOT=Path(__file__).parents[1]
@@ -46,7 +46,6 @@ class NativeBannerLocaleAssets(unittest.TestCase):
             rows=re.findall(r'^REFERENCE ([A-Z_]+)\r\nLANG_ENGLISH "([^"\r\n]*)"',text,re.M)
             resources[language]={key:value for key,value in rows}
             self.assertEqual(['CODCOOP_'+key for key,_ in rows],list(KEYS))
-            self.assertEqual(len(rows),10)
             for _,value in rows:
                 self.assertLess(len(value.encode('latin1')),128)
                 self.assertNotIn('%d',value);self.assertNotIn('&&1',value)
@@ -55,7 +54,17 @@ class NativeBannerLocaleAssets(unittest.TestCase):
         templates={key for key,value in resources['en'].items() if '%s' in value}
         self.assertEqual(templates,{'OTHER_DOWNED','REVIVED_OTHER','REVIVING_PLAYER','DISCONNECTED'})
         self.assertIn(b'k\xf6nnen',string_resource('de'))
+        self.assertEqual(resources['en']['TEAMMATE_NAMES'], 'Teammate names: ')
+        self.assertEqual(resources['de']['TEAMMATE_NAMES'], 'Mitspielernamen: ')
         self.assertNotEqual(resources['en'],resources['de'])
+
+    def test_all_coop_menu_keys_have_an_english_and_german_resource(self):
+        menu = (ROOT / 'ui/coop_popmenu.menu').read_text()
+        menu_keys = set(re.findall(r'text\s+"@(CODCOOP_MENU_[A-Z_]+)"', menu))
+        self.assertEqual(len(menu_keys), 7)
+        self.assertEqual(menu_keys, {'CODCOOP_' + key for key, _, _ in MENU_MESSAGES})
+        self.assertIn(b'LANG_ENGLISH "Host game"', string_resource('en'))
+        self.assertIn(b'LANG_ENGLISH "Spiel hosten"', string_resource('de'))
 
     def test_native_line_budget_with_real_one_digit_player_substitution(self):
         for _,en,de in MESSAGES:

@@ -6,18 +6,148 @@ executables. coop_session validates and launches registered profiles only.
 """
 import argparse
 from datetime import datetime
+import hashlib
 import importlib
-from ipaddress import IPv4Address
+from ipaddress import IPv4Address, IPv4Network
 import json
 import os
+import re
 from pathlib import Path
+from shutil import which
 import socket
+import ssl
+import stat
 import sys
+from time import monotonic
 from urllib.request import urlopen
 import uf_equipment_preferences as equipment
 from uf_equipment_roster_view import validate_snapshot as validate_roster_snapshot
 
 DEFAULT_HOST_PORT = 28960
+TAILSCALE_IPV4_RANGE = IPv4Network('100.64.0.0/10')
+TAILSCALE_MACHINES = 'https://console.tailscale.com/admin/machines'
+TAILSCALE_LOGIN_URL = re.compile(r'https://login\.tailscale\.com/a/[A-Za-z0-9_-]+')
+WINDOWS_CONTROL_C_EXIT = 0xC000013A
+
+
+STEAM_ID_BASE = 76561197960265728
+
+
+def steam_id_for_linux_account(login_users, account):
+    if not account:
+        return ''
+    matches = []
+    for steam_id, values in re.findall(r'^[ \t]*"([0-9]{17})"\s*\{(.*?)^[ \t]*\}', login_users, re.MULTILINE | re.DOTALL):
+        fields = {key.casefold(): value for key, value in re.findall(r'"([^"\\]*)"\s+"([^"\\]*)"', values)}
+        if (fields.get('accountname', '').casefold() == account.casefold()
+                and fields.get('autologin') == '1' and fields.get('wantsofflinemode') != '1'
+                and STEAM_ID_BASE < int(steam_id) <= STEAM_ID_BASE + 0xffffffff):
+            matches.append(steam_id)
+    return matches[0] if len(matches) == 1 else ''
+
+
+def read_steam_metadata(path):
+    with path.open(encoding='utf-8-sig') as stream:
+        return stream.read(256 * 1024)
+
+
+def linux_steam_id(home):
+    for root in (home / '.steam', home / '.var/app/com.valvesoftware.Steam/.steam'):
+        try:
+            pid = (root / 'steam.pid').read_text().strip()
+            if not re.fullmatch(r'[1-9][0-9]{0,9}', pid):
+                continue
+            proc = Path('/proc') / pid
+            if proc.stat().st_uid != os.getuid() or (proc / 'comm').read_text().strip() != 'steam':
+                continue
+            registry = read_steam_metadata(root / 'registry.vdf')
+            accounts = re.findall(r'"AutoLoginUser"\s+"([^"\\]+)"', registry, flags=re.IGNORECASE)
+            if len(accounts) == 1:
+                steam_id = steam_id_for_linux_account(read_steam_metadata(root / 'steam/config/loginusers.vdf'), accounts[0])
+                if steam_id:
+                    return steam_id
+        except (OSError, UnicodeError):
+            continue
+    return ''
+
+
+def windows_steam_id():
+    import ctypes
+    from ctypes import wintypes
+    import winreg
+
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam\ActiveProcess') as key:
+            account, account_type = winreg.QueryValueEx(key, 'ActiveUser')
+            pid, pid_type = winreg.QueryValueEx(key, 'pid')
+    except OSError:
+        return ''
+    if account_type != winreg.REG_DWORD or pid_type != winreg.REG_DWORD or not account or not pid:
+        return ''
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    kernel.QueryFullProcessImageNameW.argtypes = (wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD))
+    kernel.QueryFullProcessImageNameW.restype = wintypes.BOOL
+    kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+    kernel.CloseHandle.restype = wintypes.BOOL
+    process = kernel.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not process:
+        return ''
+    try:
+        executable = ctypes.create_unicode_buffer(32768)
+        size = wintypes.DWORD(len(executable))
+        if (kernel.QueryFullProcessImageNameW(process, 0, executable, ctypes.byref(size))
+                and Path(executable.value).name.casefold() == 'steam.exe'):
+            return str(STEAM_ID_BASE + account)
+    finally:
+        kernel.CloseHandle(process)
+    return ''
+
+
+def steam_join_address():
+    steam_id = windows_steam_id() if os.name == 'nt' else linux_steam_id(Path.home()) if sys.platform.startswith('linux') else ''
+    return 'steam:' + steam_id if steam_id else ''
+
+
+def launcher_identity():
+    if getattr(sys, 'frozen', False):
+        from launcher_build_identity import LAUNCHER_BUILD, LAUNCHER_VERSION
+        return LAUNCHER_VERSION, LAUNCHER_BUILD, False
+    source = Path(__file__).resolve()
+    manifest = source.parents[1] / 'content/variants.json'
+    try:
+        version = json.loads(manifest.read_text(encoding='utf-8'))['suite_version']
+    except (OSError, ValueError, KeyError):
+        version = ''
+    return version, hashlib.sha256(source.read_bytes()).hexdigest()[:8], True
+
+
+def linux_tailscale_admin_program(client):
+    """Only elevate a system-installed executable through the desktop prompt."""
+    try:
+        executable = Path(client).resolve(strict=True)
+        if executable not in (Path('/usr/bin/tailscale'), Path('/usr/local/bin/tailscale')):
+            return None
+        for path in (executable, *executable.parents):
+            info = path.stat()
+            if info.st_uid != 0 or info.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+                return None
+        return '/usr/bin/pkexec' if os.access('/usr/bin/pkexec', os.X_OK) else None
+    except OSError:
+        return None
+
+
+def tailscale_client():
+    if sys.platform == 'win32':
+        for variable in ('ProgramFiles', 'ProgramFiles(x86)'):
+            if not os.environ.get(variable):
+                continue
+            client = Path(os.environ[variable]) / 'Tailscale' / 'tailscale.exe'
+            if client.is_file():
+                return str(client)
+        return None
+    return which('tailscale')
 
 
 def local_ipv4():
@@ -30,8 +160,30 @@ def local_ipv4():
         return ''
 
 
+def tailscale_ipv4():
+    from PySide6.QtNetwork import QNetworkInterface
+
+    for interface in QNetworkInterface.allInterfaces():
+        names = {interface.name().casefold(), interface.humanReadableName().casefold()}
+        if names.isdisjoint({'tailscale', 'tailscale0'}) or not interface.flags() & QNetworkInterface.InterfaceFlag.IsUp:
+            continue
+        for entry in interface.addressEntries():
+            address = IPv4Address(entry.ip().toIPv4Address())
+            if address in TAILSCALE_IPV4_RANGE:
+                return str(address)
+    return ''
+
+
 def internet_ipv4():
-    with urlopen('https://api.ipify.org/', timeout=6) as response:
+    context = ssl.create_default_context()
+    if sys.platform.startswith('linux') and getattr(sys, 'frozen', False) and not (
+            os.environ.get('SSL_CERT_FILE') or os.environ.get('SSL_CERT_DIR')):
+        # Bundled OpenSSL can use build-machine paths for the trust store.
+        for bundle in ('/etc/ssl/certs/ca-certificates.crt', '/etc/pki/tls/certs/ca-bundle.crt', '/etc/ssl/cert.pem'):
+            if Path(bundle).is_file():
+                context.load_verify_locations(cafile=bundle)
+                break
+    with urlopen('https://api.ipify.org/', timeout=6, context=context) as response:
         address = IPv4Address(response.read(32).decode('ascii').strip())
     if not address.is_global or address.is_multicast:
         raise ValueError('IPv4 lookup did not return a public address')
@@ -42,12 +194,48 @@ TEXT = {
     "en": {
         "title": "Call of Duty Coop",
         "folder": "Game folder", "browse": "Browse…", "browse_title": "Choose your complete CoD Coop installation",
-        "variant": "Campaign variant", "mode": "Play as", "hosting": "Host a game", "joining": "Join a game",
-        "host": "Host address", "host_help": "Use the host's IP address or steam: followed by their Steam ID.",
+        "variant": "Campaign chapter", "mode": "Play as", "hosting": "Host a game", "joining": "Join a game",
+        "host": "Host address",
+        "host_help": f"Paste the host’s address. Without a port, CoDCoop uses {DEFAULT_HOST_PORT}.",
+        "tailscale_guide": "Play over Tailscale",
+        "tailscale_step_setup": "Install Tailscale on both computers. Come back here after installing it.",
+        "tailscale_step_signin": "Select Connect Tailscale. Complete the sign-in in your browser if prompted.",
+        "tailscale_connecting": "Connecting to Tailscale…",
+        "tailscale_browser": "Complete the Tailscale sign-in in your browser.",
+        "tailscale_open_browser": "Open sign-in",
+        "tailscale_up_failed": "Tailscale could not connect. Check that its service is running, then try again.",
+        "tailscale_up_permission": "Tailscale needs administrator permission. Run sudo tailscale up in a terminal, then come back here.",
+        "tailscale_step_connected": "1. Tailscale is connected.",
+        "tailscale_step_share": "2. With separate accounts, click Share device. The browser opens the device with Tailscale IP {address}. Select Share → Copy invite link → Copy share link. Send the link and the game address to your guest.",
+        "tailscale_step_host": "3. Start the campaign and load a mission.",
+        "tailscale_step_accept": "2. If you received an invite link, open it and accept the device share in your browser.",
+        "tailscale_step_join": "3. Paste the host’s Tailscale game address into Host address, then select Join campaign.",
+        "tailscale_accept": "Open invite link",
+        "tailscale_invite_prompt": "Paste the Tailscale invite link from your host.",
+        "tailscale_invite_invalid": "Enter a valid Tailscale device invite link.",
+        "steam_address_help": "For Steam, paste the host’s Steam address, SteamID64, or numeric Steam profile link.",
         "lan_address": "Home network (LAN)", "internet_address": "Internet (public IPv4)",
+        "steam_address": "Steam", "steam_hint": "Share this address for Steam play",
+        "steam_unavailable": "No Steam account detected",
         "copy_address": "Copy", "lookup_address": "Find and copy", "looking_up": "Looking up…",
         "address_unavailable": "Unavailable", "address_copied": "Copied",
-        "address_help": "For public IP play, forward UDP 28960 and allow it in the firewall.",
+        "preview_build": "Preview {build}", "build_id": "Build {build}",
+        "uf_tools": "United Fronts tools",
+        "tailscale_missing": "Not installed", "tailscale_disconnected": "Not connected",
+        "tailscale_install": "Install Tailscale", "tailscale_connect": "Connect Tailscale",
+        "tailscale_share": "Share device", "tailscale_share_help": "In Tailscale, choose your device, then Share → Copy invite link → Copy share link.",
+        "link_failed": "Could not open Tailscale. See the connection guide.",
+        "interrupted": "The game was interrupted. Start or join again.",
+        "previous_unclean_exit": "The game was interrupted last time. Starting with your current settings.",
+        "lan_hint": "For players on the same network",
+        "host_connection": "Connection method",
+        "connection_lan": "Home network",
+        "connection_tailscale": "Tailscale (different networks)",
+        "connection_steam": "Steam",
+        "connection_public": "Public IPv4 (port forwarding)",
+        "tailscale_hint": "Recommended across networks",
+        "public_hint": '<a href="https://github.com/benjarogit/CoDCoop/blob/master/docs/connect.md#direct-ip-over-the-internet">Alternative with port forwarding</a>',
+        "join_address_help": "<b>Same network</b> · Use the host’s LAN address.<br><b>Different networks</b> · Use the host’s Tailscale address if available.<br><b>Public IPv4</b> · Use it after the host sets up port forwarding.",
         "lookup_help": "Find this computer’s public IPv4 using ipify.org.",
         "difficulty": "Difficulty", "difficulty_help": "For a new campaign. Saved games keep their own difficulty.",
         "difficulty_0": "Recruit", "difficulty_1": "Regular", "difficulty_2": "Hardened", "difficulty_3": "Veteran",
@@ -57,44 +245,86 @@ TEXT = {
         "windowed": "Start the game in a window",
         "start": "Start campaign", "join": "Join campaign", "check": "Check installation", "stop": "Leave session",
         "ready": "Ready to start or join.", "checking": "Checking the complete installation…",
+        "checking_launch": "Checking for changes before starting…",
         "valid": "Complete installation verified. Ready to play.", "launching": "Starting the campaign…",
         "installed": "Verified suite: {version}",
         "no_saves": "No local saves for this campaign at the last check.",
         "latest_save": "Latest local save: {name} · {modified}",
         "saves_unavailable": "Local save information is unavailable.",
         "host_progress": "When joining, the host's progress applies.",
+        "joining_host": "Connecting to the host. Check the Co-op menu in the game for details.",
+        "matching_host_chapter": "The host is playing another chapter. Opening the same chapter before joining…",
+        "joined_host": "Connection established. Keep this window open to follow campaign changes.",
         "active": "Session running. Keep this window open to follow campaign changes.", "stopping": "Leaving the session…",
         "ended": "Session ended. You can start or join another game.", "failed": "The session could not continue. Read the details, correct the problem and retry.",
         "invalid": "This installation is incomplete or has changed. Run the installer to repair it, then check again.",
         "need_folder": "Choose the game folder first.", "need_host": "Enter the host's address before joining.",
         "details": "Details", "retry": "Retry", "continue_uf": "Continue to United Fronts", "language": "Language", "close_title": "Leave the session?",
         "cancel_check": "Cancel check", "skip_check": "Skip preliminary check",
-        "skip_check_help": "Continue to game start. The required installation check still runs.",
+        "skip_check_help": "Continue to game start. CoDCoop reuses a valid check and verifies the files if needed.",
         "launch_check": "Checking the game files required to start…",
         "cancelled": "Installation check cancelled.",
         "switch": "Switch campaign", "cancel_switch": "Cancel switch", "switching": "Preparing the campaign change with your squad…",
         "switch_waiting": "Campaign change is waiting. Retry or cancel; your squad stays together.",
         "reconnecting": "Reconnecting to the saved campaign. Wait for your squad, retry this session or leave it.",
         "recovery_waiting": "Reconnection is taking longer than expected. The game stays open. Retry this session or leave; saved progress is kept.",
+        "switch_reserved_title": "Wait for disconnected players?",
+        "switch_reserved_message": "Some players are disconnected. Choose Yes to wait for them or No to switch only with connected players.",
         "switch_title": "Switch the whole squad?", "switch_message": "Switch everyone to {campaign}?\n\nStarting mission: {mission}\nDifficulty: {difficulty}\n\nProgress is saved at a safe point before the group follows.",
         "close_message": "The game session is still running. Leave it and close this window?",
         "worker_error": "The session helper could not start. Repair the CoD Coop launcher installation.",
         "cod1": "Call of Duty — original", "uo": "United Offensive — original",
-        "sp_improved": "CoD + UO — Improved Coop", "united_fronts": "United Fronts",
+        "sp_improved": "CoDCoop campaign", "united_fronts": "United Fronts",
         "cod1_desc": "Optional classic profile: the original Call of Duty campaign and CoD 1 engine, without SP Improved's changes.",
         "uo_desc": "The United Offensive campaign with YAP improvements and cooperative play.",
-        "sp_improved_desc": "Call of Duty with SP Improved 1.5, then United Offensive.",
-        "united_fronts_desc": "United Fronts missions, campaign order options and special weapons. Uses the UO engine.",
+        "sp_improved_desc": "Play Call of Duty with SP Improved 1.5, then United Offensive. After the credits, the launcher takes the squad into United Fronts.",
+        "united_fronts_desc": "Start directly in United Fronts. This campaign also follows United Offensive in the combined campaign.",
     },
     "de": {
         "title": "Call of Duty Coop",
         "folder": "Spielordner", "browse": "Durchsuchen…", "browse_title": "Vollständige CoD-Coop-Installation auswählen",
-        "variant": "Kampagnenvariante", "mode": "Spielweise", "hosting": "Spiel hosten", "joining": "Spiel beitreten",
-        "host": "Host-Adresse", "host_help": "IP-Adresse des Hosts oder steam: mit seiner Steam-ID verwenden.",
+        "variant": "Kampagnenabschnitt", "mode": "Spielweise", "hosting": "Spiel hosten", "joining": "Spiel beitreten",
+        "host": "Host-Adresse",
+        "host_help": f"Füge die Adresse des Hosts ein. Ohne Portangabe verwendet CoDCoop {DEFAULT_HOST_PORT}.",
+        "tailscale_guide": "Über Tailscale spielen",
+        "tailscale_step_setup": "Installiert Tailscale auf beiden Rechnern. Wechselt danach hierher zurück.",
+        "tailscale_step_signin": "Klicke auf Tailscale verbinden. Melde dich im Browser an, falls er sich öffnet.",
+        "tailscale_connecting": "Tailscale wird verbunden…",
+        "tailscale_browser": "Schließe die Anmeldung bei Tailscale im Browser ab.",
+        "tailscale_open_browser": "Anmeldung öffnen",
+        "tailscale_up_failed": "Tailscale konnte sich nicht verbinden. Prüfe, ob der Tailscale-Dienst läuft, und versuche es erneut.",
+        "tailscale_up_permission": "Tailscale braucht Administratorrechte. Führe sudo tailscale up im Terminal aus und kehre hierher zurück.",
+        "tailscale_step_connected": "1. Tailscale ist verbunden.",
+        "tailscale_step_share": "2. Bei getrennten Konten klicke auf Gerät teilen. Im Browser öffnet sich das Gerät mit der Tailscale-IP {address}. Wähle Share → Copy invite link → Copy share link. Schick deinem Mitspieler den Link und die Spieladresse.",
+        "tailscale_step_host": "3. Starte die Kampagne und lade eine Mission.",
+        "tailscale_step_accept": "2. Wenn du einen Freigabelink bekommen hast, öffne ihn und nimm die Gerätefreigabe im Browser an.",
+        "tailscale_step_join": "3. Füge die Tailscale-Spieladresse unter Host-Adresse ein. Klicke auf Kampagne beitreten.",
+        "tailscale_accept": "Freigabelink öffnen",
+        "tailscale_invite_prompt": "Füge den Tailscale-Freigabelink vom Host ein.",
+        "tailscale_invite_invalid": "Gib einen gültigen Tailscale-Freigabelink ein.",
+        "steam_address_help": "Für Steam kannst du die Steam-Adresse des Hosts, die SteamID64 oder einen numerischen Steam-Profillink einfügen.",
         "lan_address": "Heimnetz (LAN)", "internet_address": "Internet (öffentliche IPv4)",
+        "steam_address": "Steam", "steam_hint": "Diese Adresse fürs Spielen über Steam teilen",
+        "steam_unavailable": "Kein Steam-Konto erkannt",
         "copy_address": "Kopieren", "lookup_address": "Ermitteln und kopieren", "looking_up": "Wird ermittelt…",
         "address_unavailable": "Nicht verfügbar", "address_copied": "Kopiert",
-        "address_help": "Für öffentliche IP UDP 28960 weiterleiten und in der Firewall freigeben.",
+        "preview_build": "Vorschau {build}", "build_id": "Build {build}",
+        "uf_tools": "United-Fronts-Optionen",
+        "tailscale_missing": "Nicht installiert", "tailscale_disconnected": "Nicht verbunden",
+        "tailscale_install": "Tailscale installieren", "tailscale_connect": "Tailscale verbinden",
+        "tailscale_share": "Gerät teilen", "tailscale_share_help": "Wähle in Tailscale dein Gerät und dann Share → Copy invite link → Copy share link.",
+        "link_failed": "Tailscale konnte nicht geöffnet werden. Siehe Verbindungsanleitung.",
+        "interrupted": "Das Spiel wurde unterbrochen. Starte es erneut oder tritt wieder bei.",
+        "previous_unclean_exit": "Das Spiel wurde zuletzt unterbrochen. Es startet mit deinen aktuellen Einstellungen.",
+        "lan_hint": "Für Spieler im selben Heimnetz",
+        "host_connection": "Verbindungsweg",
+        "connection_lan": "Heimnetz",
+        "connection_tailscale": "Tailscale (getrennte Netze)",
+        "connection_steam": "Steam",
+        "connection_public": "Öffentliche IPv4 (Portweiterleitung)",
+        "tailscale_hint": "Empfohlen für getrennte Netze",
+        "public_hint": '<a href="https://github.com/benjarogit/CoDCoop/blob/master/docs/connect.de.md#über-das-internet-per-direkt-ip">Alternative mit Portweiterleitung</a>',
+        "join_address_help": "<b>Gleiches Heimnetz</b> · Nutze die LAN-Adresse des Hosts.<br><b>Getrennte Netze</b> · Nutze möglichst die Tailscale-Adresse des Hosts.<br><b>Öffentliche IPv4</b> · Nutze sie, wenn der Host eine Portweiterleitung eingerichtet hat.",
         "lookup_help": "Öffentliche IPv4 dieses Rechners über ipify.org ermitteln.",
         "difficulty": "Schwierigkeit", "difficulty_help": "Für eine neue Kampagne. Spielstände behalten ihre eigene Schwierigkeit.",
         "difficulty_0": "Rekrut", "difficulty_1": "Normal", "difficulty_2": "Schwer", "difficulty_3": "Veteran",
@@ -104,12 +334,16 @@ TEXT = {
         "windowed": "Spiel im Fenster starten",
         "start": "Kampagne starten", "join": "Kampagne beitreten", "check": "Installation prüfen", "stop": "Sitzung verlassen",
         "ready": "Bereit zum Starten oder Beitreten.", "checking": "Vollständige Installation wird geprüft…",
+        "checking_launch": "Installation wird vor dem Start auf Änderungen geprüft…",
         "valid": "Vollständige Installation geprüft. Bereit zum Spielen.", "launching": "Kampagne wird gestartet…",
         "installed": "Geprüfter Paketstand: {version}",
         "no_saves": "Bei der letzten Prüfung keine lokalen Spielstände für diese Kampagne.",
         "latest_save": "Letzter lokaler Spielstand: {name} · {modified}",
         "saves_unavailable": "Lokale Spielstandinformationen sind nicht verfügbar.",
         "host_progress": "Beim Beitritt gilt der Fortschritt des Hosts.",
+        "joining_host": "Verbindung zum Host wird hergestellt. Details findest du im Coop-Menü des Spiels.",
+        "matching_host_chapter": "Der Host spielt einen anderen Abschnitt. Dieser Abschnitt wird vor dem Beitritt geöffnet …",
+        "joined_host": "Verbindung hergestellt. Lass dieses Fenster für gemeinsame Kampagnenwechsel offen.",
         "active": "Sitzung läuft. Dieses Fenster für gemeinsame Kampagnenwechsel offen lassen.", "stopping": "Sitzung wird verlassen…",
         "ended": "Sitzung beendet. Du kannst ein weiteres Spiel starten oder einem beitreten.",
         "failed": "Die Sitzung konnte nicht fortgesetzt werden. Details lesen, Ursache beheben und erneut versuchen.",
@@ -117,25 +351,28 @@ TEXT = {
         "need_folder": "Zuerst den Spielordner auswählen.", "need_host": "Zum Beitreten zuerst die Host-Adresse eingeben.",
         "details": "Details", "retry": "Erneut versuchen", "continue_uf": "Weiter zu United Fronts", "language": "Sprache", "close_title": "Sitzung verlassen?",
         "cancel_check": "Prüfung abbrechen", "skip_check": "Vorprüfung überspringen",
-        "skip_check_help": "Mit dem Spielstart fortfahren. Die erforderliche Installationsprüfung läuft weiterhin.",
+        "skip_check_help": "Mit dem Spielstart fortfahren. CoDCoop nutzt eine gültige Prüfung erneut und prüft die Dateien bei Bedarf.",
         "launch_check": "Für den Start erforderliche Spieldateien werden geprüft…",
         "cancelled": "Installationsprüfung abgebrochen.",
         "switch": "Kampagne wechseln", "cancel_switch": "Wechsel abbrechen", "switching": "Kampagnenwechsel wird mit deinem Trupp vorbereitet…",
         "switch_waiting": "Der Kampagnenwechsel wartet. Erneut versuchen oder abbrechen; dein Trupp bleibt zusammen.",
         "reconnecting": "Verbindung zur gespeicherten Kampagne wird hergestellt. Auf den Trupp warten, diese Sitzung erneut versuchen oder verlassen.",
         "recovery_waiting": "Die Wiederverbindung dauert länger als erwartet. Das Spiel bleibt offen. Diese Sitzung erneut versuchen oder verlassen; der Spielstand bleibt erhalten.",
+        "switch_reserved_title": "Auf getrennte Spieler warten?",
+        "switch_reserved_message": "Einige Spieler sind getrennt. Wähle Ja, um zu warten, oder Nein, um mit den verbundenen Spielern zu wechseln.",
         "switch_title": "Mit dem ganzen Trupp wechseln?", "switch_message": "Alle zu {campaign} wechseln?\n\nStartmission: {mission}\nSchwierigkeit: {difficulty}\n\nDer Fortschritt wird an einem sicheren Punkt gespeichert, bevor die Gruppe folgt.",
         "close_message": "Die Spielsitzung läuft noch. Verlassen und dieses Fenster schließen?",
         "worker_error": "Die Sitzungshilfe konnte nicht starten. Die CoD-Coop-Launcher-Installation reparieren.",
         "cod1": "Call of Duty — Original", "uo": "United Offensive — Original",
-        "sp_improved": "CoD + UO — Verbesserter Coop", "united_fronts": "United Fronts",
+        "sp_improved": "CoDCoop-Kampagne", "united_fronts": "United Fronts",
         "cod1_desc": "Optionales klassisches Profil: die originale Call-of-Duty-Kampagne und CoD-1-Engine ohne die Änderungen von SP Improved.",
         "uo_desc": "Die United-Offensive-Kampagne mit YAP-Verbesserungen und kooperativem Spiel.",
-        "sp_improved_desc": "Call of Duty mit SP Improved 1.5, danach United Offensive.",
-        "united_fronts_desc": "United-Fronts-Missionen, wählbare Kampagnenreihenfolge und Spezialwaffen. Verwendet die UO-Engine.",
+        "sp_improved_desc": "Spielt Call of Duty mit SP Improved 1.5 und danach United Offensive. Nach dem Abspann wechselt der Launcher mit dem Trupp zu United Fronts.",
+        "united_fronts_desc": "Hier startet ihr direkt in United Fronts. In der kombinierten Kampagne folgt United Fronts auf United Offensive.",
     },
 }
 VARIANTS = ("cod1", "uo", "sp_improved", "united_fronts")
+CAMPAIGN_CHAPTERS = ("sp_improved", "united_fronts")
 
 EQUIPMENT_TEXT = {
     'en': {'open': 'Your equipment preferences…', 'title': 'Your United Fronts equipment',
@@ -263,11 +500,11 @@ def main(argv=None):
     parser.add_argument("--smoke-screenshot", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     try:
-        from PySide6.QtCore import QProcess, QSettings, QTimer, Qt
-        from PySide6.QtGui import QIcon, QPixmap
+        from PySide6.QtCore import QLocale, QProcess, QSettings, QSize, QTimer, Qt, QUrl
+        from PySide6.QtGui import QDesktopServices, QIcon, QPixmap
         from PySide6.QtWidgets import (
             QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFormLayout, QFrame, QHBoxLayout,
-            QLabel, QLayout, QLineEdit, QListWidget, QListWidgetItem, QMainWindow,
+            QInputDialog, QLabel, QLayout, QLineEdit, QMainWindow,
             QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QScrollArea, QSizePolicy,
             QStyle, QVBoxLayout, QWidget,
         )
@@ -280,11 +517,14 @@ def main(argv=None):
             super().__init__()
             self.settings = (QSettings(str(args.settings_file), QSettings.Format.IniFormat)
                              if args.settings_file else QSettings("CoDCoop", "Launcher"))
-            self.lang = args.language or self.settings.value("language", "en")
+            default_language = "de" if QLocale.system().language() == QLocale.Language.German else "en"
+            self.lang = args.language or self.settings.value("language", default_language)
             if self.lang not in TEXT:
-                self.lang = "en"
+                self.lang = default_language
             self.busy = False
             self.session = False
+            self.initial_join_confirmed = False
+            self.game_interrupted = False
             self.stopping = False
             self.close_when_done = False
             self.pending_launch = False
@@ -333,7 +573,7 @@ def main(argv=None):
             outer = QVBoxLayout(root)
             outer.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
             outer.setContentsMargins(20, 16, 20, 12)
-            outer.setSpacing(12)
+            outer.setSpacing(10)
             head = QHBoxLayout()
             brand = QLabel()
             brand.setPixmap(QPixmap(str(icon_path)).scaled(34, 34, Qt.AspectRatioMode.KeepAspectRatio,
@@ -341,7 +581,14 @@ def main(argv=None):
             head.addWidget(brand)
             self.title = QLabel()
             self.title.setObjectName("title")
-            head.addWidget(self.title, 1)
+            self.build_label = QLabel()
+            self.build_label.setObjectName("muted")
+            self.build_identity = launcher_identity()
+            branding = QVBoxLayout()
+            branding.setSpacing(2)
+            branding.addWidget(self.title)
+            branding.addWidget(self.build_label)
+            head.addLayout(branding, 1)
             self.language_label = QLabel()
             head.addWidget(self.language_label)
             self.language = QComboBox()
@@ -351,7 +598,9 @@ def main(argv=None):
             self.language.currentIndexChanged.connect(self.change_language)
             self.language_label.setBuddy(self.language)
             head.addWidget(self.language)
-            outer.addLayout(head)
+            header = QWidget()
+            head.setContentsMargins(20, 12, 20, 8)
+            header.setLayout(head)
 
             form = QFormLayout()
             form.setHorizontalSpacing(16)
@@ -370,21 +619,18 @@ def main(argv=None):
             form.addRow(self.folder_label, folder_row)
             outer.addLayout(form)
 
-            campaign_row = QHBoxLayout()
-            self.campaigns = QListWidget()
-            self.campaigns.setMinimumWidth(220)
-            self.campaigns.setMaximumWidth(300)
-            self.campaigns.setMinimumHeight(160)
-            for variant in VARIANTS:
-                item = QListWidgetItem()
-                item.setData(Qt.ItemDataRole.UserRole, variant)
-                self.campaigns.addItem(item)
-            selected = args.variant or "sp_improved"
-            self.campaigns.setCurrentRow(VARIANTS.index(selected))
-            self.campaigns.currentRowChanged.connect(self.campaign_changed)
-            self.campaigns.hide()
-            campaign_row.addWidget(self.campaigns)
+            self.campaigns = QComboBox()
+            self.campaign_label = QLabel()
+            self.campaign_label.setBuddy(self.campaigns)
+            # Explicit command-line launches still support existing saved shortcuts.
+            for variant in CAMPAIGN_CHAPTERS:
+                self.campaigns.addItem("", variant)
+            if args.variant and args.variant not in CAMPAIGN_CHAPTERS:
+                self.campaigns.addItem("", args.variant)
+            self.campaigns.setCurrentIndex(self.campaigns.findData(args.variant or "sp_improved"))
+            self.campaigns.currentIndexChanged.connect(self.campaign_changed)
             info = QVBoxLayout()
+            info.setSpacing(6)
             self.variant_label = QLabel()
             self.variant_label.setObjectName("variantTitle")
             self.description = QLabel()
@@ -403,26 +649,23 @@ def main(argv=None):
             info.addWidget(self.save_info)
             self.party_button = QPushButton()
             self.party_button.clicked.connect(self.open_party)
-            info.addWidget(self.party_button, 0, Qt.AlignmentFlag.AlignLeft)
             self.equipment_button = QPushButton()
             self.equipment_button.clicked.connect(self.edit_equipment)
-            info.addWidget(self.equipment_button, 0, Qt.AlignmentFlag.AlignLeft)
             self.equipment_note = QLabel()
             self.equipment_note.setWordWrap(True)
             self.equipment_note.setObjectName('muted')
-            info.addWidget(self.equipment_note)
             self.roster_button = QPushButton()
             self.roster_button.clicked.connect(self.show_authoritative_roster)
             info.addWidget(self.roster_button, 0, Qt.AlignmentFlag.AlignLeft)
             self.roster_note = QLabel()
             self.roster_note.setWordWrap(True)
             info.addWidget(self.roster_note)
-            campaign_row.addLayout(info, 1)
-            outer.addLayout(campaign_row)
+            outer.addLayout(info)
 
             options = QFormLayout()
             self.mode_form = options
             options.setHorizontalSpacing(16)
+            options.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
             options.setVerticalSpacing(8)
             self.mode_label = QLabel()
             self.mode = QComboBox()
@@ -442,6 +685,12 @@ def main(argv=None):
             self.difficulty.setCurrentIndex(difficulty if 0 <= difficulty <= 3 else 1)
             self.difficulty_label.setBuddy(self.difficulty)
             options.addRow(self.difficulty_label, self.difficulty)
+            self.host_connection_label = QLabel()
+            self.host_connection = QComboBox()
+            for method in ("lan", "tailscale", "steam", "public"):
+                self.host_connection.addItem("", method)
+            self.host_connection_label.setBuddy(self.host_connection)
+            options.addRow(self.host_connection_label, self.host_connection)
             self.host_label = QLabel()
             self.host = QLineEdit(self.settings.value("host", ""))
             self.host_label.setBuddy(self.host)
@@ -449,40 +698,114 @@ def main(argv=None):
             self.host_help = QLabel()
             self.host_help.setWordWrap(True)
             self.host_help.setObjectName("muted")
-            options.addRow("", self.host_help)
             outer.addLayout(options)
+            outer.addWidget(self.host_help)
 
             self.share_addresses = QWidget()
             address_form = QFormLayout(self.share_addresses)
+            self.address_form = address_form
             address_form.setContentsMargins(0, 0, 0, 0)
+            address_form.setLabelAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+            address_form.setHorizontalSpacing(16)
+            address_form.setVerticalSpacing(8)
             self.lan_label, self.internet_label = QLabel(), QLabel()
             self.lan_value, self.internet_value = QLabel(), QLabel()
             self.lan_copy, self.internet_lookup = QPushButton(), QPushButton()
-            for label, value, button in ((self.lan_label, self.lan_value, self.lan_copy),
-                                         (self.internet_label, self.internet_value, self.internet_lookup)):
+            self.tailscale_label = QLabel('Tailscale')
+            self.tailscale_value, self.tailscale_copy = QLabel(), QPushButton()
+            self.lan_hint, self.tailscale_hint, self.public_hint = QLabel(), QLabel(), QLabel()
+            self.steam_label, self.steam_hint, self.steam_value = QLabel(), QLabel(), QLabel()
+            self.steam_copy = QPushButton()
+            self.address_rows = {}
+            for method, label, hint, value, button in (
+                ("lan", self.lan_label, self.lan_hint, self.lan_value, self.lan_copy),
+                ("tailscale", self.tailscale_label, self.tailscale_hint, self.tailscale_value, self.tailscale_copy),
+                ("steam", self.steam_label, self.steam_hint, self.steam_value, self.steam_copy),
+                ("public", self.internet_label, self.public_hint, self.internet_value, self.internet_lookup),
+            ):
+                description = QWidget()
+                description_layout = QVBoxLayout(description)
+                description_layout.setContentsMargins(0, 0, 0, 0)
+                description_layout.setSpacing(2)
+                description_layout.addWidget(label)
+                hint.setObjectName('addressHint')
+                description_layout.addWidget(hint)
                 value.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-                row = QHBoxLayout()
+                address = QWidget()
+                row = QHBoxLayout(address)
+                row.setContentsMargins(0, 0, 0, 0)
                 row.addWidget(value, 1)
                 row.addWidget(button)
-                address_form.addRow(label, row)
-            self.address_help = QLabel()
-            self.address_help.setWordWrap(True)
-            self.address_help.setObjectName('muted')
-            address_form.addRow(self.address_help)
-            self.lan_copy.clicked.connect(self.copy_local_address)
+                address_form.addRow(description, address)
+                self.address_rows[method] = description
+            self.public_hint.setTextInteractionFlags(Qt.TextInteractionFlag.LinksAccessibleByMouse |
+                                                      Qt.TextInteractionFlag.LinksAccessibleByKeyboard)
+            self.public_hint.setOpenExternalLinks(True)
+            self.join_address_help = QLabel()
+            self.join_address_help.setWordWrap(True)
+            self.join_address_help.setObjectName('muted')
+            self.lan_copy.clicked.connect(lambda: self.copy_address(self.local_address))
+            self.tailscale_copy.clicked.connect(lambda: self.copy_address(self.tailscale_address))
+            self.steam_copy.clicked.connect(self.copy_steam_address)
             self.internet_lookup.clicked.connect(self.lookup_public_address)
             outer.addWidget(self.share_addresses)
+            outer.addWidget(self.join_address_help)
+            self.tailscale_toggle = QPushButton()
+            self.tailscale_toggle.setCheckable(True)
+            outer.addWidget(self.tailscale_toggle, 0, Qt.AlignmentFlag.AlignLeft)
+            self.tailscale_panel = QFrame()
+            self.tailscale_panel.setObjectName("connectionGuide")
+            guide = QVBoxLayout(self.tailscale_panel)
+            guide.setContentsMargins(12, 10, 12, 10)
+            guide.setSpacing(8)
+            self.tailscale_steps = [QLabel() for _ in range(3)]
+            for step in self.tailscale_steps:
+                step.setWordWrap(True)
+                guide.addWidget(step)
+            guide_actions = QHBoxLayout()
+            self.tailscale_action = QPushButton()
+            self.tailscale_accept = QPushButton()
+            self.tailscale_action.clicked.connect(self.open_tailscale)
+            self.tailscale_accept.clicked.connect(self.open_tailscale_invite)
+            guide_actions.addWidget(self.tailscale_action)
+            guide_actions.addWidget(self.tailscale_accept)
+            guide_actions.addStretch(1)
+            guide.addLayout(guide_actions)
+            self.tailscale_panel.hide()
+            self.tailscale_toggle.toggled.connect(self.toggle_tailscale_guide)
+            self.host_connection.currentIndexChanged.connect(self.show_connection_options)
+            outer.addWidget(self.tailscale_panel)
+            self.tailscale_timer = QTimer(self)
+            self.tailscale_timer.timeout.connect(self.refresh_tailscale_address)
+            self.tailscale_timer.timeout.connect(self.refresh_steam_address)
+            self.tailscale_timer.timeout.connect(self.poll_tailscale_login)
+            self.tailscale_timer.start(3000)
+            self.tailscale_process = QProcess(self)
+            self.tailscale_process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
+            self.tailscale_process.readyReadStandardOutput.connect(self.read_tailscale_output)
+            self.tailscale_process.finished.connect(self.tailscale_process_finished)
+            self.tailscale_process.errorOccurred.connect(self.tailscale_process_error)
+            self.tailscale_status_process = QProcess(self)
+            self.tailscale_status_process.finished.connect(self.tailscale_status_finished)
+            self.tailscale_output = ''
+            self.tailscale_message = ''
+            self.tailscale_admin = False
+            self.tailscale_login_url = ''
+            self.last_tailscale_browser_open = float('-inf')
+            self.last_tailscale_browser_url = ''
 
             self.advanced_toggle = QPushButton()
             self.advanced_toggle.setCheckable(True)
             self.advanced_toggle.toggled.connect(lambda checked: self.advanced.setVisible(checked))
-            self.advanced_toggle.toggled.connect(self.campaigns.setVisible)
             secondary = QHBoxLayout()
             secondary.addWidget(self.advanced_toggle)
             outer.addLayout(secondary)
             self.advanced = QWidget()
             advanced_form = QFormLayout(self.advanced)
+            self.advanced_form = advanced_form
             advanced_form.setContentsMargins(0, 0, 0, 0)
+            advanced_form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+            advanced_form.addRow(self.campaign_label, self.campaigns)
             self.runner_label = QLabel()
             self.runner = QLineEdit(self.settings.value("runner", "wine" if os.name != "nt" else ""))
             self.runner.setEnabled(os.name != "nt")
@@ -495,16 +818,29 @@ def main(argv=None):
             self.map_help = QLabel()
             self.map_help.setWordWrap(True)
             self.map_help.setObjectName("muted")
-            advanced_form.addRow("", self.map_help)
+            advanced_form.addRow(self.map_help)
             self.windowed = QCheckBox()
             self.windowed.setChecked(self.settings.value("windowed", False, type=bool))
             advanced_form.addRow("", self.windowed)
+            self.uf_tools = QWidget()
+            uf_layout = QVBoxLayout(self.uf_tools)
+            uf_layout.setContentsMargins(0, 8, 0, 0)
+            self.uf_title = QLabel()
+            self.uf_title.setObjectName("variantTitle")
+            uf_layout.addWidget(self.uf_title)
+            uf_actions = QHBoxLayout()
+            uf_actions.addWidget(self.party_button)
+            uf_actions.addWidget(self.equipment_button)
+            uf_actions.addStretch()
+            uf_layout.addLayout(uf_actions)
+            uf_layout.addWidget(self.equipment_note)
+            advanced_form.addRow(self.uf_tools)
             self.advanced.hide()
             outer.addWidget(self.advanced)
 
             self.status = QLabel()
             self.status.setWordWrap(True)
-            self.status.setObjectName("muted")
+            self.status.setObjectName("sessionStatus")
             self.progress = QProgressBar()
             self.progress.setTextVisible(False)
             self.progress.setRange(0, 0)
@@ -557,7 +893,20 @@ def main(argv=None):
             footer_layout = QVBoxLayout(footer)
             footer_layout.setContentsMargins(20, 10, 20, 12)
             footer_layout.setSpacing(8)
-            footer_layout.addWidget(self.status)
+            status_row = QHBoxLayout()
+            status_row.setSpacing(8)
+            self.status_icon = QLabel()
+            self.status_icon.hide()
+            status_row.addWidget(self.status_icon, 0, Qt.AlignmentFlag.AlignVCenter)
+            status_row.addWidget(self.status, 1)
+            self.copy_feedback = QLabel()
+            self.copy_feedback.setObjectName("copyFeedback")
+            self.copy_feedback.hide()
+            self.copy_timer = QTimer(self)
+            self.copy_timer.setSingleShot(True)
+            self.copy_timer.timeout.connect(self.copy_feedback.hide)
+            status_row.addWidget(self.copy_feedback)
+            footer_layout.addLayout(status_row)
             footer_layout.addWidget(self.progress)
             footer_layout.addLayout(actions)
             scroll = QScrollArea()
@@ -569,18 +918,30 @@ def main(argv=None):
             container_layout = QVBoxLayout(container)
             container_layout.setContentsMargins(0, 0, 0, 0)
             container_layout.setSpacing(0)
+            container_layout.addWidget(header)
             container_layout.addWidget(scroll, 1)
             container_layout.addWidget(footer)
             self.setCentralWidget(container)
-            self.setMinimumSize(590, 460)
-            self.resize(740, 585)
+            work_area = self.screen().availableGeometry()
+            # Qt reports the work area in logical pixels. Leave room for
+            # window decorations and let the content scroll above the actions.
+            max_width = max(1, work_area.width() - 24)
+            max_height = max(1, work_area.height() - 32)
+            self.setMinimumSize(min(590, max_width), min(460, max_height))
+            self.resize(min(740, max_width), min(650, max_height))
             self.setStyleSheet("""
                 QWidget { background: #f4f6f6; color: #202927; font-size: 14px; }
                 QLabel#title { font-size: 26px; font-weight: 700; }
                 QLabel#variantTitle { font-size: 19px; font-weight: 600; }
-                QLabel#muted { color: #52635e; }
+                QLabel#muted, QLabel#sessionStatus { color: #52635e; }
+                QLabel#sessionStatus[tone="success"] { color: #245744; }
+                QLabel#sessionStatus[tone="warning"] { color: #704604; }
+                QLabel#sessionStatus[tone="error"] { color: #863c36; }
+                QLabel#addressHint { color: #52635e; font-size: 12px; }
+                QFrame#connectionGuide { border: 1px solid #b8c5c1; border-radius: 4px; }
                 QWidget#footer { border-top: 1px solid #d2dcd8; }
-                QLineEdit, QComboBox, QListWidget, QPlainTextEdit {
+                QLabel#copyFeedback { background: #dcebe3; color: #234938; border-radius: 4px; padding: 4px 8px; }
+                QLineEdit, QComboBox, QPlainTextEdit {
                     background: #fafbfa; border: 1px solid #b8c5c1; border-radius: 4px; padding: 8px;
                 }
                 QComboBox { combobox-popup: 0; }
@@ -588,8 +949,6 @@ def main(argv=None):
                     background: #fafbfa; border: 1px solid #b8c5c1; padding: 2px;
                     selection-background-color: #d6e5de; selection-color: #1f3d32;
                 }
-                QListWidget::item { padding: 12px 8px; border-radius: 3px; }
-                QListWidget::item:selected { background: #d6e5de; color: #1f3d32; }
                 QPushButton { border: 1px solid #b8c5c1; border-radius: 4px; padding: 9px 14px; background: #e8eeeb; }
                 QPushButton:hover { background: #dce7e1; border-color: #667f73; }
                 QPushButton:pressed { background: #d0ded6; }
@@ -597,7 +956,8 @@ def main(argv=None):
                 QPushButton#primary:hover { background: #264b3d; }
                 QPushButton#primary:pressed { background: #1f3d32; }
                 QPushButton:disabled { background: #e6ebe8; color: #7a8981; border-color: #cbd5cf; }
-                QLineEdit:focus, QComboBox:focus, QPushButton:focus, QListWidget:focus { border: 2px solid #315e4e; }
+                QPushButton#primary:disabled { background: #dde5e1; color: #5b6c64; border-color: #cbd5cf; }
+                QLineEdit:focus, QComboBox:focus, QPushButton:focus { border: 2px solid #315e4e; }
                 QLineEdit:disabled { background: #e9eeeb; color: #697b72; }
                 QProgressBar { background: #dce5e0; border: none; }
                 QProgressBar::chunk { background: #315e4e; }
@@ -612,15 +972,28 @@ def main(argv=None):
         def translate(self):
             self.setWindowTitle(self.text("title"))
             self.title.setText(self.text("title"))
+            version, build, preview = self.build_identity
+            build_text = self.text("preview_build" if preview else "build_id").format(build=build)
+            self.build_label.setText(f"{version} · {build_text}" if version else build_text)
+            self.uf_title.setText(self.text("uf_tools"))
+            self.copy_feedback.setText(self.text("address_copied"))
             for name, key in (("folder_label", "folder"), ("browse", "browse"), ("mode_label", "mode"),
                               ("host_label", "host"), ("host_help", "host_help"), ("advanced_toggle", "advanced"),
                               ("runner_label", "runner"), ("map_label", "map"), ("map_help", "map_help"),
                               ("details_toggle", "details"), ("check", "check"), ("stop", "stop"),
                               ("language_label", "language")):
                 getattr(self, name).setText(self.text(key))
+            self.host.setToolTip(self.text("steam_address_help"))
+            self.host_connection_label.setText(self.text("host_connection"))
+            for index in range(self.host_connection.count()):
+                method = self.host_connection.itemData(index)
+                self.host_connection.setItemText(index, self.text(f"connection_{method}"))
+            self.show_connection_options()
+            self.tailscale_accept.setText(self.text("tailscale_accept"))
             self.switch.setText(self.text("switch"))
             self.set_retry_text()
             self.cancel_switch.setText(self.text("stop" if self.recovering else "cancel_switch"))
+            self.campaign_label.setText(self.text("variant"))
             self.campaigns.setAccessibleName(self.text("variant"))
             self.windowed.setText(self.text("windowed"))
             self.skip_check.setText(self.text("skip_check"))
@@ -630,9 +1003,8 @@ def main(argv=None):
             self.difficulty_label.setText(self.text("difficulty"))
             for value in range(4):
                 self.difficulty.setItemText(value, self.text("difficulty_" + str(value)))
-            for index, variant in enumerate(VARIANTS):
-                self.campaigns.item(index).setText(self.text(variant))
-                self.campaigns.item(index).setToolTip(self.text(variant) + "\n" + self.text(variant + "_desc"))
+            for index in range(self.campaigns.count()):
+                self.campaigns.setItemText(index, self.text(self.campaigns.itemData(index)))
             self.campaign_changed()
             self.mode_changed()
             self.refresh_addresses()
@@ -643,7 +1015,7 @@ def main(argv=None):
             self.translate()
 
         def campaign_changed(self):
-            variant = self.campaigns.currentItem().data(Qt.ItemDataRole.UserRole)
+            variant = self.campaigns.currentData()
             self.variant_label.setText(self.text(variant))
             self.description.setText(self.text(variant + "_desc"))
             self.refresh_installation_info()
@@ -655,11 +1027,20 @@ def main(argv=None):
             joining = self.mode.currentData() == "joining"
             self.host.setEnabled(joining and not self.busy)
             self.mode_form.setRowVisible(self.host, joining)
+            self.mode_form.setRowVisible(self.host_connection, not joining)
             self.host_help.setVisible(joining)
             self.share_addresses.setVisible(not joining)
+            self.join_address_help.setVisible(joining)
+            self.show_connection_options()
+            self.tailscale_steps[2].setText(self.text("tailscale_step_join" if joining else "tailscale_step_host"))
+            self.refresh_tailscale_address()
+            self.refresh_steam_address()
             self.difficulty.setEnabled(not joining and (not self.busy or (self.session and not self.switching)))
             self.mode_form.setRowVisible(self.difficulty, not joining)
             self.difficulty.setToolTip(self.text("difficulty_help"))
+            self.advanced_form.setRowVisible(self.runner, os.name != "nt")
+            self.advanced_form.setRowVisible(self.map, not joining)
+            self.advanced_form.setRowVisible(self.map_help, not joining)
             self.map.setEnabled(not joining and (not self.busy or (self.session and not self.switching)))
             self.start.setText(self.text("join" if joining else "start"))
             self.refresh_installation_info()
@@ -672,15 +1053,186 @@ def main(argv=None):
                                         self.text(self.lookup_status) if self.lookup_status else '—')
             self.lan_copy.setText(self.text('copy_address'))
             self.lan_copy.setEnabled(bool(self.local_address))
+            self.tailscale_copy.setText(self.text('copy_address'))
+            self.steam_label.setText(self.text('steam_address'))
+            self.steam_hint.setText(self.text('steam_hint'))
+            self.steam_copy.setText(self.text('copy_address'))
+            self.refresh_steam_address()
+            self.refresh_tailscale_address()
             self.internet_lookup.setText(self.text('lookup_address'))
             self.internet_lookup.setToolTip(self.text('lookup_help'))
             self.internet_lookup.setEnabled(self.lookup_status != 'looking_up')
-            self.address_help.setText(self.text('address_help'))
+            self.lan_hint.setText(self.text('lan_hint'))
+            self.tailscale_hint.setText(self.text('tailscale_hint'))
+            self.public_hint.setText(self.text('public_hint'))
+            self.join_address_help.setText(self.text('join_address_help'))
 
-        def copy_local_address(self):
-            if self.local_address:
-                QApplication.clipboard().setText(f'{self.local_address}:{DEFAULT_HOST_PORT}')
-                self.statusBar().showMessage(self.text('address_copied'), 2500)
+        def refresh_steam_address(self):
+            if self.mode.currentData() == 'joining':
+                return ''
+            address = steam_join_address()
+            self.steam_value.setText(address or self.text('steam_unavailable'))
+            self.steam_copy.setEnabled(bool(address))
+            return address
+
+        def copy_steam_address(self):
+            address = self.refresh_steam_address()
+            if address:
+                self.copy_join_address(address)
+
+        def refresh_tailscale_address(self):
+            self.tailscale_address = tailscale_ipv4()
+            self.tailscale_client = tailscale_client()
+            connected = bool(self.tailscale_address)
+            if connected or not self.tailscale_client:
+                self.tailscale_message = ''
+                self.tailscale_login_url = ''
+            self.tailscale_steps[0].setText(self.text(
+                'tailscale_step_connected' if connected else self.tailscale_message or
+                ('tailscale_step_signin' if self.tailscale_client else 'tailscale_step_setup')))
+            for step in self.tailscale_steps[1:]:
+                step.setVisible(connected)
+            self.tailscale_value.setText(f'{self.tailscale_address}:{DEFAULT_HOST_PORT}' if connected else
+                                         self.text('tailscale_disconnected' if self.tailscale_client else 'tailscale_missing'))
+            self.tailscale_copy.setVisible(connected)
+            self.tailscale_action.setText(self.text('tailscale_share' if connected else
+                                                    'tailscale_open_browser' if self.tailscale_login_url else
+                                                    'tailscale_connect' if self.tailscale_client else 'tailscale_install'))
+            joining = self.mode.currentData() == "joining"
+            self.tailscale_steps[1].setText(self.text('tailscale_step_accept' if joining else 'tailscale_step_share').format(
+                address=self.tailscale_address))
+            self.tailscale_action.setVisible(not joining or not connected)
+            self.tailscale_action.setEnabled(bool(self.tailscale_login_url) or
+                                             self.tailscale_process.state() == QProcess.ProcessState.NotRunning)
+            self.tailscale_accept.setVisible(joining and connected)
+            self.tailscale_action.setToolTip(self.text('tailscale_share_help') if connected else '')
+
+        def show_connection_options(self):
+            joining = self.mode.currentData() == "joining"
+            method = self.host_connection.currentData()
+            for name, description in self.address_rows.items():
+                self.address_form.setRowVisible(description, name == method)
+            self.tailscale_toggle.setVisible(joining)
+            expanded = self.tailscale_toggle.isChecked()
+            self.tailscale_panel.setVisible(expanded if joining else method == "tailscale")
+            self.tailscale_toggle.setText(f'{"▾" if expanded else "▸"} {self.text("tailscale_guide")}')
+
+        def toggle_tailscale_guide(self, expanded):
+            self.show_connection_options()
+            if expanded:
+                QTimer.singleShot(0, lambda: self.content_scroll.ensureWidgetVisible(self.tailscale_panel, 0, 12))
+
+        def open_tailscale(self):
+            self.refresh_tailscale_address()
+            platform = 'windows' if sys.platform == 'win32' else 'linux'
+            if self.tailscale_address:
+                url = f'{TAILSCALE_MACHINES}/{self.tailscale_address}'
+            elif self.tailscale_login_url:
+                self.open_tailscale_login(self.tailscale_login_url)
+                return
+            elif self.tailscale_client:
+                if self.tailscale_process.state() == QProcess.ProcessState.NotRunning:
+                    self.tailscale_output = ''
+                    self.tailscale_message = 'tailscale_connecting'
+                    self.tailscale_admin = False
+                    self.tailscale_process.start(self.tailscale_client, ['up', '--timeout=90s'])
+                    self.refresh_tailscale_address()
+                    self.poll_tailscale_login()
+                return
+            else:
+                url = f'https://tailscale.com/download/{platform}'
+            if not self.open_tailscale_browser(url):
+                self.statusBar().showMessage(self.text('link_failed'), 8000)
+
+        def read_tailscale_output(self):
+            self.tailscale_output = (self.tailscale_output + bytes(
+                self.tailscale_process.readAllStandardOutput()).decode('utf-8', errors='replace'))[-4096:]
+            if self.tailscale_message != 'tailscale_connecting':
+                return
+            complete = self.tailscale_output.split()
+            if complete and not self.tailscale_output[-1].isspace():
+                complete.pop()
+            url = next((word for word in complete if TAILSCALE_LOGIN_URL.fullmatch(word)), '')
+            if url:
+                self.open_tailscale_login(url)
+
+        def poll_tailscale_login(self):
+            if (self.tailscale_message == 'tailscale_connecting' and self.tailscale_client
+                    and self.tailscale_status_process.state() == QProcess.ProcessState.NotRunning):
+                self.tailscale_status_process.start(self.tailscale_client, ['status', '--json'])
+
+        def tailscale_status_finished(self, code, _status):
+            output = bytes(self.tailscale_status_process.readAllStandardOutput())
+            if code or self.tailscale_message not in ('tailscale_connecting', 'tailscale_up_failed'):
+                return
+            try:
+                status = json.loads(output)
+            except ValueError:
+                return
+            url = status.get('AuthURL') if isinstance(status, dict) else None
+            if isinstance(url, str) and TAILSCALE_LOGIN_URL.fullmatch(url):
+                self.open_tailscale_login(url)
+
+        def open_tailscale_login(self, url):
+            self.tailscale_login_url = url
+            opened = self.open_tailscale_browser(url)
+            self.tailscale_message = 'tailscale_browser' if opened else 'link_failed'
+            self.refresh_tailscale_address()
+
+        def open_tailscale_browser(self, url):
+            if url == self.last_tailscale_browser_url and monotonic() - self.last_tailscale_browser_open < 2:
+                return True
+            if not QDesktopServices.openUrl(QUrl(url)):
+                return False
+            self.last_tailscale_browser_open = monotonic()
+            self.last_tailscale_browser_url = url
+            return True
+
+        def tailscale_process_finished(self, code, _status):
+            self.read_tailscale_output()
+            if code and not self.tailscale_login_url:
+                output = self.tailscale_output.lower()
+                denied = any(message in output for message in ('access denied', 'permission denied', 'sudo tailscale'))
+                if denied and sys.platform.startswith('linux') and not self.tailscale_admin and self.tailscale_client:
+                    admin = linux_tailscale_admin_program(self.tailscale_client)
+                    if admin:
+                        self.tailscale_admin = True
+                        self.tailscale_output = ''
+                        self.tailscale_message = 'tailscale_connecting'
+                        self.tailscale_process.start(admin, [str(Path(self.tailscale_client).resolve()), 'up', '--timeout=90s'])
+                        self.refresh_tailscale_address()
+                        return
+                self.tailscale_message = ('tailscale_up_permission' if sys.platform.startswith('linux')
+                                          and (denied or self.tailscale_admin) else 'tailscale_up_failed')
+            elif self.tailscale_message == 'tailscale_connecting':
+                self.tailscale_message = ''
+            self.tailscale_output = ''
+            self.refresh_tailscale_address()
+
+        def tailscale_process_error(self, error):
+            if error == QProcess.ProcessError.FailedToStart:
+                self.tailscale_message = 'tailscale_up_failed'
+                self.refresh_tailscale_address()
+
+        def open_tailscale_invite(self):
+            link, accepted = QInputDialog.getText(self, self.text('tailscale_accept'),
+                                                 self.text('tailscale_invite_prompt'))
+            if not accepted:
+                return
+            link = link.strip()
+            if not re.fullmatch(r'https://(?:login|console)\.tailscale\.com/admin/invite/[A-Za-z0-9_-]+/?', link):
+                QMessageBox.warning(self, self.text('tailscale_accept'), self.text('tailscale_invite_invalid'))
+            elif not QDesktopServices.openUrl(QUrl(link)):
+                self.statusBar().showMessage(self.text('link_failed'), 8000)
+
+        def copy_address(self, address):
+            if address:
+                self.copy_join_address(f'{address}:{DEFAULT_HOST_PORT}')
+
+        def copy_join_address(self, address):
+            QApplication.clipboard().setText(address)
+            self.copy_feedback.show()
+            self.copy_timer.start(3000)
 
         def lookup_public_address(self):
             self.public_address = ''
@@ -703,15 +1255,15 @@ def main(argv=None):
             if code == 0 and status == QProcess.ExitStatus.NormalExit and address:
                 self.public_address = address
                 self.lookup_status = ''
-                QApplication.clipboard().setText(f'{address}:{DEFAULT_HOST_PORT}')
-                self.statusBar().showMessage(self.text('address_copied'), 2500)
+                self.copy_address(address)
             self.refresh_addresses()
 
         def refresh_equipment(self):
             if not hasattr(self, 'equipment_button'):
                 return
             words = EQUIPMENT_TEXT[self.lang]
-            visible = self.campaigns.currentItem().data(Qt.ItemDataRole.UserRole) == 'united_fronts'
+            visible = self.campaigns.currentData() == 'united_fronts'
+            self.advanced_form.setRowVisible(self.uf_tools, visible)
             self.party_button.setText('Group lobby…' if self.lang == 'en' else 'Gruppen-Lobby…')
             self.party_button.setVisible(visible)
             self.party_button.setEnabled(not self.busy and self.equipment_catalog is not None)
@@ -918,7 +1470,7 @@ def main(argv=None):
                 self.save_info.clear()
                 return
             self.installation_info.setText(self.text("installed").format(version=result["suite_version"]))
-            variant = self.campaigns.currentItem().data(Qt.ItemDataRole.UserRole)
+            variant = self.campaigns.currentData()
             saved = result.get("local_saves", {}).get(variant)
             if not saved or saved.get("unavailable"):
                 text = self.text("saves_unavailable")
@@ -943,10 +1495,32 @@ def main(argv=None):
         def set_status(self, key):
             self.status_key = key
             self.status.setText(self.text(key))
+            tone, symbol = "", None
+            if key in {"valid", "joined_host"}:
+                tone, symbol = "success", QStyle.StandardPixmap.SP_DialogApplyButton
+            elif key in {"need_folder", "need_host", "switch_waiting", "recovery_waiting"}:
+                tone, symbol = "warning", QStyle.StandardPixmap.SP_MessageBoxWarning
+            elif key in {"invalid", "failed", "worker_error"}:
+                tone, symbol = "error", QStyle.StandardPixmap.SP_MessageBoxCritical
+            if self.status.property("tone") != tone:
+                self.status.setProperty("tone", tone)
+                self.status.style().unpolish(self.status)
+                self.status.style().polish(self.status)
+            if symbol is not None:
+                icon = self.style().standardIcon(symbol)
+                self.status_icon.setPixmap(icon.pixmap(QSize(16, 16), self.devicePixelRatioF()))
+            self.status_icon.setVisible(symbol is not None and not self.status_icon.pixmap().isNull())
+            self.update_progress()
             if key in {"need_folder", "need_host"}:
                 field = self.folder if key == "need_folder" else self.host
                 self.content_scroll.ensureWidgetVisible(field)
                 field.setFocus()
+
+        def update_progress(self):
+            self.progress.setVisible(self.busy and self.status_key in {
+                "checking", "checking_launch", "launching", "launch_check", "joining_host", "matching_host_chapter",
+                "switching", "reconnecting", "stopping",
+            })
 
         def set_busy(self, value):
             self.busy = value
@@ -957,7 +1531,7 @@ def main(argv=None):
             self.campaigns.setEnabled(not value or (self.session and hosting and not self.switching))
             self.switch.setVisible(value and self.session and hosting)
             self.switch.setEnabled(value and self.session and hosting and not self.switching
-                                   and self.campaigns.currentItem().data(Qt.ItemDataRole.UserRole) != self.active_variant)
+                                   and self.campaigns.currentData() != self.active_variant)
             if not value:
                 self.switching = False
                 self.recovering = False
@@ -971,7 +1545,7 @@ def main(argv=None):
             self.stop.setText(self.text("stop" if self.session else "cancel_check"))
             self.skip_check.setVisible(value and self.pending_launch and not self.session)
             self.skip_check.setEnabled(not self.stopping and not self.skipping_check)
-            self.progress.setVisible(value)
+            self.update_progress()
             self.mode_changed()
             self.refresh_equipment()
 
@@ -1000,9 +1574,12 @@ def main(argv=None):
             self.session = False
             self.stopping = False
             self.details.clear()
-            self.set_status("checking")
+            self.set_status("checking_launch" if launch else "checking")
             self.set_busy(True)
-            self.run_worker("suite", ["check", "--game", self.folder.text().strip()])
+            arguments = ["check", "--game", self.folder.text().strip()]
+            if launch:
+                arguments.append("--quick")
+            self.run_worker("suite", arguments)
 
         def read_output(self):
             text = bytes(self.process.readAllStandardOutput()).decode("utf-8", errors="replace")
@@ -1020,8 +1597,9 @@ def main(argv=None):
                     phase = event.get("phase") if isinstance(event, dict) else None
                     if phase in {"reconnecting", "recovery_waiting"} or (phase == "running" and event.get("recovering") is True):
                         self.active_variant = event.get("variant", self.active_variant)
-                        if self.campaigns.isHidden() and self.active_variant in VARIANTS:
-                            self.campaigns.setCurrentRow(VARIANTS.index(self.active_variant))
+                        chapter_index = self.campaigns.findData(self.active_variant)
+                        if self.advanced.isHidden() and chapter_index >= 0:
+                            self.campaigns.setCurrentIndex(chapter_index)
                         self.recovering = True
                         self.switching = True
                         self.clear_authoritative_roster()
@@ -1030,11 +1608,26 @@ def main(argv=None):
                         self.cancel_switch.show()
                         self.set_status("recovery_waiting" if phase == "recovery_waiting" else "reconnecting")
                         self.set_busy(True)
+                    elif phase == "previous_unclean_exit":
+                        self.statusBar().showMessage(self.text("previous_unclean_exit"), 10000)
+                    elif phase in {"launch_check", "launching"}:
+                        self.set_status(phase)
+                    elif phase == "matching_host_chapter":
+                        chapter_index = self.campaigns.findData(event.get("variant"))
+                        if chapter_index >= 0:
+                            self.campaigns.setCurrentIndex(chapter_index)
+                        self.set_status(phase)
+                    elif phase == "exited":
+                        self.game_interrupted = event.get("code") in (WINDOWS_CONTROL_C_EXIT, WINDOWS_CONTROL_C_EXIT - 2**32)
                     elif phase == "mainline_finished":
                         self.mainline_finished = True
                         self.set_retry_text()
                         self.retry_session.show()
-                    elif phase in {"running", "resumed"}:
+                    elif phase in {"running", "joined", "resumed"}:
+                        if phase in {"joined", "resumed"}:
+                            self.initial_join_confirmed = True
+                        if phase == "joined" and (self.switching or self.recovering):
+                            continue
                         self.active_variant = event.get("variant", self.active_variant)
                         self.recovering = False
                         self.switching = False
@@ -1042,7 +1635,12 @@ def main(argv=None):
                         self.set_retry_text()
                         self.retry_session.hide()
                         self.cancel_switch.hide()
-                        self.set_status("active")
+                        status = "active"
+                        if phase == "running" and self.mode.currentData() == "joining":
+                            status = "joining_host"
+                        elif phase == "joined":
+                            status = "joined_host"
+                        self.set_status(status)
                         self.set_busy(True)
                     elif phase in {"verifying", "prepared", "restarting"}:
                         self.clear_authoritative_roster()
@@ -1057,7 +1655,8 @@ def main(argv=None):
                         self.switching = False
                         self.cancel_switch.hide()
                         self.retry_session.setVisible(self.mainline_finished and self.mode.currentData() == "hosting")
-                        self.set_status("active")
+                        joining = self.mode.currentData() == "joining"
+                        self.set_status("joining_host" if joining and not self.initial_join_confirmed else "active")
                         self.set_busy(True)
                     elif phase == "waiting":
                         self.set_status("switch_waiting")
@@ -1089,7 +1688,7 @@ def main(argv=None):
             self.send_control("continue_mainline" if self.mainline_finished else "retry")
 
         def switch_campaign(self):
-            variant = self.campaigns.currentItem().data(Qt.ItemDataRole.UserRole)
+            variant = self.campaigns.currentData()
             if not self.session or self.mode.currentData() != "hosting" or variant == self.active_variant or self.switching:
                 return
             answer = QMessageBox.question(self, self.text("switch_title"),
@@ -1100,12 +1699,27 @@ def main(argv=None):
                                           QMessageBox.StandardButton.No)
             if answer != QMessageBox.StandardButton.Yes:
                 return
+            options = {}
+            try:
+                state = json.loads((Path(self.folder.text()) / "coop/runtime-state.json").read_text())
+            except (OSError, ValueError):
+                state = {}
+            if isinstance(state, dict) and state.get("reserved_members") is True:
+                choice = QMessageBox.question(
+                    self, self.text("switch_reserved_title"), self.text("switch_reserved_message"),
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No | QMessageBox.StandardButton.Cancel,
+                    QMessageBox.StandardButton.Yes)
+                if choice == QMessageBox.StandardButton.Cancel:
+                    return
+                if choice == QMessageBox.StandardButton.No:
+                    options["connected_only"] = True
             self.switching = True
             self.clear_authoritative_roster()
             self.cancel_switch.show()
             self.set_status("switching")
             self.set_busy(True)
-            self.send_control("switch", variant=variant, map=self.map.text().strip(), difficulty=self.difficulty.currentData())
+            self.send_control("switch", variant=variant, map=self.map.text().strip(),
+                              difficulty=self.difficulty.currentData(), **options)
 
         def finished(self, code, exit_status):
             self.read_output()
@@ -1125,7 +1739,8 @@ def main(argv=None):
                 self.set_status("cancelled" if self.stopping else "valid" if valid else "invalid")
             else:
                 self.clear_authoritative_roster()
-                self.set_status("ended" if code == 0 or self.stopping else "failed")
+                self.set_status("ended" if self.stopping else "interrupted" if self.game_interrupted else
+                                "ended" if code == 0 else "failed")
             if self.status_key in {"invalid", "failed"}:
                 self.details_toggle.setChecked(True)
             self.stopping = False
@@ -1148,7 +1763,9 @@ def main(argv=None):
 
         def start_session(self, skipped):
             self.session = True
-            self.active_variant = self.campaigns.currentItem().data(Qt.ItemDataRole.UserRole)
+            self.initial_join_confirmed = False
+            self.game_interrupted = False
+            self.active_variant = self.campaigns.currentData()
             self.set_status("launch_check" if skipped else "launching")
             arguments = ["--game", self.folder.text().strip(), "--variant", self.active_variant]
             if self.mode.currentData() == "joining":
@@ -1165,7 +1782,7 @@ def main(argv=None):
             self.set_busy(True)
 
         def skip_preliminary_check(self):
-            if (self.status_key != "checking" or not self.pending_launch
+            if (self.status_key != "checking_launch" or not self.pending_launch
                     or self.process.state() != QProcess.ProcessState.Running):
                 return
             self.skipping_check = True
@@ -1209,6 +1826,14 @@ def main(argv=None):
             if self.address_process.state() != QProcess.ProcessState.NotRunning:
                 self.address_process.kill()
                 self.address_process.waitForFinished(1000)
+            if self.tailscale_process.state() != QProcess.ProcessState.NotRunning:
+                self.tailscale_process.blockSignals(True)
+                self.tailscale_process.kill()
+                self.tailscale_process.waitForFinished(1000)
+            if self.tailscale_status_process.state() != QProcess.ProcessState.NotRunning:
+                self.tailscale_status_process.blockSignals(True)
+                self.tailscale_status_process.kill()
+                self.tailscale_status_process.waitForFinished(1000)
             event.accept()
 
     app = QApplication.instance() or QApplication([sys.argv[0]])

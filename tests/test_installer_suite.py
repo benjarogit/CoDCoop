@@ -18,6 +18,61 @@ spec.loader.exec_module(installer)
 LAUNCHER_NAME = 'CoD-Coop-Launcher.exe' if os.name == 'nt' else 'CoD-Coop-Launcher'
 
 
+class WindowsSetupResourceTests(unittest.TestCase):
+    def test_staged_resource_pin_is_verified_before_compiling(self):
+        import sys
+        from coop_suite import RUNTIME, sha256
+
+        spec = importlib.util.spec_from_file_location('build_installer', ROOT / 'tools/build-installer.py')
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            game = root / 'staged'
+            (game / 'coop').mkdir(parents=True)
+            manifest = game / 'coop/variants.json'
+            manifest.write_text(json.dumps({'schema': 1, 'suite_version': '0.6.4'}))
+            exe = game / 'CoDSP.exe'
+            exe.write_bytes(b'approved executable')
+            resources = {name: '0' * 64 for name in RUNTIME}
+            resources['CoDSP.exe'] = sha256(exe)
+            lock = game / 'coop/runtime-lock.json'
+            lock.write_text(json.dumps({'suite_version': '0.6.4', 'manifest_sha256': sha256(manifest),
+                                        'files': resources}))
+            self.assertEqual(builder.read_resource_pins(game, staged=True), (sha256(manifest), resources))
+            with self.assertRaises(FileNotFoundError):
+                builder.read_resource_pins(game, staged=False)
+
+            exe.write_bytes(b'modified executable')
+            args = ['build-installer.py', '--from-staged-suite', '--game-source', str(game)]
+            with mock.patch.object(sys, 'argv', args), mock.patch.object(builder, 'ROOT', root), \
+                    mock.patch.object(builder.subprocess, 'run') as compile_setup, \
+                    mock.patch('sys.stderr', new_callable=io.StringIO) as errors:
+                with self.assertRaises(SystemExit) as failure:
+                    builder.main()
+                self.assertEqual(failure.exception.code, 1)
+                self.assertIn('resource does not match its source record: CoDSP.exe', errors.getvalue())
+                compile_setup.assert_not_called()
+            self.assertFalse((root / 'build').exists())
+
+    def test_installed_resource_record_accepts_an_older_protocol(self):
+        from coop_suite import sha256
+
+        spec = importlib.util.spec_from_file_location('build_installer', ROOT / 'tools/build-installer.py')
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        with tempfile.TemporaryDirectory() as temp:
+            game = Path(temp)
+            (game / 'coop').mkdir()
+            manifest = game / 'coop/variants.json'
+            manifest.write_text(json.dumps({'schema': 1, 'suite_version': '0.6.3', 'protocol': 1}))
+            receipt = game / 'coop/install.json'
+            files = {'CoDSP.exe': 'a' * 64}
+            receipt.write_text(json.dumps({'suite_version': '0.6.3', 'manifest_sha256': sha256(manifest),
+                                           'files': files}))
+            self.assertEqual(builder.read_resource_pins(game, staged=False), (sha256(manifest), files))
+
+
 class Response(io.BytesIO):
     def __init__(self, content, status=200, headers=None):
         super().__init__(content)
@@ -33,6 +88,49 @@ class DiscoveryTests(unittest.TestCase):
         (path / executable).write_bytes(b'fixture')
         (main / 'PAK0.PK3').write_bytes(b'base data')
         return path
+
+    def test_configure_applies_resolution_to_all_uo_campaign_profiles(self):
+        with tempfile.TemporaryDirectory() as temp:
+            game = self.make_game(Path(temp))
+            for folder in ('uo', 'sp_improved', 'UnitedFronts'):
+                profile = game / folder / 'uoconfig.cfg'
+                profile.parent.mkdir()
+                profile.write_text('seta r_mode_auto "1"\nseta coop_mesa_resolution "1920x1080:1280x720"\nseta sensitivity "3"\n')
+            installer.write_settings(str(game), {
+                'name': 'Player', 'resolution': '3440x1440', 'fullscreen': True,
+                'fov': 112, 'quality': 'hoch',
+            }, False)
+            for folder in ('uo', 'sp_improved', 'UnitedFronts'):
+                with self.subTest(folder=folder):
+                    profile = (game / folder / 'uoconfig.cfg').read_text()
+                    self.assertIn('seta r_customwidth "3440"', profile)
+                    self.assertIn('seta r_customheight "1440"', profile)
+                    self.assertIn('seta r_mode_auto "0"', profile)
+                    self.assertIn('seta coop_mesa_resolution "0"', profile)
+                    self.assertIn('seta sensitivity "3"', profile)
+
+    def test_setup_validates_the_legacy_player_name_before_writing(self):
+        for name in ('Jäger', 'Müller', 'François', 'a' * 31):
+            with self.subTest(name=name):
+                self.assertTrue(installer.valid_config_player_name(name))
+        for name in ('', ' \xa0 ', 'Łukasz', 'Алексей', '山田太郎', '김민수',
+                     'a' * 32, 'bad\nname', 'bad\x7fname', 'bad;name',
+                     'bad"name', 'bad\\name', 'bad^name'):
+            with self.subTest(name=name):
+                self.assertFalse(installer.valid_config_player_name(name))
+        with mock.patch.dict(os.environ, {'USER': '山田太郎'}):
+            self.assertEqual(installer.default_config_player_name(), 'Player')
+
+    def test_config_encoding_failure_leaves_existing_bytes_and_legacy_punctuation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            config = Path(temp) / 'config.cfg'
+            original = b'seta name "M\xfcller"\r\nseta alias "word\x85more"\r\n'
+            config.write_bytes(original)
+            with self.assertRaises(UnicodeEncodeError):
+                installer.set_cvars(config, {'name': '山田太郎'}, False)
+            self.assertEqual(config.read_bytes(), original)
+            installer.set_cvars(config, {'name': 'François'}, False)
+            self.assertEqual(config.read_bytes(), b'seta name "Fran\xe7ois"\r\nseta alias "word\x85more"\r\n')
 
     def test_discovery_labels_valid_games_by_source(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -110,16 +208,141 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(json.loads((tx.root / 'journal.json').read_text())['state'], 'rolled-back')
 
     def test_completed_transaction_can_be_rolled_back_later(self):
+        for legacy in (False, True):
+            with self.subTest(legacy=legacy), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / 'ddraw.dll').write_bytes(b'OLD')
+                source = root / 'payload'
+                source.write_bytes(b'NEW')
+                tx = installer.InstallTransaction(root)
+                tx.copy(source, 'ddraw.dll')
+                tx.complete()
+                if legacy:
+                    journal = tx.root / 'journal.json'
+                    journal.write_text(json.dumps({'entries': tx.entries, 'state': 'complete'}))
+                installer.rollback_installation(root)
+                self.assertEqual((root / 'ddraw.dll').read_bytes(), b'OLD')
+
+    def test_each_completed_transaction_records_before_and_after_digests(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp)
-            (root/'ddraw.dll').write_bytes(b'OLD')
-            source=root/'payload'
-            source.write_bytes(b'NEW')
-            tx=installer.InstallTransaction(root)
-            tx.copy(source,'ddraw.dll')
+            game = Path(tmp)
+            name = 'managed.dll'
+            personal = 'Main/config.cfg'
+            (game / name).write_bytes(b'original')
+            (game / 'Main').mkdir()
+            (game / personal).write_bytes(b'player config')
+
+            first = installer.InstallTransaction(game)
+            first.remember(name).write_bytes(b'installed')
+            first.remember(personal).write_bytes(b'configured player')
+            first.complete()
+            second = installer.InstallTransaction(game)
+            second.remember(name).unlink()
+            second.remember('new.dll').write_bytes(b'new runtime')
+            second.complete()
+
+            self.assertNotEqual(first.root, second.root)
+            receipts = [json.loads((tx.root / 'journal.json').read_text()) for tx in (first, second)]
+            self.assertLess(receipts[0]['started_ns'], receipts[1]['started_ns'])
+            self.assertEqual(receipts[0]['before_sha256'], {name: hashlib.sha256(b'original').hexdigest()})
+            self.assertEqual(receipts[0]['applied_sha256'], {name: hashlib.sha256(b'installed').hexdigest()})
+            self.assertEqual(receipts[1]['before_sha256'],
+                             {name: receipts[0]['applied_sha256'][name], 'new.dll': None})
+            self.assertEqual(receipts[1]['applied_sha256'],
+                             {name: None, 'new.dll': hashlib.sha256(b'new runtime').hexdigest()})
+
+    def test_uninstall_checks_both_updates_and_restores_original_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            game = root / 'game'
+            (game / 'Main/save').mkdir(parents=True)
+            (game / 'CoDSP.exe').write_bytes(b'original game')
+            runtime = game / 'runtime.dll'
+            runtime.write_bytes(b'original runtime')
+            config = game / 'Main/config.cfg'
+            save = game / 'Main/save/recent.svg'
+            config.write_bytes(b'original config')
+            save.write_bytes(b'save')
+
+            first = installer.InstallTransaction(game)
+            first.remember('runtime.dll').write_bytes(b'first runtime')
+            first.remember('first.dll').write_bytes(b'first only')
+            first.remember('Main/config.cfg').write_bytes(b'configured player')
+            first.remember('Start-CoD-Coop.sh').write_text('#!/bin/sh\n')
+            first.complete()
+            second = installer.InstallTransaction(game)
+            second.remember('runtime.dll').write_bytes(b'updated runtime')
+            second.remember('first.dll').unlink()
+            second.remember('second.dll').write_bytes(b'second only')
+            second.complete()
+            config.write_bytes(b'latest personal config')
+
+            data = root / 'data'
+            with mock.patch.dict(os.environ, {'XDG_DATA_HOME': str(data)}):
+                installer.update_application_menu(game)
+                args = ['--game', str(game), '--uninstall']
+                self.assertEqual(installer.suite_main(args + ['--dry-run']), 0)
+                self.assertEqual(runtime.read_bytes(), b'updated runtime')
+                self.assertEqual(installer.suite_main(args), 0)
+
+            self.assertEqual(runtime.read_bytes(), b'original runtime')
+            self.assertEqual(config.read_bytes(), b'latest personal config')
+            self.assertEqual(save.read_bytes(), b'save')
+            self.assertEqual((game / 'CoDSP.exe').read_bytes(), b'original game')
+            for name in ('first.dll', 'second.dll', 'Start-CoD-Coop.sh'):
+                self.assertFalse((game / name).exists())
+            self.assertFalse((data / 'applications/codcoop.desktop').exists())
+            self.assertFalse((data / 'icons/hicolor/256x256/apps/codcoop.png').exists())
+            for tx in (first, second):
+                self.assertEqual(json.loads((tx.root / 'journal.json').read_text())['state'], 'uninstalled')
+
+    def test_uninstall_rejects_edits_between_updates_before_removing_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp)
+            first = installer.InstallTransaction(game)
+            runtime = first.remember('runtime.dll')
+            runtime.write_bytes(b'first runtime')
+            first.complete()
+            runtime.write_bytes(b'player edit')
+            second = installer.InstallTransaction(game)
+            second.remember('runtime.dll').write_bytes(b'updated runtime')
+            other = second.remember('other.dll')
+            other.write_bytes(b'other overlay')
+            second.complete()
+
+            with self.assertRaisesRegex(ValueError, 'file changed between installations'):
+                installer.uninstall_installation(game)
+
+            self.assertEqual(runtime.read_bytes(), b'updated runtime')
+            self.assertEqual(other.read_bytes(), b'other overlay')
+
+    def test_uninstall_recovers_files_after_a_restore_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp)
+            runtime = game / 'runtime.dll'
+            runtime.write_bytes(b'original runtime')
+            tx = installer.InstallTransaction(game)
+            overlay = tx.remember('overlay.dll')
+            overlay.write_bytes(b'overlay')
+            tx.remember('runtime.dll').write_bytes(b'installed runtime')
             tx.complete()
-            installer.rollback_installation(root)
-            self.assertEqual((root/'ddraw.dll').read_bytes(),b'OLD')
+            saved = tx.root / 'files/runtime.dll'
+            copy_file = installer.shutil.copy2
+
+            def fail_original_copy(source, destination):
+                if source == saved:
+                    Path(destination).write_bytes(b'partially restored')
+                    raise OSError('restore media failure')
+                return copy_file(source, destination)
+
+            with mock.patch.object(installer.shutil, 'copy2', side_effect=fail_original_copy):
+                with self.assertRaisesRegex(OSError, 'restore media failure'):
+                    installer.uninstall_installation(game)
+
+            self.assertEqual(overlay.read_bytes(), b'overlay')
+            self.assertEqual(runtime.read_bytes(), b'installed runtime')
+            self.assertEqual(list((game / 'coop/backups').iterdir()), [tx.root])
+            self.assertEqual(json.loads((tx.root / 'journal.json').read_text())['state'], 'complete')
 
     def test_public_rollback_preserves_later_personal_settings(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -134,6 +357,121 @@ class InstallerTests(unittest.TestCase):
             config.write_bytes(b'PLAYER_LATER_SETTING')
             installer.rollback_installation(root)
             self.assertEqual(config.read_bytes(),b'PLAYER_LATER_SETTING')
+
+    def test_public_rollback_rejects_duplicate_destinations_before_restoring(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp)
+            original = game / 'runtime.dll'
+            original.write_bytes(b'original')
+            tx = installer.InstallTransaction(game)
+            tx.remember('runtime.dll').write_bytes(b'installed')
+            tx.complete()
+            journal = tx.root / 'journal.json'
+            saved = json.loads(journal.read_text())
+            saved['entries']['RUNTIME.dll'] = False
+            saved['before_sha256']['RUNTIME.dll'] = None
+            saved['applied_sha256']['RUNTIME.dll'] = saved['applied_sha256']['runtime.dll']
+            journal.write_text(json.dumps(saved))
+
+            with self.assertRaisesRegex(ValueError, 'duplicate backup destination'):
+                installer.rollback_installation(game)
+
+            self.assertEqual(original.read_bytes(), b'installed')
+            self.assertEqual(json.loads(journal.read_text())['state'], 'complete')
+
+    def test_public_rollback_refuses_changed_files_and_backups(self):
+        for changed in ('original backup', 'installed file'):
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as tmp:
+                game = Path(tmp)
+                runtime = game / 'runtime.dll'
+                runtime.write_bytes(b'original')
+                tx = installer.InstallTransaction(game)
+                tx.remember('runtime.dll').write_bytes(b'installed')
+                other = tx.remember('overlay.dll')
+                other.write_bytes(b'overlay')
+                tx.complete()
+                if changed == 'original backup':
+                    (tx.root / 'files/runtime.dll').write_bytes(b'edited backup')
+                else:
+                    runtime.write_bytes(b'player edit')
+
+                with self.assertRaisesRegex(ValueError, 'file changed'):
+                    installer.rollback_installation(game)
+
+                self.assertEqual(other.read_bytes(), b'overlay')
+                self.assertEqual(runtime.read_bytes(), b'installed' if changed == 'original backup' else b'player edit')
+
+    def test_public_rollback_allows_normal_launcher_cache_and_profile_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp)
+            (game / 'coop').mkdir()
+            tx = installer.InstallTransaction(game)
+            profile = tx.remember('coop/profile.ini')
+            cache = tx.remember('coop/verification-cache.json')
+            profile.write_bytes(b'initial profile')
+            cache.write_bytes(b'initial cache')
+            tx.complete()
+            profile.write_bytes(b'generated profile after gameplay')
+            cache.write_bytes(b'generated cache after verification')
+
+            installer.rollback_installation(game)
+
+            self.assertFalse(profile.exists())
+            self.assertFalse(cache.exists())
+
+    @unittest.skipIf(os.name == 'nt', 'Windows may require privileges to create symlinks')
+    def test_public_rollback_does_not_follow_a_changed_destination(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp)
+            runtime = game / 'runtime.dll'
+            runtime.write_bytes(b'original runtime')
+            player_file = game / 'personal.txt'
+            player_file.write_bytes(b'personal file')
+            tx = installer.InstallTransaction(game)
+            tx.remember('runtime.dll').write_bytes(b'installed runtime')
+            preserved = tx.remember('new.dll')
+            preserved.write_bytes(b'new runtime')
+            tx.complete()
+            runtime.unlink()
+            runtime.symlink_to(player_file)
+
+            with self.assertRaisesRegex(ValueError, 'backup destination uses a symbolic link'):
+                installer.rollback_installation(game)
+
+            self.assertTrue(runtime.is_symlink())
+            self.assertEqual(player_file.read_bytes(), b'personal file')
+            self.assertEqual(preserved.read_bytes(), b'new runtime')
+
+    def test_rollback_removes_only_the_managed_application_icon(self):
+        for icon_kind in ('managed', 'custom', 'symlink'):
+            with self.subTest(icon_kind=icon_kind), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                game = root / 'game'
+                game.mkdir()
+                data = root / 'data'
+                with mock.patch.dict(os.environ, {'XDG_DATA_HOME': str(data)}):
+                    tx = installer.InstallTransaction(game)
+                    tx.remember('Start-CoD-Coop.sh').write_text('#!/bin/sh\n')
+                    tx.complete()
+                    installer.update_application_menu(game)
+                    menu = data / 'applications/codcoop.desktop'
+                    icon = data / 'icons/hicolor/256x256/apps/codcoop.png'
+                    self.assertTrue(menu.is_file())
+                    self.assertTrue(icon.is_file())
+                    if icon_kind == 'custom':
+                        icon.write_bytes(b'custom icon')
+                    elif icon_kind == 'symlink':
+                        if os.name == 'nt':
+                            continue  # Creating a symlink may require Windows developer mode.
+                        original = root / 'original.png'
+                        icon.replace(original)
+                        icon.symlink_to(original)
+                    installer.rollback_installation(game)
+                    self.assertFalse(menu.exists())
+                    self.assertEqual(icon.exists(), icon_kind != 'managed')
+                    self.assertEqual(icon.is_symlink(), icon_kind == 'symlink')
+                    if icon_kind == 'custom':
+                        self.assertEqual(icon.read_bytes(), b'custom icon')
 
     def test_upgrade_retires_only_unchanged_publisher_owned_overlays(self):
         with tempfile.TemporaryDirectory() as tmp:

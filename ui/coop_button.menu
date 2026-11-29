@@ -1,4 +1,4 @@
-		// --- coop: boton del menu principal (lo inserta tools/make_ui.py antes de "Opciones") ---
+		// Co-op entry. The menu builder sets its row for the selected campaign.
 		itemDef
 		{
 			name coop
@@ -54,6 +54,8 @@
 			textstyle 3
 			autowrapped
 			cvar "ui_coop_join_status"
+			cvarTest "ui_coop_popup_open"
+			hideCvar { "1" }
 			textscale .22
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0

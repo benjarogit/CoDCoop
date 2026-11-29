@@ -5,11 +5,16 @@ cd /d "%~dp0"
 set PATH=D:\Tools\mingw32\mingw32\bin;%PATH%
 if not exist build mkdir build
 set OPT=-std=c++17 -O2 -s -shared -static -static-libgcc -static-libstdc++ -Wl,--no-insert-timestamp
-rem version del arbol en el log (sin esto un reporte no dice que build corrio)
-set VERSION=local
-for /f "delims=" %%v in ('git describe --always --dirty 2^>nul') do set VERSION=%%v
-set BUILD_DEF=-DCOOP_BUILD=\"%VERSION%\"
-g++ %OPT% %BUILD_DEF% -o build\ddraw.dll src\loader.cpp src\ddraw.def
+rem Report the suite version independently of the last Git tag.
+set RELEASE=
+for /f "delims=" %%v in ('python -I -c "import json; print(json.load(open('content/variants.json', encoding='utf-8'))['suite_version'])"') do set RELEASE=%%v
+if not defined RELEASE (
+    echo ERROR: Python 3 on PATH and a readable content/variants.json are required.
+    exit /b 1
+)
+set REVISION=local
+for /f "delims=" %%v in ('git describe --always --dirty --abbrev=12 --exclude "*" 2^>nul') do set REVISION=%%v
+g++ %OPT% -DCOOP_RELEASE=\"%RELEASE%\" -DCOOP_BUILD=\"%REVISION%\" -o build\ddraw.dll src\loader.cpp src\ddraw.def
 if errorlevel 1 exit /b 1
 g++ %OPT% -o build\codcoop_core.dll src\core.cpp -lws2_32 -ladvapi32 -lwinhttp
 if errorlevel 1 exit /b 1

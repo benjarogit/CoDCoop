@@ -39,7 +39,7 @@ def main(argv=None):
     if options.backend:
         # A frozen AppImage carries the complete suite next to its worker. The
         # terminal one-liner calls `--backend` directly, so supply the bundled
-        # payload unless the caller named one (--check/--rollback ignore it).
+        # payload unless the caller named one. Maintenance commands ignore it.
         if not any(arg == '--suite-source' or arg.startswith('--suite-source=')
                    for arg in remaining):
             suite = bundled_suite()
@@ -54,9 +54,9 @@ def main(argv=None):
     from PySide6.QtCore import QLocale, QProcess, QProcessEnvironment, QTimer, Qt
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import (
-        QApplication, QCheckBox, QComboBox, QFileDialog, QFormLayout,
+        QApplication, QCheckBox, QComboBox, QFileDialog, QFormLayout, QFrame,
         QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QProgressBar,
-        QPushButton, QSpinBox, QStackedWidget, QStyle, QToolButton, QVBoxLayout, QWidget,
+        QPushButton, QScrollArea, QSpinBox, QStackedWidget, QStyle, QToolButton, QVBoxLayout, QWidget,
     )
 
     app = QApplication(sys.argv)
@@ -72,7 +72,9 @@ def main(argv=None):
     found = bundled_suite()
     window = QWidget()
     window.setWindowTitle(tr('CoDCoop Setup', 'CoDCoop installieren'))
-    window.resize(720, 580)
+    work_area = window.screen().availableGeometry()
+    window.resize(min(720, max(1, work_area.width() - 24)),
+                  min(580, max(1, work_area.height() - 32)))
     icon = QIcon(str(resource('codcoop-icon.png')))
     app.setWindowIcon(icon)
     window.setWindowIcon(icon)
@@ -136,7 +138,11 @@ def main(argv=None):
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 8, 0, 8)
         layout.setSpacing(12)
-        pages.addWidget(page)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidget(page)
+        pages.addWidget(scroll)
         return layout
 
     def secondary_button(text, standard_icon):
@@ -230,19 +236,22 @@ def main(argv=None):
     language.addItem('English', 'en')
     language.addItem('Deutsch', 'de')
     form.addRow(tr('Game language', 'Spielsprache'), language)
-    name = QLineEdit(os.environ.get('USER') or 'Player')
+    name = QLineEdit(installer.default_config_player_name())
     form.addRow(tr('Player name', 'Spielername'), name)
     resolution = QComboBox()
     resolution.setEditable(True)
-    resolution.addItems(['1920x1080', '1280x720', '2560x1440', '3840x2160'])
+    resolution.addItems(installer.RESOLUTIONS)
+    resolution.setCurrentText('1920x1080')
     screen = app.primaryScreen()
     if screen:
         size = screen.size()
-        resolution.setCurrentText(f'{size.width()}x{size.height()}')
+        scale = screen.devicePixelRatio()
+        resolution.setCurrentText(f'{round(size.width() * scale)}x{round(size.height() * scale)}')
     form.addRow(tr('Resolution', 'Auflösung'), resolution)
     fov = QSpinBox()
     fov.setRange(60, 130)
-    fov.setValue(96)
+    fov.setValue(installer.recommended_fov(resolution.currentText()))
+    resolution.currentTextChanged.connect(lambda value: fov.setValue(installer.recommended_fov(value)))
     form.addRow(tr('Field of view (FOV)', 'Sichtfeld (FOV)'), fov)
     quality = QComboBox()
     for en, de, value in [('High', 'Hoch', 'hoch'), ('Medium', 'Mittel', 'mittel'), ('Low', 'Niedrig', 'niedrig')]:
@@ -282,11 +291,12 @@ def main(argv=None):
     actions = QHBoxLayout()
     verify = QPushButton(tr('Check installation', 'Installation prüfen'))
     rollback = QPushButton(tr('Roll back', 'Zurücknehmen'))
+    uninstall = QPushButton(tr('Uninstall…', 'Deinstallieren …'))
     back = QPushButton(tr('Back', 'Zurück'))
     game_folder = secondary_button(tr('Open game folder', 'Spielordner öffnen'), QStyle.SP_DirOpenIcon)
     primary = QPushButton()
     primary.setObjectName('primary')
-    for button in (verify, rollback, back, game_folder):
+    for button in (verify, rollback, uninstall, back, game_folder):
         actions.addWidget(button)
     actions.addStretch(1)
     actions.addWidget(primary)
@@ -307,8 +317,11 @@ def main(argv=None):
         installed = page == 2 and succeeded and operation == 'install'
         verify.setVisible(page == 0)
         rollback.setVisible(page == 0)
+        uninstall.setVisible(page == 0)
         verify.setEnabled(check_target is not None)
         rollback.setEnabled(check_target is not None)
+        uninstall.setEnabled(check_target is not None and
+                             (check_target / 'coop/backups').is_dir())
         back.setVisible(page != 0 and not active)
         game_folder.setVisible(installed)
         primary.setVisible(page != 2 or installed)
@@ -317,6 +330,7 @@ def main(argv=None):
                          tr('Open CoDCoop', 'CoDCoop öffnen'))[page])
         step.setText((tr('1 of 3 · Choose a game folder', '1 von 3 · Spielordner wählen'),
                       tr('2 of 3 · Set up your game', '2 von 3 · Spiel einrichten'),
+                      tr('Uninstall', 'Deinstallation') if operation == 'uninstall' else
                       tr('3 of 3 · Installation', '3 von 3 · Installation'))[page])
 
     def update_folder():
@@ -396,7 +410,32 @@ def main(argv=None):
             if answer != QMessageBox.Yes:
                 return
             args.append('--rollback')
+        elif mode == 'uninstall':
+            prompt = QMessageBox(QMessageBox.Warning, tr('Uninstall CoDCoop', 'CoDCoop deinstallieren'),
+                                 tr('Remove CoDCoop from this game folder?',
+                                    'CoDCoop aus diesem Spielordner entfernen?'),
+                                 QMessageBox.Cancel, window)
+            prompt.setTextFormat(Qt.PlainText)
+            prompt.setInformativeText(f'{selected}\n\n' + tr(
+                'Setup restores the original game files. Settings and saves stay in place.',
+                'Das Setup stellt die Originaldateien wieder her. Einstellungen und Spielstände bleiben erhalten.'))
+            remove = prompt.addButton(tr('Uninstall', 'Deinstallieren'), QMessageBox.AcceptRole)
+            prompt.button(QMessageBox.Cancel).setText(tr('Cancel', 'Abbrechen'))
+            prompt.setDefaultButton(QMessageBox.Cancel)
+            prompt.exec()
+            if prompt.clickedButton() is not remove:
+                return
+            args.append('--uninstall')
         else:
+            if (installer.writes_new_player_config(selected, configure.isChecked()) and
+                    not installer.valid_config_player_name(name.text())):
+                QMessageBox.warning(window, tr('Player name', 'Spielername'), tr(
+                    'Enter 1–31 supported characters, for example Jäger or François. '
+                    'Leave out quotes, backslashes, semicolons and color codes.',
+                    'Gib 1–31 unterstützte Zeichen ein, zum Beispiel Jäger oder François. '
+                    'Lass Anführungszeichen, Rückstriche, Semikolons und Farbcodes weg.'))
+                name.setFocus()
+                return
             args += ['--yes', '--suite-source', payload, '--language', language.currentData(),
                      '--name', name.text(), '--resolution', resolution.currentText(), '--fov', str(fov.value()),
                      '--quality', quality.currentData(), '--fullscreen' if fullscreen.isChecked() else '--windowed']
@@ -413,6 +452,7 @@ def main(argv=None):
         progress_labels = {
             'check': ('Verifying the installation', 'Installation wird geprüft'),
             'rollback': ('Restoring the previous installation', 'Vorherige Installation wird wiederhergestellt'),
+            'uninstall': ('Checking backups and uninstalling CoDCoop', 'Sicherungen werden geprüft und CoDCoop wird deinstalliert'),
             'install': ('Preparing the installation', 'Installation wird vorbereitet'),
         }
         show_progress(*progress_labels[mode])
@@ -440,6 +480,9 @@ def main(argv=None):
                     'Click Open CoDCoop to play. You can also open Start-CoD-Coop.sh in your game folder.',
                     'Klicke zum Spielen auf CoDCoop öffnen. Im Spielordner findest du auch Start-CoD-Coop.sh.'
                 ))
+            elif operation == 'uninstall':
+                guidance.setText(tr('CoDCoop was removed. Your settings and saves are still in the game folder.',
+                                    'CoDCoop wurde entfernt. Einstellungen und Spielstände liegen weiterhin im Spielordner.'))
         else:
             show_progress('Setup failed. See the installation details.', 'Setup fehlgeschlagen. Die Installationsdetails zeigen mehr.', 0)
             progress.hide()
@@ -499,6 +542,7 @@ def main(argv=None):
     game_folder.clicked.connect(lambda: open_installed(['xdg-open', str(target)]))
     verify.clicked.connect(lambda: start('check'))
     rollback.clicked.connect(lambda: start('rollback'))
+    uninstall.clicked.connect(lambda: start('uninstall'))
 
     def close_event(event):
         if process.state() != QProcess.NotRunning:

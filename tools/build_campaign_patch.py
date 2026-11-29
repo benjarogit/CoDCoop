@@ -27,7 +27,7 @@ MENU_HASHES = {
     'sp_improved': '1a70096a8ceb921f9cc87d740f66e06f8f1bf0d20776d9eb17e2df61b863c5ef',
     'united_fronts': '57683b9f4bc5f6b97ecba7971fcade3e9f584a41154d3643f9fd53d640b1aa9f',
 }
-MARKER = '// CoDCoop local campaign menu overlay v1'
+MARKER = '// CoDCoop local campaign menu overlay v2'
 UF_WEAPONS_HASH = '7eb9e7251df248a50ce2c2b5db4196a9634221f0207e969d4549946b8a4d1fb2'
 UF_LOAD_HASH = '74a0b1971d6baf6dede4e382d6b867cb04b713223494011264288737d7814ef7'
 UF_LOAD_GMI_HASH = '1062d0435eb6bfa4c3020b27ddb7fb2f6a8c1241f1339d675034b8ef5b76baff'
@@ -101,7 +101,7 @@ def blocks(text, kind):
 
 def transform_menu(data, button=None, popup=None):
     text = data.decode('latin-1')
-    if MARKER in text:
+    if '// CoDCoop local campaign menu overlay' in text:
         raise ValueError('Input already patched; use the original package')
     if re.search(r'\bname\s+"?coop_popmenu\b', uncomment(text), re.I):
         raise ValueError('Input already contains a Coop menu')
@@ -119,17 +119,49 @@ def transform_menu(data, button=None, popup=None):
         edits.append((match.start(), match.end(), re.sub('cl_paused', 'ui_coop_paused', match[0], flags=re.I)))
     # Hosting state 2 is not in-game. Convert only predicates paired with the
     # Coop pause variable, not unrelated mod settings such as campaign order.
-    for start, op, close in blocks(text, 'itemDef'):
+    items = blocks(text, 'itemDef')
+    label_pattern = r'\btext\s+"(@MENU_[A-Z_]+)"'
+    main_items = [(start, close, re.search(label_pattern, clean[op:close], re.I))
+                  for start, op, close in items if opening < start < close < end]
+    removed = {start: close for start, close, label in main_items
+               if label and label[1].upper() == '@MENU_MODS'}
+    removed_spans = [(start, close, '') for start, close in removed.items()]
+    edits = [edit for edit in edits
+             if not any(start <= edit[0] < close for start, close in removed.items())]
+    edits.extend(removed_spans)
+    for start, op, close in items:
+        if start in removed:
+            continue
         segment = clean[op:close]
         if not re.search(r'\bcvarTest\s+"(?:cl_paused|ui_coop_paused)"', segment, re.I):
             continue
         for match in re.finditer(r'\bshowCvar\s*\{\s*"0"\s*\}', segment, re.I):
             edits.append((op + match.start(), op + match.end(), 'hideCvar { "1" }'))
+
+    button_position = end - 1
     if button is None:
         button = (ROOT / 'ui' / 'coop_button.menu').read_text(encoding='utf-8')
-        # The 15-unit row fits between Multiplayer and Options in SP Improved,
-        # and between Load Game and Options in United Fronts.
-        button = button.replace('rect 385 310 120 15', 'rect 385 305 120 15')
+        # Leave the campaign actions in their original positions and place Co-op
+        # before the secondary actions. Alternative labels share the same row.
+        rect_pattern = r'\brect\s+385\s+(\d+)\b'
+        rows = {}
+        for start, close, label in main_items:
+            rect = re.search(rect_pattern, clean[start:close], re.I)
+            if label and rect:
+                rows.setdefault(label[1].upper(), []).append((start, rect))
+        load_rows = rows.get('@MENU_LOADGAME', []) + rows.get('@MENU_SAVELOADGAME', [])
+        if load_rows:
+            coop_y = max(int(rect[1]) for _, rect in load_rows) + 27
+            button = button.replace('rect 385 310 120 15', f'rect 385 {coop_y} 120 15')
+            secondary = ('@MENU_MULTIPLAYER', '@MENU_OPTIONS', '@MENU_CREDITS', '@MENU_QUIT')
+            y = coop_y
+            for label in secondary:
+                if label not in rows:
+                    continue
+                y += 27
+                for start, rect in rows[label]:
+                    button_position = min(button_position, start)
+                    edits.append((start + rect.start(1), start + rect.end(1), str(y)))
     if popup is None:
         popup = (ROOT / 'ui' / 'coop_popmenu.menu').read_text(encoding='utf-8')
     # Insert before the final top-level closing brace, not a nested action.
@@ -137,7 +169,7 @@ def transform_menu(data, button=None, popup=None):
     closing = lexical.rfind('}')
     if closing < end - 1 or lexical[closing + 1:].strip():
         raise ValueError('Unexpected menu root layout')
-    edits.extend([(end - 1, end - 1, '\n' + MARKER + '\n' + button + '\n'),
+    edits.extend([(button_position, button_position, '\n' + MARKER + '\n' + button + '\n'),
                   (closing, closing, '\n' + popup + '\n')])
     for start, stop, replacement in sorted(edits, key=lambda e: e[0], reverse=True):
         text = text[:start] + replacement + text[stop:]

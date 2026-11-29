@@ -5,6 +5,7 @@
 namespace suite {
 constexpr uint32_t PROTOCOL = 9;
 constexpr uint8_t HELLO = 'H', READY = 'K', REJECT = 'V';
+inline constexpr char CHAPTER_REDIRECT[] = "The host is playing another CoDCoop chapter.";
 // The engine can block its first network pump for minutes while loading assets.
 // A timeout measures a responsive search, not time spent inside that load.
 template<typename Tick>
@@ -30,6 +31,12 @@ inline bool Valid(const Identity& id)
     uint8_t nonzero = 0;
     for (uint8_t b : id.digest) nonzero |= b;
     return nonzero != 0;
+}
+inline bool OtherMainlineChapter(const Identity& local, const Identity& peer)
+{
+    return Valid(local) && Valid(peer) && local.flags == peer.flags &&
+           ((local.variant == 3 && peer.variant == 4) ||
+            (local.variant == 4 && peer.variant == 3));
 }
 inline const char* Difference(const Identity& local, const Identity& peer)
 {

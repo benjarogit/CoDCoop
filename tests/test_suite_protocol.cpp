@@ -15,6 +15,11 @@ int main()
     peer.protocol = suite::PROTOCOL - 1; assert(suite::Difference(good, peer)); // previous development wire format
     peer = good; peer.engine = 1; assert(!suite::Valid(peer));
     peer = good; peer.variant = 3; assert(suite::Difference(good, peer));
+    assert(suite::OtherMainlineChapter(good, peer));
+    assert(suite::OtherMainlineChapter(peer, good));
+    peer.flags = 1; assert(!suite::OtherMainlineChapter(good, peer));
+    peer.flags = 0; peer.variant = 2; assert(!suite::OtherMainlineChapter(good, peer));
+    peer.variant = 3; peer.protocol = 8; assert(!suite::OtherMainlineChapter(good, peer));
     peer = good; peer.flags = 1; assert(suite::Difference(good, peer));
     peer = good; peer.digest[31] = 1; assert(suite::Difference(good, peer));
     peer = good; peer.flags = 2; assert(!suite::Valid(peer));

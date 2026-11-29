@@ -18,6 +18,9 @@ static HMODULE g_yap;         // process lifetime; never hot-reloaded with the c
 #ifndef COOP_BUILD
 #define COOP_BUILD "local"
 #endif
+#ifndef COOP_RELEASE
+#define COOP_RELEASE "development"
+#endif
 
 // direccion dentro del codigo de un modulo como "nombre+desplazamiento". El modulo de juego de UO puede cargar por
 // debajo de 0x10000000, asi que un filtro por rango dejaba afuera justo las direcciones que importan.
@@ -382,6 +385,45 @@ static bool InstallHooks()
     return g_trampSend && g_trampGetLoop && g_origSendClientMessages && g_origSvFrame;
 }
 
+static int WINAPI KeepGraphicsSettings(HWND, LPCSTR, LPCSTR, UINT)
+{
+    Log("Startup hardware change: continued with existing settings.");
+    return IDNO;
+}
+
+static void KeepSettingsOnHardwareChange()
+{
+    char enabled[2]{};
+    if (GetEnvironmentVariableA("CODCOOP_KEEP_HARDWARE_SETTINGS", enabled, sizeof(enabled)) != 1 ||
+        enabled[0] != '1') return;
+
+    // Both routes ask whether to apply detected settings after updating the
+    // hardware cvars. Only replace the two calls for this exact native dialog.
+    const uintptr_t calls[] = {g::A(0x45152a, 0x4537ca), g::A(0x451625, 0x4538c5)};
+    const auto bodyKey = g::A(0x552220, 0x54de08);
+    const auto titleKey = g::A(0x55223c, 0x54de24);
+    const char* body = "WIN_COMPUTER_CHANGE_BODY";
+    const char* title = "WIN_COMPUTER_CHANGE_TITLE";
+    const char* call = g::uo ? "\xFF\x15\x58\xF2\x53\x00" : "\xFF\x15\xD4\x32\x53\x00";
+    if (!Expect(bodyKey, body, strlen(body) + 1) || !Expect(titleKey, title, strlen(title) + 1)) return;
+    for (auto address : calls) {
+        if (!Expect(address - 32, "\x6A\x44\x68", 3) ||
+            !Expect(address - 29, reinterpret_cast<const char*>(&titleKey), sizeof(uint32_t)) ||
+            !Expect(address - 16, "\x68", 1) ||
+            !Expect(address - 15, reinterpret_cast<const char*>(&bodyKey), sizeof(uint32_t)) ||
+            !Expect(address, call, 6) || !Expect(address + 6, "\x83\xE8\x06", 3)) return;
+    }
+    for (auto address : calls) {
+        // Replace the 6-byte indirect call with a direct call and padding.
+        // The replacement follows the original MessageBoxA stdcall ABI.
+        uint8_t patch[] = {0xE8, 0, 0, 0, 0, 0x90};
+        auto displacement = uint32_t(uintptr_t(KeepGraphicsSettings) - (address + 5));
+        memcpy(patch + 1, &displacement, sizeof(displacement));
+        if (!hook::Write(address, patch, sizeof(patch)))
+            Log("Could not bypass the verified hardware-change prompt at %p.", (void*)address);
+    }
+}
+
 // Crash sin manejar: direccion y posibles direcciones de retorno de la pila (codigo del exe o de las DLL).
 static LONG WINAPI CrashLog(EXCEPTION_POINTERS* ep)
 {
@@ -422,7 +464,7 @@ BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID)
             strcpy(strrchr(p, '.'), "_2.log");
             g_log = _fsopen(p, "w", _SH_DENYWR);
         }
-        Log("codcoop build %s (%s %s)", COOP_BUILD, __DATE__, __TIME__);
+        Log("CoDCoop %s (source %s)", COOP_RELEASE, COOP_BUILD);
         Log("codcoop cargado en %s, exe base %p", GetCommandLineA(), GetModuleHandleA(nullptr));
         char exe[MAX_PATH];
         GetModuleFileNameA(nullptr, exe, MAX_PATH);
@@ -444,6 +486,7 @@ BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID)
                         "Call of Duty Coop - incompatible engine or plugin", MB_OK | MB_ICONERROR);
             return FALSE;
         }
+        KeepSettingsOnHardwareChange();
         SetUnhandledExceptionFilter(CrashLog);
     }
     return TRUE;

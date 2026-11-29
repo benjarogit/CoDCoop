@@ -9,6 +9,8 @@
 		style 1
 		border 1
 		popup
+		onOpen { setcvar ui_coop_popup_open "1"; }
+		onClose { setcvar ui_coop_popup_open "0"; }
 		onESC { close coop_popmenu ; open main }
 
 		itemDef
@@ -49,7 +51,7 @@
 		itemDef
 		{
 			name title
-			text "Co-op - up to 4 players"
+			text "@CODCOOP_MENU_TITLE"
 			style 0
 			textscale .25
 			textstyle ITEM_TEXTSTYLE_NORMAL
@@ -64,7 +66,7 @@
 		itemDef
 		{
 			name host
-			text "Host game"
+			text "@CODCOOP_MENU_HOST"
 			type 1
 			textscale .35
 			style UI_BUTTON_STYLE
@@ -88,7 +90,7 @@
 		{
 			name ip
 			type ITEM_TYPE_EDITFIELD
-			text "Host IP: "
+			text "@CODCOOP_MENU_ADDRESS"
 			cvar "coop_ip"
 			maxChars 40
 			maxPaintChars 20
@@ -106,7 +108,7 @@
 		itemDef
 		{
 			name join
-			text "Join"
+			text "@CODCOOP_MENU_JOIN"
 			type 1
 			textscale .35
 			style UI_BUTTON_STYLE
@@ -127,7 +129,7 @@
 		itemDef
 		{
 			name back
-			text "Back"
+			text "@CODCOOP_MENU_BACK"
 			type 1
 			textscale .35
 			style UI_BUTTON_STYLE
@@ -151,9 +153,26 @@
 		{
 			name friendlyfire
 			type ITEM_TYPE_YESNO
-			text "Friendly fire: "
+			text "@CODCOOP_MENU_FRIENDLY_FIRE"
 			cvar "coop_friendlyfire"
-			rect 20 136 255 20
+			rect 20 136 120 20
+			style WINDOW_STYLE_FILLED
+			textalign ITEM_ALIGN_LEFT
+			textalignx 4
+			textaligny 15
+			textscale .25
+			backcolor 0 0 0 .4
+			forecolor 1 1 1 1
+			visible 1
+			action { play "mouse_click"; }
+		}
+		itemDef
+		{
+			name teammate_names
+			type ITEM_TYPE_YESNO
+			text "@CODCOOP_TEAMMATE_NAMES"
+			cvar "coop_draw_names"
+			rect 155 136 120 20
 			style WINDOW_STYLE_FILLED
 			textalign ITEM_ALIGN_LEFT
 			textalignx 4
@@ -168,7 +187,7 @@
 		itemDef
 		{
 			name leave
-			text "Disconnect"
+			text "@CODCOOP_MENU_LEAVE"
 			type 1
 			textscale .3
 			style UI_BUTTON_STYLE
@@ -322,14 +341,31 @@
 
 		itemDef
 		{
+			name lobbyhostbadge
+			rect 20 220 50 19
+			type ITEM_TYPE_TEXT
+			text "Host"
+			cvarTest "ui_coop_lobby"
+			showCVar { "1" }
+			textalign ITEM_ALIGN_LEFT
+			textalignx 8
+			textaligny 15
+			textscale .20
+			forecolor 1 .92 .65 1
+			visible 1
+			decoration
+		}
+
+		itemDef
+		{
 			name lobbyplayer1
-			rect 20 220 255 19
+			rect 73 220 202 19
 			type ITEM_TYPE_TEXT
 			cvar "ui_coop_player1"
 			cvarTest "ui_coop_lobby"
 			showCvar { "1" }
 			textalign ITEM_ALIGN_CENTER
-			textalignx 127
+			textalignx 101
 			textaligny 15
 			textscale .22
 			forecolor 1 1 1 1

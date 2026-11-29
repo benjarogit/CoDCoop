@@ -5,6 +5,7 @@ Development packages require an existing game and a target-OS payload:
     python3 tools/install-linux.py --game PATH --suite-source PAYLOAD
     python3 tools/install-linux.py --game PATH --check
     python3 tools/install-linux.py --game PATH --rollback
+    python3 tools/install-linux.py --game PATH --uninstall
 
 The graphical installer imports this same backend. A legacy 0.5.4 archive may
 supply base data, but never constitutes a successful complete 0.6 installation.
@@ -92,7 +93,8 @@ QUALITY = {
     },
 }
 
-RESOLUTIONS = ["1280x720", "1600x900", "1920x1080", "2560x1440", "3440x1440", "3840x2160"]
+RESOLUTIONS = ["1280x720", "1600x900", "1920x1080", "1920x1200", "2560x1440", "3440x1440", "3840x2160"]
+UO_VIDEO_PROFILES = ("uo/uoconfig.cfg", "sp_improved/uoconfig.cfg", "UnitedFronts/uoconfig.cfg")
 FOVS = [70, 75, 80, 85, 90, 96, 100, 110, 120]
 
 FILES = ["ddraw.dll", "codcoop_core.dll", "Main/pakz_coop.pk3", "CoD Coop README.txt", "steam_api.dll"]
@@ -1200,12 +1202,28 @@ def restore_english(game, dry):
     return True
 
 
+def valid_config_player_name(name):
+    # The game consumes a single-byte name. The lobby reserves 31 bytes plus NUL.
+    return (bool(name.strip(' \xa0')) and len(name) <= 31 and
+            all((0x20 <= ord(char) <= 0x7e or 0xa0 <= ord(char) <= 0xff)
+                and char not in '"\\;^' for char in name))
+
+
+def default_config_player_name():
+    name = os.environ.get('USER') or os.environ.get('LOGNAME') or 'Player'
+    return name if valid_config_player_name(name) else 'Player'
+
+
+def writes_new_player_config(game, configure=False):
+    return configure or not Path(target(str(game), 'Main/config.cfg')).exists()
+
+
 def set_cvars(cfg, values, dry):
     lines = []
     if os.path.exists(cfg):
         try:
             with open(cfg, encoding="latin-1") as f:
-                lines = f.read().splitlines()
+                lines = [line.removesuffix("\n") for line in f]
         except OSError:
             lines = []
     for key, value in values.items():
@@ -1221,9 +1239,10 @@ def set_cvars(cfg, values, dry):
     if dry:
         say("  [dry-run]  %s: %s" % (cfg, ", ".join("%s=%s" % kv for kv in values.items())))
         return
+    data = ("\r\n".join(lines) + "\r\n").encode("latin-1")
     os.makedirs(os.path.dirname(cfg), exist_ok=True)
-    with open(cfg, "w", encoding="latin-1", newline="\r\n") as f:
-        f.write("\n".join(lines) + "\n")
+    with open(cfg, "wb") as f:
+        f.write(data)
 
 
 def recommended_fov(resolution):
@@ -1250,6 +1269,8 @@ def write_settings(game, opts, dry):
         "name": opts["name"],
         "cl_language": "0",
         "r_mode": "-1",
+        "r_mode_auto": "0",
+        "coop_mesa_resolution": "0",
         "r_customwidth": width,
         "r_customheight": height,
         "r_customaspect": "1",
@@ -1279,6 +1300,16 @@ def write_settings(game, opts, dry):
                 shutil.copy2(src_cfg, uo_cfg)
         set_cvars(uo_cfg, values, dry)
         set_cvars(os.path.join(uo, "config_mp.cfg"), values, dry)
+
+    # The UO engine reads uoconfig.cfg in the active campaign directory.
+    # Apply the chosen graphics mode there while preserving its other cvars.
+    video = {key: values[key] for key in ("r_mode", "r_mode_auto", "coop_mesa_resolution", "r_customwidth", "r_customheight",
+                                         "r_customaspect", "r_fullscreen", "cg_fov")}
+    for relative in UO_VIDEO_PROFILES:
+        directory, config = relative.split("/")
+        existing = find(game, directory)
+        if existing:
+            set_cvars(os.path.join(existing, config), video, dry)
     say("  Einstellungen: %s, %s, FOV %d (Hor+), %s, Name \"%s\""
         % (opts["resolution"], "Vollbild" if opts["fullscreen"] else "Fenster",
            opts["fov"], opts["quality"], opts["name"]))
@@ -1676,7 +1707,9 @@ class InstallTransaction:
     def __init__(self, game):
         from pathlib import Path
         self.game = Path(game).resolve()
-        self.root = self.game / 'coop' / 'backups' / (time.strftime('%Y%m%d-%H%M%S') + '-' + str(os.getpid()))
+        self.started_ns = time.time_ns()
+        backup_id = f'{time.strftime("%Y%m%d-%H%M%S")}-{os.getpid()}-{self.started_ns}'
+        self.root = self.game / 'coop' / 'backups' / backup_id
         self.entries = {}
         if not self.root.resolve().is_relative_to(self.game):
             raise ValueError('backup path escapes the game folder')
@@ -1707,11 +1740,11 @@ class InstallTransaction:
         existed = dst.exists()
         if existed and not dst.is_file():
             raise ValueError('destination is not a regular file: ' + rel)
-        self.entries[rel] = existed
         if existed:
             saved = self.root / 'files' / rel
             saved.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(dst, saved)
+        self.entries[rel] = existed
         self.root.mkdir(parents=True, exist_ok=True)
         (self.root / 'journal.json').write_text(json.dumps({'entries': self.entries, 'state': 'running'}, indent=2))
         return dst
@@ -1740,28 +1773,38 @@ class InstallTransaction:
         self.complete('rolled-back')
 
     def complete(self, state='complete'):
-        if self.entries:
-            (self.root / 'journal.json').write_text(json.dumps({'entries': self.entries, 'state': state}, indent=2))
+        if not self.entries:
+            return
+        journal = {'entries': self.entries, 'state': state}
+        if state == 'complete':
+            journal['started_ns'] = self.started_ns
+            before = {}
+            applied = {}
+            for rel, existed in self.entries.items():
+                if protected_user_file(rel):
+                    continue
+                original = self.root / 'files' / rel
+                installed = self.destination(rel)
+                before[rel] = sha256(original) if existed else None
+                if installed.exists() and not installed.is_file():
+                    raise ValueError('completed installation path is not a file: ' + rel)
+                applied[rel] = sha256(installed) if installed.is_file() else None
+            journal.update(before_sha256=before, applied_sha256=applied)
+        atomic_replace_file(self.root / 'journal.json', json.dumps(journal, indent=2).encode('utf-8'))
 
 
-def rollback_installation(game, backup_id='latest'):
-    """Restore the selected successful transaction, never touch unrelated files."""
-    from pathlib import Path, PurePosixPath
-    game = Path(game).resolve()
+REGENERATED_RECORDS = {'coop/profile.ini', 'coop/verification-cache.json'}
+
+
+def read_installation_journals(game):
     backups = game / 'coop/backups'
-    candidates = list(backups.glob('*/journal.json')) if backups.is_dir() else []
-    candidates = [p for p in candidates if json.loads(p.read_text()).get('state') == 'complete']
-    if backup_id == 'latest':
-        if not candidates:
-            raise ValueError('no completed installation backup exists')
-        journal = max(candidates, key=lambda p: p.stat().st_mtime_ns)
-    else:
-        if not re.fullmatch(r'[A-Za-z0-9_-]+', backup_id):
-            raise ValueError('invalid backup identifier')
-        journal = backups / backup_id / 'journal.json'
-        if journal not in candidates:
-            raise ValueError('unknown completed installation backup')
-    data = json.loads(journal.read_text())
+    if backups.resolve() != backups:
+        raise ValueError('backup directory uses a symbolic link')
+    return {path: json.loads(path.read_text()) for path in backups.glob('*/journal.json')
+            if path.resolve() == path}
+
+
+def checked_restore_transaction(game, journal, data):
     entries = data.get('entries')
     if not isinstance(entries, dict):
         raise ValueError('invalid backup journal')
@@ -1769,19 +1812,124 @@ def rollback_installation(game, backup_id='latest'):
     tx.root = journal.parent
     # Rollback of a completed update never discards settings changed since then.
     tx.entries = {rel: existed for rel, existed in entries.items() if not protected_user_file(rel)}
+    before = data.get('before_sha256')
+    applied = data.get('applied_sha256')
+    if 'before_sha256' in data or 'applied_sha256' in data:
+        if (not isinstance(before, dict) or not isinstance(applied, dict)
+                or before.keys() != tx.entries.keys() or applied.keys() != tx.entries.keys()):
+            raise ValueError('incomplete rollback checksums')
+    targets = set()
     for rel, existed in tx.entries.items():
-        parts = PurePosixPath(rel)
-        if not isinstance(existed, bool) or parts.is_absolute() or '..' in parts.parts or ':' in rel or '\\' in rel:
+        parts = rel.split('/')
+        if (not isinstance(existed, bool) or any(part in ('', '.', '..') for part in parts)
+                or ':' in rel or '\\' in rel or rel.lower().startswith('coop/backups/')):
             raise ValueError('unsafe backup journal entry')
         dest = tx.destination(rel)
-        if not dest.resolve().is_relative_to(game):
-            raise ValueError('backup destination escapes game folder')
+        if dest.resolve() != dest or (dest.exists() and not dest.is_file()):
+            raise ValueError('backup destination uses a symbolic link or is not a file: ' + rel)
+        key = dest.relative_to(game).as_posix().lower()
+        if key in targets:
+            raise ValueError('duplicate backup destination: ' + rel)
+        targets.add(key)
         saved = tx.root / 'files' / rel
-        if existed and (not saved.is_file() or not saved.resolve().is_relative_to(tx.root.resolve())):
+        if existed and (saved.resolve() != saved or not saved.is_file()):
             raise ValueError('backup file missing or unsafe: ' + rel)
+        if before is not None and before[rel] != (sha256(saved) if existed else None):
+            raise ValueError('backup file changed: ' + rel)
+    return tx
+
+
+def check_applied_state(dest, expected):
+    if expected != (sha256(dest) if dest.is_file() else None):
+        raise ValueError('installed file changed since setup: ' + dest.name)
+
+
+def rollback_installation(game, backup_id='latest'):
+    """Restore the selected successful transaction, never touch unrelated files."""
+    game = Path(game).resolve()
+    candidates = {path: data for path, data in read_installation_journals(game).items()
+                  if data.get('state') == 'complete'}
+    if backup_id == 'latest':
+        if not candidates:
+            raise ValueError('no completed installation backup exists')
+        journal = max(candidates, key=lambda path: path.stat().st_mtime_ns)
+    else:
+        if not re.fullmatch(r'[A-Za-z0-9_-]+', backup_id):
+            raise ValueError('invalid backup identifier')
+        journal = game / 'coop/backups' / backup_id / 'journal.json'
+        if journal not in candidates:
+            raise ValueError('unknown completed installation backup')
+    data = candidates[journal]
+    tx = checked_restore_transaction(game, journal, data)
+    applied = data.get('applied_sha256')
+    if applied is not None:
+        for rel in tx.entries:
+            if rel.lower() not in REGENERATED_RECORDS:
+                check_applied_state(tx.destination(rel), applied[rel])
     tx.rollback()
     update_application_menu(game, rollback=True)
     say('Installation restored from backup: ' + journal.parent.name)
+
+
+def uninstall_installation(game, *, dry_run=False):
+    """Restore the state before the first recorded install across verified updates."""
+    game = Path(game).resolve()
+    journals = read_installation_journals(game)
+    if any(data.get('state') == 'running' for data in journals.values()):
+        raise ValueError('an unfinished installation must be recovered before uninstall')
+    journals = {path: data for path, data in journals.items() if data.get('state') == 'complete'}
+    if not journals:
+        raise ValueError('no completed installation backup exists')
+    if any(type(data.get('started_ns')) is not int or 'before_sha256' not in data
+           or 'applied_sha256' not in data for data in journals.values()):
+        raise ValueError('an older backup lacks the checksums needed for full uninstall; use rollback')
+    if len({data['started_ns'] for data in journals.values()}) != len(journals):
+        raise ValueError('ambiguous installation backup order')
+
+    original = {}
+    applied = {}
+    for journal, data in sorted(journals.items(), key=lambda item: item[1]['started_ns']):
+        tx = checked_restore_transaction(game, journal, data)
+        for rel, existed in tx.entries.items():
+            dest = tx.destination(rel)
+            key = dest.relative_to(game).as_posix().lower()
+            before = data['before_sha256'][rel]
+            if key in applied and key not in REGENERATED_RECORDS and applied[key] != before:
+                raise ValueError('file changed between installations: ' + rel)
+            original.setdefault(key, (rel, tx.root / 'files' / rel if existed else None))
+            applied[key] = data['applied_sha256'][rel]
+
+    undo = InstallTransaction(game)
+    for key, (rel, _) in original.items():
+        if key not in REGENERATED_RECORDS:
+            check_applied_state(undo.destination(rel), applied[key])
+    if dry_run:
+        say(f'Uninstall would restore or remove {len(original)} managed files. Personal files stay in place.')
+        return
+
+    try:
+        for rel, source in original.values():
+            dest = undo.remember(rel)
+            if source is None:
+                dest.unlink(missing_ok=True)
+            else:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, dest)
+        for journal, data in journals.items():
+            undo.remember(journal.relative_to(game).as_posix())
+            atomic_replace_file(journal, json.dumps(dict(data, state='uninstalled'), indent=2).encode('utf-8'))
+    except (Exception, KeyboardInterrupt):
+        undo.rollback()
+        raise
+    finally:
+        # Keep the recovery files if restoring the pre-uninstall state itself failed.
+        receipt = undo.root / 'journal.json'
+        if receipt.is_file() and json.loads(receipt.read_text()).get('state') == 'rolled-back':
+            shutil.rmtree(undo.root)
+    if undo.root.is_dir():
+        shutil.rmtree(undo.root)
+    update_application_menu(game, rollback=True)
+    say('CoDCoop removed. Original files, personal settings and saves were retained.')
 
 
 def suite_validator():
@@ -1839,21 +1987,18 @@ def write_suite_launchers(game, transaction):
     default_variant = json.loads((Path(game) / 'coop/variants.json').read_text()).get('default_variant', 'sp_improved')
     if default_variant not in ('cod1', 'uo', 'sp_improved', 'united_fronts'):
         raise ValueError('unknown default campaign variant')
-    profiles = [(default_variant, 'Start-CoD-Coop'), ('cod1', 'Start-CoD-Classic'), ('uo', 'Start-UO-Coop'),
-                ('sp_improved', 'Start-SP-Improved'), ('united_fronts', 'Start-United-Fronts')]
-    for variant, stem in profiles:
-        text = ('#!/bin/sh\nset -eu\nDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\n'
-                'if [ -x "$DIR/coop/launcher/CoD-Coop-Launcher" ]; then\n'
-                '  exec "$DIR/coop/launcher/CoD-Coop-Launcher" --game "$DIR" --variant ' + variant + ' "$@"\n'
-                'fi\nexec python3 "$DIR/coop/launch-gui.py" --game "$DIR" --variant ' + variant + ' "$@"\n')
-        path = transaction.remember(stem + '.sh')
-        path.write_text(text)
-        path.chmod(0o755)
+    text = ('#!/bin/sh\nset -eu\nDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\n'
+            'if [ -x "$DIR/coop/launcher/CoD-Coop-Launcher" ]; then\n'
+            '  exec "$DIR/coop/launcher/CoD-Coop-Launcher" --game "$DIR" --variant ' + default_variant + ' "$@"\n'
+            'fi\nexec python3 "$DIR/coop/launch-gui.py" --game "$DIR" --variant ' + default_variant + ' "$@"\n')
+    path = transaction.remember('Start-CoD-Coop.sh')
+    path.write_text(text)
+    path.chmod(0o755)
 
-        text = ('@echo off\r\ncd /d "%~dp0"\r\n'
-                'if not exist "%~dp0coop\\launcher\\CoD-Coop-Launcher.exe" (echo Windows launcher is missing. Repair with a Windows 0.6 package. & exit /b 2)\r\n'
-                'start "" "%~dp0coop\\launcher\\CoD-Coop-Launcher.exe" --game "%~dp0." --variant ' + variant + '\r\n')
-        transaction.remember(stem + '.bat').write_bytes(text.encode('ascii'))
+    text = ('@echo off\r\ncd /d "%~dp0"\r\n'
+            'if not exist "%~dp0coop\\launcher\\CoD-Coop-Launcher.exe" (echo Windows launcher is missing. Repair with a Windows 0.6 package. & exit /b 2)\r\n'
+            'start "" "%~dp0coop\\launcher\\CoD-Coop-Launcher.exe" --game "%~dp0." --variant ' + default_variant + '\r\n')
+    transaction.remember('Start-CoD-Coop.bat').write_bytes(text.encode('ascii'))
 
 
 def application_menu_entry(game):
@@ -1882,25 +2027,28 @@ def update_application_menu(game, *, rollback=False):
         if path.is_symlink():
             return
         existing = path.read_text(encoding='utf-8') if path.exists() else ''
+        icon = Path(__file__).with_name('codcoop-icon.png')
+        icon_dest = data / 'icons/hicolor/256x256/apps/codcoop.png'
         if rollback:
             if existing == entry and not (game / 'Start-CoD-Coop.sh').is_file():
                 path.unlink(missing_ok=True)
+                if (not icon_dest.is_symlink() and icon_dest.is_file() and icon.is_file()
+                        and icon_dest.read_bytes() == icon.read_bytes()):
+                    icon_dest.unlink(missing_ok=True)
             return
         if path.exists() and 'X-CoDCoop-Managed=true' not in existing.splitlines():
             return
         path.parent.mkdir(parents=True, exist_ok=True)
-        icon = Path(__file__).with_name('codcoop-icon.png')
         if icon.is_file():
-            icon_dest = data / 'icons/hicolor/256x256/apps/codcoop.png'
             icon_dest.parent.mkdir(parents=True, exist_ok=True)
-            atomic_menu_file(icon_dest, icon.read_bytes())
-        atomic_menu_file(path, entry.encode('utf-8'))
+            atomic_replace_file(icon_dest, icon.read_bytes())
+        atomic_replace_file(path, entry.encode('utf-8'))
         say('CoDCoop added to the application menu.')
     except (OSError, ValueError) as exc:
         say(f'CoDCoop application menu: {exc}')
 
 
-def atomic_menu_file(path, content):
+def atomic_replace_file(path, content):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temporary:
         staged = Path(temporary.name)
         try:
@@ -2109,18 +2257,21 @@ def suite_main(argv=None):
     parser.add_argument('--german-archive', type=Path, help='pinned German language archive')
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--rollback', nargs='?', const='latest', help='restore a completed installation backup (default: latest)')
+    parser.add_argument('--uninstall', action='store_true', help='restore the game before its first recorded CoDCoop install')
     parser.add_argument('--repair', action='store_true', help='preserve all personal settings')
     parser.add_argument('--configure', action='store_true', help='explicitly apply the chosen settings to existing configs')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--yes', '-y', action='store_true')
     parser.add_argument('--language', choices=('en', 'de'), default='en')
-    parser.add_argument('--name', default=os.environ.get('USER', 'Player'))
+    parser.add_argument('--name', default=default_config_player_name())
     parser.add_argument('--resolution', default='1920x1080')
     parser.add_argument('--fov', type=int, default=96)
     parser.add_argument('--quality', choices=tuple(QUALITY), default='hoch')
     parser.add_argument('--fullscreen', action='store_true', default=True)
     parser.add_argument('--windowed', dest='fullscreen', action='store_false')
     args = parser.parse_args(argv)
+    if args.uninstall and (args.check or args.rollback or args.repair or args.configure):
+        parser.error('--uninstall cannot be combined with check, rollback, repair or configuration')
     detected = detect_games() if not args.game else []
     if not args.game:
         if len(detected) != 1:
@@ -2129,6 +2280,15 @@ def suite_main(argv=None):
     game = Path(args.game).expanduser().resolve()
     if not os.path.isfile(find(game, 'CoDSP.exe') or ''):
         parser.error('--game must contain an existing CoDSP.exe')
+    if args.uninstall:
+        try:
+            if (game / 'coop/session.lock').exists():
+                raise ValueError('close the CoDCoop session before uninstalling')
+            uninstall_installation(game, dry_run=args.dry_run)
+            return 0
+        except (OSError, ValueError) as error:
+            say('UNINSTALL FAILED: ' + str(error))
+            return 2
     if args.rollback:
         try:
             rollback_installation(game, args.rollback)
@@ -2148,10 +2308,13 @@ def suite_main(argv=None):
         parser.error('the suite payload is missing the native launcher for this operating system')
     if not re.fullmatch(r'[1-9][0-9]{2,4}x[1-9][0-9]{2,4}', args.resolution):
         parser.error('resolution must look like 1920x1080')
-    if not 60 <= args.fov <= 130 or any(c in args.name for c in '\r\n";'):
-        parser.error('invalid FOV or player name')
+    if not 60 <= args.fov <= 130:
+        parser.error('FOV must be between 60 and 130')
     if args.repair and args.configure:
         parser.error('--repair preserves settings; do not combine it with --configure')
+    configure_player = not args.repair and writes_new_player_config(game, args.configure)
+    if configure_player and not valid_config_player_name(args.name):
+        parser.error('use a player name of 1–31 Latin-1 characters without quotes, backslashes, semicolons or color codes')
     try:
         version = json.loads((overlay / 'coop/variants.json').read_text()).get('suite_version', '')
     except (OSError, ValueError, AttributeError):
@@ -2231,7 +2394,8 @@ def suite_main(argv=None):
                 rel = path.relative_to(source).as_posix()
                 if path.is_symlink():
                     raise ValueError('package symlink is not allowed: ' + rel)
-                if rel.startswith(('coop/backups/', 'coop/install.json', 'coop/profile.ini')):
+                if rel.startswith(('coop/backups/', 'coop/install.json', 'coop/profile.ini',
+                                   'coop/verification-cache.json')):
                     continue
                 files.append((path, rel))
             english, german_text = (
@@ -2281,16 +2445,18 @@ def suite_main(argv=None):
             from coop_localization import apply
             apply(game,args.language,tx)
         # Existing settings are preserved unless the person explicitly requests reconfiguration.
-        if not args.repair and (args.configure or not Path(target(str(game), 'Main/config.cfg')).exists()):
-            for rel in ('Main/config.cfg', 'Main/config_mp.cfg', 'uo/config.cfg', 'uo/config_mp.cfg'):
+        if not args.repair and writes_new_player_config(game, args.configure):
+            if not valid_config_player_name(args.name):
+                raise ValueError('the current player name cannot be saved in the game configuration')
+            for rel in ('Main/config.cfg', 'Main/config_mp.cfg', 'uo/config.cfg', 'uo/config_mp.cfg', *UO_VIDEO_PROFILES):
                 tx.remember(rel)
             opts = vars(args).copy()
             write_settings(str(game), opts, False)
         write_suite_launchers(game, tx)
-        for rel in ('coop/install.json', 'coop/profile.ini'):
+        for rel in ('coop/install.json', 'coop/profile.ini', 'coop/verification-cache.json'):
             tx.remember(rel)
         # seal verifies every pinned byte and writes the receipt/profile in the
-        # same invocation. Later launches/checks independently rehash content.
+        # same invocation and records the file metadata for later launches.
         install_progress('Verifying the installation', 'Installation wird geprüft')
         if run_suite_validator('seal', game) != 0:
             raise ValueError('full-suite validation failed; no successful installation receipt was accepted')

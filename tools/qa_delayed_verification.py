@@ -30,11 +30,11 @@ def main(argv=None):
     if not (game.parent/'.codcoop-switch-qa-owned').is_file():
         parser.error('refusing an installation outside the owned switch QA directory')
     original=session.check_installation
-    def slow_check(game):
+    def slow_check(game, *, quick=False):
         if threading.current_thread() is not threading.main_thread():
             session.event('qa_verification_delay',seconds=options.delay)
             time.sleep(options.delay)
-        return original(game) # no receipt, checksum, package or map bypass
+        return original(game, quick=quick)
     session.check_installation=slow_check
     try:
         return session.main(remaining)

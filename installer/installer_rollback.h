@@ -115,6 +115,35 @@ static suite::Json BackupState(const std::wstring &path) {
     throw std::runtime_error("rollback target is not a regular file");
   return {{"exists", true}, {"sha256", suite::Hash(path)}};
 }
+
+static bool ContainsInstallBaseline(const suite::Json &journal) {
+  for (const auto &entry : journal.at("entries")) {
+    if (suite::Lower(entry.at("path").get<std::string>()) == "coop/install.json")
+      return !entry.at("existed").get<bool>();
+  }
+  return false;
+}
+
+static suite::Json SingleInstallJournal(suite::Json journal) {
+  if (journal.at("schema") == 3) {
+    if (!journal.at("earlier").is_array() ||
+        !journal.at("verified_baseline").is_boolean())
+      throw std::runtime_error("invalid setup history");
+    journal.erase("earlier");
+    journal.erase("verified_baseline");
+    journal["schema"] = 2;
+  }
+  return journal;
+}
+
+static suite::Json WithInstallHistory(suite::Json journal,
+                                      suite::Json earlier, bool baseline) {
+  journal["schema"] = 3;
+  journal["earlier"] = std::move(earlier);
+  journal["verified_baseline"] = baseline;
+  return journal;
+}
+
 static void SaveInstallJournal(const std::wstring &folder) {
   auto root = BackupRoot(folder);
   suite::Json entries = suite::Json::array(), retained = suite::Json::array();
@@ -146,7 +175,26 @@ static void SaveInstallJournal(const std::wstring &folder) {
                          {"entries", entries},
                          {"retained_personal", retained}};
   auto path = BackupPath(root, "coop/last-install-backup.json");
-  suite::Write(path, suite::Canonical(journal) + "\n");
+  auto earlier = suite::Json::array();
+  bool baseline = ContainsInstallBaseline(journal);
+  if (Exists(path)) {
+    auto previous = suite::Json::parse(suite::Read(path));
+    if (previous.value("state", std::string()) == "complete" &&
+        (previous.value("schema", 0) == 2 || previous.value("schema", 0) == 3)) {
+      auto prior = SingleInstallJournal(previous);
+      if (_wcsicmp(suite::Wide(prior.at("root")).c_str(), root.c_str()))
+        throw std::runtime_error("existing setup history belongs to another installation");
+      if (previous.at("schema") == 3) {
+        earlier = previous.at("earlier");
+        baseline = previous.at("verified_baseline").get<bool>();
+      } else {
+        baseline = ContainsInstallBaseline(prior);
+      }
+      earlier.push_back(std::move(prior));
+    }
+  }
+  suite::Write(path, suite::Canonical(WithInstallHistory(
+                         std::move(journal), std::move(earlier), baseline)) + "\n");
 }
 static bool OwnedBackupSuffix(const std::string &relative,
                               const std::string &backup) {
@@ -174,6 +222,10 @@ struct PublicRestoreEntry {
   bool existed;
   suite::Json installed;
 };
+static bool LauncherGeneratedRollbackFile(const std::string &relative) {
+  auto path = suite::Lower(relative);
+  return path == "coop/profile.ini" || path == "coop/verification-cache.json";
+}
 static std::vector<PublicRestoreEntry>
 PublicRestorePlan(const std::wstring &root, const suite::Json &journal) {
   if (!journal.is_object() || !journal.contains("schema") ||
@@ -206,6 +258,8 @@ PublicRestorePlan(const std::wstring &root, const suite::Json &journal) {
       throw std::runtime_error("invalid rollback entry");
     auto relative = row.at("path").get<std::string>();
     BackupRelativeSyntax(relative);
+    if (suite::Lower(relative) == "coop/last-install-backup.json")
+      throw std::runtime_error("rollback cannot restore its own journal as a game file");
     if (!seen.insert(suite::Lower(relative)).second)
       throw std::runtime_error("duplicate rollback entry");
     // Also skip protected paths in an otherwise valid journal, before any
@@ -241,10 +295,6 @@ PublicRestorePlan(const std::wstring &root, const suite::Json &journal) {
             "backup missing or changed; preserve it and repair instead: " +
             relative);
     }
-    if (BackupState(path) != installed)
-      throw std::runtime_error("installed runtime changed; preserve edits and "
-                               "repair before rollback: " +
-                               relative);
     plan.push_back(entry);
   }
   return plan;
@@ -284,31 +334,85 @@ static void RestoreOwnedBackup(const std::wstring &root,
     throw;
   }
 }
-static bool RollbackLastInstall(const std::wstring &folder,
+static std::vector<PublicRestoreEntry>
+UninstallRestorePlan(const std::wstring &root, const suite::Json &journal) {
+  auto current = SingleInstallJournal(journal);
+  auto sequence = journal.at("schema") == 3 ? journal.at("earlier") : suite::Json::array();
+  sequence.push_back(std::move(current));
+  if ((journal.at("schema") == 3 && !journal.at("verified_baseline").get<bool>()) ||
+      !ContainsInstallBaseline(sequence.front()))
+    throw std::runtime_error("setup has no verified original baseline; use rollback");
+  auto caseInsensitive = [](const std::wstring &a, const std::wstring &b) {
+    return CompareStringOrdinal(a.c_str(), -1, b.c_str(), -1, TRUE) == CSTR_LESS_THAN;
+  };
+  std::map<std::wstring, size_t, decltype(caseInsensitive)> positions(caseInsensitive);
+  std::vector<PublicRestoreEntry> plan;
+  for (const auto &step : sequence) {
+    for (auto &entry : PublicRestorePlan(root, step)) {
+      const auto path = BackupPath(root, entry.relative);
+      const auto found = positions.find(path);
+      if (found == positions.end()) {
+        positions.emplace(path, plan.size());
+        plan.push_back(std::move(entry));
+      } else {
+        auto &original = plan[found->second];
+        auto before = entry.existed
+          ? suite::Json{{"exists", true}, {"sha256", entry.backupHash}}
+          : suite::Json{{"exists", false}};
+        if (!LauncherGeneratedRollbackFile(entry.relative) && before != original.installed)
+          throw std::runtime_error("file changed between installations: " + entry.relative);
+        original.installed = std::move(entry.installed);
+      }
+    }
+  }
+  return plan;
+}
+
+static bool RestoreInstallation(const std::wstring &folder,
+                                bool uninstall, bool dryRun,
                                 std::wstring &error) {
   try {
     auto root = BackupRoot(folder),
          journalPath = BackupPath(root, "coop/last-install-backup.json");
+    if (uninstall && Exists(BackupPath(root, "coop/session.lock")))
+      throw std::runtime_error("close the CoDCoop session before uninstalling");
     auto journal = suite::Json::parse(suite::Read(journalPath));
-    auto plan = PublicRestorePlan(root, journal);
+    auto current = SingleInstallJournal(journal);
+    auto plan = uninstall ? UninstallRestorePlan(root, journal) : PublicRestorePlan(root, current);
+    for (const auto &entry : plan) {
+      if (!LauncherGeneratedRollbackFile(entry.relative) &&
+          BackupState(BackupPath(root, entry.relative)) != entry.installed)
+        throw std::runtime_error("installed runtime changed: " + entry.relative);
+    }
+    if (dryRun)
+      return true;
+    if (!uninstall && journal.at("schema") == 3 && !journal.at("earlier").empty()) {
+      auto earlier = journal.at("earlier");
+      auto previous = earlier.back();
+      earlier.erase(earlier.size() - 1);
+      journal = WithInstallHistory(std::move(previous), std::move(earlier),
+                                   journal.at("verified_baseline").get<bool>());
+    } else {
+      journal["state"] = uninstall ? "uninstalled" : "rolled_back";
+    }
     g_changes.clear();
     g_transactionActive = true;
     try {
       for (auto it = plan.rbegin(); it != plan.rend(); ++it) {
         auto path = BackupPath(root, it->relative);
-        if (BackupState(path) != it->installed)
+        if (!LauncherGeneratedRollbackFile(it->relative) && BackupState(path) != it->installed)
           throw std::runtime_error("runtime changed during rollback: " +
                                    it->relative);
         RememberFile(path);
         if (it->existed)
           RestoreOwnedBackup(root, *it, path);
-        else if (!DeleteFileW(path.c_str()) &&
-                 GetLastError() != ERROR_FILE_NOT_FOUND)
-          throw std::runtime_error("cannot remove rollback file: " +
-                                   it->relative);
+        else if (!DeleteFileW(path.c_str())) {
+          auto failure = GetLastError();
+          if (failure != ERROR_FILE_NOT_FOUND && failure != ERROR_PATH_NOT_FOUND)
+            throw std::runtime_error("cannot remove rollback file: " + it->relative);
+        }
       }
       RememberFile(journalPath);
-      journal["state"] = "rolled_back";
       suite::Write(journalPath, suite::Canonical(journal) + "\n");
       g_transactionActive = false;
       g_changes.clear();
@@ -318,11 +422,13 @@ static bool RollbackLastInstall(const std::wstring &folder,
       throw;
     }
   } catch (const std::exception &failure) {
-    error = L("Ruecknahme nicht ausgefuehrt. Persoenliche Einstellungen und "
+    error = uninstall
+      ? L"Deinstallation / Uninstall: "
+      : L("Ruecknahme nicht ausgefuehrt. Persoenliche Einstellungen und "
               "Spielstaende bleiben erhalten.\n",
               "Rollback could not complete. Personal settings and saves are "
-              "retained.\n") +
-            Widen(failure.what());
+              "retained.\n");
+    error += Widen(failure.what());
     return false;
   }
 }

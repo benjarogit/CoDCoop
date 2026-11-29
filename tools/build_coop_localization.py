@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build owned, deterministic CoDCoop native center-print locale assets.
+"""Build owned, deterministic CoDCoop menu and center-print locale assets.
 
 The prepared DE game uses the native English resource path with German
 LANG_ENGLISH values. Both reviewed locale bytes use one installed path and
@@ -31,15 +31,25 @@ MESSAGES = (
     ('REVIVING_PLAYER', 'Reviving player %s', 'Spieler %s wird wiederbelebt'),
     ('CATCHUP', 'Moved to the host: you fell behind', 'Zum Host gebracht: Du lagst zurück'),
     ('DISCONNECTED', 'Player %s disconnected', 'Verbindung zu Spieler %s getrennt'),
+    ('TEAMMATE_NAMES', 'Teammate names: ', 'Mitspielernamen: '),
 )
-KEYS = tuple(NAMESPACE + '_' + message[0] for message in MESSAGES)
+MENU_MESSAGES = (
+    ('MENU_TITLE', 'Co-op - up to 4 players', 'Koop - bis zu 4 Spieler'),
+    ('MENU_HOST', 'Host game', 'Spiel hosten'),
+    ('MENU_ADDRESS', 'Host IP: ', 'Host-Adresse: '),
+    ('MENU_JOIN', 'Join', 'Beitreten'),
+    ('MENU_BACK', 'Back', 'Zurück'),
+    ('MENU_FRIENDLY_FIRE', 'Friendly fire: ', 'Eigenbeschuss: '),
+    ('MENU_LEAVE', 'Disconnect', 'Verbindung trennen'),
+)
+KEYS = tuple(NAMESPACE + '_' + message[0] for message in MESSAGES + MENU_MESSAGES)
 
 
 def string_resource(language='en'):
     if language not in ('en', 'de'):
         raise ValueError('CoDCoop locale must be en or de')
     templates = {'OTHER_DOWNED', 'REVIVED_OTHER', 'REVIVING_PLAYER', 'DISCONNECTED'}
-    for reference, english, german in MESSAGES:
+    for reference, english, german in MESSAGES + MENU_MESSAGES:
         for value in (english, german):
             if value.count('%s') != int(reference in templates) or '%' in value.replace('%s', ''):
                 raise ValueError('Unexpected native message substitution: ' + reference)
@@ -47,13 +57,13 @@ def string_resource(language='en'):
                 rendered = value.replace('%s', number)
                 if (len(rendered.encode('latin-1')) > MAX_DISPLAY_CHARS
                         or any(ord(c) < 32 for c in rendered)):
-                    raise ValueError('Native center-print line exceeds safe display bound: ' + reference)
+                    raise ValueError('Native interface string exceeds safe display bound: ' + reference)
     lines = [
-        '// Owned CoDCoop center-print strings; project MIT license.',
+        '// Owned CoDCoop interface strings; project MIT license.',
         '// Installed language: ' + language + '. Native resource channel: English.',
-        'VERSION "1"', 'CONFIG ""', 'FILENOTES "CoDCoop native center-print UI"', '',
+        'VERSION "1"', 'CONFIG ""', 'FILENOTES "CoDCoop native interface"', '',
     ]
-    for reference, english, german in MESSAGES:
+    for reference, english, german in MESSAGES + MENU_MESSAGES:
         value = english if language == 'en' else german
         escaped = value.replace('\\', '\\\\').replace('"', '\\"')
         lines += ['REFERENCE ' + reference, 'LANG_ENGLISH "' + escaped + '"', '']

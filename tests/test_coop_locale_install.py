@@ -13,6 +13,56 @@ from build_coop_localization import INSTALLED_PATH,package_bytes
 from unittest import mock
 spec=importlib.util.spec_from_file_location('locale_installer',ROOT/'tools/install-linux.py');installer=importlib.util.module_from_spec(spec);spec.loader.exec_module(installer)
 
+class EnglishSourceStaging(unittest.TestCase):
+    def setUp(self):
+        from stage_suite import copy_english_localizations
+        self.copy = copy_english_localizations
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.game = self.root / 'game'
+        self.bank = self.root / 'bank'
+        self.archive = self.root / 'ready.zip'
+        self.relative = 'uo/localized_english_pakuo00.pk3'
+        self.english = b'verified English'
+        self.catalog = {
+            'files': {self.relative: dict(self.pin(self.english), source='v0.5.4_ready')},
+            'content_evidence': {},
+        }
+
+    @staticmethod
+    def pin(data):
+        return {'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+    def test_accepts_reviewed_active_or_saved_local_bytes_without_archive(self):
+        active = self.game / self.relative
+        active.parent.mkdir(parents=True)
+        active.write_bytes(self.english)
+        self.copy(self.game, self.bank, self.catalog, self.archive)
+        self.assertEqual((self.bank / self.relative).read_bytes(), self.english)
+
+        active.write_bytes(b'X' * len(self.english))
+        saved = self.game / 'coop/languages/en' / self.relative
+        saved.parent.mkdir(parents=True)
+        saved.write_bytes(self.english)
+        self.copy(self.game, self.bank, self.catalog, self.archive)
+        self.assertEqual((self.bank / self.relative).read_bytes(), self.english)
+        self.assertNotEqual(active.read_bytes(), self.english)
+
+    def test_missing_local_bytes_require_exact_legacy_archive_and_member(self):
+        with zipfile.ZipFile(self.archive, 'w') as ready:
+            ready.writestr('ready/game/' + self.relative, self.english)
+        self.catalog['ready_archive'] = self.pin(self.archive.read_bytes())
+        self.copy(self.game, self.bank, self.catalog, self.archive)
+        self.assertEqual((self.bank / self.relative).read_bytes(), self.english)
+
+        self.catalog['files'][self.relative]['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'unreviewed English localization'):
+            self.copy(self.game, self.bank, self.catalog, self.archive)
+        self.archive.write_bytes(b'X' * self.archive.stat().st_size)
+        with self.assertRaisesRegex(ValueError, 'pinned Ready ZIP required'):
+            self.copy(self.game, self.bank, self.catalog, self.archive)
+
 class CoopLocaleInstall(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
@@ -86,6 +136,9 @@ class CoopLocaleInstall(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'unsafe'):locale.read_bank(self.game,locale.BANKS['en'])
 
     def test_actual_backend_offline_repair_transaction_and_rollback_on_tiny_fixture(self):
+        data_environment = mock.patch.dict(os.environ, {'XDG_DATA_HOME': str(self.root / 'xdg-data')})
+        data_environment.start()
+        self.addCleanup(data_environment.stop)
         import test_coop_suite as fixtures
         from stage_suite import runtime_files
         f=fixtures.SuiteTest();f.setUp();self.addCleanup(f.doCleanups)
