@@ -16,10 +16,51 @@ their presence is not a reason to disable the Co-op engine hooks.
 - `EXTRAS_CODUO-YAP.7z`, 2,156 bytes, SHA-256
   `3e1fba1bbb7a71bdc5dd2532b7a366eb961dfe7372bd670ba3fcf241a45a74b2`.
 
-The release archive's DLL displays **r171** in its in-game branding. That is
-the upstream artifact's own version string; our artifact identity is its exact
-SHA-256, not that string. The release source tag was inspected, but rebuilding
-that tag has not established a byte-identical DLL.
+The DLL bundled for 0.6.4 matches the official r169 release asset byte for
+byte on both platforms. Its embedded metadata records **r171**, commit
+`cfb0107` and 09:33:54 UTC on 19 February 2026. The tag points to that
+commit, the revision count is 171 and the timestamp falls within the
+successful upstream build of that commit. The five bundled support files
+also match the source tree after normalizing text line endings. The
+independent MSBuild reproduction remains open.
+[Upstream build](https://github.com/Clippy95/CoDUO-YAP/actions/runs/22176230688)
+
+`CoDUO-YAP-cfb01070-source.zip` is prepared as a separate source asset for
+0.6.4. It contains all 62 files from the exact upstream tree, including the
+license, Visual Studio solution, vendored sources and build script. To build
+from a Git checkout, use the official tag and the x86 C++ build tools
+(MSVC v143, Windows SDK and MASM) in a Visual Studio developer shell. The
+upstream pre-build script needs the Git history to generate the build number.
+
+```powershell
+git clone --branch r169 https://github.com/Clippy95/CoDUO-YAP.git
+cd CoDUO-YAP
+git rev-parse HEAD
+msbuild CoDUO-YAP.sln /m /p:Configuration=Release /p:Platform=x86
+```
+
+The commit printed must be `cfb01070cea05ab7055684fa340070731026252b`. The
+current build timestamp is generated at compile time.
+
+**Deutsch.** Die in beiden 0.6.4-Paketen enthaltene DLL ist bytegleich mit
+dem offiziellen Release-Artefakt r169. Die DLL nennt r171 als Build-Nummer,
+`cfb0107` als Commit und 09:33:54 UTC am 19. Februar 2026 als Build-Zeit.
+Zum Tag gehören genau dieser Commit und 171 Revisionen. Die Build-Zeit
+liegt innerhalb des erfolgreichen Upstream-Builds. Auch die fünf
+mitgelieferten Begleitdateien stimmen nach Vereinheitlichung der
+Textzeilenenden mit dem Quellstand überein. Ein unabhängiger Nachbau mit
+MSBuild steht aus.
+[Upstream-Build](https://github.com/Clippy95/CoDUO-YAP/actions/runs/22176230688)
+
+`CoDUO-YAP-cfb01070-source.zip` ist als separates Quellpaket für 0.6.4
+vorbereitet. Es enthält alle 62 Dateien des geprüften Upstream-Quellstands,
+einschließlich Lizenz, Visual-Studio-Projektmappe, eingebundener
+Drittquellen und Build-Skript. Zum Kompilieren die oben gezeigten Befehle
+in einer Visual-Studio-Entwicklerkonsole mit x86-C++-Build-Tools
+(MSVC v143, Windows SDK und MASM) ausführen. Das Upstream-Skript liest die
+Build-Nummer aus der Git-Historie. Die Ausgabe von `git rev-parse HEAD`
+muss dem angegebenen vollständigen Commit entsprechen. Der Build erhält
+die aktuelle Build-Zeit.
 
 The GPL-3.0 license is retained in [third_party/yap/LICENSE](../third_party/yap/LICENSE).
 Distribution/source requirements are recorded in
