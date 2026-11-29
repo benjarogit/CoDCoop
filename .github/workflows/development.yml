@@ -90,6 +90,10 @@ jobs:
       - run: i686-w64-mingw32-g++ -std=c++17 -O2 -s -static -municode -Wl,--no-insert-timestamp tests/native_download_probe.cpp -o build/native-download-probe.exe -lole32 -lshell32 -lurlmon -lcomctl32 -loleaut32 -luuid -ladvapi32 -lgdi32
       - run: i686-w64-mingw32-g++ -std=c++17 -O2 -static tests/test_suite_identity.cpp -o build/native-identity.exe -ladvapi32
       - run: i686-w64-mingw32-g++ -std=c++17 -O2 -static -municode tests/native_setup_discovery_probe.cpp -o build/native-setup-discovery.exe -lole32 -lshell32 -luuid -ladvapi32
+      - name: Build native setup recovery probes
+        run: |
+          i686-w64-mingw32-g++ -std=c++17 -O2 -static -municode tests/native_retirement_probe.cpp -o build/native-retirement-probe.exe -lole32 -lshell32 -lurlmon -lcomctl32 -loleaut32 -luuid -ladvapi32 -lgdi32
+          i686-w64-mingw32-g++ -std=c++17 -O2 -static -municode tests/native_public_rollback_probe.cpp -o build/native-rollback-probe.exe -lole32 -lshell32 -lurlmon -lcomctl32 -loleaut32 -luuid -ladvapi32 -lgdi32
       - name: Upload development binaries (not a gameplay certification)
         uses: actions/upload-artifact@v4
         with:
@@ -105,6 +109,8 @@ jobs:
             build/native-download-probe.exe
             build/native-identity.exe
             build/native-setup-discovery.exe
+            build/native-retirement-probe.exe
+            build/native-rollback-probe.exe
   native-checker-windows:
     needs: engine-build
     runs-on: windows-2022
@@ -124,6 +130,16 @@ jobs:
         run: python -m unittest discover -s tests -p test_installer_native.py -v
       - name: Native setup discovery with fixture installations
         run: ./build/native-setup-discovery.exe
+      - name: Native setup recovery and locale checks with fixture installations
+        timeout-minutes: 5
+        env:
+          COOP_NATIVE_RETIREMENT_PROBE: build/native-retirement-probe.exe
+          COOP_PUBLIC_ROLLBACK_PROBE: build/native-rollback-probe.exe
+        run: |
+          python -m unittest discover -s tests -p test_installer_retirement_native.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_installer_public_rollback_native.py -v
+          exit $LASTEXITCODE
       - name: Native 32-bit calling and hook fixtures (no game certification)
         run: |
           ./build/test-dobj-abi.exe
