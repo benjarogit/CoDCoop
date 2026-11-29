@@ -1,4 +1,5 @@
 #define _WIN32_WINNT 0x0A00
+#define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <string>
 #include <iostream>
@@ -20,7 +21,13 @@ int wmain(int argc,wchar_t** argv) {
    }
    g_transactionActive=false;SaveInstallJournal(root);std::cout<<"{\"ok\":true}\n";return 0;
   }
-  if(action==L"rollback"||action==L"rollback-fail-mid") {failRestoreCopy=action==L"rollback-fail-mid";std::wstring error;bool ok=RollbackLastInstall(root,error);std::cout<<suite::Canonical({{"ok",ok},{"error",suite::Utf8(error)}})<<"\n";return ok?0:1;}
+  if (action == L"rollback" || action == L"rollback-fail-mid") {
+   failRestoreCopy = action == L"rollback-fail-mid";
+   std::wstring error;
+   const bool ok = RestoreInstallation(root, false, false, error);
+   std::cout << suite::Canonical({{"ok", ok}, {"error", suite::Utf8(error)}}) << "\n";
+   return ok ? 0 : 1;
+  }
   return 2;
  } catch(const std::exception& e) {std::cout<<suite::Canonical({{"ok",false},{"error",e.what()}})<<"\n";return 1;}
 }

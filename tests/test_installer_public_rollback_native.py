@@ -9,7 +9,7 @@ class PublicRollback(unittest.TestCase):
   self.before={'ddraw.dll':b'original runtime','Main/zzzz_coop_triggers.pk3':b'old mission overlay','Main/config.cfg':b'old config','Main/save/autosave/progress.svg':b'old save'}
   for rel,data in self.before.items():self.write(rel,data)
   (self.game/'coop').mkdir();self.assertEqual(self.call('record')[0],0)
-  self.journal_path=self.game/'coop/last-install-backup.json';self.journal=json.loads(self.journal_path.read_text());self.assertEqual(self.journal['schema'],2)
+  self.journal_path=self.game/'coop/last-install-backup.json';self.journal=json.loads(self.journal_path.read_text());self.assertEqual(self.journal['schema'],3)
  def write(self,rel,data):p=self.game/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
  def tree(self):return {p.relative_to(self.game).as_posix():sha(p) for p in self.game.rglob('*') if p.is_file()}
  def call(self,action):
@@ -34,7 +34,13 @@ class PublicRollback(unittest.TestCase):
   entry=next(x for x in self.journal['entries'] if x['existed']);backup=self.game/entry['backup'];original=backup.read_bytes();backup.write_bytes(b'MODIFIED');self.assertIn('backup missing or changed',self.refused_unchanged());backup.unlink();self.refused_unchanged();backup.write_bytes(original)
   entry['backup']='Main/config.cfg';self.save_journal();self.assertIn('unowned',self.refused_unchanged())
  def test_legacy_array_and_unexpected_schema_refused(self):
-  self.journal_path.write_text('[]');self.assertIn('Legacy',self.refused_unchanged());self.journal['schema']=2.0;self.save_journal();self.refused_unchanged()
+  self.journal_path.write_text('[]')
+  self.assertIn('Legacy', self.refused_unchanged())
+  for schema in (2.0, 3.0, 4):
+   with self.subTest(schema=schema):
+    self.journal['schema'] = schema
+    self.save_journal()
+    self.assertIn('Legacy', self.refused_unchanged())
  def test_outside_path_and_case_duplicate_refused(self):
   old=self.journal['entries'][0]['path']
   for path in ('../outside.dll','Z:/outside.dll','/outside.dll','ddraw.dll\x00hidden','ddraw.dll.','Main/CON'):

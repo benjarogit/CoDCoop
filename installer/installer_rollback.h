@@ -124,7 +124,15 @@ static bool ContainsInstallBaseline(const suite::Json &journal) {
   return false;
 }
 
+static constexpr char GuardedBackupRequired[] =
+    "No guarded completed setup backup. Legacy backups require manual "
+    "recovery; install or repair with the current setup first.";
+
 static suite::Json SingleInstallJournal(suite::Json journal) {
+  if (!journal.is_object() || !journal.contains("schema") ||
+      !journal.at("schema").is_number_integer() ||
+      (journal.at("schema") != 2 && journal.at("schema") != 3))
+    throw std::runtime_error(GuardedBackupRequired);
   if (journal.at("schema") == 3) {
     if (!journal.at("earlier").is_array() ||
         !journal.at("verified_baseline").is_boolean())
@@ -231,9 +239,7 @@ PublicRestorePlan(const std::wstring &root, const suite::Json &journal) {
   if (!journal.is_object() || !journal.contains("schema") ||
       !journal.at("schema").is_number_integer() || journal.at("schema") != 2 ||
       journal.value("state", std::string()) != "complete")
-    throw std::runtime_error(
-        "No guarded completed setup backup. Legacy backups require manual "
-        "recovery; install or repair with the current setup first.");
+    throw std::runtime_error(GuardedBackupRequired);
   if (journal.size() != 5 || !journal.at("root").is_string() ||
       _wcsicmp(suite::Wide(journal.at("root")).c_str(), root.c_str()) ||
       !journal.at("entries").is_array() || journal.at("entries").size() > 8192)
