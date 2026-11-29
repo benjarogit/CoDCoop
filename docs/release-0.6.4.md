@@ -12,8 +12,8 @@ open as the group moves into United Fronts.
 ### Play and connect
 
 - The launcher shows the controls for hosting or joining and the setup steps
-  for LAN, Tailscale, Steam, or direct public IPv4. Copy a displayed host
-  address with the game port included.
+  for LAN, Tailscale, Steam, or direct public IPv4. Copied IP addresses
+  include the game port. Steam copies the host's Steam address.
 - When you join the combined campaign through the launcher using an IP
   address, it opens the chapter the host is already playing.
 - The Co-op menu has a dedicated area for connection messages. The lobby
@@ -42,7 +42,7 @@ open as the group moves into United Fronts.
   version. For Steam play, sign in to Steam with a separate account on each
   machine. The in-game names use the engine's legacy character set.
 
-[Illustrated installation and connection guide](https://benjarogit.github.io/CoDCoop/guide/) ·
+[Installation and connection guide](https://github.com/benjarogit/CoDCoop/blob/master/README.md) ·
 [Full changelog](https://github.com/benjarogit/CoDCoop/blob/master/CHANGELOG.md) ·
 [Campaign compatibility and known limits](https://github.com/benjarogit/CoDCoop/blob/master/docs/campaign-compatibility.md)
 
@@ -57,7 +57,8 @@ anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
 
 - Der Launcher zeigt die Bedienelemente zum Hosten oder Beitreten und die
   Einrichtung für Heimnetz, Tailscale, Steam oder direkte öffentliche IPv4.
-  Angezeigte Host-Adressen lassen sich mit Spielport kopieren.
+  Kopierte IP-Adressen enthalten den Spielport. Bei Steam kopiert der
+  Launcher die Steam-Adresse des Hosts.
 - Beim Beitritt zur gemeinsamen Kampagne per IP-Adresse öffnet der Launcher
   den Abschnitt, den der Host bereits spielt.
 - Das Coop-Menü hat einen eigenen Bereich für Verbindungsmeldungen. Die
@@ -89,6 +90,6 @@ anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
   mit einem eigenen Steam-Konto an. Namen im Spiel verwenden den
   älteren Zeichensatz der Engine.
 
-[Bebilderte Installations- und Verbindungsanleitung](https://benjarogit.github.io/CoDCoop/de/guide/) ·
+[Installations- und Verbindungsanleitung](https://github.com/benjarogit/CoDCoop/blob/master/README.de.md) ·
 [Vollständiges Änderungsprotokoll](https://github.com/benjarogit/CoDCoop/blob/master/CHANGELOG.md) ·
 [Kampagnenkompatibilität und bekannte Grenzen](https://github.com/benjarogit/CoDCoop/blob/master/docs/campaign-compatibility.md)
