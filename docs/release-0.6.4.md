@@ -1,0 +1,94 @@
+# CoDCoop 0.6.4
+
+[English](#english) · [Deutsch](#deutsch)
+
+## English
+
+CoDCoop lets two to four players play the Call of Duty (2003) and United
+Offensive campaigns together. Start with SP Improved in the combined
+CoDCoop campaign, continue through United Offensive, and keep the launcher
+open as the group moves into United Fronts.
+
+### Play and connect
+
+- The launcher shows the controls for hosting or joining and the setup steps
+  for LAN, Tailscale, Steam, or direct public IPv4. Copy a displayed host
+  address with the game port included.
+- When you join the combined campaign through the launcher using an IP
+  address, it opens the chapter the host is already playing.
+- The Co-op menu has a dedicated area for connection messages. The lobby
+  identifies the host. The names of visible teammates appear above their
+  characters during missions and can be turned off in the Co-op menu.
+
+### Setup and stability
+
+- Both installers guide you through choosing the existing game folder,
+  reviewing settings, and installing. After setup, open **CoDCoop** from
+  the completion screen or the system application menu.
+- The launcher keeps the start and installation check buttons visible on
+  smaller displays at high scaling. On Linux, United Offensive profiles can
+  start with their saved custom window size.
+- Fixes a join failure on model paths used in Beyond Rostov and Market Garden.
+  United Fronts gets a larger game memory pool on both platforms so larger
+  missions have room to load.
+
+### Downloads and guides
+
+- **Windows 10/11 (64-bit).** Extract `Install-CoD-Coop-Windows-x86_64.zip`
+  and run `Install-CoD-Coop.exe` from the extracted folder.
+- **Linux (x86-64).** Make `Install-CoD-Coop-Linux-x86_64.AppImage`
+  executable and open it. Use Wine or a compatible Proton runner for the game.
+- Everyone needs a complete Call of Duty installation and the same CoDCoop
+  version. For Steam play, sign in to Steam with a separate account on each
+  machine. The in-game names use the engine's legacy character set.
+
+[Illustrated installation and connection guide](https://benjarogit.github.io/CoDCoop/guide/) ·
+[Full changelog](https://github.com/benjarogit/CoDCoop/blob/master/CHANGELOG.md) ·
+[Campaign compatibility and known limits](https://github.com/benjarogit/CoDCoop/blob/master/docs/campaign-compatibility.md)
+
+## Deutsch
+
+Mit CoDCoop können zwei bis vier Personen die Kampagnen von Call of Duty
+(2003) und United Offensive gemeinsam spielen. Die CoDCoop-Kampagne beginnt
+mit SP Improved, führt durch United Offensive und bringt die Gruppe
+anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
+
+### Spielen und verbinden
+
+- Der Launcher zeigt die Bedienelemente zum Hosten oder Beitreten und die
+  Einrichtung für Heimnetz, Tailscale, Steam oder direkte öffentliche IPv4.
+  Angezeigte Host-Adressen lassen sich mit Spielport kopieren.
+- Beim Beitritt zur gemeinsamen Kampagne per IP-Adresse öffnet der Launcher
+  den Abschnitt, den der Host bereits spielt.
+- Das Coop-Menü hat einen eigenen Bereich für Verbindungsmeldungen. Die
+  Lobby kennzeichnet den Host. In Missionen stehen die Namen sichtbarer
+  Mitspieler über ihren Figuren und lassen sich im Coop-Menü abschalten.
+
+### Installation und Stabilität
+
+- Beide Installer führen durch die Wahl des vorhandenen Spielordners, die
+  Einstellungen und die Installation. Öffnet **CoDCoop** danach auf der
+  Abschlussseite oder im Anwendungsmenü des Systems.
+- Der Launcher hält die Start- und Prüfknöpfe auch auf kleineren Bildschirmen
+  bei hoher Skalierung sichtbar. United-Offensive-Profile können unter Linux
+  in ihrer gespeicherten benutzerdefinierten Fenstergröße starten.
+- Korrigiert einen Beitrittsfehler bei Modellpfaden in Beyond Rostov und
+  Market Garden. United Fronts erhält auf beiden Plattformen mehr
+  Spielspeicher, damit auch größere Missionen laden.
+
+### Downloads und Anleitungen
+
+- **Windows 10/11 (64 Bit).** Entpackt
+  `Install-CoD-Coop-Windows-x86_64.zip` und startet
+  `Install-CoD-Coop.exe` im entpackten Ordner.
+- **Linux (x86-64).** Macht
+  `Install-CoD-Coop-Linux-x86_64.AppImage` ausführbar und öffnet es.
+  Zum Spielen braucht ihr Wine oder einen kompatiblen Proton-Starter.
+- Alle brauchen eine vollständige Call-of-Duty-Installation und dieselbe
+  CoDCoop-Version. Für Steam-Beitritte meldet ihr euch auf jedem Rechner
+  mit einem eigenen Steam-Konto an. Namen im Spiel verwenden den
+  älteren Zeichensatz der Engine.
+
+[Bebilderte Installations- und Verbindungsanleitung](https://benjarogit.github.io/CoDCoop/de/guide/) ·
+[Vollständiges Änderungsprotokoll](https://github.com/benjarogit/CoDCoop/blob/master/CHANGELOG.md) ·
+[Kampagnenkompatibilität und bekannte Grenzen](https://github.com/benjarogit/CoDCoop/blob/master/docs/campaign-compatibility.md)
