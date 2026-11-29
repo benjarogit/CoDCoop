@@ -1,6 +1,6 @@
 # Running CoD Coop on Linux (Proton / Wine)
 
-[Install](#0-install-on-linux) · [Launch fixes](#1-buffer-overrun-detected-right-after-the-intro) · [Steam setup](#4-steam-friend-invites) · [Main guide](../README.md) · [Deutsch](linux.de.md)
+[Install](#0-install-on-linux) · [Launch fixes](#1-buffer-overrun-detected-right-after-the-intro) · [Steam setup](#4-steam-friend-invites) · [Main guide](setup.md) · [Deutsch](linux.de.md)
 
 The mod is a Windows mod (DLLs loaded by the game) and runs on Linux through
 Proton. This guide is the setup that was tested end to end:
@@ -36,11 +36,23 @@ If the AppImage reports a FUSE error, run this command in the download folder.
 APPIMAGE_EXTRACT_AND_RUN=1 ./Install-CoD-Coop-Linux-x86_64.AppImage
 ```
 
+![Linux AppImage setup with the game folder selected](screenshots/setup-linux-folder-en.png)
+
+*Linux AppImage setup, CoDCoop 0.6.4 preview.*
+
 ### Terminal setup with install.sh
+
+If you already downloaded the AppImage for the release you want, you can
+start its terminal setup directly. The command below uses that local package.
+If FUSE is unavailable, prefix this command with `APPIMAGE_EXTRACT_AND_RUN=1`.
+
+```sh
+./Install-CoD-Coop-Linux-x86_64.AppImage --backend --game "/path/to/Call of Duty"
+```
 
 Download and run the script from a terminal. It requires `python3` and
 downloads the matching AppImage, verifies its pinned SHA-256 and starts the
-terminal installer inside it.
+terminal installer inside it. The example is pinned to 0.6.3.
 
 ```sh
 curl -fsSLo install-codcoop.sh https://raw.githubusercontent.com/benjarogit/CoDCoop/v0.6.3/tools/install.sh && sh ./install-codcoop.sh
@@ -58,10 +70,21 @@ sh ./install-codcoop.sh --game "/path/to/Call of Duty" --language de
 # Verify the installation or undo the latest completed setup.
 sh ./install-codcoop.sh --game "/path/to/Call of Duty" --check
 sh ./install-codcoop.sh --game "/path/to/Call of Duty" --rollback latest
+
+# Preview or remove CoDCoop across recorded installs and updates.
+sh ./install-codcoop.sh --game "/path/to/Call of Duty" --uninstall --dry-run
+sh ./install-codcoop.sh --game "/path/to/Call of Duty" --uninstall
 ```
 
-Use `--dry-run` to preview installation changes. The wrapper still downloads
-and verifies the AppImage before passing the flag to the installer.
+Full uninstall is available starting with 0.6.4. On 0.6.3, use the rollback command above. Close the game and launcher before uninstalling. Full uninstall needs
+checksums for every recorded install. It restores the original files and
+removes managed additions while keeping settings, saves and backup records.
+If setup reports an older backup without checksums, use the rollback
+option for that installation. If setup reports a changed file, it keeps it
+and leaves the installation in place.
+
+Use `--dry-run` to preview installation or uninstall changes. The wrapper
+still downloads and verifies the AppImage before passing the flag to the installer.
 
 ### Additional downloads and backups
 
@@ -134,14 +157,12 @@ process keeps the old environment.
 
 ## 2. The launcher says the files changed
 
-After installing the mod (or replacing `CoDSP.exe` with the 1.5 build), launchers
-that verify their install show:
+After you install CoDCoop, Anker Launcher may report that `CoDSP.exe` has changed.
 
-![Launcher warning, choose "Keep my files"](screenshots/launcher-keep-files.png)
+![Anker Launcher in English showing the CoDSP.exe warning and the Keep my files button](screenshots/anker-changed-files-en.png)
 
-That is expected: the mod adds files and the 1.5 update replaces `CoDSP.exe`. Click
-**Keep my files**. If you click *Repair* instead, the launcher puts the original
-files back and the mod has to be installed again.
+Click **Keep my files** in the warning. **Repair** restores the original
+files, after which you need to reinstall CoDCoop.
 
 ## 3. Starting the game from the launcher
 
@@ -257,20 +278,14 @@ ships without `Main/localization.txt`; the buttons are **Ja** / **Nein**.
 pre-installed copy can carry values from the machine it was prepared on: in the
 AnkerGames install used for testing, `Main/config.cfg` had 1024 MB video memory
 while Proton reports 4096 MB. Anything more than 16 MB apart triggers the
-prompt. This is the stock game, not the mod: it appears with and without it.
+prompt in the base game.
 
-**Fix:** click **Ja** once. The game writes what it just detected and the prompt
-is gone for good:
-
-```
-seta sys_cpuMHz "2903.97"
-seta sys_sysMB "1024"
-seta sys_vidMB "4096"
-```
-
-If it comes back on every start, `Main/config.cfg` is read-only or two different
-launchers report different values for the same install. Pick one way to start the
-game (section 4) and answer once more.
+The CoDCoop 0.6.4 launcher automatically chooses **No** to keep your settings.
+If this dialog appears in an older CoDCoop build or when starting the base
+game directly, choose **No** to keep your settings. Choose **Yes** if you
+want the game to apply its recommended settings. If the prompt returns,
+check whether the campaign configuration is writable and use the same
+Wine or Proton runner for that installation.
 
 The other message that can appear, `WIN_CONFIGURE_UPDATED`, compares
 `sys_configSum` with a hash of `configure.csv` (inside `Main/pak0.pk3`).
@@ -358,4 +373,4 @@ the 1.51 patch does not change it. What matters is `uo/version.inf`
 
 Select **Check installation** in CoDCoop Launcher on the host and all
 joiners. Compare the displayed suite version and use the same CoDCoop release.
-Game language and graphics settings can differ. [Play together](../README.md#play-together)
+Game language and graphics settings can differ. [Play together](setup.md#play-together)

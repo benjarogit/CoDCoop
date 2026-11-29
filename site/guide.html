@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="$language">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>$title · CoDCoop</title>
+  <link rel="alternate" hreflang="$other_language" href="$alternate">
+  <link rel="icon" href="${home}assets/codcoop.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="${home}site.css">
+  <script src="${home}viewer.js" defer></script>
+  <script src="${home}guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">$skip</a>
+  <header class="top">
+    <div class="wrap masthead">
+      <a class="brand" href="$landing"><img src="${home}assets/codcoop.png" width="32" height="32" alt=""> CoDCoop</a>
+      <nav aria-label="$main_navigation">
+        <a href="$landing">$start</a>
+        <a href="${landing}#download">$download</a>
+      </nav>
+      <a class="language" href="$alternate" hreflang="$other_language" lang="$other_language">$other_label</a>
+    </div>
+  </header>
+  <main class="wrap guide" id="main">
+    <aside class="guide-sidebar">
+      <nav aria-label="$guide_navigation">
+        <p class="eyebrow">$guide_navigation</p>
+        $guide_links
+      </nav>
+      <details open>
+        <summary>$contents</summary>
+        <nav aria-label="$contents" data-guide-contents>$toc</nav>
+      </details>
+    </aside>
+    <article class="guide-article">$article</article>
+  </main>
+</body>
+</html>

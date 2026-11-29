@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spielt die Kampagnen von Call of Duty (2003) und United Offensive gemeinsam. CoDCoop für Windows oder Linux herunterladen und eine Partie starten.">
+  <meta name="color-scheme" content="dark">
+  <title>CoDCoop — Die Kampagne im Coop</title>
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="icon" href="../assets/codcoop.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../release.js" defer></script>
+  <script src="../viewer.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="top">
+    <div class="wrap masthead">
+      <a class="brand" href="./"><img src="../assets/codcoop.png" width="32" height="32" alt=""> CoDCoop</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#campaign">Kampagne</a><a href="#setup">Anleitung</a><a href="#download">Download</a>
+      </nav>
+      <a class="language" href="../" hreflang="en" lang="en">English</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <img class="hero-photo" src="../assets/united-offensive.jpg" alt="">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Call of Duty (2003) &amp; United Offensive</p>
+        <h1 id="title">DIE KAMPAGNE<br><em>IM COOP.</em></h1>
+        <p class="intro">Spielt die Originalkampagnen gemeinsam. Startet eine Mission für bis zu vier Spieler unter Windows und Linux.</p>
+        <div class="actions">
+          <a class="button primary" href="#download">CoDCoop herunterladen</a>
+          <a class="button secondary" href="#setup">Zur Anleitung</a>
+        </div>
+      </div>
+      <div class="wrap hero-caption">Spielaufnahme · Training in United Offensive</div>
+    </section>
+
+    <section class="wrap section campaign" id="campaign">
+      <div class="campaign-copy">
+        <p class="eyebrow">Kampagne</p>
+        <h2>Zurück in<br>die Kampagne.</h2>
+        <p>Startet mit Call of Duty und SP Improved, spielt dann United Offensive und wechselt anschließend zu United Fronts. Der Host wählt die Mission oder lädt einen Spielstand.</p>
+        <ul class="campaign-route" aria-label="Kampagnenreihenfolge">
+          <li>Call of Duty <small>SP Improved</small></li>
+          <li>United Offensive</li>
+          <li>United Fronts</li>
+        </ul>
+      </div>
+      <figure>
+        <a class="screen gameplay" href="../assets/call-of-duty.jpg"><img src="../assets/call-of-duty.jpg" width="640" height="480" loading="lazy" alt="Ein Mitspieler auf dem Trainingsplatz von Call of Duty. Screenshot in voller Größe öffnen."></a>
+        <figcaption>Call of Duty · Trainingsmission</figcaption>
+      </figure>
+    </section>
+
+    <section class="setup-band" id="setup">
+      <div class="wrap section setup">
+        <div>
+          <p class="eyebrow">Anleitung</p>
+          <h2>So kommt ihr<br>gemeinsam ins Spiel.</h2>
+          <ol class="steps">
+            <li><div><h3>CoDCoop installieren</h3><p>Unter Windows das gesamte ZIP entpacken und das Setup neben dem Ordner <code>suite</code> öffnen. Unter Linux das AppImage ausführbar machen und öffnen. Im Setup den Spielordner mit <code>CoDSP.exe</code> und <code>Main</code> auswählen.</p></div></li>
+            <li><div><h3>Im Launcher hosten oder beitreten</h3><p>Nutzt auf allen PCs dieselbe CoDCoop-Version und Kampagne. Wählt im Launcher <strong>Spiel hosten</strong> oder <strong>Spiel beitreten</strong>.</p></div></li>
+            <li><div><h3>Verbindungsweg wählen</h3><p>Im Heimnetz nutzt ihr die LAN-Adresse des Hosts. Für getrennte Netze erklärt die Anleitung Tailscale, Steam-Adressen und Steam-Einladungen.</p></div></li>
+          </ol>
+          <div class="guide-links">
+            <a href="guide/#installation">Vollständige Installationsanleitung</a>
+            <a href="guide/connect/">Verbindungsanleitung</a>
+          </div>
+        </div>
+        <figure class="launcher">
+          <a class="screen" href="../assets/launcher-de.png"><img src="../assets/launcher-de.png" width="740" height="650" loading="lazy" alt="CoDCoop-Launcher in der Vorschau mit ausgewähltem Hostmodus. Screenshot in voller Größe öffnen."></a>
+          <figcaption>Launcher-Vorschau · Spiel hosten</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section release" id="download">
+      <div class="release-heading">
+        <p class="eyebrow">Download</p>
+        <h2>CoDCoop holen.</h2>
+        <p>Du brauchst eine vollständige Call-of-Duty-Installation. Zum Spielen unter Linux brauchst du Wine oder Proton.</p>
+        <p class="release-status"><a href="https://github.com/benjarogit/CoDCoop/releases/latest" data-release>Aktuellster GitHub-Release</a><span data-release-date hidden></span></p>
+        <details class="release-notes">
+          <summary>Änderungen</summary>
+          <p data-release-summary hidden></p>
+          <a href="https://github.com/benjarogit/CoDCoop/blob/master/CHANGELOG.md">Änderungsprotokoll</a>
+        </details>
+      </div>
+      <div class="downloads">
+        <a class="download" href="https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Windows-x86_64.zip" data-asset="Install-CoD-Coop-Windows-x86_64.zip">
+          <span><strong>Windows</strong><small>Windows 10/11 · 64-Bit-ZIP</small><small class="download-count" data-download-count hidden></small></span><span class="download-label">Herunterladen</span>
+        </a>
+        <a class="download" href="https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Linux-x86_64.AppImage" data-asset="Install-CoD-Coop-Linux-x86_64.AppImage">
+          <span><strong>Linux</strong><small>x86-64 · AppImage</small><small class="download-count" data-download-count hidden></small></span><span class="download-label">Herunterladen</span>
+        </a>
+        <a class="checksum" href="https://github.com/benjarogit/CoDCoop/releases/latest/download/SHA256SUMS" data-asset="SHA256SUMS">SHA-256-Prüfsummen</a>
+        <div class="download-options"><a href="guide/linux/#terminal-setup-mit-installsh">Installation im Terminal</a><a href="guide/connect/">Alternative Verbindungswege</a><a href="https://github.com/benjarogit/CoDCoop/releases">Alle Releases</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer">
+      <p><strong>CoDCoop</strong> ist eine Community-Mod. Call of Duty gehört Activision.</p>
+      <div><a href="https://github.com/benjarogit/CoDCoop">GitHub</a><a href="https://github.com/benjarogit/CoDCoop/blob/master/README.de.md#danksagung-und-lizenzen">Danksagung &amp; Lizenzen</a></div>
+    </div>
+  </footer>
+</body>
+</html>

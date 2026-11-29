@@ -4,10 +4,144 @@
 
 ## 0.6.4 · Unreleased / In Entwicklung
 
+[Release notes / Versionshinweise](docs/release-0.6.4.md)
+
+- **EN:** Unsupported Steam characters no longer turn into question marks.
+  If the name is unusable in the game font, CoDCoop uses the configured
+  name or the existing player label.
+- **DE:** Nicht darstellbare Zeichen in Steam-Namen werden nicht mehr zu
+  Fragezeichen. Ist der Name mit der Spielschrift nicht nutzbar, zeigt
+  CoDCoop den eingestellten Namen oder die bisherige Spielerbezeichnung.
+- **EN:** Windows Setup fits the available screen area at high display
+  scaling so Next and Install remain visible on smaller displays.
+- **DE:** Das Windows-Setup passt bei hoher Skalierung in die verfügbare
+  Bildschirmfläche. „Weiter“ und „Installieren“ bleiben auf kleineren
+  Bildschirmen sichtbar.
+- **EN:** The launcher fits its initial window to the available desktop at
+  high display scaling. The start and installation check buttons stay visible
+  while the form scrolls.
+- **DE:** Der Launcher passt seine Fenstergröße beim Start an die verfügbare
+  Bildschirmfläche an. Bei hoher Skalierung bleiben die Start- und Prüfknöpfe
+  sichtbar, während das Formular scrollbar bleibt.
+- **EN:** Corrects model paths that blocked joining Beyond Rostov and
+  Market Garden. The launcher also reserves a larger memory pool for United
+  Fronts on both platforms so larger missions have room to load.
+- **DE:** Korrigiert Modellpfade, die den Beitritt zu Beyond Rostov und
+  Market Garden blockierten. Der Launcher reserviert für United Fronts auf
+  beiden Plattformen mehr Spielspeicher, damit auch größere Missionen laden.
+- **EN:** The required launch verification runs once during session startup.
+  Leaving the session also cancels a verification that is still reading files.
+- **DE:** Beim Sitzungsstart läuft die erforderliche Prüfung einmal.
+  „Sitzung verlassen“ bricht die Prüfung auch beim Einlesen der Dateien ab.
+- **EN:** When joining from the launcher, the connection indicator stays
+  visible until the game has connected and the mission is ready. The session
+  can be left during the wait.
+- **DE:** Beim Beitritt über den Launcher bleibt die Verbindungsanzeige
+  sichtbar, bis das Spiel verbunden und die Mission spielbereit ist. Die
+  Sitzung lässt sich währenddessen verlassen.
+- **EN:** When joining a combined campaign using the host's IP address, the
+  launcher can open the chapter already running on the host and join it.
+- **DE:** Beim Beitritt zur kombinierten Kampagne über die IP-Adresse des
+  Hosts kann der Launcher den dort laufenden Abschnitt automatisch öffnen
+  und ihm beitreten.
+- **EN:** Status text in the Windows and Linux launchers uses color and icons
+  to make success, warnings and errors easier to spot.
+- **DE:** Statusmeldungen im Windows- und Linux-Launcher nutzen Farben und
+  Icons, damit Erfolge, Warnungen und Fehler leichter auffallen.
+- **EN:** As host, choose Home network, Tailscale, Steam or Public IPv4
+  to see the relevant address and controls. Selecting Tailscale opens its
+  setup steps directly.
+- **DE:** Als Host wählst du Heimnetz, Tailscale, Steam oder öffentliche
+  IPv4 und siehst die passende Adresse und die zugehörigen Aktionen.
+  Bei Tailscale öffnet sich die Einrichtung direkt.
+- **EN:** Setup validates a new player name before applying game settings.
+  The Linux settings writer keeps the existing file if encoding fails.
+- **DE:** Das Setup prüft einen neuen Spielernamen, bevor es
+  Spieleinstellungen übernimmt. Unter Linux bleibt die vorhandene
+  Einstellungsdatei bei einem Kodierungsfehler erhalten.
+- **EN:** In the combined campaign, United Fronts starts with its campaign
+  intro after the United Offensive credits.
+- **DE:** In der kombinierten Kampagne beginnt United Fronts nach dem
+  United-Offensive-Abspann mit seinem Kampagnenintro.
+- **EN:** Starting a game through the CoDCoop launcher keeps your settings
+  when the game detects different hardware. The game skips its prompt to apply recommended settings.
+- **DE:** Beim Start über den CoDCoop-Launcher bleiben deine Einstellungen
+  erhalten, wenn das Spiel andere Hardware erkennt. Die Abfrage zur Übernahme empfohlener
+  Einstellungen entfällt.
+- **EN:** On Linux, campaigns using the United Offensive engine start in
+  their saved custom window size. CoDCoop supplies the size before the
+  renderer starts.
+- **DE:** Unter Linux starten Kampagnen mit der United-Offensive-Engine in
+  ihrer gespeicherten benutzerdefinierten Fenstergröße. CoDCoop übergibt
+  sie vor dem Grafikstart.
+- **EN:** Co-op names appear above visible teammates during missions and
+  shrink with distance. Turn them off in the Co-op menu. The game remembers
+  your choice and uses the configured player name when Steam has no name.
+- **DE:** Die Namen sichtbarer Coop-Mitspieler erscheinen in der Mission über
+  ihren Figuren und werden mit der Entfernung kleiner. Im Coop-Menü lässt
+  sich die Anzeige ausschalten. Das Spiel merkt sich die Auswahl und
+  verwendet den eingestellten Spielernamen, wenn Steam keinen Namen liefert.
+- **EN:** The campaign main menu places **Co-op** just below the load-game
+  entry. Join feedback has its own area, and the **Mods** entry is hidden.
+- **DE:** Im Hauptmenü der Kampagnen steht **Co-op** direkt unter
+  „Spiel laden“. Beitrittsmeldungen haben einen eigenen Bereich.
+  Der Eintrag **Mods** entfällt.
+- **EN:** The Co-op menu and common connection messages use the selected
+  English or German game language. While the Co-op menu is open, the waiting
+  message appears only there.
+- **DE:** Das Koop-Menü und häufige Verbindungsmeldungen verwenden die
+  gewählte deutsche oder englische Spielsprache. Solange das Koop-Menü
+  offen ist, steht der Wartehinweis nur dort.
+- **EN:** The Co-op lobby labels the host in the player list. The Steam
+  friend shortcuts clear when the lobby appears.
+- **DE:** Die Coop-Lobby kennzeichnet den Host in der Spielerliste. Sobald
+  die Lobby erscheint, blendet das Spiel die Steam-Beitrittsknöpfe aus.
+- **EN:** The launcher defaults to German on a German desktop and remembers
+  your language choice for later launches.
+- **DE:** Der Launcher startet auf einem deutschen Desktop auf Deutsch und
+  merkt sich die gewählte Sprache für spätere Starts.
+- **EN:** The Windows launcher archives a stale game exit marker after checking
+  whether the game in that installation is running. It shows a readable notice
+  and starts with current settings.
+- **DE:** Der Windows-Launcher prüft, ob das Spiel aus dieser Installation
+  noch läuft, und archiviert eine veraltete Absturzmarkierung. Danach zeigt er
+  einen verständlichen Hinweis und startet mit den aktuellen Einstellungen.
+- **EN:** For local Mesa software OpenGL on Windows, the launcher fits the
+  configured game resolution to the available desktop without stretching it.
+  The requested resolution is retained for the next launch on a larger desktop.
+- **DE:** Liegen die Mesa-Bibliotheken für Software-OpenGL im Spielordner,
+  passt der Windows-Launcher die gewählte Spielauflösung an den verfügbaren
+  Platz auf dem Desktop an und erhält das Seitenverhältnis. Die gewählte
+  Auflösung bleibt für den nächsten Start auf einem größeren Desktop erhalten.
+- **EN:** When you apply graphics settings in Windows or Linux setup, the
+  resolution and field of view also reach the individual UO, SP Improved
+  and United Fronts profiles.
+- **DE:** Beim Anwenden der Grafikeinstellungen im Windows- oder Linux-Setup
+  übernehmen auch die einzelnen Profile von UO, SP Improved und United Fronts
+  die gewählte Auflösung und das Sichtfeld.
+- **EN:** The launcher detects the host's Tailscale IPv4 on Windows and Linux
+  and copies it with the game port. The host view links to installation,
+  connection or device sharing according to the current state.
+- **DE:** Der Launcher erkennt die Tailscale-IPv4 des Hosts unter Windows und
+  Linux und kopiert sie mit Spielport. In der Host-Ansicht führt je nach
+  Status eine Aktion zur Installation, Verbindung oder Gerätefreigabe.
+- **EN:** After a Windows game interruption, the launcher explains that the
+  player can start or join again. The exit code remains in Details.
+- **DE:** Nach einer Spielunterbrechung unter Windows weist der Launcher darauf
+  hin, dass ein Neustart oder Beitritt möglich ist. Der Exitcode bleibt in
+  den Details.
+- **EN:** The packaged Linux launcher uses the system certificates for the
+  public IPv4 lookup.
+- **DE:** Der gepackte Linux-Launcher nutzt für die öffentliche IPv4-Abfrage
+  die Systemzertifikate.
 - **EN:** Windows and Linux setup guide you through the same three steps:
   choose the game folder, review settings, and install.
 - **DE:** Das Setup führt unter Windows und Linux in drei Schritten durch
   Spielordner, Einstellungen und Installation.
+- **EN:** **Uninstall…** in Windows and Linux setup restores the original
+  files while keeping your settings and saves.
+- **DE:** **Deinstallieren …** stellt im Windows- und Linux-Setup die
+  Originaldateien wieder her. Einstellungen und Spielstände bleiben erhalten.
 - **EN:** Setup closes after opening CoDCoop or the game folder. If opening
   fails, the completion page stays available.
 - **DE:** Das Setup schließt sich nach dem Öffnen von CoDCoop oder des
@@ -43,6 +177,21 @@
   primary action and status visible at smaller window sizes.
 - **DE:** Der Launcher zeigt die passenden Felder für Host oder Mitspieler.
   Die Startschaltfläche und der Status bleiben auch bei kleinerem Fenster sichtbar.
+- **EN:** On Windows and Linux, starting, joining and changing campaigns reuse
+  the last successful installation check when the files are unchanged.
+  CoDCoop verifies the files whenever it needs a new result. Choose **Check
+  installation** whenever you want a full check.
+- **DE:** Beim Starten, Beitreten und Kampagnenwechsel nutzt CoDCoop unter Windows und Linux
+  die letzte erfolgreiche Installationsprüfung erneut, solange die Dateien
+  unverändert sind. Sobald ein neues Ergebnis nötig ist, prüft CoDCoop die
+  Dateien. Über **Installation prüfen** kannst du jederzeit eine
+  vollständige Prüfung auslösen.
+- **EN:** **Skip preliminary check** continues to game startup. CoDCoop
+  checks required files when needed. The launcher shows its version below
+  the title.
+- **DE:** **Vorprüfung überspringen** setzt den Spielstart fort. CoDCoop
+  prüft nötige Dateien bei Bedarf. Unter dem Titel zeigt der Launcher
+  seine Version an.
 
 ## 0.6.3
 
