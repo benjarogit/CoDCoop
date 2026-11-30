@@ -92,9 +92,18 @@ static std::wstring BackupPath(const std::wstring &root,
 
   return path;
 }
+static std::wstring LongRollbackPath(const std::wstring &path) {
+  // Expand 8.3 short components so a root taken from BackupRoot (long) and a
+  // path built from a short caller spelling still compare as the same file.
+  wchar_t canonical[32768];
+  DWORD count = GetLongPathNameW(path.c_str(), canonical, 32768);
+  if (count && count < 32768)
+    return std::wstring(canonical, count);
+  return path;
+}
 static std::string BackupRelative(const std::wstring &root,
                                   const std::wstring &path) {
-  auto full = suite::FullPath(path), prefix = root + L"\\";
+  auto full = LongRollbackPath(suite::FullPath(path)), prefix = root + L"\\";
   if (full.size() <= prefix.size() ||
       _wcsnicmp(full.c_str(), prefix.c_str(), prefix.size()))
     throw std::runtime_error("rollback path outside installation");

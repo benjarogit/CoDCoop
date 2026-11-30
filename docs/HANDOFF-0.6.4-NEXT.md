@@ -72,13 +72,18 @@ explicit approval. The branch must pass hosted CI at its exact revision first.
 
 First hosted result at this revision (pull request #1): the Pages workflow is
 green — build and site check 19 seconds, deploy skipped on a pull request as
-designed. The development gates are red on Windows. Ubuntu tools and
+designed. The development gates were red on Windows: Ubuntu tools and
 engine-build passed, `tools (windows-2022)` reported 8 failures and 2 errors of
 463 tests, and `native-checker-windows` reported 13 of 14 rollback tests failing
-in setup because the native rollback probe returns exit 1 for `record`. All
-involved test, tool and installer files are identical to `d45b237d`, and the
-tests are new relative to `master`. Triage each case as a platform assumption or
-a defect before merging; otherwise `master` turns red.
+in setup because the native rollback probe returned exit 1 for `record`.
+
+Triage is complete. Two real product defects — a Windows clock-granularity
+backup identifier collision and an 8.3 short-root comparison in the native
+rollback — plus two Windows path-identity hardenings (desktop menu entry and
+engine marker) and one test assumption are fixed. The local suite passes 472
+tests; the native rollback probe was cross-compiled and passes 14 of 14 under
+Wine, including a short-path `record`. A fresh hosted run must confirm the
+Windows matrix before merging, otherwise `master` turns red.
 [Development gates](https://github.com/benjarogit/CoDCoop/actions/runs/46394311586) ·
 [Pages run](https://github.com/benjarogit/CoDCoop/actions/runs/46394311683)
 

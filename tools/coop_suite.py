@@ -677,7 +677,8 @@ def engine_is_running(executable):
 def archive_exit_marker(game, command, stopping=None):
     """Set aside the legacy crash marker before starting the same engine."""
     game = Path(game).resolve()
-    executable = next((path for path in map(Path, command) if path.parent == game and
+    executable = next((path for path in map(Path, command) if
+                       path.parent.resolve() == game and
                        path.name.casefold() in {'codsp.exe', 'coduosp.exe'}), None)
     if executable is None:
         return False

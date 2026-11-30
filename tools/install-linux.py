@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.request
 import zipfile
@@ -1702,12 +1703,30 @@ def protected_user_file(rel):
             parts[-1] in ('config.cfg', 'config_mp.cfg', 'uoconfig.cfg', 'autoexec.cfg'))
 
 
+_STAMP_LOCK = threading.Lock()
+_LAST_STAMP = 0
+
+
+def transaction_stamp():
+    """Strictly increasing timestamp so two transactions in one clock tick differ.
+
+    Windows reports time.time_ns() in roughly 15.6 ms steps by default, so a
+    quick repair could otherwise reuse the previous backup directory and
+    overwrite its journal.
+    """
+    global _LAST_STAMP
+    with _STAMP_LOCK:
+        now = time.time_ns()
+        _LAST_STAMP = now if now > _LAST_STAMP else _LAST_STAMP + 1
+        return _LAST_STAMP
+
+
 class InstallTransaction:
     """Keep original bytes once per touched path and roll back failed installs."""
     def __init__(self, game):
         from pathlib import Path
         self.game = Path(game).resolve()
-        self.started_ns = time.time_ns()
+        self.started_ns = transaction_stamp()
         backup_id = f'{time.strftime("%Y%m%d-%H%M%S")}-{os.getpid()}-{self.started_ns}'
         self.root = self.game / 'coop' / 'backups' / backup_id
         self.entries = {}
@@ -2005,7 +2024,9 @@ def application_menu_entry(game):
     data = Path(os.environ.get('XDG_DATA_HOME') or '')
     if not data.is_absolute():
         data = Path.home() / '.local/share'
-    folder = str(game)
+    # Record the canonical path so a later rollback spelled with a resolved
+    # path still recognises its own entry (8.3 short names on Windows).
+    folder = str(Path(game).resolve())
     if any(ord(char) < 32 for char in folder):
         raise ValueError('The game path contains a control character')
     # Keep the game path out of Exec, where percent codes are expanded.

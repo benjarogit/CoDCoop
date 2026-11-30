@@ -21,7 +21,7 @@ class SuiteTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.game = Path(self.temp.name)
+        self.game = Path(self.temp.name).resolve()
         self.manifest = json.loads((ROOT / 'content/variants.json').read_text())
         for item in self.manifest['required']:
             p = self.game / item['path']
