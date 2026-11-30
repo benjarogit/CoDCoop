@@ -28,6 +28,8 @@ FILES = {
     "assets/launcher-de.png": "docs/screenshots/coop-launcher-host-de.png",
     "assets/launcher-join-en.png": "docs/screenshots/coop-launcher-join-en.png",
     "assets/launcher-join-de.png": "docs/screenshots/coop-launcher-join-de.png",
+    "assets/launcher-tailscale-en.png": "docs/screenshots/coop-launcher-tailscale-en.png",
+    "assets/launcher-tailscale-de.png": "docs/screenshots/coop-launcher-tailscale-de.png",
     "assets/anker-changed-files-en.png": "docs/screenshots/anker-changed-files-en.png",
     "assets/anker-changed-files-de.png": "docs/screenshots/anker-changed-files-de.png",
     "assets/launcher-starting.png": "docs/screenshots/launcher-starting.png",

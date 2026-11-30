@@ -77,7 +77,7 @@ Beim Beitritt über den Launcher übergibt er die Adresse direkt an das Spiel. D
 <details>
 <summary>Steam-Eintrag für deine Kampagne einrichten</summary>
 
-Wähle in Steam **Spiele → Steam-fremdes Spiel meiner Bibliothek hinzufügen → Durchsuchen** und wähle die EXE im installierten Spielordner. **Original** verwendet `CoDSP.exe`. **Verbesserter Coop** verwendet `CoDUOSP.exe` mit `+set fs_game sp_improved +set coop_mainline 1` unter **Eigenschaften → Startoptionen**. Unter Linux braucht der Eintrag außerdem Proton und die CoDCoop-Startoptionen für Grafik und Mod-DLL. [Proton und Steam einrichten](linux.de.md#4-steam-einrichten) · [Valve zum Overlay](https://partner.steamgames.com/doc/features/overlay)
+Wähle in Steam **Spiele → Steam-fremdes Spiel meiner Bibliothek hinzufügen → Durchsuchen** und wähle die EXE im installierten Spielordner. Für die CoDCoop-Kampagne verwendest du `CoDUOSP.exe` mit `+set fs_game sp_improved +set coop_mainline 1` unter **Eigenschaften → Startoptionen**. Unter Linux braucht der Eintrag außerdem Proton und die CoDCoop-Startoptionen für Grafik und Mod-DLL. [Proton und Steam einrichten](linux.de.md#4-steam-einrichten) · [Valve zum Overlay](https://partner.steamgames.com/doc/features/overlay)
 
 </details>
 
@@ -91,6 +91,8 @@ Mit Tailscale könnt ihr aus getrennten Netzen spielen, ohne am Router einen Por
 
 1. Falls Tailscale fehlt, klickt auf **Tailscale installieren** und folgt der offiziellen Einrichtung für euer System.
 2. Falls Tailscale getrennt ist, klickt auf **Tailscale verbinden**. Unter Windows und Linux startet der Launcher Tailscale und öffnet bei Bedarf die Anmeldeseite. Bestätigt die Systemabfrage, wenn Linux Administratorrechte verlangt. Ist die Abfrage nicht verfügbar, führt `sudo tailscale up` im Terminal aus. Sobald Tailscale verbunden ist, wechselt ihr zurück zu CoDCoop. [Windows einrichten](https://tailscale.com/docs/install/windows) · [Linux einrichten](https://tailscale.com/docs/install/linux)
+
+![CoDCoop-Hostansicht mit Tailscale als Verbindungsweg und der Schaltfläche Tailscale verbinden](screenshots/coop-launcher-tailscale-de.png)
 
 ### Der Host teilt die Spieladresse
 

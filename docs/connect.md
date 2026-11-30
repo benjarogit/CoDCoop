@@ -77,7 +77,7 @@ When the launcher starts the join, it passes the address to the game. Enter the 
 <details>
 <summary>Set up the Steam entry for your campaign</summary>
 
-In Steam, choose **Games → Add a Non-Steam Game to My Library → Browse** and select the executable in your installed game folder. **Original** uses `CoDSP.exe`. **Improved Coop** uses `CoDUOSP.exe` with `+set fs_game sp_improved +set coop_mainline 1` in **Properties → Launch Options**. On Linux, the entry also needs Proton and the CoDCoop launch options for graphics and the mod DLL. [Set up Proton and Steam](linux.md#4-steam-friend-invites) · [Valve overlay documentation](https://partner.steamgames.com/doc/features/overlay)
+In Steam, choose **Games → Add a Non-Steam Game to My Library → Browse** and select the executable in your installed game folder. For the CoDCoop campaign, use `CoDUOSP.exe` with `+set fs_game sp_improved +set coop_mainline 1` in **Properties → Launch Options**. On Linux, the entry also needs Proton and the CoDCoop launch options for graphics and the mod DLL. [Set up Proton and Steam](linux.md#4-steam-friend-invites) · [Valve overlay documentation](https://partner.steamgames.com/doc/features/overlay)
 
 </details>
 
@@ -91,6 +91,8 @@ Use Tailscale to play from different networks without router port forwarding. As
 
 1. If Tailscale is missing, click **Install Tailscale** and follow the official setup for your system.
 2. If Tailscale is disconnected, click **Connect Tailscale**. On Windows and Linux, the launcher starts Tailscale and opens the sign-in page when needed. If Linux asks for administrator access, confirm the desktop prompt. If the prompt is unavailable, run `sudo tailscale up` in a terminal. Once connected, return to CoDCoop. [Windows setup](https://tailscale.com/docs/install/windows) · [Linux setup](https://tailscale.com/docs/install/linux)
+
+![CoDCoop host view with Tailscale selected as the connection method and the Connect Tailscale button available](screenshots/coop-launcher-tailscale-en.png)
 
 ### Host shares the game address
 
