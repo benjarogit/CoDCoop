@@ -39,6 +39,48 @@ independent reviews supply acceptance evidence.
   [Asset inventory](../run/qa-mainline064-run31/evidence/candidate-artifact-inventory31.json) ·
   [Checksum verification](../run/qa-mainline064-run31/evidence/release-assets-sha256sum.log)
 
+## Website automation branch
+
+`release/0.6.4-site-automation` is based on `d45b237d` and carries the site
+sources, the guides and the screenshot set. The QA documentation from this
+working tree was carried over; the shipped pins stayed at their release
+revisions: YAP `f9126b51…` in `content/variants.json`, `reviewed_yap_dll` in
+`tools/stage_suite.py`, the wheel-event fix in `tools/install-gui.py`, and the
+`d45b237d` versions of `CHANGELOG.md`, `docs/release-0.6.4.md` and
+`third_party/yap/NOTICE.md`. Do not replace those with working-tree copies.
+
+- `.github/workflows/pages.yml` now builds and checks every relevant pull
+  request and deploys on every push to the default branch. The post-deploy step
+  fails when a published page returns an error. `workflow_dispatch` remains for
+  a manual redeploy.
+- `tools/check-project-site.py` checks links and anchors, required pages,
+  release asset names and fallback URLs, image integrity, the screenshot
+  manifest, private paths, English/German guide parity and the suite version
+  against the release notes and `CHANGELOG.md`. A failing check blocks a
+  candidate.
+- `tools/build-project-site.py` injects `suite_version` from
+  `content/variants.json`. The pages work without JavaScript and state that a
+  newer version is still in testing while the latest GitHub release differs.
+- `docs/screenshots/manifest.json` records launcher build `6822d3fc`, suite
+  version `0.6.4` and every guide capture with screen, language and date.
+  `tools/capture-guide-screenshots.py` reproduces the launcher views on Linux
+  under Xvfb; setup and in-game captures still need the matching platform and a
+  game session.
+
+Updating the default branch and publishing the site still require Benny's
+explicit approval. The branch must pass hosted CI at its exact revision first.
+
+## Orqen adapter
+
+Orqen now recognizes this checkout directly. `codex/codcoop-adapter` in
+`Projekte - Vibe Coding/Orqen` adds a discovery-only `codcoop` profile with
+identity from `content/variants.json` and `tools/stage_suite.py`, the native CI
+workflow and a launcher test as required inputs, and `AGENTS.md` plus `docs/` as
+instructions. Versioned handoff and release documents are deliberately not
+bound, so a release cycle cannot turn a healthy checkout into `incomplete`.
+Merge and reinstall of the pinned Orqen snapshot need Benny's approval; until
+then use the reviewed checkout directly with `python3 -m orqen`.
+
 ## What candidate 31 establishes
 
 - Both installer rebuilds and archive integrity checks passed. The

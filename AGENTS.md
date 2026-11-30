@@ -32,6 +32,26 @@ evidence, and whether a fix and packaged retest are still pending. Keep the
 connection test result with its actual host, guest, transport, and topology.
 Update this handoff before planning the release.
 
+## Project website
+
+The website publishes automatically. A push to the default branch that touches
+`site/`, the setup/connect/Linux guides, `docs/screenshots/`, the release notes,
+`CHANGELOG.md`, `content/variants.json` or the site tools builds, checks and
+deploys. Pull requests run the same build and checks without deploying. There is
+no manual deploy step.
+
+`tools/check-project-site.py` must pass before a release candidate is announced.
+It verifies links and anchors, English/German guide parity, required pages,
+release asset names, image integrity, private paths and the suite version. Do not
+publish a candidate whose site check fails.
+
+`docs/screenshots/manifest.json` carries the launcher build, suite version, screen,
+language and date for every guide image. Refresh the affected captures in the same
+change as any launcher, setup or guide step, and record the new build there.
+`tools/capture-guide-screenshots.py` reproduces the launcher views on Linux under
+Xvfb; setup and in-game captures still need the matching Windows/Linux setup and a
+game session.
+
 ## Disk space and QA cleanup
 
 `run/` holds disposable QA work and is listed in `.gitignore`. QA runs can
