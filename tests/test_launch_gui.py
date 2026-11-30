@@ -158,6 +158,37 @@ class LauncherBehavior(unittest.TestCase):
             self.assertFalse(window.session)
         self.run_window(operation)
 
+    def test_compact_launcher_fits_connection_controls_without_horizontal_scrolling(self):
+        def operation(window):
+            # 1024 physical pixels at 200% leave 488 logical pixels after decoration margins.
+            window.setMinimumWidth(0)
+            window.resize(488, 352)
+            scroll = window.content_scroll
+
+            def check_fit():
+                self.app.processEvents()
+                self.assertEqual(scroll.horizontalScrollBar().maximum(), 0)
+                self.assertLessEqual(scroll.widget().width(), scroll.viewport().width())
+                self.assertTrue(window.start.isVisible())
+
+            for method in ("lan", "tailscale", "steam", "public"):
+                with self.subTest(language=window.lang, method=method):
+                    window.host_connection.setCurrentIndex(window.host_connection.findData(method))
+                    self.assertTrue(window.address_rows[method].isVisible())
+                    check_fit()
+                    window.advanced_toggle.setChecked(True)
+                    check_fit()
+                    window.advanced_toggle.setChecked(False)
+            window.mode.setCurrentIndex(window.mode.findData("joining"))
+            window.tailscale_toggle.setChecked(True)
+            window.advanced_toggle.setChecked(True)
+            check_fit()
+
+        with (mock.patch.object(gui, "tailscale_ipv4", return_value="100.64.10.20"),
+              mock.patch.object(gui, "steam_join_address", return_value="steam:76561198012345678")):
+            for language in ("en", "de"):
+                self.run_window(operation, language=language)
+
     def test_host_address_rows_copy_address_with_port_and_hide_for_joiners(self):
         def operation(window):
             self.assertEqual(window.host_connection.currentData(), 'lan')
