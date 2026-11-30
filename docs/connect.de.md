@@ -83,6 +83,8 @@ Wähle in Steam **Spiele → Steam-fremdes Spiel meiner Bibliothek hinzufügen �
 
 Falls Steam einen separaten **Spacewar**-Einrichtungsdialog öffnet, startet CoDCoop und nehmt die Einladung erneut an. Die Anzeige Spacewar bedeutet, dass das Spiel bei Steam angemeldet ist. Prüft, ob beide in derselben Mission landen.
 
+Das Spiel begrenzt Steam-Anzeigenamen auf 31 Byte aus seinem Zeichensatz. Unterstützte Buchstaben wie **ä** und **ç** bleiben erhalten. Das Spiel lässt nicht unterstützte Zeichen weg. Für deinen eigenen Namen in der Lobby und in einer Mission verwendet CoDCoop den eingestellten Spielernamen, wenn kein lesbarer Name übrig bleibt.
+
 ## Über Tailscale
 
 Mit Tailscale könnt ihr aus getrennten Netzen spielen, ohne am Router einen Port weiterzuleiten. Wähle als Host unter **Verbindungsweg** **Tailscale (getrennte Netze)**. Öffne als Mitspieler **Über Tailscale spielen**.

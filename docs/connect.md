@@ -83,6 +83,8 @@ In Steam, choose **Games → Add a Non-Steam Game to My Library → Browse** and
 
 If Steam opens a separate **Spacewar** setup dialog, start CoDCoop and accept the invite again. Seeing Spacewar in Steam means the game signed in to Steam. Check that both players enter the same mission.
 
+The game limits displayed Steam names to 31 bytes in its legacy character set. It keeps supported letters such as **ä** and **ç** and skips unsupported characters. For your own name in the lobby and in a mission, CoDCoop uses your configured player name if nothing readable remains.
+
 ## Over Tailscale
 
 Use Tailscale to play from different networks without router port forwarding. As host, select **Tailscale (different networks)** under **Connection method**. As a guest, open **Play over Tailscale**.
