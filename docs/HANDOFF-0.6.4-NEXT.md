@@ -12,8 +12,8 @@ separate `home-cleanup` directory.
 [Legacy archive inventory](../run/legacy-home-cleanup-run1/evidence/relocation.json)
 The desktop task may open in the separate `home-cleanup` project. Read [AGENTS.md](../AGENTS.md) and the
 [full handoff](HANDOFF-0.6.md). The master objective is available on this
-host at `/home/benny/.codex/attachments/1dccf353-a9a5-4d64-a23c-de81b7b31ee4/goal-objective.md`.
-Use the installed Orqen skill at `/home/benny/.agents/skills/orqen/SKILL.md`.
+host at `~/.codex/attachments/1dccf353-a9a5-4d64-a23c-de81b7b31ee4/goal-objective.md`.
+Use the installed Orqen skill at `~/.agents/skills/orqen/SKILL.md`.
 Its `project-handoff` command records source context. Actual tests and
 independent reviews supply acceptance evidence.
 
