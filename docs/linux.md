@@ -294,28 +294,22 @@ The other message that can appear, `WIN_CONFIGURE_UPDATED`, compares
 
 ### After a crash: the "improper quit" prompt
 
-**Symptom:** the next start shows a dialog with the title
-`WIN_IMPROPER_QUIT_TITLE` and a body starting with `WIN_IMPROPER_QUIT_BODY`
-(raw tokens again, same missing `Main/localization.txt`). The buttons are
-**Ja** / **Nein** / **Abbrechen**.
+If the game was interrupted, start it again through the **CoDCoop 0.6.4**
+launcher. When it finds a stale marker for the selected engine and confirms
+that engine is no longer running, it moves the marker into `coop/` and
+shows **The game was interrupted last time. Starting with your current
+settings.** Your existing settings are used.
 
-**Cause:** while the game runs it keeps a small marker file `__CoDSP` next to
-`CoDSP.exe` and deletes it on a normal exit. If the process was killed — task
-manager, `kill`, a crash, a launcher that force-stops the game — the marker
-stays behind and Call of Duty assumes the last session ended badly. This is the
-stock game, not the mod.
-
-**What to click:**
+The base game may show `WIN_IMPROPER_QUIT_TITLE` and
+`WIN_IMPROPER_QUIT_BODY` when started directly or through an older
+launcher. The marker is `__CoDSP` for Call of Duty or `__CoDUOSP` for
+United Offensive. The game removes it on a normal exit.
 
 | Button | Meaning |
 | --- | --- |
-| **Nein** | Start normally. Use this when the last session was fine and only the process was killed. |
-| **Ja** | Start in safe mode: video and sound are reset to safe defaults for this run. Use it if the game no longer reaches the menu. |
-| **Abbrechen** | Do not start the game. |
-
-After a normal start the marker is removed again. Deleting `__CoDSP` by hand has
-the same effect as **Nein**. Closing the game window normally (or quitting from
-the main menu) does not trigger the prompt.
+| **No** / **Nein** | Start with the current settings. |
+| **Yes** / **Ja** | Start in safe mode, which may change video and sound settings. |
+| **Cancel** / **Abbrechen** | Cancel the launch. |
 
 ## 6. Building the DLLs on Linux
 

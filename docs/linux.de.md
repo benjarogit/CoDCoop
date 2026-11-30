@@ -274,16 +274,23 @@ Konfigurationsdatei entfernen. Das Spiel schreibt sie beim nächsten Start neu.
 
 ### Meldung nach einem erzwungenen Beenden
 
-Nach einem Absturz oder dem Abbruch eines Spielprozesses kann beim nächsten
-Start `WIN_IMPROPER_QUIT_TITLE` erscheinen. Das laufende Spiel hinterlegt
-die Markierungsdatei `__CoDSP` neben `CoDSP.exe` und entfernt sie beim
-geordneten Beenden.
+Wenn das Spiel unterbrochen wurde, starte es erneut über den
+**CoDCoop-Launcher ab 0.6.4**. Findet er eine alte Markierungsdatei für die gewählte
+Spielversion und bestätigt, dass diese nicht mehr läuft, verschiebt er
+die Datei nach `coop/`. Er zeigt **Das Spiel wurde zuletzt unterbrochen.
+Es startet mit deinen aktuellen Einstellungen.** Deine vorhandenen
+Einstellungen werden verwendet.
+
+Beim direkten Start des Basisspiels oder mit einem älteren Launcher
+können `WIN_IMPROPER_QUIT_TITLE` und `WIN_IMPROPER_QUIT_BODY` erscheinen.
+Die Markierungsdatei heißt bei Call of Duty `__CoDSP` und bei United
+Offensive `__CoDUOSP`. Beim regulären Beenden entfernt das Spiel sie.
 
 | Schaltfläche | Aktion |
 | --- | --- |
-| **Nein** | Normal starten. Verwende das, wenn nur der letzte Prozess abgebrochen wurde. |
-| **Ja** | Im abgesicherten Modus mit Standardwerten für Grafik und Ton starten. |
-| **Abbrechen** | Den Spielstart abbrechen. |
+| **Nein** / **No** | Mit den aktuellen Einstellungen starten. |
+| **Ja** / **Yes** | Im abgesicherten Modus starten. Grafik- und Toneinstellungen können sich ändern. |
+| **Abbrechen** / **Cancel** | Den Spielstart abbrechen. |
 
 ## 6. DLLs unter Linux bauen
 
