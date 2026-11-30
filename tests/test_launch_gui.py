@@ -308,7 +308,8 @@ class LauncherBehavior(unittest.TestCase):
                 admin.return_value = '/usr/bin/pkexec'
                 window.tailscale_action.click()
                 window.tailscale_process_finished(1, QProcess.ExitStatus.NormalExit)
-                start.assert_called_with('/usr/bin/pkexec', ['/usr/bin/tailscale', 'up', '--timeout=90s'])
+                resolved_client = str(Path('/usr/bin/tailscale').resolve())
+                start.assert_called_with('/usr/bin/pkexec', [resolved_client, 'up', '--timeout=90s'])
                 self.assertTrue(window.tailscale_admin)
         with (mock.patch.object(gui.sys, 'platform', 'linux'),
               mock.patch.object(gui, 'tailscale_ipv4', return_value=''),

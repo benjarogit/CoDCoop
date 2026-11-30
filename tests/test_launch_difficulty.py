@@ -42,7 +42,8 @@ class DifficultyLaunchTests(unittest.TestCase):
         self.fixture.write('sp_improved/uoconfig.cfg',
                            b'seta r_mode "-1"\nseta r_mode_auto "0"\nseta r_fullscreen "0"\n'
                            b'seta r_customwidth "800"\nseta r_customheight "600"\n')
-        with mock.patch.object(suite.os, 'name', 'posix'):
+        with mock.patch.object(suite, 'os', mock.Mock(wraps=suite.os)) as launch_os:
+            launch_os.name = 'posix'
             args, _ = suite.launch_arguments(self.fixture.game, 'sp_improved', map_name='pathfinder')
         start = args.index('r_fullscreen') - 1
         self.assertEqual(args[start:start + 15],
@@ -58,7 +59,8 @@ class DifficultyLaunchTests(unittest.TestCase):
             with self.subTest(auto=auto, windowed=windowed):
                 auto_cvar = b'1' if auto else b'0'
                 self.fixture.write(path, custom + b'seta r_mode_auto "' + auto_cvar + b'"\nseta r_fullscreen "1"\n')
-                with mock.patch.object(suite.os, 'name', 'posix'):
+                with mock.patch.object(suite, 'os', mock.Mock(wraps=suite.os)) as launch_os:
+                    launch_os.name = 'posix'
                     args, _ = suite.launch_arguments(self.fixture.game, 'sp_improved', windowed=windowed)
                 self.assertNotIn('r_mode', args)
                 self.assertEqual('r_fullscreen' in args, windowed)
@@ -69,7 +71,8 @@ class DifficultyLaunchTests(unittest.TestCase):
                   b'seta r_customwidth "800"\nseta r_customheight "600"\n')
         self.fixture.write('Main/config.cfg', values)
         self.fixture.write('uo/uoconfig.cfg', values)
-        with mock.patch.object(suite.os, 'name', 'posix'):
+        with mock.patch.object(suite, 'os', mock.Mock(wraps=suite.os)) as launch_os:
+            launch_os.name = 'posix'
             args, _ = suite.launch_arguments(self.fixture.game, 'sp_improved', windowed=True)
         self.assertNotIn('r_mode', args)
         self.assertNotIn('r_customwidth', args)
