@@ -773,7 +773,7 @@ def main(argv=None):
             guide_actions.addStretch(1)
             guide.addLayout(guide_actions)
             self.tailscale_panel.hide()
-            self.tailscale_toggle.toggled.connect(self.toggle_tailscale_guide)
+            self.tailscale_toggle.toggled.connect(self.show_connection_options)
             self.host_connection.currentIndexChanged.connect(self.show_connection_options)
             outer.addWidget(self.tailscale_panel)
             self.tailscale_timer = QTimer(self)
@@ -1115,13 +1115,19 @@ def main(argv=None):
                 self.address_form.setRowVisible(description, name == method)
             self.tailscale_toggle.setVisible(joining)
             expanded = self.tailscale_toggle.isChecked()
-            self.tailscale_panel.setVisible(expanded if joining else method == "tailscale")
+            show_guide = expanded if joining else method == "tailscale"
+            opening_guide = show_guide and self.tailscale_panel.isHidden()
+            self.tailscale_panel.setVisible(show_guide)
             self.tailscale_toggle.setText(f'{"▾" if expanded else "▸"} {self.text("tailscale_guide")}')
+            if opening_guide:
+                QTimer.singleShot(0, self.reveal_tailscale_guide)
 
-        def toggle_tailscale_guide(self, expanded):
-            self.show_connection_options()
-            if expanded:
-                QTimer.singleShot(0, lambda: self.content_scroll.ensureWidgetVisible(self.tailscale_panel, 0, 12))
+        def reveal_tailscale_guide(self):
+            if self.tailscale_panel.isVisible():
+                target = self.tailscale_panel
+                if target.height() + 24 > self.content_scroll.viewport().height():
+                    target = self.tailscale_action if self.tailscale_action.isVisible() else self.tailscale_accept
+                self.content_scroll.ensureWidgetVisible(target, 0, 12)
 
         def open_tailscale(self):
             self.refresh_tailscale_address()
