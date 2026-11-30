@@ -11,6 +11,7 @@
 #include <cstring>
 #include <cstdlib>
 #include <deque>
+#include <string>
 #include <vector>
 #include "api.h"
 #include "actor_eligibility.h"
@@ -23,6 +24,7 @@
 #include "input_frame_clock.h"
 #include "saved_ghost_cleanup.h"
 #include "near_body_draw.h"
+#include "teammate_nameplate.h"
 #include "game.h"
 #include "hook.h"
 #include "steam.h"
@@ -55,6 +57,25 @@
 #include "saved_remote_patch.h"
 
 static const CoreApi* g_api;
+
+static const char* MenuText(const char* english, const char* german)
+{
+    // Both installers select the game language with the same marker.
+    // Resolve it next to the actual game executable, even for a Steam launch.
+    static const bool useGerman = [] {
+        wchar_t executable[MAX_PATH];
+        const DWORD length = GetModuleFileNameW(nullptr, executable, _countof(executable));
+        if (!length || length >= _countof(executable)) return false;
+        const std::wstring path(executable, length);
+        const auto separator = path.find_last_of(L'\\');
+        if (separator == std::wstring::npos) return false;
+        const auto marker = path.substr(0, separator + 1) + L"Main\\.cod-coop-german";
+        const DWORD attributes = GetFileAttributesW(marker.c_str());
+        return attributes != INVALID_FILE_ATTRIBUTES && !(attributes & FILE_ATTRIBUTE_DIRECTORY);
+    }();
+    // Like the installed STR files, German UI strings use single-byte glyphs.
+    return useGerman ? german : english;
+}
 
 void Log(const char* fmt, ...)
 {
@@ -119,7 +140,8 @@ constexpr uint32_t CTRL = world_wire::CONTROL;
 constexpr int CONTROL_HEADER = (int)world_wire::HEADER_BYTES;
 enum : uint8_t { M_JOIN = 'J', M_ACCEPT = 'A', M_FULL = 'F', M_CS = 'C', M_CSDONE = 'G', M_ENTS = 'E', M_DOBJ = 'D', M_ANIM = 'N',
                  M_WORLD_READY = 'r', M_DOWNED = 'W', M_RELOAD = 'R', M_MAP = 'M', M_PING = 'P', M_BYE = 'B',
-                 M_CINEMATIC = 'v', M_CINEMATIC_ACK = 'a', M_RULES = 'h', M_RULES_ACK = 'i', M_RELOAD_ACK = 't' };
+                 M_CINEMATIC = 'v', M_CINEMATIC_ACK = 'a', M_RULES = 'h', M_RULES_ACK = 'i', M_RELOAD_ACK = 't',
+                 M_PLAYER_NAMES = 0xc1 };
 constexpr int ANIM_STATE = 22;  // estado cliente de un XAnimInfo: +0x1c(4) +0x24(2) +0x28..+0x37(16)
 constexpr int MAX_PACKET = 1400;
 
@@ -129,6 +151,7 @@ enum Role { NONE, HOST, JOINER };
 struct Remote {
     bool active;
     bool worldReady;
+    char name[lobby::NAME];
     sockaddr_in addr;
     uint8_t lastEnt[g::MAX_GENTITIES][g::ENTSTATE_MAX];
     DWORD lastSent[g::MAX_GENTITIES];
@@ -153,7 +176,7 @@ struct PendingReload {
     char map[64];
     uint32_t movieCutoff;
 };
-constexpr uint32_t STATE_VERSION = 24; // saved native prone basis plus durable initial resource contract
+constexpr uint32_t STATE_VERSION = 25; // mission player names keep their native slots across core reloads
 struct State {
     resource_bootstrap_state::Store bootstrap;
     int role;
@@ -178,6 +201,10 @@ struct State {
     bool movieWorldSuspended;
     SOCKET sock;
     Remote remote[g::MAX_CLIENTS];  // host
+    uint32_t namesSent;
+    reload_delivery::Token namesWorld;
+    uint32_t namesReceived;
+    char playerNames[g::MAX_CLIENTS][lobby::NAME];
     bool god[g::MAX_CLIENTS];       // prueba: vida al maximo
     sockaddr_in host;               // joiner
     DWORD lastJoinTry;
@@ -235,6 +262,7 @@ void PreservationWorld(const char* map);
 void HookLoad(uint8_t* game,bool on);
 bool SavedRemoteLoadReady();
 suite::Identity g_identity{};
+suite::Identity g_initialHostChapter{};
 bool g_profileReady;
 animwire::Assembler g_animAssembler;
 bool ConfigureBodyMemory(bool prepared);
@@ -245,7 +273,7 @@ bool PrepareIdentity()
     g_profileReady = suite::LoadIdentity(g::uo, g::CvarString("fs_game"), g_identity, error);
     if (!g_profileReady && g_identity.variant && !suite::IsQA()) {
         Log("suite: checking the installed campaign for direct launch");
-        CoopStatus("Verifying the installed campaign. This may take a moment.");
+        CoopStatus(MenuText("Verifying the installed campaign. This may take a moment.", "Kampagnendateien werden gepr\374ft. Das kann einen Moment dauern."));
         if (suite::PrepareDirectLaunch(g_identity.variant, &error))
             g_profileReady = suite::LoadIdentity(g::uo, g::CvarString("fs_game"), g_identity, error);
     }
@@ -398,7 +426,9 @@ void Cmd_CoopInternet()
         g_publicLookup = CreateThread(nullptr, 0, LookupPublicAddress, module, 0, nullptr);
         if (!g_publicLookup) FreeLibrary(module);
     }
-    g::Cvar_Set("ui_coop_public", g_publicLookup ? "Internet IPv4: looking up..." : "Internet IPv4: unavailable (retry)");
+    g::Cvar_Set("ui_coop_public", g_publicLookup
+        ? MenuText("Internet IPv4: looking up...", "Internet-IPv4 wird ermittelt ...")
+        : MenuText("Internet IPv4: unavailable (retry)", "Internet-IPv4 nicht verf\374gbar. Erneut versuchen."));
 }
 
 void PollPublicAddress()
@@ -411,11 +441,11 @@ void PollPublicAddress()
     if (S->role != HOST) return;
     const auto port = HostPort();
     if (result || !port) {
-        g::Cvar_Set("ui_coop_public", "Internet IPv4: unavailable (retry)");
+        g::Cvar_Set("ui_coop_public", MenuText("Internet IPv4: unavailable (retry)", "Internet-IPv4 nicht verf\374gbar. Erneut versuchen."));
         return;
     }
     char label[96];
-    snprintf(label, sizeof label, "Internet IPv4: %s:%u  (UDP forwarding)", g_publicAddress, port);
+    snprintf(label, sizeof label, MenuText("Internet IPv4: %s:%u  (UDP forwarding)", "Internet-IPv4: %s:%u (UDP-Weiterleitung)"), g_publicAddress, port);
     g::Cvar_Set("ui_coop_public", label);
 }
 
@@ -522,16 +552,27 @@ int g_lobbyShown;
 constexpr DWORD LOBBY_INTERVAL = 1000;
 constexpr DWORD LOBBY_MEMBER_TIMEOUT = 10000;
 
-void LobbyName(char out[lobby::NAME])
+void SteamDisplayName(uint64_t id, char out[lobby::NAME])
 {
-    char raw[64]{};
-    if (steam::up) steam::Latin1(steam::Name(steam::MyId()), raw, sizeof raw);
+    const char* persona = steam::Name(id);
+    char raw[lobby::NAME]{};
+    steam::DisplayLatin1(persona, raw, sizeof raw);
     lobby::CleanName(raw, out);
 }
+
+void LobbyName(char out[lobby::NAME])
+{
+    out[0] = 0;
+    if (steam::up) SteamDisplayName(steam::MyId(), out);
+    if (!*out) lobby::CleanName(g::CvarString("name"), out);
+}
+
+void HideFriendButtons(int first);
 
 void ShowLobby(const char (*names)[lobby::NAME], int count)
 {
     if (g_lobbyShown != count) {
+        if (count && !g_lobbyShown) HideFriendButtons(1);
         g::Cvar_Set("ui_coop_lobby", count ? "1" : "0");
         Log("lobby: %d players", count);
     }
@@ -884,12 +925,8 @@ std::string QASafeModel(const char* pointer)
     size_t length = 0;
     while (length < available && length < 64 && pointer[length]) ++length;
     if (length >= available || length >= 64) return {};
-    std::string name(pointer, length);
-    // Models can reach us with an authored prefix spelling ("Xmodel/..." in the
-    // arnhem BSP); the registry is case-insensitive, the pak member and every
-    // consumer name are lowercase, so normalize the prefix instead of nesting it.
-    if (!_strnicmp(name.c_str(), "xmodel/", 7)) name = "xmodel/" + name.substr(7);
-    else name = "xmodel/" + name;
+    auto name = qa_preload::NativeModelPath(std::string(pointer, length));
+    if (name.compare(0, 7, "xmodel/") != 0) name = "xmodel/" + name;
     return qa_preload::ValidName(name) ? name : std::string{};
 }
 #include "qa_deferred_models.inc"
@@ -1479,6 +1516,15 @@ void HostJoin(const sockaddr_in& from, Reader r)
     if(!HostDropGhosts())return;
     const char* hostMap = g::CvarString("mapname");
     const char* theirMap = r.p < r.end && memchr(r.p, 0, r.end - r.p) ? (const char*)r.p : nullptr;
+    char name[lobby::NAME]{};
+    if (theirMap) {
+        const char* playerName = theirMap + strlen(theirMap) + 1;
+        const auto size = reinterpret_cast<const char*>(r.end) - playerName;
+        if (size) {
+            if (size > lobby::NAME || memchr(playerName, 0, size) != playerName + size - 1) return;
+            lobby::CleanName(playerName, name);
+        }
+    }
     if (theirMap && _stricmp(theirMap, hostMap) != 0) {  // que cargue el mapa del host y vuelva (sin ocupar slot)
         Writer w(M_MAP);
         w.Put(hostMap, (int)strlen(hostMap) + 1);
@@ -1583,6 +1629,7 @@ void HostJoin(const sockaddr_in& from, Reader r)
         Log("host: jugador remoto %s:%d -> slot %d (qport %d)", inet_ntoa(from.sin_addr), ntohs(from.sin_port), n, qport);
         g::Com_Printf("^2COOP: a player joined (slot %d)\n", n);
     }
+    if (*name) memcpy(S->remote[n].name, name, sizeof name);
     Writer w(M_ACCEPT);
     w.Put<int>(n);
     w.Put<int>(*(int*)(g::Client(n) + g::CL_NETCHAN + g::NC_QPORT));
@@ -2451,6 +2498,79 @@ bool NearBodyHidden(int e,int self,const uint8_t* state)
     if(!g_nearBodyHidden++)Log("body: native player draw retained for coincident upright teammate %d, self=%d",e,self);
     return true;
 }
+unsigned g_nameplateDrawn;
+unsigned g_nameplateDebugBodies, g_nameplateDebugProjected, g_nameplateDebugScenes;
+int g_nameplateDebugViewWidth, g_nameplateDebugViewHeight;
+float g_nameplateDebugPosition[2], g_nameplateDebugFraction;
+
+const char* TeammateName(int slot, char (&fallback)[lobby::NAME])
+{
+    if (S->role == HOST) {
+        const auto& peer = S->remote[slot];
+        if (!peer.active || !peer.worldReady) return nullptr;
+        lobby::Display(peer.name, slot, fallback);
+        return fallback;
+    }
+    if (!S->joined || !reload_delivery::Same(S->namesWorld, S->reloadToken))
+        return nullptr;
+    return S->playerNames[slot];
+}
+
+bool NameplateVisible(const teammate_nameplate::View& view, const float point[3])
+{
+    // Cgame trap 41 checks the world collision model (0). The native trace
+    // starts with its hit fraction. No actor collision state is modified.
+    alignas(float) uint8_t trace[64]{};
+    const float zero[3]{};
+    const intptr_t args[] = {41, intptr_t(trace), intptr_t(view.origin), intptr_t(point),
+                             intptr_t(zero), intptr_t(zero), 0, 1};
+    reinterpret_cast<intptr_t(__cdecl*)(const intptr_t*)>(g_addrCgSyscalls)(args);
+    float fraction;
+    memcpy(&fraction, trace, sizeof fraction);
+    g_nameplateDebugFraction = fraction;
+    return fraction == 1.0f;
+}
+
+void DrawTeammateNameplates(const teammate_nameplate::View& view)
+{
+    // Same native text command entry point as the renderer's HUD text.
+    using DrawText = void(__cdecl*)(float, float, int, float, const float*, const char*, float, int, int);
+    auto drawText = reinterpret_cast<DrawText>(g::A(0x4d5d60, 0x4e0c40));
+    const float shadow[] = {0.0f, 0.0f, 0.0f, 0.9f};
+    const float color[] = {0.83f, 1.0f, 0.85f, 1.0f};
+    const bool widescreen = g::uo && CvarInt("cg_fixedAspect");
+    const int localSlot = S->role == HOST ? 0 : S->slot;
+    for (int slot = 0; slot < g::MAX_CLIENTS; ++slot) {
+        if (slot == localSlot) continue;
+        char fallback[lobby::NAME];
+        const char* name = TeammateName(slot, fallback);
+        if (!name || !*name) continue;
+
+        const uint8_t* state = g::Entity(slot);
+        if (state[0] != 1 || !g::serverObjMap[slot]) continue;
+        g_nameplateDebugBodies |= 1u << slot;
+        const int flags = *(const int*)(state + 0x10);
+        float point[3];
+        memcpy(point, state + 0x20, sizeof point); // entityState.pos.trBase
+        point[2] += S->downed[slot] || (flags & 0x20) ? 25.0f :
+                    (flags & 0x40) ? 46.0f : 70.0f;
+        teammate_nameplate::Position location{};
+        if (!teammate_nameplate::Project(view, point, widescreen, location)) continue;
+        g_nameplateDebugProjected |= 1u << slot;
+        g_nameplateDebugPosition[0] = location.x;
+        g_nameplateDebugPosition[1] = location.y;
+        if (!NameplateVisible(view, point)) continue;
+
+        char text[lobby::NAME];
+        lobby::CleanName(name, text);
+        const float scale = location.textScale;
+        const float x = location.x - strlen(text) * (2.8f / teammate_nameplate::NearTextScale) * scale;
+        drawText(x + 1.0f, location.y + 1.0f, 1, scale, shadow, text, 0, 0, 0);
+        drawText(x, location.y, 1, scale, color, text, 0, 0, 0);
+        g_nameplateDrawn |= 1u << slot;
+    }
+}
+
 void Cmd_CoopBodyDraw()
 {
     g_bodyDraw = atoi(g::Argv(1)) != 0;
@@ -2525,12 +2645,36 @@ _BodyAnimUpdate:
 extern "C" void BodyAnimKnob(uint8_t* tree, int anim, float goalWeight, float blendTime, float rate);
 extern "C" void BodyAnimUpdate(uint8_t* dobj, float dtime);
 
+extern "C" intptr_t __cdecl CoopRenderScene(const intptr_t* args)
+{
+    const auto render = reinterpret_cast<intptr_t(__cdecl*)(const intptr_t*)>(g_addrCgSyscalls);
+    g_nameplateDrawn = g_nameplateDebugBodies = g_nameplateDebugProjected = 0;
+    ++g_nameplateDebugScenes;
+    const intptr_t result = render(args);
+    const unsigned keyCatchers = *(const unsigned*)g::A(0x1439264, 0x4842104);
+    if (S && S->role != NONE && !S->movieWorldSuspended && g::sv_state == 2 &&
+        g::cls_state == 2 && !(keyCatchers & 3) && g::sv_gentities && args[1] &&
+        strcmp(g::CvarString("coop_draw_names"), "0") != 0) {
+        // Menu models use the same syscall and their own camera.
+        const auto cgame = reinterpret_cast<uintptr_t>(GetModuleHandleA(g::CgameDll()));
+        if (!cgame || uintptr_t(args[1]) != cgame + g::A(0x125724, 0x275eb0)) return result;
+        teammate_nameplate::View view;
+        memcpy(&view, reinterpret_cast<const void*>(args[1]), sizeof view);
+        g_nameplateDebugViewWidth = view.width;
+        g_nameplateDebugViewHeight = view.height;
+        DrawTeammateNameplates(view);
+    }
+    return result;
+}
+
 asm(R"(
 .intel_syntax noprefix
 .globl _CgSyscallHook
 _CgSyscallHook:
     mov eax, [esp+4]
     mov ecx, [eax]
+    cmp ecx, 0x47
+    je _CoopRenderScene
     cmp ecx, dword ptr [_g_cgEntityTrap]
     je 1f
     cmp ecx, dword ptr [_g_cgRunServerTrap]
@@ -2571,7 +2715,10 @@ void HookCgame(bool on)
     void** vm = (void**)g::cgvm;
     if (!vm) return;
     if (on && *vm == (void*)CL_CGAME_SYSCALLS) *vm = (void*)CgSyscallHook;
-    if (!on && *vm == (void*)CgSyscallHook) *vm = (void*)CL_CGAME_SYSCALLS;
+    if (!on && *vm == (void*)CgSyscallHook) {
+        *vm = (void*)CL_CGAME_SYSCALLS;
+        g_nameplateDrawn = 0;
+    }
 }
 
 // ---------- animacion de los cuerpos (1.3) ----------
@@ -3941,6 +4088,25 @@ void HostCheckRemotes()
         if (!g_lastSeen[n]) g_lastSeen[n] = now;  // recien entrado o nucleo recargado
         if (now - g_lastSeen[n] > REMOTE_TIMEOUT) HostDropRemote(n);
     }
+    if (!ping || g::sv_state != 2) return;
+
+    // Unlike the waiting-room list, this roster has one entry per native
+    // slot. An empty seat stays empty, including when a player leaves.
+    char names[g::MAX_CLIENTS][lobby::NAME]{}, ownName[lobby::NAME];
+    LobbyName(ownName);
+    lobby::Display(ownName, 0, names[0]);
+    for (int n = 1; n < g::MAX_CLIENTS; ++n)
+        if (S->remote[n].active && S->remote[n].worldReady && PlayerInGame(n))
+            lobby::Display(S->remote[n].name, n, names[n]);
+    uint8_t packed[1 + g::MAX_CLIENTS * lobby::NAME];
+    const int size = lobby::Pack(packed, sizeof packed, names, g::MAX_CLIENTS);
+    if (size < 0) return;
+    if (!++S->namesSent) ++S->namesSent;
+    Writer roster(M_PLAYER_NAMES);
+    roster.Put(S->namesSent);
+    roster.Put(packed, size);
+    for (int n = 1; n < g::MAX_CLIENTS; ++n)
+        if (*names[n]) SendTo(S->remote[n].addr, roster.buf, roster.len);
 }
 
 // Antes de que el host cargue un mapa (el checkpoint o uno nuevo) se sueltan los remotos y los cuerpos. Si quedaran
@@ -4113,6 +4279,9 @@ void JoinerSendJoin()
     w.Put<int>(g::clc_reliableSequence);
     const char* map = g::CvarString("mapname");  // el host contesta M_MAP si no es el suyo
     w.Put(map, (int)strlen(map) + 1);
+    char name[lobby::NAME];
+    LobbyName(name);
+    w.Put(name, (int)strlen(name) + 1);
     SendTo(S->host, w.buf, w.len);
     S->lastJoinTry = GetTickCount();
 }
@@ -4238,6 +4407,20 @@ void JoinerControl(uint8_t type, Reader r)
 {
     if (S->movieWorldSuspended && (type == M_ENTS || type == M_DOBJ || type == M_ANIM || type == M_DOWNED)) return;
     switch (type) {
+    case M_PLAYER_NAMES: {
+        if (!S->joined || S->movieWorldSuspended) return;
+        const uint32_t serial = r.Get<uint32_t>();
+        if (!r.Ok() || !serial) return;
+        if (reload_delivery::Same(S->namesWorld, S->reloadToken) &&
+            !host_rules::Newer(serial, S->namesReceived)) return;
+        char names[g::MAX_CLIENTS][lobby::NAME]{};
+        if (lobby::Unpack(r.p, int(r.end - r.p), names) != g::MAX_CLIENTS ||
+            !*names[0] || S->slot < 1 || S->slot >= g::MAX_CLIENTS || !*names[S->slot]) return;
+        memcpy(S->playerNames, names, sizeof names);
+        S->namesWorld = S->reloadToken;
+        S->namesReceived = serial;
+        break;
+    }
     case M_RULES: {
         uint32_t serial = r.Get<uint32_t>(); auto values = r.Get<host_rules::Values>();
         if (!r.Ok() || r.p != r.end || !serial) return;
@@ -4259,7 +4442,8 @@ void JoinerControl(uint8_t type, Reader r)
         ClearLobby();
         if (!S->compatible && !S->joined) {
             S->compatible = true;
-            ShowJoinStatus("Host found. Joining the campaign...");
+            ShowJoinStatus(MenuText("Host found. Joining the campaign...",
+                                    "Host gefunden. Verbindung zur Kampagne wird aufgebaut ..."));
             Log("suite: host compatibility verified, requesting player slot");
             JoinerSendJoin();
         }
@@ -4341,7 +4525,7 @@ void JoinerControl(uint8_t type, Reader r)
         snprintf(S->hostMap, sizeof S->hostMap, "%s", map);
         Log("joiner: el host esta en %s, lo cargo y vuelvo a entrar", map);
         g::Com_Printf("^3COOP: the host is on %s, loading...\n", map);
-        CoopStatus("Host found: loading %s...", map);
+        CoopStatus(MenuText("Host found: loading %s...", "Host gefunden. %s wird geladen ..."), map);
         QueueJoinerMap(map);
         break;
     }
@@ -4474,7 +4658,7 @@ void JoinerKeepAlive()
     S->rules.required = 0;
     S->joinStarted = S->lastJoinTry = 0;
     memset(S->cs, 0, sizeof S->cs);
-    CoopStatus("Connection interrupted. Waiting to reconnect to the host. Choose Leave to cancel.");
+    CoopStatus(MenuText("Connection interrupted. Waiting to reconnect to the host. Choose Leave to cancel.", "Verbindung unterbrochen. Warte auf den Host. Mit Verbindung trennen abbrechen."));
     JoinerSendJoin();
 }
 
@@ -4545,7 +4729,7 @@ void OnSteamJoin(const char* connect)
     }
     g_pendingSteamJoin = 0;
     Log("steam: rich presence join request accepted");
-    ShowJoinStatus("Steam invitation received. Preparing to join...");
+    ShowJoinStatus(MenuText("Steam invitation received. Preparing to join...", "Steam-Einladung erhalten. Beitritt wird vorbereitet ..."));
     QueueSteamJoin(id);
 }
 
@@ -4572,8 +4756,9 @@ void SteamFrame()
         if (up) Log("steam: listo como '%s' (%I64u)", steam::Name(steam::MyId()), steam::MyId());
         else Log("steam: no disponible (%s), solo por IP", steam::error);
         if (!up) {
-            g::Cvar_Set("ui_coop_steam", steam::needSteamLaunch ? "Start the game from Steam to invite friends."
-                                                                : "Steam is closed: you can only join by IP.");
+            g::Cvar_Set("ui_coop_steam", steam::needSteamLaunch
+                ? MenuText("Start the game from Steam to invite friends.", "Starte das Spiel \374ber Steam, um Freunde einzuladen.")
+                : MenuText("Steam is closed: you can only join by IP.", "Steam ist geschlossen. Beitritt ist per IP m\366glich."));
             HideFriendButtons(1);
         }
         wasUp = up;
@@ -4585,7 +4770,7 @@ void SteamFrame()
         if (up) QueueSteamJoin(id);
         else {
             Log("steam: join request expired while waiting for Steam initialization");
-            ShowJoinStatus("Steam did not become ready. Open Steam and retry joining.");
+            ShowJoinStatus(MenuText("Steam did not become ready. Open Steam and retry joining.", "Steam war nicht bereit. \326ffne Steam und tritt erneut bei."));
         }
     }
     if (!up) return;
@@ -4598,7 +4783,7 @@ void SteamFrame()
     }
     steam::Poll(OnSteamJoin, [](uint64_t peer) {
         if (S->role == JOINER && !S->compatible && peer && peer == steam::IdOf(S->steamPeer, S->host))
-            ShowJoinStatus("Steam could not connect to the host. Retrying...");
+            ShowJoinStatus(MenuText("Steam could not connect to the host. Retrying...", "Steam konnte den Host nicht erreichen. Neuer Versuch ..."));
     });
     const bool hosting = S->role == HOST;
     static DWORD lastPresenceAttempt;
@@ -4625,23 +4810,24 @@ void SteamFrame()
         }
     }
     static DWORD lastScan;
-    if (GetTickCount() - lastScan < 2000) return;
-    lastScan = GetTickCount();
-    struct { char text[3][96], id[3][24]; } now = {};
-    static decltype(now) prev = {{"-"}};
+    struct FriendRows { char text[3][96], id[3][24]; };
+    static FriendRows prev = {{"-"}};
+    // ShowLobby hides the shortcuts immediately. Invalidate the cached
+    // result so the friends scan can restore them after leaving the lobby.
     if (g_lobbyShown) {
-        if (strcmp(prev.text[0], "-")) {
-            HideFriendButtons(1);
+        if (strcmp(prev.text[0], "-"))
             prev = {{"-"}};
-        }
         return;
     }
+    if (GetTickCount() - lastScan < 2000) return;
+    lastScan = GetTickCount();
+    FriendRows now{};
     int found = 0;
     steam::ForEachHost([&](uint64_t id) {
         if (found == 3) return;
-        char name[64];
-        steam::Latin1(steam::Name(id), name, sizeof name);
-        snprintf(now.text[found], sizeof now.text[found], "Join %s", name);
+        char name[lobby::NAME];
+        SteamDisplayName(id, name);
+        snprintf(now.text[found], sizeof now.text[found], MenuText("Join %s", "%s beitreten"), *name ? name : "Host");
         snprintf(now.id[found], sizeof now.id[found], "%I64u", id);
         ++found;
     });
@@ -4654,7 +4840,9 @@ void SteamFrame()
         snprintf(var, sizeof var, "coop_friendid%d", k + 1);
         g::Cvar_Set(var, now.id[k][0] ? now.id[k] : "0");
     }
-    g::Cvar_Set("ui_coop_steam", found ? "Steam friends hosting a game:" : "Steam: none of your friends is hosting yet.");
+    g::Cvar_Set("ui_coop_steam", found
+        ? MenuText("Steam friends hosting a game:", "Steam-Freunde mit offenen Spielen:")
+        : MenuText("Steam: none of your friends is hosting yet.", "Steam: Keiner deiner Freunde hostet gerade."));
 }
 
 // UO grenade spawn RVA 0x27a50 stores the thrower number at +0xfc and
@@ -4720,7 +4908,7 @@ void Cmd_CoopHost()
         bool ready = CryptAcquireContextA(&provider, nullptr, nullptr, PROV_RSA_AES, CRYPT_VERIFYCONTEXT) &&
                      CryptGenRandom(provider, sizeof nonce, (BYTE*)&nonce) && nonce;
         if (provider) CryptReleaseContext(provider, 0);
-        if (!ready) { CoopStatus("Could not initialize a new co-op session. Retry hosting."); return; }
+        if (!ready) { CoopStatus(MenuText("Could not initialize a new co-op session. Retry hosting.", "Koop-Sitzung konnte nicht gestartet werden. Versuche es erneut.")); return; }
         S->reloadToken = {nonce, 1};
         S->selection={};
         S->inventories={};
@@ -4738,29 +4926,32 @@ void Cmd_CoopHost()
     int port = g::cmd_argc > 1 ? atoi(g::Argv(1)) : 28960;
     if (!OpenSocket(port)) {
         g::Com_Printf("^1COOP: could not open UDP port %d\n", port);
-        CoopStatus("Could not open UDP port %d (is another program using it?)", port);
+        CoopStatus(MenuText("Could not open UDP port %d (is another program using it?)", "UDP-Port %d konnte nicht ge\366ffnet werden. Wird er bereits benutzt?"), port);
         return;
     }
     if (S->role != HOST) ClearLobby();
     S->role = HOST;
     const char* ip = LocalIp();
     char note[128];
-    if (*ip) snprintf(note, sizeof note, "LAN IPv4: %s:%u", ip, HostPort());
-    else snprintf(note, sizeof note, "LAN IPv4: unavailable");
+    if (*ip) snprintf(note, sizeof note, MenuText("LAN IPv4: %s:%u", "Heimnetz-IPv4: %s:%u"), ip, HostPort());
+    else snprintf(note, sizeof note, MenuText("LAN IPv4: unavailable", "Heimnetz-IPv4 nicht verf\374gbar"));
     g::Cvar_Set("ui_coop_host", note);       // aviso corto del menu principal
     g::Cvar_Set("ui_coop_hosting", "1");
-    g::Cvar_Set("ui_coop_public", g_publicLookup ? "Internet IPv4: looking up..." : "Internet IPv4: click to look up");
+    g::Cvar_Set("ui_coop_public", g_publicLookup
+        ? MenuText("Internet IPv4: looking up...", "Internet-IPv4 wird ermittelt ...")
+        : MenuText("Internet IPv4: click to look up", "Internet-IPv4 ermitteln"));
     g::Com_Printf("^2COOP: %s. Internet hosting requires UDP port forwarding.\n", note);
-    CoopStatus("Hosting. Go back and start or load a mission.");
+    CoopStatus(MenuText("Hosting. Go back and start or load a mission.", "Du hostest. Geh zur\374ck und starte oder lade eine Mission."));
 }
 
 // coopjoin <ip>[:puerto]; sin argumento usa la IP escrita en el menu Cooperativo (cvar coop_ip)
 void Cmd_CoopJoin()
 {
+    g_initialHostChapter = {};
     const char* target = g::cmd_argc > 1 ? g::Argv(1) : g::CvarString("coop_ip");
     if (!*target) {
         g::Com_Printf("usage: coopjoin <ip>[:port]\n");
-        ShowJoinStatus("Enter the host address or select a Steam friend.");
+        ShowJoinStatus(MenuText("Enter the host address or select a Steam friend.", "Gib die Host-Adresse ein oder w\344hle einen Steam-Freund."));
         return;
     }
     char host[128];
@@ -4770,14 +4961,14 @@ void Cmd_CoopJoin()
     const uint64_t steamId = steamJoin ? SteamJoinId(host + 6) : 0;
     if (steamJoin && !steamId) {
         Log("steam: invalid host address");
-        ShowJoinStatus("The Steam address needs a valid Steam ID.");
+        ShowJoinStatus(MenuText("The Steam address needs a valid Steam ID.", "Die Steam-Adresse braucht eine g\374ltige Steam-ID."));
         return;
     }
     if (steamJoin && !steam::up) {
         g_pendingSteamJoin = steamId;
         g_pendingSteamJoinSince = GetTickCount();
         Log("steam: join request waiting for Steam initialization");
-        ShowJoinStatus("Waiting for Steam before joining...");
+        ShowJoinStatus(MenuText("Waiting for Steam before joining...", "Warte vor dem Beitritt auf Steam ..."));
         return;
     }
     g_pendingSteamJoin = 0;
@@ -4802,7 +4993,8 @@ void Cmd_CoopJoin()
     if (!OpenSocket(0)) return;
     if (steamJoin) {
         S->host = steam::Addr(S->steamPeer, steamId);
-        steam::Latin1(steam::Name(steamId), host, sizeof host);
+        SteamDisplayName(steamId, host);
+        if (!*host) snprintf(host, sizeof host, "Host");
     } else {
         int port = 28960;
         if (char* c = strchr(host, ':')) { *c = 0; port = atoi(c + 1); }
@@ -4811,7 +5003,7 @@ void Cmd_CoopJoin()
         hints.ai_socktype = SOCK_DGRAM;
         if (getaddrinfo(host, nullptr, &hints, &res) != 0 || !res) {
             g::Com_Printf("^1COOP: could not find '%s'\n", host);
-            ShowJoinStatus("Host address could not be resolved.");
+            ShowJoinStatus(MenuText("Host address could not be resolved.", "Host-Adresse konnte nicht aufgel\366st werden."));
             return;
         }
         S->host = *(sockaddr_in*)res->ai_addr;
@@ -4827,10 +5019,10 @@ void Cmd_CoopJoin()
     if (steam::IsAddr(S->host)) {
         Log("steam: joining host as requested");
         g::Com_Printf("COOP: joining %s via Steam...\n", host);
-        ShowJoinStatus("Connecting to the host via Steam...");
+        ShowJoinStatus(MenuText("Connecting to the host via Steam...", "Verbindung zum Host \374ber Steam wird aufgebaut ..."));
     } else {
         g::Com_Printf("COOP: joining %s:%d...\n", host, ntohs(S->host.sin_port));
-        ShowJoinStatus("Waiting for the host to answer over UDP...");
+        ShowJoinStatus(MenuText("Waiting for the host to answer over UDP...", "Warte auf eine UDP-Antwort vom Host ..."));
     }
 }
 
@@ -4845,7 +5037,7 @@ void Cmd_CoopLeave()
     w.Put<uint8_t>(1); // intentional departure; empty/zero BYE is temporary clock/map recovery
     if (S->role == JOINER) {
         for (int k = 0; k < 3; ++k) SendTo(S->host, w.buf, w.len);  // UDP: el host atiende el primero
-        JoinerLeave("You left the co-op game.");
+        JoinerLeave(MenuText("You left the co-op game.", "Du hast das Koop-Spiel verlassen."));
     } else if (S->role == HOST) {
         w.Put(S->reloadToken);
         for (int i = 0; i < g_lobby.n; ++i)
@@ -4874,9 +5066,9 @@ void Cmd_CoopLeave()
         g::Cvar_Set("ui_coop_host", "");
         g::Cvar_Set("ui_coop_public", "");
         g::Cvar_Set("ui_coop_hosting", "0");
-        CoopStatus("You stopped hosting: the game goes on just for you.");
+        CoopStatus(MenuText("You stopped hosting: the game goes on just for you.", "Du hast das Hosten beendet. Dein Spiel l\344uft allein weiter."));
     } else {
-        CoopStatus("You are not in a co-op game.");
+        CoopStatus(MenuText("You are not in a co-op game.", "Du bist in keinem Koop-Spiel."));
     }
 }
 
@@ -4914,7 +5106,7 @@ void JoinerMapTick()
     if (!S->waitingForMap) return;
     if (GetTickCount() - S->mapLoadStarted > 240000) {
         S->waitingForMap = false;
-        CoopStatus("Loading %s timed out. Retry joining the host.", S->pendingMap);
+        CoopStatus(MenuText("Loading %s timed out. Retry joining the host.", "Das Laden von %s dauerte zu lange. Tritt erneut bei."), S->pendingMap);
         Log("joiner: native map load timed out for %s", S->pendingMap);
         return;
     }
@@ -4969,16 +5161,31 @@ void QATick()
                 S->downed[n] ? "true" : "false",
                 pos ? pos[0] : 0, pos ? pos[1] : 0, pos ? pos[2] : 0);
     }
+    // Native QA observes the same world-bound slots that the HUD can use.
+    fprintf(f, "],\"player_name_slots_hex\":[");
+    const bool currentNames = S->role == JOINER && S->joined &&
+                              reload_delivery::Same(S->namesWorld, S->reloadToken);
+    for (int n = 0; n < g::MAX_CLIENTS; ++n) {
+        fprintf(f, "%s\"", n ? "," : "");
+        if (currentNames)
+            for (const unsigned char* name = reinterpret_cast<const unsigned char*>(S->playerNames[n]); *name; ++name)
+                fprintf(f, "%02x", unsigned(*name));
+        fputc('"', f);
+    }
     unsigned movieAck = 0;
     for (int n = 1; n < g::MAX_CLIENTS; ++n) if (S->movie.ack[n] == 1) movieAck |= 1u << n;
     auto ruleValues = ReadHostRules();
     unsigned ruleAck = 0;
     for (int n = 1; n < g::MAX_CLIENTS; ++n) if (S->rules.serial && S->rules.ack[n] == S->rules.serial) ruleAck |= 1u << n;
-    fprintf(f, "],\"rules\":{\"serial\":%u,\"required\":%u,\"ack_mask\":%u,\"saved_local\":%s,\"valid\":%s,\"sprint_scale\":%.9g,\"sprint_multiplier\":%.9g,\"jump_shot\":%u},",
-            S->role == HOST ? S->rules.serial : S->rules.received, S->rules.required, ruleAck,
+    fprintf(f, "],\"nameplate_drawn_mask\":%u,\"rules\":{\"serial\":%u,\"required\":%u,\"ack_mask\":%u,\"saved_local\":%s,\"valid\":%s,\"sprint_scale\":%.9g,\"sprint_multiplier\":%.9g,\"jump_shot\":%u},",
+            g_nameplateDrawn, S->role == HOST ? S->rules.serial : S->rules.received, S->rules.required, ruleAck,
             S->rules.saved ? "true" : "false", host_rules::Valid(ruleValues) ? "true" : "false",
             std::isfinite(ruleValues.sprintScale) ? ruleValues.sprintScale : 0,
             std::isfinite(ruleValues.sprintMult) ? ruleValues.sprintMult : 0, ruleValues.jumpShot);
+    fprintf(f, "\"nameplate_probe\":{\"bodies\":%u,\"projected\":%u,\"scenes\":%u,\"view\":[%d,%d],\"xy\":[%.2f,%.2f],\"fraction\":%.4f},",
+            g_nameplateDebugBodies, g_nameplateDebugProjected, g_nameplateDebugScenes,
+            g_nameplateDebugViewWidth, g_nameplateDebugViewHeight,
+            g_nameplateDebugPosition[0], g_nameplateDebugPosition[1], g_nameplateDebugFraction);
     fprintf(f, "\"deferred_models\":{\"enabled\":%s,\"init_count\":%u,\"approved\":%u,\"deferred\":%u,\"bound_cumulative\":%u,\"late_bindings\":%u,\"cs_count\":%d},",
         g_qaDeferredEnabled ? "true" : "false", g_qaInitCount, (unsigned)g_qaLedger.entries.size(), g_qaLedger.deferrals,
         g_qaLedger.bindings, g_qaLedger.lateBindings, g_qaDeferredEnabled ? QAModelCount() : 0);
@@ -5335,6 +5542,8 @@ EXPORT void Coop_Init(const CoreApi* api, void* state, int fresh)
         S->sock = INVALID_SOCKET;
         S->role = NONE;
         SetDefaultConsoleBinding();
+        if (!g::Cvar_FindVar("coop_draw_names"))
+            g::Cbuf_AddText("seta coop_draw_names 1\n");
     }
     if (!fresh && S->role != NONE && !PrepareIdentity()) {
         S->role = NONE; S->joined = S->frozen = false;
@@ -5510,7 +5719,7 @@ EXPORT int __cdecl Coop_GetPacket(int sock, msg_t* msg, netadr_t* from)
         ClearLobby();
         // Retire the vanished lobby session before the next roster arrives.
         if (!S->compatible) S->reloadToken = {};
-        ShowJoinStatus("Lobby stopped responding. Retrying the connection...");
+        ShowJoinStatus(MenuText("Lobby stopped responding. Retrying the connection...", "Die Lobby antwortet nicht. Verbindung wird erneut versucht ..."));
     }
     if (S->role == JOINER && !S->joined && GetTickCount() - S->lastJoinTry > 1000) JoinerSendJoin();
     if (S->role == JOINER) JoinerKeepAlive();
@@ -5556,6 +5765,9 @@ EXPORT int __cdecl Coop_GetPacket(int sock, msg_t* msg, netadr_t* from)
                     Writer reject(suite::REJECT, hasIdentity && peer.protocol == suite::PROTOCOL);
                     const char* why = !g_profileReady ? "Host suite has not been verified." :
                                       (mismatch ? mismatch : "Incomplete session header; update the complete suite.");
+                    if (g_profileReady && hasHeader && type == suite::HELLO &&
+                        suite::OtherMainlineChapter(g_identity, peer))
+                        why = suite::CHAPTER_REDIRECT;
                     reject.Put(why, (int)strlen(why) + 1);
                     SendTo(a, reject.buf, reject.len);
                     continue;
@@ -5570,6 +5782,11 @@ EXPORT int __cdecl Coop_GetPacket(int sock, msg_t* msg, netadr_t* from)
             if (type != suite::REJECT && mismatch) continue;
             if (!hasHeader) continue;
             Reader r{buf + CONTROL_HEADER, buf + n};
+            if (S->role == JOINER && type == suite::REJECT && !S->compatible &&
+                !S->joined && !S->recoveringConnection && suite::OtherMainlineChapter(g_identity, peer) &&
+                static_cast<size_t>(r.end - r.p) == sizeof(suite::CHAPTER_REDIRECT) &&
+                !memcmp(r.p, suite::CHAPTER_REDIRECT, sizeof(suite::CHAPTER_REDIRECT)))
+                g_initialHostChapter = peer;
             if (S->role == JOINER && type == lobby::M_LOBBY) {
                 if (S->compatible || S->joined || !reload_delivery::Valid(token)) continue;
                 if (reload_delivery::Valid(S->reloadToken) &&
@@ -5581,7 +5798,9 @@ EXPORT int __cdecl Coop_GetPacket(int sock, msg_t* msg, netadr_t* from)
                 g_lobbySeen = S->joinStarted = GetTickCount();
                 if (g_lobbyShown != count) {
                     char status[96];
-                    snprintf(status, sizeof status, "Lobby: %d/4 players. Waiting for the host to start a mission.", count);
+                    snprintf(status, sizeof status,
+                        MenuText("Lobby: %d/4 players. Waiting for the host to start a mission.",
+                                 "Lobby: %d/4 Spieler. Warte, bis der Host eine Mission startet."), count);
                     ShowJoinStatus(status);
                 }
                 ShowLobby(names, count);

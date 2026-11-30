@@ -10,6 +10,7 @@ struct SwitchTransaction {
     char map[64];
     int difficulty;
     FILETIME saveAfter;
+    bool connectedOnly;
 };
 SwitchTransaction g_switch{};
 const char* VariantName(int n)
@@ -19,15 +20,16 @@ const char* VariantName(int n)
 }
 bool SwitchInProgress() { return g_switch.phase != 0; }
 bool SwitchAllowsPending(uint8_t variant) { return g_switch.phase >= 3 && g_switch.target == variant; }
-uint8_t SwitchParty()
+uint8_t SwitchParty(bool connectedOnly = false)
 {
     uint8_t members=1;
     for(int n=1;n<g::MAX_CLIENTS;++n) {
         const auto& seat=S->inventories.slots[n];
         // A transport timeout retains the seat. Only an explicit departure or
         // ending the session removes that owner from the confirmed party.
-        if(S->remote[n].active || (seat.reserved&&seat.lease&&seat.world.session==S->reloadToken.session))
-            members|=uint8_t(1<<n);
+        if (S->remote[n].active ||
+            (!connectedOnly && seat.reserved && seat.lease && seat.world.session == S->reloadToken.session))
+            members |= uint8_t(1 << n);
     }
     return members;
 }
@@ -136,7 +138,8 @@ void Cmd_CoopSwitch()
     g_switch.difficulty = difficulty;
     g_switch.target = (uint8_t)target;
     g_switch.phase = 1;
-    g_switch.participants = SwitchParty();
+    g_switch.connectedOnly = g::cmd_argc > 4 && !strcmp(g::Argv(4), "connected");
+    g_switch.participants = SwitchParty(g_switch.connectedOnly);
     g_switch.started = GetTickCount();
     SwitchNotice("prepare");
     BroadcastSwitch(SWITCH_PREPARE);
@@ -221,7 +224,7 @@ void SwitchTick()
 {
     if (!g_switch.phase) return;
     DWORD now = GetTickCount();
-    if(S->role==HOST&&g_switch.phase<3&&SwitchParty()!=g_switch.participants) {
+    if(S->role==HOST&&g_switch.phase<3&&SwitchParty(g_switch.connectedOnly)!=g_switch.participants) {
         AbortSwitch("the squad changed; confirm the campaign again for the current players");
         return;
     }
@@ -294,12 +297,19 @@ void WriteSupervisorState()
     bool rendered = g::cgvm && g::cls_state == 2 && g::cl_snapNum > 0 && g::cl_snapServerTime > 0;
     bool switchWaiting=g_switch.phase && uint32_t(now-g_switch.started)>120000;
     const char* map = g::CvarString("mapname");
+    const bool reservedMembers = S->role == HOST && SwitchParty() != SwitchParty(true);
     const bool mainlineFinished = S->role == HOST && g_identity.variant == 3 &&
         !_stricmp(map, "credits") && CvarInt("coop_mainline_handoff") == 1 && CvarInt("coop_mainline_finished") == 1;
-    fprintf(f, "{\"variant\":\"%s\",\"role\":\"%s\",\"joined\":%s,\"render_ready\":%s,\"live_players\":%d,\"tick\":%lu,\"map\":\"%s\",\"mainline_finished\":%s,\"switch\":{\"transaction\":%u,\"phase\":%d,\"retry_round\":%u,\"waiting\":%s}}\n",
+    fprintf(f, "{\"variant\":\"%s\",\"role\":\"%s\",\"joined\":%s,\"render_ready\":%s,\"live_players\":%d,\"tick\":%lu,\"map\":\"%s\",\"mainline_finished\":%s,\"reserved_members\":%s,\"switch\":{\"transaction\":%u,\"phase\":%d,\"retry_round\":%u,\"waiting\":%s}",
             VariantName(g_identity.variant), S->role == HOST ? "host" : S->role == JOINER ? "joiner" : "none",
-            S->joined ? "true" : "false", rendered ? "true" : "false", live, now, map, mainlineFinished ? "true" : "false",
+            S->joined ? "true" : "false", rendered ? "true" : "false", live, now, map, mainlineFinished ? "true" : "false", reservedMembers ? "true" : "false",
             g_switch.id,g_switch.phase,g_switch.retryRound,switchWaiting?"true":"false");
+    if (g_initialHostChapter.variant) {
+        fprintf(f, ",\"host_chapter\":{\"variant\":\"%s\",\"digest\":\"", VariantName(g_initialHostChapter.variant));
+        for (uint8_t byte : g_initialHostChapter.digest) fprintf(f, "%02x", unsigned(byte));
+        fputs("\"}", f);
+    }
+    fputs("}\n", f);
     fclose(f);
     MoveFileExA((dir + "runtime-state.tmp").c_str(), (dir + "runtime-state.json").c_str(), MOVEFILE_REPLACE_EXISTING);
 }

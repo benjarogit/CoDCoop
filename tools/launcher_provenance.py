@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 CAPABILITIES=('campaign-supervisor-v1','installation-receipt-v1','native-party-proof-worker-v1','signed-party-v1')
-FILES=('tools/build-launcher.py','tools/launcher_provenance.py','tools/stage_suite.py',
+FILES=('tools/build-launcher.py','tools/launcher_provenance.py','tools/stage_suite.py','tools/codcoop-icon.png','installer/codcoop.ico',
        'tools/launch-gui.py','tools/coop_suite.py','tools/coop_session.py','tools/frozen_runtime.py','tools/runtime_protocol.py',
        'tools/coop_party.py','tools/party_gui.py','tools/party_binding.py','tools/party_native_bridge.py',
        'tools/uf_equipment_catalog.py','tools/uf_equipment_preferences.py','tools/uf_equipment_roster.py','tools/uf_equipment_roster_view.py',

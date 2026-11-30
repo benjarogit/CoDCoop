@@ -253,13 +253,26 @@ int main() {
     def test_actual_workers_300_consumed_requests_keep_party_identity_and_three_records(self):
         host,peer,c,ready=self.party();ack=self.host_game/'coop/party-bridge/ack-0.json'
         baseline=[(w.latest['members'],w.latest['roster']['revision']) for w in self.workers]
+
+        def check_ack(field, expected, *, consume=False):
+            def read_ack():
+                try:
+                    # Match the native reader's delete sharing during atomic replacement.
+                    approved = self.host_files.read('ack-0.json')
+                    self.assertEqual(approved['challenge'][field], expected)
+                    if consume:
+                        ack.unlink()
+                    return True
+                except (FileNotFoundError, PermissionError):
+                    return False
+
+            self.wait(read_ack)
+
         for serial in range(2,302):
             now=int(time.time()*1000)
             current=dict(c,challenge_serial=f'{serial:016x}',nonce=f'{serial+16:064x}',client_join_nonce=f'{serial+10000:064x}',created_unix_ms=now,expires_unix_ms=now+20000)
             self.peer_files.write('client.json',self.local_intent(current));self.host_files.write('host-0.json',current)
-            self.wait(ack.exists)
-            approved=json.loads(ack.read_text());self.assertEqual(approved['challenge']['challenge_serial'],f'{serial:016x}')
-            ack.unlink()  # actual filesystem consumption by the Native stand-in
+            check_ack('challenge_serial', current['challenge_serial'], consume=True)
         for w,before in zip(self.workers,baseline):
             self.assertEqual((w.latest['members'],w.latest['roster']['revision']),before)
             self.assertFalse(w.latest['runtime_ready'])
@@ -275,8 +288,8 @@ int main() {
         next_session=dict(c,native_session='fedcba0987654321',nonce='c'*64,client_join_nonce='d'*64,created_unix_ms=int(time.time()*1000),expires_unix_ms=int(time.time()*1000)+20000)
         ready['context']['native_session']=next_session['native_session'];self.host_files.write('host-ready.json',ready);self.host_files.write('host-0.json',next_session)
         time.sleep(.5);self.assertFalse(ack.exists())
-        self.peer_files.write('client.json',self.local_intent(next_session));self.wait(ack.exists)
-        self.assertEqual(json.loads(ack.read_text())['challenge']['native_session'],next_session['native_session'])
+        self.peer_files.write('client.json',self.local_intent(next_session))
+        check_ack('native_session', next_session['native_session'])
         for w,before in zip(self.workers,baseline):self.assertEqual((w.latest['members'],w.latest['roster']['revision']),before)
 
     def test_fixed_paths_and_exact_native_resource_encoding(self):

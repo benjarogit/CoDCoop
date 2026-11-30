@@ -21,7 +21,7 @@ class SuiteTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.game = Path(self.temp.name)
+        self.game = Path(self.temp.name).resolve()
         self.manifest = json.loads((ROOT / 'content/variants.json').read_text())
         for item in self.manifest['required']:
             p = self.game / item['path']
@@ -57,6 +57,38 @@ class SuiteTest(unittest.TestCase):
         lock['manifest_sha256']=suite.sha256(self.game/'coop/variants.json')
         lock['files']['codcoop_core.dll']=suite.sha256(self.game/'codcoop_core.dll')
         self.write('coop/runtime-lock.json',suite.canonical(lock))
+
+    def test_steam_invite_addresses_are_normalized_at_launch(self):
+        suite.seal_installation(self.game)
+        steam_id = "76561197960265729"
+        for address in (steam_id, "steam:" + steam_id,
+                        "https://steamcommunity.com/profiles/" + steam_id + "/"):
+            with self.subTest(address=address):
+                command, _ = suite.launch_arguments(self.game, "sp_improved", host=address)
+                self.assertEqual(command[command.index("+coopjoin") + 1], "steam:" + steam_id)
+        for address in ("https://steamcommunity.com/id/alias", f"https://example.net/profiles/{steam_id}"):
+            with self.subTest(address=address), self.assertRaisesRegex(ValueError, "invalid host address"):
+                suite.launch_arguments(self.game, "sp_improved", host=address)
+
+    def test_launch_verification_can_abort_during_a_content_hash(self):
+        suite.seal_installation(self.game)
+        cache = self.game / 'coop/verification-cache.json'
+        cache.unlink()
+        hash_file = suite.sha256
+        cancelled = False
+
+        def hash_content(path, **kwargs):
+            nonlocal cancelled
+            if Path(path) == self.game / 'Main/pak0.pk3':
+                cancelled = True
+            return hash_file(path, **kwargs)
+
+        with mock.patch.object(suite, 'sha256', side_effect=hash_content):
+            with self.assertRaises(suite.VerificationCancelled):
+                suite.launch_arguments(self.game, 'uo', hosting=True, cancelled=lambda: cancelled)
+        self.assertTrue(cancelled)
+        self.assertFalse((self.game / 'coop/profile.ini').exists())
+        self.assertFalse(cache.exists())
 
     def test_stale_or_malformed_core_cannot_be_sealed_even_with_matching_package_hashes(self):
         examples=[core_pe(7),core_pe(8)]+[malformed_core(kind,suite.PROTOCOL) for kind in (
@@ -103,6 +135,84 @@ class SuiteTest(unittest.TestCase):
             suite.prepare(self.game, 'sp_improved')
         self.assertEqual((self.game / 'coop/profile.ini').read_bytes(), profile)
 
+    def test_quick_check_reuses_hashes_and_full_check_rehashes(self):
+        suite.seal_installation(self.game)
+        with mock.patch.object(suite, 'collect', wraps=suite.collect) as collect:
+            self.assertTrue(suite.check_installation(self.game, quick=True)['reused_verification'])
+            _, env = suite.launch_arguments(self.game, 'sp_improved')
+            self.assertEqual(env.get('CODCOOP_KEEP_HARDWARE_SETTINGS'), '1')
+            collect.assert_not_called()
+            result = suite.check_installation(self.game)
+            self.assertTrue(result['ok'])
+            self.assertFalse(result['reused_verification'])
+            collect.assert_called_once()
+
+    def test_quick_check_rejects_same_size_change_with_restored_mtime(self):
+        suite.seal_installation(self.game)
+        path = self.game / 'Main/localized_english_pak0.pk3'
+        old = path.stat()
+        path.write_bytes(b'Deutsch')
+        os.utime(path, ns=(old.st_atime_ns, old.st_mtime_ns))
+        result = suite.check_installation(self.game, quick=True)
+        self.assertFalse(result['ok'])
+        self.assertIn('content changed since installation', result['errors'][0])
+
+    def test_quick_check_only_rehashes_content_with_a_changed_stamp(self):
+        suite.seal_installation(self.game)
+        path = self.game / 'ddraw.dll'
+        old = path.stat()
+        os.utime(path, ns=(old.st_atime_ns, old.st_mtime_ns - 2_000_000_000))
+        with mock.patch.object(suite, 'collect', wraps=suite.collect) as collect, \
+             mock.patch.object(suite, 'sha256', wraps=suite.sha256) as digest:
+            result = suite.check_installation(self.game, quick=True)
+            self.assertTrue(result['ok'], result['errors'])
+            self.assertFalse(result['reused_verification'])
+            collect.assert_not_called()
+            checked_content = {call.args[0].relative_to(self.game).as_posix() for call in digest.call_args_list
+                               if 'cancelled' in call.kwargs}
+            self.assertEqual(checked_content, {'ddraw.dll'})
+        self.assertTrue(suite.check_installation(self.game, quick=True)['reused_verification'])
+
+    def test_quick_check_rehashes_everything_if_the_partial_snapshot_cannot_be_saved(self):
+        suite.seal_installation(self.game)
+        path = self.game / 'ddraw.dll'
+        old = path.stat()
+        os.utime(path, ns=(old.st_atime_ns, old.st_mtime_ns - 2_000_000_000))
+        with mock.patch.object(suite, 'save_verification', return_value=False), \
+             mock.patch.object(suite, 'collect', wraps=suite.collect) as collect:
+            self.assertTrue(suite.check_installation(self.game, quick=True)['ok'])
+            collect.assert_called_once()
+
+    def test_quick_check_detects_an_added_file_during_partial_verification(self):
+        suite.seal_installation(self.game)
+        path = self.game / 'ddraw.dll'
+        old = path.stat()
+        os.utime(path, ns=(old.st_atime_ns, old.st_mtime_ns - 2_000_000_000))
+        save = suite.save_verification
+
+        def add_file_then_save(*args, **kwargs):
+            self.write('Main/new_content.pk3', b'unexpected')
+            return save(*args, **kwargs)
+
+        with mock.patch.object(suite, 'save_verification', side_effect=add_file_then_save):
+            result = suite.check_installation(self.game, quick=True)
+        self.assertFalse(result['ok'])
+        self.assertIn('Main/new_content.pk3', result['errors'][0])
+
+    def test_quick_check_rebuilds_a_missing_or_invalid_cache(self):
+        suite.seal_installation(self.game)
+        cache = self.game / 'coop/verification-cache.json'
+        for data in (None, b'invalid json'):
+            with self.subTest(data=data):
+                if data is None:
+                    cache.unlink()
+                else:
+                    cache.write_bytes(data)
+                result = suite.check_installation(self.game, quick=True)
+                self.assertTrue(result['ok'])
+                self.assertFalse(result['reused_verification'])
+                self.assertTrue(suite.check_installation(self.game, quick=True)['reused_verification'])
+
     def test_modified_pinned_content_and_runtime_cannot_be_sealed(self):
         self.write('UnitedFronts/ZUnitedFronts_1.1_beta.pk3', b'changed')
         with self.assertRaisesRegex(ValueError, 'wrong pinned'):
@@ -115,7 +225,7 @@ class SuiteTest(unittest.TestCase):
     def test_added_content_rejected_after_seal(self):
         suite.seal_installation(self.game)
         self.write('uo/zzz_extra.pk3', b'changes rules')
-        self.assertFalse(suite.check_installation(self.game)['ok'])
+        self.assertFalse(suite.check_installation(self.game, quick=True)['ok'])
 
     def test_global_yap_weapon_layer_is_verified_and_compared_for_uo_profiles(self):
         self.write('eWeapons/override.json', b'{"damage":1}')

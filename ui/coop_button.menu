@@ -1,4 +1,4 @@
-		// --- coop: boton del menu principal (lo inserta tools/make_ui.py antes de "Opciones") ---
+		// Co-op entry. The menu builder sets its row for the selected campaign.
 		itemDef
 		{
 			name coop
@@ -29,7 +29,7 @@
 		itemDef
 		{
 			name hostingnote_main
-			rect 385 424 240 12
+			rect 24 399 330 14
 			type ITEM_TYPE_TEXT
 			style 1
 			textstyle 3
@@ -40,7 +40,7 @@
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
 			textaligny 10
-			forecolor 0 1 0 1
+			forecolor .72 1 .76 1
 			visible 1
 			decoration
 		}
@@ -48,13 +48,15 @@
 		itemDef
 		{
 			name coop_join_status
-			rect 385 440 240 32
+			rect 24 420 330 42
 			type ITEM_TYPE_TEXT
 			style 1
 			textstyle 3
 			autowrapped
 			cvar "ui_coop_join_status"
-			textscale .18
+			cvarTest "ui_coop_popup_open"
+			hideCvar { "1" }
+			textscale .22
 			textalign ITEM_ALIGN_LEFT
 			textalignx 0
 			textaligny 10

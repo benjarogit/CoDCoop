@@ -40,6 +40,8 @@ def collect_notices(root, bundle, analysis_toc=None):
         inventory['distributions'][name] = {'version': dist.version,
             'license': dist.metadata.get('License', ''), 'copyright': dist.metadata.get('Author', '')}
         for relative in dist.files or ():
+            if '__pycache__' in relative.parts or relative.suffix.lower() in ('.pyc', '.pyo'):
+                continue
             if not any('license' in p.lower() or 'copying' in p.lower() for p in relative.parts):
                 continue
             source = Path(dist.locate_file(relative))
@@ -123,7 +125,13 @@ def main(argv=None):
     name = "CoD-Coop-Launcher"
     generated=root/"build"/"launcher-identity"/sys.platform
     generated.mkdir(parents=True,exist_ok=True)
-    (generated/"launcher_build_identity.py").write_text("SOURCE_GRAPH_JSON = "+repr(provenance.canonical(graph).decode("ascii"))+"\n")
+    version = json.loads((root / "content/variants.json").read_text(encoding="utf-8"))["suite_version"]
+    (generated/"launcher_build_identity.py").write_text(
+        f"SOURCE_GRAPH_JSON = {provenance.canonical(graph).decode('ascii')!r}\n"
+        f"LAUNCHER_VERSION = {version!r}\n"
+        f"LAUNCHER_BUILD = {provenance.digest(graph)[:8]!r}\n",
+        encoding="utf-8",
+    )
     command = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onedir", "--windowed",
                "--name", name, "--distpath", str(destination),
                "--workpath", str(root / ("build/launcher-work-" + sys.platform)),
@@ -131,8 +139,14 @@ def main(argv=None):
                "--paths", str(generated), "--hidden-import", "launcher_build_identity",
                "--paths", str(root / "tools"), "--hidden-import", "coop_suite", "--hidden-import", "coop_session", "--hidden-import", "coop_party", "--hidden-import", "party_native_bridge",
                "--add-data", str(catalog) + os.pathsep + ".",
-               str(root / "tools/launch-gui.py")]
-    result = subprocess.run(command, cwd=root, check=False)
+               "--add-data", str(root / "tools/codcoop-icon.png") + os.pathsep + "."]
+    if sys.platform == "win32":
+        command.extend(["--icon", str(root / "installer/codcoop.ico")])
+    command.append(str(root / "tools/launch-gui.py"))
+    # PyInstaller uses Python's hash seed when collecting startup modules,
+    # and uses the build time for the Windows PE header unless given an epoch.
+    build_env = dict(os.environ, PYTHONHASHSEED="0", SOURCE_DATE_EPOCH="946684800")
+    result = subprocess.run(command, cwd=root, env=build_env, check=False)
     if result.returncode:
         return result.returncode
     executable = destination / name / (name + (".exe" if sys.platform == "win32" else ""))

@@ -1,0 +1,24 @@
+{
+  "suite_version": "0.6.4",
+  "launcher_build": "6822d3fc",
+  "captures": [
+    {"file": "anker-changed-files-de.png", "screen": "setup-changed-files", "language": "de", "captured": "2026-11-30"},
+    {"file": "anker-changed-files-en.png", "screen": "setup-changed-files", "language": "en", "captured": "2026-11-30"},
+    {"file": "coop-launcher-host-de.png", "screen": "launcher-host", "language": "de", "captured": "2026-11-30"},
+    {"file": "coop-launcher-host-en.png", "screen": "launcher-host", "language": "en", "captured": "2026-11-30"},
+    {"file": "coop-launcher-join-de.png", "screen": "launcher-join", "language": "de", "captured": "2026-11-30"},
+    {"file": "coop-launcher-join-en.png", "screen": "launcher-join", "language": "en", "captured": "2026-11-30"},
+    {"file": "coop-launcher-tailscale-de.png", "screen": "launcher-tailscale", "language": "de", "captured": "2026-11-30"},
+    {"file": "coop-launcher-tailscale-en.png", "screen": "launcher-tailscale", "language": "en", "captured": "2026-11-30"},
+    {"file": "coop-training.jpg", "screen": "campaign-training", "language": "both", "captured": "2026-11-30"},
+    {"file": "hosting-note.png", "screen": "launcher-hosting-note", "language": "both", "captured": "2026-11-30"},
+    {"file": "launcher-keep-files.png", "screen": "launcher-keep-files", "language": "both", "captured": "2026-11-30"},
+    {"file": "launcher-starting.png", "screen": "launcher-starting", "language": "both", "captured": "2026-11-30"},
+    {"file": "setup-linux-folder-de.png", "screen": "setup-linux-folder", "language": "de", "captured": "2026-11-30"},
+    {"file": "setup-linux-folder-en.png", "screen": "setup-linux-folder", "language": "en", "captured": "2026-11-30"},
+    {"file": "setup-windows-folder-de.png", "screen": "setup-windows-folder", "language": "de", "captured": "2026-11-30"},
+    {"file": "setup-windows-folder-en.png", "screen": "setup-windows-folder", "language": "en", "captured": "2026-11-30"},
+    {"file": "setup-windows-settings-de.png", "screen": "setup-windows-settings", "language": "de", "captured": "2026-11-30"},
+    {"file": "setup-windows-settings-en.png", "screen": "setup-windows-settings", "language": "en", "captured": "2026-11-30"}
+  ]
+}

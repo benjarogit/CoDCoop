@@ -17,15 +17,33 @@ import time
 import uuid
 import zipfile
 
-from coop_suite import PROTOCOL, atomic_write, canonical, check_installation, launch_arguments, load_manifest, resolve
+from coop_suite import (PROTOCOL, VerificationCancelled, archive_exit_marker, atomic_write,
+                        canonical, check_installation, launch_arguments, load_manifest, resolve)
 from frozen_runtime import spawn_owned
 
 VARIANTS = ('cod1', 'uo', 'sp_improved', 'united_fronts')
+MAINLINE_CHAPTERS = ('sp_improved', 'united_fronts')
 RECOVERY_WAIT_SECONDS = 180  # informational only; never kills a slow native load
 
 
 def event(phase, **details):
     print(json.dumps({'phase': phase, **details}), flush=True)
+
+
+def verified_host_chapter(game, state, variant, cancelled):
+    if state.get('variant') != variant or state.get('joined') is not False:
+        return None
+    hint = state.get('host_chapter')
+    if not isinstance(hint, dict):
+        return None
+    target, digest = hint.get('variant'), hint.get('digest')
+    if (variant not in MAINLINE_CHAPTERS or target not in MAINLINE_CHAPTERS or
+            target == variant or not isinstance(digest, str) or not re.fullmatch(r'[a-f0-9]{64}', digest)):
+        return None
+    installed = check_installation(game, quick=True, cancelled=cancelled)
+    if not installed.get('ok') or digest != installed.get('variants', {}).get(target):
+        raise ValueError("The host's campaign files differ. Use the same CoDCoop release and repair the installation.")
+    return target
 
 
 def validate_request(data):
@@ -152,14 +170,19 @@ class InstallationVerifier:
 
         def verify():
             try:
-                check = check_installation(self.game)
+                # Reuse a verified receipt while its file snapshot still
+                # matches. A missing or stale snapshot triggers full hashing.
+                check = check_installation(self.game, quick=True)
                 ok = bool(check['ok'] and request['variant'] in check.get('variants', {})
                           and target_map_exists(self.game, request['variant'], request.get('map')))
                 error = '' if ok else '; '.join(check['errors']) or 'Target mission is not installed'
+            except MemoryError:
+                ok = False
+                error = 'Not enough memory to check the campaign files. Close other games or apps and try again.'
             except Exception as failure:
                 # A background verifier must fail closed even on an unexpected
                 # backend exception; otherwise no ACK would ever reach the UI.
-                ok, error = False, str(failure)
+                ok, error = False, str(failure) or type(failure).__name__
             self.results.put((generation, request, ok, error))
 
         threading.Thread(target=verify, daemon=True).start()
@@ -242,27 +265,32 @@ def stop_owned(game, process, joining):
 
 def supervise(args):
     game = args.game.resolve()
-    check = check_installation(game)
-    if not check['ok']: raise ValueError('; '.join(check['errors']))
-    lock_path = game / 'coop/session.lock'
-    if lock_path.exists():
-        previous = json.loads(lock_path.read_text())
-        if process_alive(int(previous['pid'])):
-            raise ValueError('a launcher session already owns this installation')
-        lock_path.unlink()
-    with lock_path.open('x') as lock:
-        lock.write(json.dumps({'pid': os.getpid(), 'id': uuid.uuid4().hex}))
-    atomic_write(game / 'coop/supervisor.json', canonical({'pid': os.getpid(), 'protocol': PROTOCOL}))
-    requests = game / 'coop/switch.json'
-    ack = game / 'coop/switch.ack'
-    requests.unlink(missing_ok=True); ack.unlink(missing_ok=True)
     controls = queue.Queue()
     stopping = threading.Event()
+
     def read_controls():
         for line in sys.stdin:
-            try: controls.put(json.loads(line))
-            except ValueError: event('error', error='invalid local control message')
+            try:
+                control = json.loads(line)
+            except ValueError:
+                event('error', error='invalid local control message')
+                continue
+            if isinstance(control, dict) and control.get('action') == 'stop':
+                stopping.set()
+                return
+            controls.put(control)
+
     threading.Thread(target=read_controls, daemon=True).start()
+    if stopping.is_set():
+        event('stopped')
+        return 0
+    coop = resolve(game, 'coop')
+    if not coop.is_dir():
+        raise ValueError(f'CoDCoop installation manifest missing: {coop / "variants.json"}')
+    lock_path = resolve(game, 'coop/session.lock')
+    requests = coop / 'switch.json'
+    ack = coop / 'switch.ack'
+    supervisor_path = coop / 'supervisor.json'
     def stop_signal(*_): stopping.set()
     for signum in (signal.SIGINT, signal.SIGTERM): signal.signal(signum, stop_signal)
     variant = args.variant
@@ -287,22 +315,59 @@ def supervise(args):
     mainline_announced = False
     state = {}
     awaiting_launch = True
+    awaiting_initial_join = False
+    chapter_redirected = False
     next_map = args.map_name
+    session_prepared = False
+    if lock_path.exists():
+        previous = json.loads(lock_path.read_text())
+        if process_alive(int(previous['pid'])):
+            raise ValueError('a launcher session already owns this installation')
+        lock_path.unlink()
+    lease = lock_path.open('x')
     try:
+        with lease:
+            lease.write(json.dumps({'pid': os.getpid(), 'id': uuid.uuid4().hex}))
         while True:
-            if time.monotonic() - heartbeat > 2:
-                atomic_write(game / "coop/supervisor.json", canonical({"pid": os.getpid(), "protocol": PROTOCOL}))
+            if session_prepared and time.monotonic() - heartbeat > 2:
+                atomic_write(supervisor_path, canonical({"pid": os.getpid(), "protocol": PROTOCOL}))
                 heartbeat = time.monotonic()
             if restart is not None and not quit_sent and current is not None and current.poll() is None and time.monotonic() - commit_seen > 2:
                 quit_sent = send_command(game, "quit", bool(host))
             if awaiting_launch:
-                command, env = launch_arguments(game, variant, args.runner, host, next_map, hosting, port, difficulty, recovery.get("players", 1) if recovery else 1)
+                if not session_prepared:
+                    event('launch_check')
+                try:
+                    command, env = launch_arguments(
+                        game, variant, args.runner, host, next_map, hosting, port, difficulty,
+                        recovery.get("players", 1) if recovery else 1,
+                        windowed=getattr(args, "windowed", False), cancelled=stopping.is_set)
+                except VerificationCancelled:
+                    event('stopped')
+                    return 0
+                if stopping.is_set():
+                    event('stopped')
+                    return 0
+                if not session_prepared:
+                    event('launching')
+                    session_prepared = True
+                    requests.unlink(missing_ok=True)
+                    ack.unlink(missing_ok=True)
+                    atomic_write(supervisor_path, canonical({"pid": os.getpid(), "protocol": PROTOCOL}))
+                    heartbeat = time.monotonic()
                 clear_command_files(game)
                 (game / 'coop/runtime-state.json').unlink(missing_ok=True)
+                if stopping.is_set():
+                    return 0
+                if archive_exit_marker(game, command, stopping):
+                    event('previous_unclean_exit')
+                if stopping.is_set():
+                    return 0
                 current = spawn_owned(command, cwd=game, env=env)
                 recovery_wait = False
                 recovery_started = time.monotonic() if recovery is not None else None
                 awaiting_launch = False
+                awaiting_initial_join = bool(host) and recovery is None
                 mainline_announced = False
                 state = {}
                 event('running', variant=variant, pid=current.pid, recovering=recovery is not None)
@@ -322,7 +387,7 @@ def supervise(args):
                             action = 'retry'
                         elif pending_reply is None and not command_queue:
                             action = 'switch'
-                            control = {'variant': 'united_fronts', 'difficulty': difficulty}
+                            control = {'variant': 'united_fronts', 'map': 'intro', 'difficulty': difficulty}
                         else:
                             continue
                     else:
@@ -339,7 +404,10 @@ def supervise(args):
                         if not isinstance(mission, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,63}', mission) or not isinstance(skill, int) or not 0 <= skill <= 3:
                             event('error', error='invalid target mission or difficulty')
                         else:
-                            command_queue.append(('coopswitch %s %s %d' % (control['variant'], mission, skill), time.monotonic() + 5, True))
+                            command = 'coopswitch %s %s %d' % (control['variant'], mission, skill)
+                            if control.get('connected_only') is True:
+                                command += ' connected'
+                            command_queue.append((command, time.monotonic() + 5, True))
                 elif action == 'cancel':
                     if recovery is not None:
                         # Commitment already saved progress and ended the old
@@ -426,6 +494,28 @@ def supervise(args):
             if current.poll() is None and runtime_state.exists():
                 try:
                     state = json.loads(runtime_state.read_bytes())
+                    if (awaiting_initial_join and not chapter_redirected and recovery is None and
+                            isinstance(state, dict)):
+                        try:
+                            target = verified_host_chapter(game, state, variant, stopping.is_set)
+                        except VerificationCancelled:
+                            event('stopped')
+                            return 0
+                        except ValueError as error:
+                            event('error', error=str(error))
+                            return 1
+                        if target is not None:
+                            event('matching_host_chapter', variant=target)
+                            stop_owned(game, current, bool(host))
+                            current = None
+                            variant, next_map = target, None
+                            chapter_redirected = True
+                            awaiting_launch = True
+                            continue
+                    if (awaiting_initial_join and recovery is None
+                            and recovery_ready(state, variant, None, False, 1)):
+                        awaiting_initial_join = False
+                        event('joined', variant=variant)
                     if not mainline_announced and mainline_finished(state, variant, hosting):
                         mainline_announced = True
                         event('mainline_finished', variant=variant)
@@ -467,10 +557,15 @@ def supervise(args):
             time.sleep(.2)
     finally:
         verifier.cancel()
-        stop_owned(game, current, bool(host))
-        clear_command_files(game)
-        (game / 'coop/supervisor.json').unlink(missing_ok=True)
-        lock_path.unlink(missing_ok=True)
+        try:
+            if session_prepared:
+                try:
+                    stop_owned(game, current, bool(host))
+                    clear_command_files(game)
+                finally:
+                    supervisor_path.unlink(missing_ok=True)
+        finally:
+            lock_path.unlink(missing_ok=True)
 
 
 def main(argv=None):
@@ -483,6 +578,7 @@ def main(argv=None):
     parser.add_argument('--port', type=int, default=28960)
     parser.add_argument('--map', dest='map_name')
     parser.add_argument('--runner')
+    parser.add_argument('--windowed', action='store_true')
     parser.add_argument('--difficulty', type=int, choices=range(4), default=1)
     args = parser.parse_args(argv)
     if args.host and args.hosting: parser.error('choose joining or hosting')

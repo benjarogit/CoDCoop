@@ -3,9 +3,9 @@ English | Deutsch below
 
 CoD 2 is experimental and is not installed by the full CoD 1/UO setup.
 
-The complete suite contains four separate campaign variants:
-  Call of Duty (original engine), United Offensive, SP Improved, United Fronts.
-YAP and both additional campaign packages are required. The UO Map Pack remains
+The combined CoDCoop campaign starts with Call of Duty and SP Improved,
+continues through United Offensive and takes the group into United Fronts.
+YAP and the additional campaign packages are required. The UO Map Pack remains
 an optional classic multiplayer addition; it is not a cooperative campaign.
 An owned, complete CoD 1 installation is required. The legacy Ready ZIP supplies
 UO content and cannot replace missing original CoD campaign packages. A reviewed
@@ -22,12 +22,12 @@ Linux:
   Make Install-CoD-Coop-Linux-x86_64.AppImage executable, run it and select
   the game folder. The suite is bundled. For terminal setup, see the release notes.
 
-Start-CoD-Coop defaults to the improved CoD 1 campaign, continuing into UO.
-Start-CoD-Classic selects the original CoD 1 engine separately.
-Start with Start-CoD-Coop or the native campaign launcher. Choose the variant
-and host/join there, and keep the launcher open for supervised campaign changes.
+Open CoDCoop from the application menu or Start-CoD-Coop in the game folder.
+Choose Host a game or Join a game in the launcher. Keep the launcher open
+as the group moves between campaign chapters.
 All players must have the same complete suite. German and English localization
 can differ. Steam joining requires Steam and separate signed-in accounts.
+Full installation and connection guide: https://benjarogit.github.io/CoDCoop/guide/
 
 Installers verify pinned content and runtime files before reporting success.
 Missing files, an incorrect version or the wrong platform launcher must be
@@ -48,9 +48,9 @@ DEUTSCH
 
 CoD 2 bleibt experimentell und wird vom CoD-1/UO-Komplettsetup nicht installiert.
 
-Das vollstaendige Paket enthaelt vier getrennte Kampagnenvarianten:
-  Call of Duty (Original-Engine), United Offensive, SP Improved, United Fronts.
-YAP und beide Zusatzvarianten sind erforderlich. Das UO Map Pack bleibt ein
+Die gemeinsame CoDCoop-Kampagne beginnt mit Call of Duty und SP Improved,
+fuehrt durch United Offensive und bringt die Gruppe danach zu United Fronts.
+YAP und die zusaetzlichen Kampagnenpakete sind erforderlich. Das UO Map Pack bleibt ein
 optionaler klassischer Multiplayer-Zusatz und ist keine Coop-Kampagne.
 Eine eigene vollstaendige CoD-1-Installation wird vorausgesetzt. Das bisherige
 Ready-ZIP liefert UO-Inhalte und ersetzt keine fehlenden Originalkampagnenpakete.
@@ -68,13 +68,13 @@ Linux:
   Install-CoD-Coop-Linux-x86_64.AppImage ausfuehrbar machen, starten und den
   Spielordner waehlen. Die Suite ist enthalten. Das Terminal-Setup steht im Release.
 
-Start-CoD-Coop startet standardmaessig die verbesserte CoD-1-Kampagne mit
-anschliessendem UO. Start-CoD-Classic waehlt die originale CoD-1-Engine separat.
-Start ueber Start-CoD-Coop oder den nativen Kampagnenlauncher. Dort Variante und
-Host/Beitritt waehlen. Fuer gemeinsame Kampagnenwechsel den Launcher offen lassen.
+CoDCoop im Anwendungsmenue oder Start-CoD-Coop im Spielordner oeffnen.
+Im Launcher Spiel hosten oder Spiel beitreten waehlen. Den Launcher fuer die
+gemeinsamen Kampagnenwechsel offen lassen.
 Alle benoetigen denselben vollstaendigen Coop-Stand. Deutsche und englische
 Spielsprache duerfen sich unterscheiden. Steam-Beitritt braucht Steam und
 getrennte angemeldete Konten.
+Vollstaendige Installations- und Verbindungsanleitung: https://benjarogit.github.io/CoDCoop/de/guide/
 
 Der Installer prueft Inhalt und Laufzeitdateien vor einer Erfolgsmeldung.
 Fehlende Dateien, falsche Versionen oder ein Launcher fuer das falsche System

@@ -5,7 +5,7 @@
 //     with "another folder..." next to the list
 //   * game language (German language pack or English)
 //   * player name, resolution, fullscreen, FOV, quality
-//   * optional singleplayer extras (SP Improved, United Fronts, UO map pack)
+//   * the required campaign suite and a separate local UO multiplayer add-on
 //   * progress bar + status line, installs on a worker thread
 //
 // What it installs, in this order:
@@ -28,6 +28,8 @@
 #include <shellapi.h>
 #include <ole2.h>
 #include <shldisp.h>
+#include <servprov.h>
+#include <shlguid.h>
 #include <urlmon.h>
 #include <wininet.h>
 #include <string>
@@ -38,6 +40,7 @@
 #include <cmath>
 #include <cwctype>
 #include "suite_check.h"
+#include "setup_discovery.h"
 
 static const wchar_t* TITLE = L"Call of Duty Coop - Setup";
 static const DWORD CODSP_SIZE = 1716224;   // CoDSP.exe 1.5: the mod uses fixed addresses of that exe
@@ -59,16 +62,18 @@ static const wchar_t* READY_FOLDER = L"Call of Duty - UO Coop Ready";
 enum {
     IDC_HEAD = 100, IDC_ST_TARGET, IDC_LIST, IDC_BROWSE, IDC_INFO,
     IDC_ST_LANG, IDC_DE, IDC_EN, IDC_LANGNOTE,
-    IDC_ST_SET, IDC_ST_NAME, IDC_NAME, IDC_ST_RES, IDC_RES, IDC_FULL,
-    IDC_ST_FOV, IDC_FOV, IDC_FOVNOTE, IDC_ST_Q, IDC_Q,
-    IDC_FIXNOTE, IDC_ST_EXTRAS, IDC_SP, IDC_UF, IDC_MAP, IDC_EXNOTE,
-    IDC_PROGRESS, IDC_STATUS, IDC_INSTALL, IDC_QUIT, IDC_CONFIGURE = 130, IDC_ROLLBACK = 131
+    IDC_ST_NAME = 110, IDC_NAME, IDC_ST_RES, IDC_RES, IDC_FULL,
+    IDC_ST_FOV, IDC_FOV, IDC_ST_Q = 118, IDC_Q,
+    IDC_MAP = 124, IDC_EXNOTE,
+    IDC_PROGRESS, IDC_STATUS, IDC_INSTALL, IDC_QUIT, IDC_CONFIGURE = 130, IDC_ROLLBACK = 131,
+    IDC_OPEN_FOLDER, IDC_DONE_TITLE, IDC_DONE_GUIDE, IDC_SUMMARY,
+    IDC_STEP = 137, IDC_PATH_LABEL, IDC_PATH, IDC_BACK, IDC_SAVE_HINT, IDC_PROGRESS_HINT, IDC_UNINSTALL
 };
 
 enum { L_DE = 0, L_EN = 1 };
 enum { Q_LOW = 0, Q_MED, Q_HIGH };
 enum { S_IDLE = 0, S_RUNNING, S_DONE, S_FAILED };
-enum { COD1 = 1, UO = 2, COD2 = 4 };
+using namespace setup_discovery;
 
 #define WM_APP_STATUS (WM_APP + 1)  // wParam = percent (-1 = marquee), lParam = new wstring
 #define WM_APP_DONE   (WM_APP + 2)  // wParam = 1 ok / 0 failed, lParam = new wstring (message)
@@ -83,6 +88,17 @@ struct ChangedFile { std::wstring path, backup; bool existed; std::string backup
 static std::vector<ChangedFile> g_changes;
 static bool g_transactionActive=false;
 static bool g_rollbackMode=false;
+static bool g_uninstallMode=false;
+static std::wstring BackupExistingFile(const std::wstring& path, size_t index) {
+    const auto base=path+L".coop-backup."+std::to_wstring(GetCurrentProcessId())+L"."+std::to_wstring(index);
+    for (unsigned attempt=0;attempt<1000;++attempt) {
+        const auto backup=base+(attempt?L"."+std::to_wstring(attempt):L"");
+        if (CopyFileW(path.c_str(),backup.c_str(),TRUE)) return backup;
+        const DWORD error=GetLastError();
+        if (error!=ERROR_FILE_EXISTS && error!=ERROR_ALREADY_EXISTS) break;
+    }
+    throw std::runtime_error("cannot back up "+suite::Utf8(path));
+}
 static void RememberFile(const std::wstring& path) {
     if (!g_transactionActive) return;
     for (const auto& change:g_changes) if (!_wcsicmp(change.path.c_str(),path.c_str())) return;
@@ -90,18 +106,7 @@ static void RememberFile(const std::wstring& path) {
     bool exists=attributes!=INVALID_FILE_ATTRIBUTES;
     if (exists && (attributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)))
         throw std::runtime_error("unsafe destination: "+suite::Utf8(path));
-    std::wstring backup;
-    if (exists) {
-        const auto base=path+L".coop-backup."+std::to_wstring(GetCurrentProcessId())+L"."+std::to_wstring(g_changes.size());
-        bool copied=false;
-        for (unsigned attempt=0;attempt<1000;++attempt) {
-            backup=base+(attempt?L"."+std::to_wstring(attempt):L"");
-            if (CopyFileW(path.c_str(),backup.c_str(),TRUE)) { copied=true;break; }
-            const DWORD error=GetLastError();
-            if (error!=ERROR_FILE_EXISTS && error!=ERROR_ALREADY_EXISTS) break;
-        }
-        if (!copied) throw std::runtime_error("cannot back up "+suite::Utf8(path));
-    }
+    const auto backup=exists?BackupExistingFile(path,g_changes.size()):std::wstring();
     g_changes.push_back({path,backup,exists,exists?suite::Hash(backup):std::string()});
 }
 static void RollbackFiles() {
@@ -299,16 +304,6 @@ static bool WriteResource(int id, const std::wstring& path)
 
 // ---------------------------------------------------------------- detection
 
-static int GamesIn(const std::wstring& dir)
-{
-    bool cod1 = Exists(dir + L"\\CoDSP.exe");  // United Offensive is an expansion: same folder
-    int detected=(cod1 ? COD1 : 0) | (cod1 && Exists(dir + L"\\CoDUOSP.exe") ? UO : 0);
-#ifdef COOP_EXPERIMENTAL_COD2
-    detected |= Exists(dir + L"\\CoD2SP_s.exe") ? COD2 : 0;
-#endif
-    return detected;
-}
-
 static std::wstring GameNames(int games)
 {
     std::wstring s;
@@ -318,107 +313,70 @@ static std::wstring GameNames(int games)
     return s;
 }
 
-static std::wstring GameNamesShort(int games)
+static const wchar_t* SourceName(Source source)
 {
-    std::wstring s;
-    if (games & COD1) s += L"CoD";
-    if (games & UO) s += std::wstring(s.empty() ? L"" : L" + ") + L"UO";
-    if (games & COD2) s += std::wstring(s.empty() ? L"" : L" + ") + L"CoD 2";
-    return s;
+    switch (source) {
+    case Source::Anker: return L"AnkerGames";
+    case Source::Steam: return L"Steam";
+    case Source::Registry: return L("Registrierte Installation", "Registered installation");
+    case Source::Nearby: return L("Lokale Installation", "Local installation");
+    default: return L("Manuell gewählt", "Selected manually");
+    }
 }
 
-static std::wstring RegistryDir(const wchar_t* key)
+static std::wstring RegistryPath(HKEY hive, const wchar_t* key, const wchar_t* value, DWORD view = 0)
 {
-    // 32-bit installer: this reads WOW6432Node, where the game's installer writes
-    wchar_t buf[MAX_PATH] = L"";
-    DWORD size = sizeof buf;
-    if (RegGetValueW(HKEY_LOCAL_MACHINE, key, L"InstallPath", RRF_RT_REG_SZ, nullptr, buf, &size) != ERROR_SUCCESS)
-        return L"";
-    return TrimRight(buf, L'\\');
-}
-
-static void AddUnique(std::vector<std::wstring>& list, const std::wstring& dir)
-{
-    if (dir.empty() || !IsDir(dir)) return;
-    for (const std::wstring& d : list)
-        if (!_wcsicmp(d.c_str(), dir.c_str())) return;
-    list.push_back(dir);
-}
-
-// Steam: <SteamPath>/steamapps/common/Call of Duty and every library in libraryfolders.vdf
-static void AddSteam(std::vector<std::wstring>& list)
-{
-    wchar_t path[MAX_PATH] = L"";
+    wchar_t path[MAX_PATH]{};
     DWORD size = sizeof path;
-    std::wstring steam;
-    if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\Valve\\Steam", L"SteamPath", RRF_RT_REG_SZ, nullptr, path, &size)
-        == ERROR_SUCCESS)
-        steam = path;
-    if (steam.empty()) return;
-    for (wchar_t& c : steam) if (c == L'/') c = L'\\';
-
-    std::vector<std::wstring> libs{steam};
-    std::string data = ReadAll(steam + L"\\steamapps\\libraryfolders.vdf");
-    for (size_t i = 0; (i = data.find("\"path\"", i)) != std::string::npos; ) {
-        size_t a = data.find('"', i + 6);
-        size_t b = a == std::string::npos ? a : data.find('"', a + 1);
-        if (b == std::string::npos) break;
-        std::string p = data.substr(a + 1, b - a - 1);
-        for (size_t k = 0; k + 1 < p.size(); ++k)
-            if (p[k] == '\\' && p[k + 1] == '\\') p.erase(k, 1);
-        libs.push_back(Widen(p));
-        i = b + 1;
-    }
-    for (const std::wstring& lib : libs) {
-        AddUnique(list, lib + L"\\steamapps\\common\\Call of Duty");
-        AddUnique(list, lib + L"\\steamapps\\common\\Call of Duty 2");
-    }
+    return RegGetValueW(hive, key, value, RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ | view, nullptr, path, &size)
+        == ERROR_SUCCESS ? path : L"";
 }
 
-// AnkerGames and similar launchers: %APPDATA%\net.ankergames.launcher\library.json
-static void AddAnker(std::vector<std::wstring>& list)
+static std::wstring KnownFolder(REFKNOWNFOLDERID id)
 {
-    wchar_t appdata[MAX_PATH] = L"";
-    if (!GetEnvironmentVariableW(L"APPDATA", appdata, MAX_PATH)) return;
-    std::string data = ReadAll(std::wstring(appdata) + L"\\net.ankergames.launcher\\library.json");
-    for (size_t i = 0; (i = data.find("\"root\"", i)) != std::string::npos; ) {
-        size_t a = data.find('"', i + 6);
-        size_t b = a == std::string::npos ? a : data.find('"', a + 1);
-        if (b == std::string::npos) break;
-        std::string p = data.substr(a + 1, b - a - 1);
-        for (size_t k = 0; k + 1 < p.size(); ++k)
-            if (p[k] == '\\' && p[k + 1] == '\\') p.erase(k, 1);
-        AddUnique(list, TrimRight(Widen(p), L'\\'));
-        i = b + 1;
-    }
+    PWSTR path = nullptr;
+    if (FAILED(SHGetKnownFolderPath(id, KF_FLAG_DONT_VERIFY, nullptr, &path))) return {};
+    std::wstring result(path);
+    CoTaskMemFree(path);
+    return result;
 }
 
-static void Detect(std::vector<std::wstring>& out)
+static void Detect(std::vector<Candidate>& found)
 {
-    std::vector<std::wstring> found;
-    for (const wchar_t* key : {L"SOFTWARE\\Activision\\Call of Duty", L"SOFTWARE\\Activision\\Call of Duty 2"})
-        AddUnique(found, RegistryDir(key));
-    AddSteam(found);
-    AddAnker(found);
-    std::wstring here = ExeDir();
-    AddUnique(found, here);
-    AddUnique(found, DirName(here));
+    constexpr DWORD views[] = {RRF_SUBKEY_WOW6432KEY, RRF_SUBKEY_WOW6464KEY};
+    const auto roaming = KnownFolder(FOLDERID_RoamingAppData);
+    const auto local = KnownFolder(FOLDERID_LocalAppData);
+    const auto profile = KnownFolder(FOLDERID_Profile);
+    const auto downloads = KnownFolder(FOLDERID_Downloads);
 
-    // only folders that really contain the game; real installations first
-    std::vector<std::wstring> real, other;
-    for (const std::wstring& d : found) {
-        if (!GamesIn(d)) continue;
-        (IsDir(d + L"\\Main") ? real : other).push_back(d);
+    AddSteam(found, RegistryPath(HKEY_CURRENT_USER, L"Software\\Valve\\Steam", L"SteamPath"));
+    for (auto view : views)
+        AddSteam(found, RegistryPath(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Valve\\Steam", L"InstallPath", view));
+    for (const auto& program : {KnownFolder(FOLDERID_ProgramFilesX86), KnownFolder(FOLDERID_ProgramFiles)})
+        if (!program.empty()) AddSteam(found, program + L"\\Steam");
+
+    for (const auto& base : {roaming, local})
+        if (!base.empty()) AddAnkerConfig(found, base + L"\\net.ankergames.launcher");
+    for (const auto& base : {downloads, profile, local})
+        if (!base.empty()) AddAnkerRoot(found, base + L"\\AnkerGames");
+    if (!profile.empty()) AddAnkerRoot(found, profile + L"\\Downloads\\AnkerGames");
+
+    for (auto view : views) {
+        Add(found, RegistryPath(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Activision\\Call of Duty", L"InstallPath", view), Source::Registry);
+#ifdef COOP_EXPERIMENTAL_COD2
+        Add(found, RegistryPath(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Activision\\Call of Duty 2", L"InstallPath", view), Source::Registry);
+#endif
     }
-    out.insert(out.end(), real.begin(), real.end());
-    out.insert(out.end(), other.begin(), other.end());
+    const auto here = ExeDir();
+    Add(found, here, Source::Nearby);
+    Add(found, DirName(here), Source::Nearby);
 }
-
 static std::wstring PickDir(HWND owner)
 {
     BROWSEINFOW bi{};
     bi.hwndOwner = owner;
-    bi.lpszTitle = L"Choose the Call of Duty folder (the one with CoDSP.exe):";
+    bi.lpszTitle = L("Spielordner mit CoDSP.exe und Main\\pak0.pk3 wählen.",
+                     "Choose the game folder containing CoDSP.exe and Main\\pak0.pk3.");
     bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
     PIDLIST_ABSOLUTE pidl = SHBrowseForFolderW(&bi);
     if (!pidl) return L"";
@@ -499,6 +457,24 @@ static int RecommendedFov(const std::wstring& res)
     return out;
 }
 
+static bool ValidConfigPlayerName(const std::wstring& name)
+{
+    // The game consumes a single-byte name. The lobby reserves 31 bytes plus NUL.
+    return name.size() <= 31 && name.find_first_not_of(L" \u00a0") != std::wstring::npos &&
+           std::all_of(name.begin(), name.end(), [](wchar_t ch) {
+               return ((ch >= 0x20 && ch <= 0x7e) || (ch >= 0xa0 && ch <= 0xff)) &&
+                      ch != L'"' && ch != L'\\' && ch != L';' && ch != L'^';
+           });
+}
+
+static const wchar_t* ConfigPlayerNameHelp()
+{
+    return L("Gib 1–31 unterstützte Zeichen ein, zum Beispiel Jäger oder François. "
+             "Lass Anführungszeichen, Rückstriche, Semikolons und Farbcodes weg.",
+             "Enter 1–31 supported characters, for example Jäger or François. "
+             "Leave out quotes, backslashes, semicolons and color codes.");
+}
+
 static void WriteSettings(const std::wstring& dir, const std::wstring& name, const std::wstring& res,
                           bool fullscreen, int fov, int quality)
 {
@@ -512,6 +488,8 @@ static void WriteSettings(const std::wstring& dir, const std::wstring& name, con
     v.push_back({L"name", name});
     v.push_back({L"cl_language", L"0"});
     v.push_back({L"r_mode", L"-1"});
+    v.push_back({L"r_mode_auto", L"0"});
+    v.push_back({L"coop_mesa_resolution", L"0"});
     swprintf(buf, 32, L"%d", w);
     v.push_back({L"r_customwidth", buf});
     swprintf(buf, 32, L"%d", h);
@@ -569,6 +547,20 @@ static void WriteSettings(const std::wstring& dir, const std::wstring& name, con
         if (!Exists(uocfg)) CopyFileW((main + L"\\config.cfg").c_str(), uocfg.c_str(), FALSE);
         SetCvars(uocfg, v);
         SetCvars(uo + L"\\config_mp.cfg", v);
+    }
+
+    // The UO engine reads uoconfig.cfg from the active campaign directory.
+    std::vector<std::pair<std::wstring, std::wstring>> video;
+    for (const auto& setting : v) {
+        const auto& key = setting.first;
+        if (key == L"r_mode" || key == L"r_mode_auto" || key == L"coop_mesa_resolution" ||
+            key == L"r_customwidth" || key == L"r_customheight" ||
+            key == L"r_customaspect" || key == L"r_fullscreen" || key == L"cg_fov")
+            video.push_back(setting);
+    }
+    for (const auto* campaign : {L"uo", L"sp_improved", L"UnitedFronts"}) {
+        const std::wstring path = FindChild(dir, campaign);
+        if (!path.empty()) SetCvars(path + L"\\uoconfig.cfg", video);
     }
 }
 
@@ -1104,9 +1096,11 @@ static bool UnzipBuiltin(const std::wstring& zip, const std::wstring& dir, const
 
 static bool ExtractZip(const std::wstring& zip, const std::wstring& dir, const std::wstring& label)
 {
-    Say(label, 0);
+    const auto caption = label + L"\r\n" + zip.substr(zip.find_last_of(L"\\/") + 1);
+    Say(caption, 0);
     CreateDirectoryW(dir.c_str(), nullptr);
-    if (UnzipBuiltin(zip, dir, label)) return true;
+    if (UnzipBuiltin(zip, dir, caption)) return true;
+    Say(caption);
     if (RunAndWait(L"tar.exe -xf \"" + zip + L"\" -C \"" + dir + L"\"")) return true;
     if (RunAndWait(L"powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"Expand-Archive -LiteralPath '" +
                    zip + L"' -DestinationPath '" + dir + L"' -Force\""))
@@ -1166,6 +1160,12 @@ static bool ExtractZip(const std::wstring& zip, const std::wstring& dir, const s
 
 struct CopyStats { int copied = 0, kept = 0, failed = 0; std::wstring error; };
 
+static bool SkipCopyDirectory(const std::wstring& name)
+{
+    return _wcsicmp(name.c_str(), L"save") == 0 || _wcsicmp(name.c_str(), L"saves") == 0 ||
+           _wcsicmp(name.c_str(), L"players") == 0 || _wcsicmp(name.c_str(), L"backups") == 0;
+}
+
 static void CountTree(const std::wstring& src, int& files, unsigned long long& bytes)
 {
     WIN32_FIND_DATAW fd;
@@ -1176,7 +1176,7 @@ static void CountTree(const std::wstring& src, int& files, unsigned long long& b
         if (name == L"." || name == L"..") continue;
         std::wstring s = src + L"\\" + name;
         if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-            CountTree(s, files, bytes);
+            if (!SkipCopyDirectory(name)) CountTree(s, files, bytes);
             continue;
         }
         ++files;
@@ -1194,7 +1194,9 @@ static void Backup(const std::wstring& path)
     MoveFileW(path.c_str(), bak.c_str());
 }
 
-static void CopyTree(const std::wstring& src, const std::wstring& dst, CopyStats& st, int total, int& done)
+static void CopyTree(const std::wstring& src, const std::wstring& dst, CopyStats& st, int total, int& done,
+                     const std::wstring& keepTarget = {},
+                     const wchar_t* phase = nullptr)
 {
     CreateDirectoryW(dst.c_str(), nullptr);
     WIN32_FIND_DATAW fd;
@@ -1205,18 +1207,31 @@ static void CopyTree(const std::wstring& src, const std::wstring& dst, CopyStats
         if (name == L"." || name == L"..") continue;
         std::wstring s = src + L"\\" + name, d = dst + L"\\" + name;
         if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-            std::wstring lower=name;
-            for (wchar_t& c:lower) c=(wchar_t)towlower(c);
-            if (lower==L"save" || lower==L"saves" || lower==L"players" || lower==L"backups") continue;
+            if (SkipCopyDirectory(name)) continue;
             CreateDirectoryW(d.c_str(), nullptr);
-            CopyTree(s, d, st, total, done);
+            CopyTree(s, d, st, total, done, keepTarget, phase);
             continue;
         }
+        if (total > 0 && g_dlg) {
+            const int percent = done * 100 / total;
+            const int nextPercent = (done + 1) * 100 / total;
+            if (done == 0 || nextPercent != percent ||
+                (((unsigned long long)fd.nFileSizeHigh << 32) | fd.nFileSizeLow) >= (64ull << 20)) {
+                const std::wstring caption = phase ? phase :
+                    L("Spieldateien werden verarbeitet", "Processing game files");
+                Say(caption + L" · " + std::to_wstring(done + 1) + L" / " +
+                    std::to_wstring(total) + L(" Dateien", " files") + L"\r\n" + name, percent);
+            }
+        }
+        ++done;
         std::wstring low = name;
         for (wchar_t& c : low) c = (wchar_t)towlower(c);
         bool user = low == L"config.cfg" || low == L"config_mp.cfg" || low == L"uoconfig.cfg" || low == L"autoexec.cfg" ||
                     (low.size() >= 4 && (low.substr(low.size()-4)==L".sav" || low.substr(low.size()-4)==L".svg"));
-        if (user) { ++st.kept; continue; }
+        if (user || (!keepTarget.empty() && _wcsicmp(d.c_str(), keepTarget.c_str()) == 0 && Exists(d))) {
+            ++st.kept;
+            continue;
+        }
         bool equal=false;
         if (Exists(d)) {
             if (user) equal=true;
@@ -1234,14 +1249,6 @@ static void CopyTree(const std::wstring& src, const std::wstring& dst, CopyStats
                 if (st.error.empty()) st.error = d;
             } else {
                 ++st.copied;
-            }
-        }
-        if (total > 0 && g_dlg) {
-            int pct = (++done) * 100 / total;
-            static int lastPct = -1;
-            if (pct != lastPct) {
-                lastPct = pct;
-                Say(L("Spieldateien werden kopiert...", "Copying the game files..."), pct);
             }
         }
     } while (FindNextFileW(h, &fd));
@@ -1335,16 +1342,13 @@ static std::wstring PreparePayload(std::wstring& err)
     if (zip.empty()) {
         zip = TempPath(L"cod-coop-ready.zip");
         if (!Download(READY_URL, zip, L("Download UO-Basispaket", "Downloading UO base pack"))) {
-            err = L("Das Paket konnte nicht heruntergeladen werden.\n\n"
-                    "Internetverbindung pruefen und noch einmal versuchen, oder\n"
-                    "\"Call-of-Duty-UO-Coop-Ready.zip\" von\n"
-                    "https://github.com/benjarogit/CoDCoop/releases/latest\n"
-                    "herunterladen und neben den Installer legen.",
-                    "The package could not be downloaded.\n\n"
-                    "Check the internet connection and try again, or download\n"
-                    "\"Call-of-Duty-UO-Coop-Ready.zip\" from\n"
-                    "https://github.com/benjarogit/CoDCoop/releases/latest\n"
-                    "and put it next to the installer.");
+            err = L("Das UO-Basispaket konnte nicht heruntergeladen werden.\n\n"
+                    "Prüfe die Internetverbindung und versuche es erneut. Für die manuelle Installation lade dieses Archiv herunter:\n\n",
+                    "The UO base pack could not be downloaded.\n\n"
+                    "Check your internet connection and try again. For manual installation, download this archive:\n\n");
+            err += READY_URL;
+            err += L("\n\nLege das ZIP unverändert neben Install-CoD-Coop.exe und starte das Setup erneut.",
+                     "\n\nKeep the ZIP as downloaded, place it next to Install-CoD-Coop.exe and run setup again.");
             return L"";
         }
         tmp = TempPath(L"cod-coop-ready");
@@ -1438,25 +1442,42 @@ static bool RestoreCanonicalEnglish(const std::wstring& dir, std::wstring& err)
     try {
         auto inventory=suite::EnglishInventory(dir);
         if (inventory.empty()) return true; // Existing English game, development overlay.
-        for (auto i=inventory.begin();i!=inventory.end();++i)
+        const std::string prefix = "coop/languages/en/";
+        std::map<std::string, std::string> sourcesByDestination;
+        for (auto i=inventory.begin();i!=inventory.end();++i) {
             if (suite::Hash(suite::Resolve(dir,i.key()))!=i.value()) throw std::runtime_error("canonical English source changed: "+i.key());
+            sourcesByDestination.emplace(suite::Lower(i.key().substr(prefix.size())), i.key());
+        }
+        std::set<std::string> current;
         for (const wchar_t* sub:{L"Main",L"uo"}) {
             auto folder=FindChild(dir,sub);
             for (const auto& name:ListDir(folder)) {
                 auto low=name;for(auto& c:low)c=(wchar_t)towlower(c);
                 if (low.rfind(L"localized_",0)==0 && low.size()>4 && low.substr(low.size()-4)==L".pk3") {
-                    auto file=folder+L"\\"+name;RememberFile(file);
+                    auto file=folder+L"\\"+name;
+                    auto expected=sourcesByDestination.find(suite::Lower(suite::Utf8(sub))+ "/" +suite::Utf8(low));
+                    if (expected!=sourcesByDestination.end() &&
+                        suite::Hash(file)==inventory.at(expected->second)) {
+                        current.insert(expected->second);
+                        continue;
+                    }
+                    RememberFile(file);
                     if (!DeleteFileW(file.c_str())) throw std::runtime_error("cannot remove previous localization");
                 }
             }
         }
         for (auto i=inventory.begin();i!=inventory.end();++i) {
-            std::string relative=i.key().substr(std::string("coop/languages/en/").size());
+            if (current.count(i.key())) continue;
+            std::string relative=i.key().substr(prefix.size());
             auto destination=suite::Resolve(dir,relative);RememberFile(destination);
             if (!CopyFileW(suite::Resolve(dir,i.key()).c_str(),destination.c_str(),FALSE) || suite::Hash(destination)!=i.value())
                 throw std::runtime_error("cannot restore canonical English file: "+relative);
         }
-        auto marker=suite::Resolve(dir,"Main/.cod-coop-german");RememberFile(marker);DeleteFileW(marker.c_str());
+        auto marker=suite::Resolve(dir,"Main/.cod-coop-german");
+        if (Exists(marker)) {
+            RememberFile(marker);
+            if (!DeleteFileW(marker.c_str())) throw std::runtime_error("cannot remove previous language marker");
+        }
         return true;
     } catch (const std::exception& e) { err=Widen(e.what());return false; }
 }
@@ -1465,45 +1486,179 @@ static bool RestoreCanonicalEnglish(const std::wstring& dir, std::wstring& err)
 
 static void WriteLaunchers(const std::wstring& dir)
 {
-    const wchar_t* profiles[][4]={{L"sp_improved",L"Start-CoD-Coop.bat",L"CoDUOSP.exe",L"sp_improved"},
-        {L"cod1",L"Start-CoD-Classic.bat",L"CoDSP.exe",L""},
-        {L"uo",L"Start-UO-Coop.bat",L"CoDUOSP.exe",L""},
-        {L"sp_improved",L"Start-SP-Improved.bat",L"CoDUOSP.exe",L"sp_improved"},
-        {L"united_fronts",L"Start-United-Fronts.bat",L"CoDUOSP.exe",L"UnitedFronts"}};
-    for (const auto& profile:profiles) {
-        std::string text="@echo off\r\ncd /d \"%~dp0\"\r\n"
-            "if not exist \"%~dp0coop\\launcher\\CoD-Coop-Launcher.exe\" (echo Windows launcher missing. Repair with a Windows 0.6 package. & exit /b 2)\r\n"
-            "start \"\" \"%~dp0coop\\launcher\\CoD-Coop-Launcher.exe\" --game \"%~dp0.\" --variant "+Narrow(profile[0])+"\r\n";
-        if (!WriteAll(dir+L"\\"+profile[1],text)) throw std::runtime_error("cannot write campaign launcher");
-    }
+    const std::string text = "@echo off\r\ncd /d \"%~dp0\"\r\n"
+        "if not exist \"%~dp0coop\\launcher\\CoD-Coop-Launcher.exe\" (echo Windows launcher missing. Repair with a Windows 0.6 package. & exit /b 2)\r\n"
+        "start \"\" \"%~dp0coop\\launcher\\CoD-Coop-Launcher.exe\" --game \"%~dp0.\"\r\n";
+    if (!WriteAll(dir + L"\\Start-CoD-Coop.bat", text))
+        throw std::runtime_error("cannot write campaign launcher");
 }
 
-static bool WriteLauncherShortcut(const std::wstring& dir)
+static std::wstring LauncherPath(const std::wstring& dir)
+{
+    return dir + L"\\coop\\launcher\\CoD-Coop-Launcher.exe";
+}
+
+static std::wstring LauncherArguments(const std::wstring& dir)
+{
+    return L"--game \"" + dir + L"\\.\"";
+}
+
+static bool ReadLaunchContext(HANDLE process, TOKEN_STATISTICS& statistics,
+                              TOKEN_ELEVATION_TYPE& elevationType, TOKEN_ELEVATION& elevation)
+{
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(process, TOKEN_QUERY, &token)) return false;
+    DWORD size = 0;
+    const bool ok = GetTokenInformation(token, TokenStatistics, &statistics, sizeof(statistics), &size) &&
+        GetTokenInformation(token, TokenElevationType, &elevationType, sizeof(elevationType), &size) &&
+        GetTokenInformation(token, TokenElevation, &elevation, sizeof(elevation), &size);
+    CloseHandle(token);
+    return ok;
+}
+
+static bool SharesUnsplitDesktopContext()
+{
+    DWORD pid = 0;
+    HWND desktop = GetShellWindow();
+    if (!desktop || !GetWindowThreadProcessId(desktop, &pid) || !pid) return false;
+    HANDLE explorer = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!explorer) return false;
+    TOKEN_STATISTICS setup{}, shell{};
+    TOKEN_ELEVATION_TYPE setupType{}, shellType{};
+    TOKEN_ELEVATION setupElevation{}, shellElevation{};
+    const bool same = ReadLaunchContext(GetCurrentProcess(), setup, setupType, setupElevation) &&
+        ReadLaunchContext(explorer, shell, shellType, shellElevation) &&
+        setupType == TokenElevationTypeDefault && shellType == TokenElevationTypeDefault &&
+        setupElevation.TokenIsElevated == shellElevation.TokenIsElevated &&
+        setup.AuthenticationId.LowPart == shell.AuthenticationId.LowPart &&
+        setup.AuthenticationId.HighPart == shell.AuthenticationId.HighPart;
+    CloseHandle(explorer);
+    return same;
+}
+
+// The setup runs elevated. Ask the desktop shell to launch the installed UI in
+// the interactive user's context so Steam and the launcher share the same user.
+template<class T> struct ShellPointer {
+    T* value = nullptr;
+    ~ShellPointer() { if (value) value->Release(); }
+    T** Put() { return &value; }
+    T* operator->() const { return value; }
+};
+
+// The COM method is named ShellExecute without the Win32 A/W macro.
+#undef ShellExecute
+static bool OpenInstalledLauncher(const std::wstring& dir)
+{
+    const auto launcher = LauncherPath(dir);
+    if (!Exists(launcher)) return false;
+    const auto parameters = LauncherArguments(dir);
+    // When setup already shares an unsplit desktop logon, no elevation handoff
+    // is needed. This also works when the shell automation service is absent.
+    if (SharesUnsplitDesktopContext()) {
+        const auto result = ShellExecuteW(nullptr, L"open", launcher.c_str(), parameters.c_str(),
+                                          dir.c_str(), SW_SHOWNORMAL);
+        return reinterpret_cast<INT_PTR>(result) > 32;
+    }
+    ShellPointer<IShellWindows> windows;
+    if (FAILED(CoCreateInstance(CLSID_ShellWindows, nullptr, CLSCTX_LOCAL_SERVER,
+                               IID_PPV_ARGS(windows.Put())))) return false;
+    VARIANT location{}, root{};
+    location.vt = VT_I4;
+    location.lVal = CSIDL_DESKTOP;
+    long window = 0;
+    ShellPointer<IDispatch> desktop;
+    if (windows->FindWindowSW(&location, &root, SWC_DESKTOP, &window, SWFO_NEEDDISPATCH,
+                             desktop.Put()) != S_OK) return false;
+    ShellPointer<IServiceProvider> services;
+    if (FAILED(desktop->QueryInterface(IID_PPV_ARGS(services.Put())))) return false;
+    ShellPointer<IShellBrowser> browser;
+    if (FAILED(services->QueryService(SID_STopLevelBrowser, IID_PPV_ARGS(browser.Put())))) return false;
+    ShellPointer<IShellView> view;
+    if (FAILED(browser->QueryActiveShellView(view.Put()))) return false;
+    ShellPointer<IShellFolderViewDual> folder;
+    if (FAILED(view->GetItemObject(SVGIO_BACKGROUND, IID_PPV_ARGS(folder.Put())))) return false;
+    ShellPointer<IDispatch> app;
+    if (FAILED(folder->get_Application(app.Put()))) return false;
+    ShellPointer<IShellDispatch2> shell;
+    if (FAILED(app->QueryInterface(IID_PPV_ARGS(shell.Put())))) return false;
+
+    BSTR exe = SysAllocString(launcher.c_str());
+    VARIANT args{}, working{}, operation{}, show{};
+    args.vt = working.vt = operation.vt = VT_BSTR;
+    args.bstrVal = SysAllocString(parameters.c_str());
+    working.bstrVal = SysAllocString(dir.c_str());
+    operation.bstrVal = SysAllocString(L"open");
+    show.vt = VT_I4;
+    show.lVal = SW_SHOWNORMAL;
+    const bool opened = exe && args.bstrVal && working.bstrVal && operation.bstrVal &&
+        SUCCEEDED(shell->ShellExecute(exe, args, working, operation, show));
+    SysFreeString(exe);
+    VariantClear(&args);
+    VariantClear(&working);
+    VariantClear(&operation);
+    return opened;
+}
+
+static bool WriteLauncherShortcut(const std::wstring& dir, const std::wstring& shortcut)
 {
     IShellLinkW* link = nullptr;
     HRESULT result = CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER,
                                       IID_IShellLinkW, reinterpret_cast<void**>(&link));
     if (FAILED(result)) return false;
-    const auto launcher = dir + L"\\coop\\launcher\\CoD-Coop-Launcher.exe";
-    const auto args = L"--game \"" + dir + L"\\.\"";
+    const auto launcher = LauncherPath(dir);
+    const auto args = LauncherArguments(dir);
     result = link->SetPath(launcher.c_str());
     if (SUCCEEDED(result)) result = link->SetArguments(args.c_str());
     if (SUCCEEDED(result)) result = link->SetWorkingDirectory(dir.c_str());
+    if (SUCCEEDED(result)) result = link->SetDescription(L"CoDCoop");
     IPersistFile* file = nullptr;
     if (SUCCEEDED(result)) result = link->QueryInterface(IID_IPersistFile, reinterpret_cast<void**>(&file));
     if (SUCCEEDED(result)) {
-        result = file->Save((dir + L"\\CoDCoop.lnk").c_str(), TRUE);
+        result = file->Save(shortcut.c_str(), TRUE);
         file->Release();
     }
     link->Release();
     return SUCCEEDED(result);
 }
 
-static bool InstallExtras(const std::wstring& dir, bool sp, bool uf, bool map, std::wstring& err)
+static std::wstring StartMenuShortcut()
+{
+    // The elevated setup may run under a different account than Explorer.
+    const auto programs = KnownFolder(FOLDERID_CommonPrograms);
+    return programs.empty() ? L"" : programs + L"\\CoDCoop.lnk";
+}
+
+static bool StartMenuShortcutMatches(const std::wstring& shortcut, const std::wstring& dir)
+{
+    ShellPointer<IShellLinkW> link;
+    ShellPointer<IPersistFile> file;
+    if (shortcut.empty() ||
+        FAILED(CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(link.Put()))) ||
+        FAILED(link->QueryInterface(IID_PPV_ARGS(file.Put()))) ||
+        FAILED(file->Load(shortcut.c_str(), STGM_READ))) return false;
+    wchar_t target[32768]{};
+    return SUCCEEDED(link->GetPath(target, ARRAYSIZE(target), nullptr, SLGP_RAWPATH)) &&
+        _wcsicmp(target, LauncherPath(dir).c_str()) == 0;
+}
+
+static std::atomic<bool> g_startMenuReady{false};
+
+static bool UpdateStartMenuShortcut(const std::wstring& dir, bool rollback)
+{
+    const auto shortcut = StartMenuShortcut();
+    if (rollback) {
+        if (!Exists(LauncherPath(dir)) && StartMenuShortcutMatches(shortcut, dir))
+            return DeleteFileW(shortcut.c_str()) != FALSE;
+        return true;
+    }
+    return !shortcut.empty() && Exists(LauncherPath(dir)) && WriteLauncherShortcut(dir, shortcut);
+}
+
+static bool InstallExtras(const std::wstring& dir, bool sp, bool uf, std::wstring& err)
 {
     bool haveSp=VerifyArchive(dir+L"\\sp_improved\\sp_improved_1.5.pk3","25c1978fb48ec9324babed270be78d2f647e0d8a3e24c2415cd88aabb012e678");
     bool haveUf=VerifyArchive(dir+L"\\UnitedFronts\\ZUnitedFronts_1.1_beta.pk3","b4f6bb7d03477d7e77e5150af4ca88eeb3dee30e0f715edfa1e2338d3e9d1cbe");
-    if ((!sp || haveSp) && (!uf || haveUf) && (!map || Exists(dir+L"\\uo\\uomappack00.pk3"))) {
+    if ((!sp || haveSp) && (!uf || haveUf)) {
         WriteLaunchers(dir);
         return true;
     }
@@ -1557,21 +1712,6 @@ static bool InstallExtras(const std::wstring& dir, bool sp, bool uf, bool map, s
             CopyTree(from, dir + L"\\UnitedFronts", st, total, done);
         }
     }
-    if (map) {
-        std::wstring uo = FindChild(dir, L"uo");
-        std::wstring uosrc = FindChild(src, L"uo");
-        std::wstring pak = uosrc.empty() ? L"" : FindChild(uosrc, L"uomappack00.pk3");
-        if (!uo.empty() && !pak.empty() && !Exists(uo + L"\\uomappack00.pk3"))
-            CopyFileW(pak.c_str(), (uo + L"\\uomappack00.pk3").c_str(), FALSE);
-        std::wstring docs = FindChild(src, L"UODocs");
-        if (!docs.empty()) {
-            int total = 0;
-            unsigned long long bytes = 0;
-            CountTree(docs, total, bytes);
-            int done = 0;
-            CopyTree(docs, dir + L"\\UODocs", st, total, done);
-        }
-    }
     // the Kar98k FOV fix is part of the extras pack
     std::wstring main = FindChild(dir, L"Main");
     std::wstring fixdir = FindChild(src, L"Main");
@@ -1611,7 +1751,9 @@ struct Job {
     bool fullscreen = true;
     int fov = 96;
     int quality = Q_HIGH;
-    bool sp = true, uf = true, map = false, configure = false;
+    bool sp = true, uf = true, configure = false;
+    std::wstring mapSource;
+    Source source = Source::Manual;
 };
 static Job g_job;
 static std::wstring g_summary;
@@ -1738,13 +1880,30 @@ static void RetireOldPayload(const std::wstring& game,const std::wstring& overla
     }
 }
 
+constexpr wchar_t UO_MAP_PATH[] = L"\\uo\\uomappack00.pk3";
+constexpr DWORD UO_MAP_SIZE = 39499720;
+constexpr char UO_MAP_SHA[] = "7e0b62bc55cbcaa4a46debe360f5600b980dcc0e2b66732845b7ef9b9637bdf0";
+
+static bool ApplyOptionalUoMaps(const std::wstring& dir, const std::wstring& source)
+{
+    if (source.empty()) return true;
+    const auto target = dir + UO_MAP_PATH;
+    if (Exists(target)) return true; // retain third-party or already installed multiplayer data
+    if (FileSize(source) != UO_MAP_SIZE || !VerifyArchive(source, UO_MAP_SHA)) return false;
+    RememberFile(target);
+    if (!CopyFileW(source.c_str(), target.c_str(), TRUE) || !VerifyArchive(target, UO_MAP_SHA)) return false;
+    Line(L("Optionales UO-Mehrspieler-Kartenpaket installiert.",
+           "Optional UO multiplayer map pack installed."));
+    return true;
+}
+
 static bool RunInstall(std::wstring& err)
 {
     const std::wstring& dir = g_job.dir;
     int games = GamesIn(dir);
     if (!games) {
-        err = L("In diesem Ordner liegt kein Call of Duty (CoDSP.exe).",
-                "There is no Call of Duty (CoDSP.exe) in that folder.");
+        err = L("Kein gültiger Spielordner. Call of Duty benötigt CoDSP.exe und Main\\pak0.pk3.",
+                "Invalid game folder. Call of Duty needs CoDSP.exe and Main\\pak0.pk3.");
         return false;
     }
 
@@ -1796,7 +1955,7 @@ static bool RunInstall(std::wstring& err)
     }
     std::wstring payload;
     if (cod1) {
-        payload = Exists(dir + L"\\CoDUOSP.exe") ? overlay : PreparePayload(err);
+        payload = (games & UO) ? overlay : PreparePayload(err);
         if (payload.empty()) return false;
     }
 
@@ -1821,7 +1980,8 @@ static bool RunInstall(std::wstring& err)
         CountTree(payload, total, bytes);
         int done = 0;
         CopyStats st;
-        CopyTree(payload, dir, st, total, done);
+        CopyTree(payload, dir, st, total, done, dir + UO_MAP_PATH,
+                 L("Spieldateien prüfen und kopieren", "Checking and copying game files"));
         if (st.failed) {
             err = L("Datei konnte nicht kopiert werden:\n", "Could not copy a file:\n") + st.error +
                   L("\n\nLaeuft das Spiel noch? Bitte schliessen und noch einmal versuchen.",
@@ -1853,24 +2013,11 @@ static bool RunInstall(std::wstring& err)
         if (Exists(dir + L"\\uo\\pakz_coop.pk3")) Backup(dir + L"\\uo\\pakz_coop.pk3");
         if (!WriteResource(6, dir + L"\\uo\\pakz_coop.pk3")) { err=L"Could not write UO menu"; return false; }
 
-        Say(L("Einstellungen werden geschrieben...", "Writing the settings..."), -1);
-        bool changedSettings=g_job.configure || !Exists(dir + L"\\Main\\config.cfg");
-        if (changedSettings)
-            WriteSettings(dir, g_job.name, g_job.res, g_job.fullscreen, g_job.fov, g_job.quality);
-        if (changedSettings) Line(L("Einstellungen: ", "Settings: ") + g_job.res + L", " +
-             (g_job.fullscreen ? L("Vollbild", "fullscreen") : L("Fenster", "window")) +
-             L", FOV " + std::to_wstring(g_job.fov) + L", " +
-             (g_job.quality == Q_LOW ? L("niedrig", "low")
-                                     : g_job.quality == Q_MED ? L("mittel", "medium") : L("hoch", "high")) +
-             L", Name \"" + g_job.name + L"\"");
-        else Line(L("Vorhandene persoenliche Einstellungen bleiben erhalten.", "Existing personal settings preserved."));
-
-        if (g_job.sp || g_job.uf || g_job.map) {
-            if (!InstallExtras(dir, g_job.sp, g_job.uf, g_job.map, err)) return false;
+        if (g_job.sp || g_job.uf) {
+            if (!InstallExtras(dir, g_job.sp, g_job.uf, err)) return false;
             std::wstring what;
             if (g_job.sp) what += L"Singleplayer Improved";
             if (g_job.uf) what += std::wstring(what.empty() ? L"" : L", ") + L"United Fronts";
-            if (g_job.map) what += std::wstring(what.empty() ? L"" : L", ") + L"UO Map Pack";
             Line(L("Zusatzinhalte installiert: ", "Extras installed: ") + what);
         }
 
@@ -1878,14 +2025,39 @@ static bool RunInstall(std::wstring& err)
         // resources must never replace the pinned development core.
         {
             CopyStats overlayStats; int total=0, done=0; unsigned long long bytes=0;
-            CountTree(overlay,total,bytes); CopyTree(overlay,dir,overlayStats,total,done);
+            CountTree(overlay,total,bytes);
+            CopyTree(overlay,dir,overlayStats,total,done,dir + UO_MAP_PATH,
+                     L("Coop-Dateien prüfen und kopieren", "Checking and copying Co-op files"));
+            if (!ApplyOptionalUoMaps(dir, g_job.mapSource)) {
+                err = L("Das optionale UO-Mehrspieler-Kartenpaket konnte nicht geprüft oder kopiert werden.",
+                        "The optional UO multiplayer map pack could not be verified or copied.");
+                return false;
+            }
             if (g_job.german) {
                 if (!InstallGerman(dir,err)) return false;
             } else if (!RestoreCanonicalEnglish(dir,err)) return false;
             ApplyCoopUiLanguage(dir,g_job.german);
+
+            Say(L("Einstellungen werden geschrieben...", "Writing the settings..."), -1);
+            bool changedSettings=g_job.configure || !Exists(dir + L"\\Main\\config.cfg");
+            if (changedSettings && !ValidConfigPlayerName(g_job.name)) {
+                err = ConfigPlayerNameHelp();
+                return false;
+            }
+            if (changedSettings)
+                WriteSettings(dir, g_job.name, g_job.res, g_job.fullscreen, g_job.fov, g_job.quality);
+            if (changedSettings) Line(L("Einstellungen: ", "Settings: ") + g_job.res + L", " +
+                 (g_job.fullscreen ? L("Vollbild", "fullscreen") : L("Fenster", "window")) +
+                 L", FOV " + std::to_wstring(g_job.fov) + L", " +
+                 (g_job.quality == Q_LOW ? L("niedrig", "low")
+                                         : g_job.quality == Q_MED ? L("mittel", "medium") : L("hoch", "high")) +
+                 L", Name \"" + g_job.name + L"\"");
+            else Line(L("Vorhandene persoenliche Einstellungen bleiben erhalten.", "Existing personal settings preserved."));
+
             std::string why;
             RememberFile(dir+L"\\coop\\install.json");
             RememberFile(dir+L"\\coop\\profile.ini");
+            RememberFile(dir+L"\\coop\\verification-cache.json");
             // Seal validates all pinned content and writes its receipt/profile in one pass.
             Say(L("Installation wird geprueft...", "Verifying the installation..."));
             if (overlayStats.failed || !suite::Validate(dir,true,why)) {
@@ -1900,7 +2072,7 @@ static bool RunInstall(std::wstring& err)
         DeleteFileW((dir + L"\\__CoDUOSP").c_str());
 
         RememberFile(dir + L"\\CoDCoop.lnk");
-        if (WriteLauncherShortcut(dir))
+        if (WriteLauncherShortcut(dir, dir + L"\\CoDCoop.lnk"))
             Line(L("\r\nZum Spielen CoDCoop im Spielordner oeffnen.",
                    "\r\nTo play, open CoDCoop in the game folder."));
         else
@@ -1937,7 +2109,7 @@ static DWORD WINAPI Worker(LPVOID)
     const HRESULT com = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     std::wstring err;
     bool ok=false;
-    try { ok=g_rollbackMode?RollbackLastInstall(g_job.dir,err):RunInstall(err); }
+    try { ok=g_rollbackMode?RestoreInstallation(g_job.dir,g_uninstallMode,false,err):RunInstall(err); }
     catch (const std::exception& e) { err=Widen(e.what()); }
     if (!g_rollbackMode) {
         if (!ok) RollbackFiles();
@@ -1946,7 +2118,20 @@ static DWORD WINAPI Worker(LPVOID)
             try { SaveInstallJournal(g_job.dir); }
             catch (const std::exception& e) { err=Widen(e.what()); ok=false; RollbackFiles(); }
         }
-    } else if(ok) g_summary=L("Letzte Installation zurueckgenommen. Aktuelle Einstellungen und Spielstaende wurden behalten.","Last installation rolled back. Current settings and saves were retained.");
+    } else if (ok) {
+        g_summary = g_uninstallMode
+            ? L("CoDCoop wurde entfernt. Persönliche Einstellungen und Spielstände bleiben erhalten.",
+                "CoDCoop was removed. Personal settings and saves were retained.")
+            : L("Letzte Installation zurückgenommen. Aktuelle Einstellungen und Spielstände bleiben erhalten.",
+                "Last installation rolled back. Current settings and saves were retained.");
+    }
+    if (ok) {
+        const bool shortcutReady = SUCCEEDED(com) && UpdateStartMenuShortcut(g_job.dir, g_rollbackMode);
+        g_startMenuReady = shortcutReady && !g_rollbackMode;
+        if (!shortcutReady)
+            g_summary += L("\r\nDie Startmenü-Verknüpfung konnte nicht aktualisiert werden.",
+                           "\r\nCould not update the Start menu shortcut.");
+    }
     std::wstring* msg = new std::wstring(ok ? g_summary : err);
     PostMessageW(g_dlg, WM_APP_DONE, ok ? 1 : 0, (LPARAM)msg);
     if (SUCCEEDED(com)) CoUninitialize();
@@ -1955,24 +2140,145 @@ static DWORD WINAPI Worker(LPVOID)
 
 // ---------------------------------------------------------------- UI
 
-static std::vector<std::wstring> g_found;
+static std::vector<Candidate> g_found;
 static bool g_nameAuto = true;
 static bool g_settingName = false;
+static std::wstring g_localMapSource;
+constexpr int IDI_SETUP = 101;
 
-static void EnableInputs(HWND dlg, BOOL on)
+static void UpdateMapOption(HWND dlg, const std::wstring& dir)
 {
-    for (int id : {IDC_LIST, IDC_BROWSE, IDC_DE, IDC_EN, IDC_NAME, IDC_RES, IDC_FULL,
-                   IDC_FOV, IDC_Q, IDC_MAP, IDC_CONFIGURE, IDC_ROLLBACK})
-        EnableWindow(GetDlgItem(dlg, id), on);
+    g_localMapSource.clear();
+    std::wstring info = L("Kampagne: Call of Duty mit SP Improved, United Offensive und United Fronts.",
+                          "Campaign: Call of Duty with SP Improved, United Offensive and United Fronts.");
+    const auto overlay = FindLocalDir({L"suite"});
+    if (!dir.empty() && Exists(dir + UO_MAP_PATH)) {
+        info += L("\r\nVorhandenes UO-Mehrspieler-Kartenpaket bleibt erhalten.",
+                  "\r\nThe existing UO multiplayer map pack is kept.");
+    } else if (!overlay.empty() && Exists(overlay + UO_MAP_PATH)) {
+        info += L("\r\nDas Paket enthält zusätzlich die UO-Mehrspieler-Karten.",
+                  "\r\nThis package also contains the UO multiplayer maps.");
+    } else {
+        const auto extras = FindLocalDir({L"extras", L"CoD-SP-Extras"});
+        const auto source = extras + UO_MAP_PATH;
+        if (!dir.empty() && !extras.empty() && FileSize(source) == UO_MAP_SIZE && VerifyArchive(source, UO_MAP_SHA))
+            g_localMapSource = source;
+        if (g_localMapSource.empty())
+            info += L("\r\nDas separate UO-Kartenpaket ist für den Mehrspielermodus gedacht.",
+                      "\r\nThe separate UO multiplayer map pack is optional for multiplayer.");
+    }
+    SetWindowTextW(GetDlgItem(dlg, IDC_EXNOTE), info.c_str());
+    CheckDlgButton(dlg, IDC_MAP, g_localMapSource.empty() ? BST_UNCHECKED : BST_CHECKED);
+}
+
+enum class SetupPage { Folder, Settings, Install };
+static SetupPage g_page = SetupPage::Folder;
+static bool g_showLauncher = false;
+static HFONT g_headingFont = nullptr;
+static HFONT g_stepFont = nullptr;
+static HFONT g_compactFont = nullptr;
+
+static void ShowControl(HWND dlg, int id, bool visible)
+{
+    ShowWindow(GetDlgItem(dlg, id), visible ? SW_SHOW : SW_HIDE);
+}
+
+static void ShowSetupPage(HWND dlg, SetupPage page)
+{
+    g_page = page;
+    const bool folder = page == SetupPage::Folder;
+    const bool settings = page == SetupPage::Settings;
+    const bool install = page == SetupPage::Install;
+    const bool running = g_state == S_RUNNING;
+    const bool done = g_state == S_DONE;
+    const bool failed = g_state == S_FAILED;
+
+    for (int id : {IDC_ST_TARGET, IDC_LIST, IDC_PATH_LABEL, IDC_PATH, IDC_BROWSE,
+                  IDC_INFO, IDC_EXNOTE, IDC_ROLLBACK, IDC_UNINSTALL})
+        ShowControl(dlg, id, folder);
+    for (int id : {IDC_ST_LANG, IDC_DE, IDC_EN, IDC_LANGNOTE, IDC_ST_NAME, IDC_NAME,
+                  IDC_ST_RES, IDC_RES, IDC_FULL, IDC_ST_FOV, IDC_FOV, IDC_ST_Q, IDC_Q,
+                  IDC_CONFIGURE, IDC_SAVE_HINT, IDC_BACK})
+        ShowControl(dlg, id, settings);
+    ShowControl(dlg, IDC_MAP, settings && !g_localMapSource.empty());
+    for (int id : {IDC_PROGRESS, IDC_STATUS})
+        ShowControl(dlg, id, install);
+    ShowControl(dlg, IDC_PROGRESS_HINT, install && running);
+    for (int id : {IDC_DONE_TITLE, IDC_DONE_GUIDE, IDC_SUMMARY})
+        ShowControl(dlg, id, install && (done || failed));
+    ShowControl(dlg, IDC_OPEN_FOLDER, install && done && !g_rollbackMode);
+    ShowControl(dlg, IDC_QUIT, !settings && (!done || g_showLauncher));
+    EnableWindow(GetDlgItem(dlg, IDC_QUIT), !running);
+    ShowControl(dlg, IDC_INSTALL, !running);
+    const bool hasCandidate = SendDlgItemMessageW(dlg, IDC_LIST, CB_GETCURSEL, 0, 0) != CB_ERR;
+    EnableWindow(GetDlgItem(dlg, IDC_INSTALL), !folder || hasCandidate);
+    EnableWindow(GetDlgItem(dlg, IDC_ROLLBACK), hasCandidate);
+
+    SetDlgItemTextW(dlg, IDC_STEP, folder ? L("1 von 3 · Spielordner wählen", "1 of 3 · Choose game folder")
+                                          : settings ? L("2 von 3 · Spiel einrichten", "2 of 3 · Game settings")
+                                          : g_uninstallMode ? L("Deinstallation", "Uninstall")
+                                                     : L("3 von 3 · Installation", "3 of 3 · Installation"));
+    SetDlgItemTextW(dlg, IDC_INSTALL, folder ? L("Weiter", "Next")
+                                          : settings ? L("Installieren", "Install")
+                                          : failed ? L("Zurück", "Back")
+                                          : g_showLauncher ? L("CoDCoop öffnen", "Open CoDCoop")
+                                                           : L("Schließen", "Close"));
+    SetDlgItemTextW(dlg, IDC_QUIT, install ? L("Schließen", "Close") : L("Beenden", "Quit"));
+    if (folder) SetFocus(GetDlgItem(dlg, hasCandidate ? IDC_LIST : IDC_BROWSE));
+    else if (settings) SetFocus(GetDlgItem(dlg, g_game == L_DE ? IDC_DE : IDC_EN));
+    else if (!running) SetFocus(GetDlgItem(dlg, IDC_INSTALL));
+}
+
+static void CompletePage(HWND dlg, const std::wstring& summary)
+{
+    const auto launcher = LauncherPath(g_job.dir);
+    const bool installed = !g_rollbackMode && Exists(launcher);
+    g_showLauncher = installed;
+    std::wstring guide;
+    if (installed) {
+        guide = L("Klicke zum Spielen auf CoDCoop öffnen.", "Click Open CoDCoop to play.");
+        if (g_startMenuReady)
+            guide += L(" Beim nächsten Mal findest du CoDCoop im Startmenü.",
+                       " Next time, search for CoDCoop in the Start menu.");
+        else if (Exists(g_job.dir + L"\\CoDCoop.lnk"))
+            guide += L(" Im Spielordner findest du auch die Verknüpfung CoDCoop.",
+                       " You can also open the CoDCoop shortcut in the game folder.");
+        else
+            guide += L(" Im Spielordner findest du Start-CoD-Coop.bat.",
+                       " Start-CoD-Coop.bat is in the game folder.");
+    } else if (g_uninstallMode) {
+        guide = L("Die Originaldateien wurden wiederhergestellt.",
+                  "The original game files were restored.");
+    } else if (g_rollbackMode) {
+        guide = L("Die Dateien der letzten Installation wurden wiederhergestellt.",
+                  "Files from before the last installation were restored.");
+    } else {
+        guide = L("Öffne den Spielordner für die installierten Dateien.", "Open the game folder to find the installed files.");
+    }
+    SetWindowTextW(GetDlgItem(dlg, IDC_DONE_TITLE), g_uninstallMode
+                  ? L("Deinstallation abgeschlossen", "Uninstall complete")
+                  : g_rollbackMode
+                  ? L("Rücknahme abgeschlossen", "Rollback complete")
+                  : L("Installation abgeschlossen", "Installation complete"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_DONE_GUIDE), guide.c_str());
+    const std::wstring details = g_job.dir + L"\r\n\r\n" + summary;
+    SetWindowTextW(GetDlgItem(dlg, IDC_SUMMARY), details.c_str());
+    ShowSetupPage(dlg, SetupPage::Install);
 }
 
 static void ApplyLanguage(HWND dlg)
 {
     SetWindowTextW(dlg, L"Call of Duty Coop - Setup");
-    SetWindowTextW(GetDlgItem(dlg, IDC_HEAD),
-                   L("Call of Duty + United Offensive - Co-op", "Call of Duty + United Offensive - Co-op"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_TARGET), L("Installation", "Installation"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_BROWSE), L("Anderer Ordner...", "Another folder..."));
+    SetDlgItemTextW(dlg, IDC_HEAD, L("CoDCoop installieren", "Install CoDCoop"));
+    SetDlgItemTextW(dlg, IDC_ST_TARGET, L("Call-of-Duty-Installationen", "Call of Duty installations"));
+    SetDlgItemTextW(dlg, IDC_PATH_LABEL, L("Spielordner", "Game folder"));
+    SetDlgItemTextW(dlg, IDC_BACK, L("Zurück", "Back"));
+    SetDlgItemTextW(dlg, IDC_PROGRESS_HINT,
+                    L("Der Balken zeigt den Fortschritt des aktuellen Schritts.",
+                      "The progress bar tracks the current operation."));
+    SetDlgItemTextW(dlg, IDC_SAVE_HINT, L("Das Setup behält Spielstände und vorhandene Einstellungen standardmäßig bei.",
+                                         "Setup keeps existing settings and saved games by default."));
+    SetWindowTextW(GetDlgItem(dlg, IDC_BROWSE), L("Durchsuchen …", "Browse …"));
     SetWindowTextW(GetDlgItem(dlg, IDC_ST_LANG), L("Spielsprache", "Game language"));
     SetWindowTextW(GetDlgItem(dlg, IDC_DE), L("Deutsch (Text und Stimmen)", "German (texts and voices)"));
     SetWindowTextW(GetDlgItem(dlg, IDC_EN), L("English", "English"));
@@ -1981,30 +2287,18 @@ static void ApplyLanguage(HWND dlg)
                      "English ist im Paket schon enthalten.",
                      "German downloads the language pack once (~630 MB).\r\n"
                      "English is already in the package."));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_SET), L("Einstellungen", "Settings"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_NAME), L("Name:", "Name:"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_RES), L("Aufloesung:", "Resolution:"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_ST_NAME), L("Spielername", "Player name"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_ST_RES), L("Auflösung", "Resolution"));
     SetWindowTextW(GetDlgItem(dlg, IDC_FULL), L("Vollbild", "Fullscreen"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_FOV), L("FOV:", "FOV:"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_FOVNOTE), L("(Hor+ automatisch)", "(Hor+ automatic)"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_Q), L("Qualitaet:", "Quality:"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_FIXNOTE),
-                   L("Setzt automatisch die PCGamingWiki-Fixes: kein Intro, Multicore, maxfps 125,\r\n"
-                     "kein Maus-Lag, korrekte Helligkeit nach Alt+Tab, maximales Modell-Detail.",
-                     "Applies the PCGamingWiki fixes: no intro, multicore, maxfps 125,\r\n"
-                     "no mouse lag, correct brightness after Alt+Tab, max model detail."));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ST_EXTRAS), L("Vollstaendiger Coop-Umfang", "Complete Coop suite"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_SP), L("Singleplayer Improved", "Singleplayer Improved"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_UF), L("United Fronts", "United Fronts"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_MAP), L("UO Map Pack", "UO map pack"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_EXNOTE),
-                   L("SP Improved + United Fronts + YAP sind erforderlich.\r\nUO Map Pack: separater Multiplayer-Zusatz.",
-                     "SP Improved + United Fronts + YAP are required.\r\nUO Map Pack: separate multiplayer addition."));
-    if (g_state == S_IDLE) SetWindowTextW(GetDlgItem(dlg, IDC_INSTALL), L("Installieren", "Install"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_QUIT), L("Beenden", "Quit"));
-    SetWindowTextW(GetDlgItem(dlg, IDC_ROLLBACK), L("Letzte Installation zuruecknehmen", "Roll back last install"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_ST_FOV), L("Sichtfeld (FOV)", "Field of view (FOV)"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_ST_Q), L("Grafikqualität", "Graphics quality"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_MAP), L("Lokale UO-Mehrspieler-Karten hinzufügen",
+                                              "Add local UO multiplayer maps"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_OPEN_FOLDER), L("Spielordner öffnen", "Open game folder"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_ROLLBACK), L("Rückgängig …", "Roll back …"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_UNINSTALL), L("Deinstallieren …", "Uninstall …"));
 
-    SetWindowTextW(GetDlgItem(dlg, IDC_CONFIGURE), L("Vorhandene Einstellungen aendern", "Change existing settings"));
+    SetWindowTextW(GetDlgItem(dlg, IDC_CONFIGURE), L("Auf eine vorhandene Konfiguration anwenden", "Apply these settings to the existing configuration"));
     HWND q = GetDlgItem(dlg, IDC_Q);
     int sel = (int)SendMessageW(q, CB_GETCURSEL, 0, 0);
     SendMessageW(q, CB_RESETCONTENT, 0, 0);
@@ -2025,9 +2319,12 @@ static void UpdateFov(HWND dlg)
 // values of the selected installation -> name / resolution / FOV / quality
 static void LoadFromInstall(HWND dlg)
 {
-    int sel = (int)SendMessageW(GetDlgItem(dlg, IDC_LIST), LB_GETCURSEL, 0, 0);
+    int sel = (int)SendMessageW(GetDlgItem(dlg, IDC_LIST), CB_GETCURSEL, 0, 0);
     if (sel < 0 || sel >= (int)g_found.size()) return;
-    std::wstring dir = g_found[sel];
+    const auto& entry = g_found[sel];
+    const auto& dir = entry.path;
+    EnableWindow(GetDlgItem(dlg, IDC_UNINSTALL),
+                 Exists(dir + L"\\coop\\last-install-backup.json"));
     std::wstring main = FindChild(dir, L"Main");
     std::wstring cfg = main.empty() ? L"" : FindChild(main, L"config.cfg");
 
@@ -2061,28 +2358,43 @@ static void LoadFromInstall(HWND dlg)
     std::wstring fs = cfg.empty() ? L"" : ReadCvar(cfg, L"r_fullscreen");
     if (!fs.empty()) CheckDlgButton(dlg, IDC_FULL, _wtoi(fs.c_str()) ? BST_CHECKED : BST_UNCHECKED);
 
-    std::wstring info = dir;
-    int games = GamesIn(dir);
-    if (games) info += L"   [" + GameNames(games) + L"]";
-    if (!(games & UO)) info += L("  -  United Offensive fehlt (wird mitinstalliert)",
-                                 "  -  United Offensive missing (will be installed)");
-    SetWindowTextW(GetDlgItem(dlg, IDC_INFO), info.c_str());
+    std::wstring info = L("Call-of-Duty-Spieldateien gefunden.", "Call of Duty game files found.");
+    if ((entry.games & COD1) && !(entry.games & UO))
+        info += L("  ·  Setup ergänzt United Offensive.", "  ·  Setup adds United Offensive.");
+    SetDlgItemTextW(dlg, IDC_INFO, info.c_str());
+    SetDlgItemTextW(dlg, IDC_PATH, dir.c_str());
+    auto const german = !main.empty() && (Exists(main + L"\\.cod-coop-german") ||
+                                         !FindChild(main, L"localized_german_pak0.pk3").empty());
+    g_game = german ? L_DE : L_EN;
+    CheckRadioButton(dlg, IDC_DE, IDC_EN, german ? IDC_DE : IDC_EN);
+    UpdateMapOption(dlg, dir);
 }
 
 static void PopulateList(HWND dlg, const std::wstring& select)
 {
-    HWND lb = GetDlgItem(dlg, IDC_LIST);
-    SendMessageW(lb, LB_RESETCONTENT, 0, 0);
-    int sel = -1;
+    HWND picker = GetDlgItem(dlg, IDC_LIST);
+    SendMessageW(picker, CB_RESETCONTENT, 0, 0);
+    int selected = -1;
     for (size_t i = 0; i < g_found.size(); ++i) {
-        std::wstring text = g_found[i] + L"   [" + GameNamesShort(GamesIn(g_found[i])) + L"]";
-        SendMessageW(lb, LB_ADDSTRING, 0, (LPARAM)text.c_str());
-        if (!select.empty() && !_wcsicmp(g_found[i].c_str(), select.c_str())) sel = (int)i;
+        const auto& entry = g_found[i];
+        std::wstring text = std::wstring(SourceName(entry.source)) + L"  ·  " + GameNames(entry.games);
+        if (g_found.size() > 1) text += L"  ·  " + entry.path;
+        SendMessageW(picker, CB_ADDSTRING, 0, (LPARAM)text.c_str());
+        if (!select.empty() && !_wcsicmp(entry.path.c_str(), select.c_str())) selected = (int)i;
     }
-    if (sel < 0 && !g_found.empty()) sel = 0;
-    if (sel >= 0) {
-        SendMessageW(lb, LB_SETCURSEL, sel, 0);
+    if (selected < 0 && !g_found.empty()) selected = 0;
+    EnableWindow(GetDlgItem(dlg, IDC_INSTALL), selected >= 0);
+    EnableWindow(GetDlgItem(dlg, IDC_ROLLBACK), selected >= 0);
+    if (selected >= 0) {
+        SendMessageW(picker, CB_SETCURSEL, selected, 0);
         LoadFromInstall(dlg);
+    } else {
+        EnableWindow(GetDlgItem(dlg, IDC_UNINSTALL), FALSE);
+        SetDlgItemTextW(dlg, IDC_PATH, L"");
+        SetWindowTextW(GetDlgItem(dlg, IDC_INFO),
+                       L("Keine Installation gefunden. Wähle den Spielordner über Durchsuchen.",
+                         "No installation found. Use Browse to choose your game folder."));
+        UpdateMapOption(dlg, L"");
     }
 }
 
@@ -2098,9 +2410,27 @@ static void AddResolution(HWND dlg, const std::wstring& res)
     SendMessageW(cb, CB_SETCURSEL, SendMessageW(cb, CB_GETCOUNT, 0, 0) - 1, 0);
 }
 
+static void BeginSetupWork(HWND dlg, const wchar_t* status)
+{
+    g_summary.clear();
+    g_state = S_RUNNING;
+    SetDlgItemTextW(dlg, IDC_STATUS, status);
+    SetProgress(dlg, -1);
+    ShowSetupPage(dlg, SetupPage::Install);
+    HANDLE worker = CreateThread(nullptr, 0, Worker, nullptr, 0, nullptr);
+    if (worker) {
+        CloseHandle(worker);
+    } else {
+        g_state = S_IDLE;
+        ShowSetupPage(dlg, g_rollbackMode ? SetupPage::Folder : SetupPage::Settings);
+        MessageBoxW(dlg, L("Setup konnte nicht gestartet werden.", "Could not start setup."),
+                    TITLE, MB_ICONERROR);
+    }
+}
+
 static void OnInstall(HWND dlg)
 {
-    int sel = (int)SendMessageW(GetDlgItem(dlg, IDC_LIST), LB_GETCURSEL, 0, 0);
+    int sel = (int)SendMessageW(GetDlgItem(dlg, IDC_LIST), CB_GETCURSEL, 0, 0);
     if (sel < 0 || sel >= (int)g_found.size()) {
         MessageBoxW(dlg, L("Bitte eine Installation in der Liste auswaehlen.",
                            "Please select an installation in the list."),
@@ -2112,9 +2442,10 @@ static void OnInstall(HWND dlg)
     std::wstring player = name;
     while (!player.empty() && player.front() == L' ') player.erase(player.begin());
     while (!player.empty() && player.back() == L' ') player.pop_back();
-    if (player.empty()) {
-        MessageBoxW(dlg, L("Bitte einen Spielernamen eingeben.", "Please enter a player name."),
-                    TITLE, MB_ICONWARNING);
+    const std::wstring& dir = g_found[sel].path;
+    const bool configure = IsDlgButtonChecked(dlg, IDC_CONFIGURE) == BST_CHECKED;
+    if ((configure || !Exists(dir + L"\\Main\\config.cfg")) && !ValidConfigPlayerName(player)) {
+        MessageBoxW(dlg, ConfigPlayerNameHelp(), TITLE, MB_ICONWARNING);
         SetFocus(GetDlgItem(dlg, IDC_NAME));
         return;
     }
@@ -2136,8 +2467,8 @@ static void OnInstall(HWND dlg)
         return;
     }
 
-    g_rollbackMode=false;
-    g_job.dir = g_found[sel];
+    g_rollbackMode=g_uninstallMode=false;
+    g_job.dir = dir;
     g_job.german = g_game == L_DE;
     g_job.name = player;
     g_job.res = res;
@@ -2145,24 +2476,98 @@ static void OnInstall(HWND dlg)
     g_job.fov = fov;
     g_job.quality = (int)SendMessageW(GetDlgItem(dlg, IDC_Q), CB_GETCURSEL, 0, 0);
     g_job.sp = g_job.uf = true;
-    g_job.configure = IsDlgButtonChecked(dlg, IDC_CONFIGURE) == BST_CHECKED;
-    g_job.map = IsDlgButtonChecked(dlg, IDC_MAP) == BST_CHECKED;
-    g_summary.clear();
-    g_state = S_RUNNING;
-    EnableInputs(dlg, FALSE);
-    EnableWindow(GetDlgItem(dlg, IDC_QUIT), FALSE);
-    EnableWindow(GetDlgItem(dlg, IDC_INSTALL), FALSE);
-    SetWindowTextW(GetDlgItem(dlg, IDC_STATUS), L("Startet...", "Starting..."));
-    SetProgress(dlg, -1);
-    CloseHandle(CreateThread(nullptr, 0, Worker, nullptr, 0, nullptr));
+    g_job.configure = configure;
+    g_job.mapSource = IsDlgButtonChecked(dlg, IDC_MAP) == BST_CHECKED ? g_localMapSource : L"";
+    g_job.source = g_found[sel].source;
+    BeginSetupWork(dlg, L("Installation wird vorbereitet …", "Preparing installation …"));
 }
 
-static void OnRollback(HWND dlg) {
-    int sel=(int)SendMessageW(GetDlgItem(dlg,IDC_LIST),LB_GETCURSEL,0,0);
-    if(sel<0||sel>=(int)g_found.size()){MessageBoxW(dlg,L("Bitte zuerst eine Installation auswaehlen.","Choose an installation first."),TITLE,MB_ICONWARNING);return;}
-    if(MessageBoxW(dlg,L("Dateien der letzten abgeschlossenen Installation wiederherstellen?\nAktuelle Einstellungen und Spielstaende werden behalten.\nVeraenderte Laufzeitdateien oder Sicherungen verhindern die Ruecknahme.","Restore files from the last completed installation?\nCurrent settings and saves are kept.\nChanged runtime files or backups prevent rollback."),TITLE,MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2)!=IDYES)return;
-    g_job.dir=g_found[sel];g_rollbackMode=true;g_state=S_RUNNING;g_summary.clear();EnableInputs(dlg,FALSE);EnableWindow(GetDlgItem(dlg,IDC_QUIT),FALSE);EnableWindow(GetDlgItem(dlg,IDC_INSTALL),FALSE);
-    SetWindowTextW(GetDlgItem(dlg,IDC_STATUS),L("Sicherung wird geprueft...","Checking backup..."));SetProgress(dlg,-1);CloseHandle(CreateThread(nullptr,0,Worker,nullptr,0,nullptr));
+static void OnRestore(HWND dlg, bool uninstall)
+{
+    const int selected = (int)SendDlgItemMessageW(dlg, IDC_LIST, CB_GETCURSEL, 0, 0);
+    if (selected < 0 || selected >= (int)g_found.size()) return;
+    const auto &folder = g_found[selected].path;
+    const std::wstring prompt = std::wstring(uninstall
+        ? L("CoDCoop aus diesem Spielordner entfernen und die Originaldateien wiederherstellen?",
+            "Remove CoDCoop from this game folder and restore the original files?")
+        : L("Dateien der letzten abgeschlossenen Installation wiederherstellen?",
+            "Restore files from before the last completed installation?"))
+        + L"\n\n" + folder + L"\n\n"
+        + L("Einstellungen und Spielstände bleiben erhalten.", "Settings and saves are kept.");
+    if (MessageBoxW(dlg, prompt.c_str(),
+                    TITLE, MB_ICONQUESTION | MB_YESNO | MB_DEFBUTTON2) != IDYES) return;
+    g_job.dir = folder;
+    g_rollbackMode = true;
+    g_uninstallMode = uninstall;
+    BeginSetupWork(dlg, uninstall
+        ? L("Sicherungen werden geprüft und CoDCoop wird deinstalliert …",
+            "Checking backups and uninstalling CoDCoop …")
+        : L("Sicherung wird geprüft …", "Checking backup …"));
+}
+
+static void FitSetupToWorkArea(HWND dlg)
+{
+    MONITORINFO monitor{sizeof(monitor)};
+    RECT window{}, client{};
+    if (!GetMonitorInfoW(MonitorFromWindow(dlg, MONITOR_DEFAULTTONEAREST), &monitor) ||
+        !GetWindowRect(dlg, &window) || !GetClientRect(dlg, &client) ||
+        client.right <= 0 || client.bottom <= 0) return;
+
+    const int frameWidth = window.right - window.left - client.right;
+    const int frameHeight = window.bottom - window.top - client.bottom;
+    const RECT& work = monitor.rcWork;
+    const int availableWidth = work.right - work.left - frameWidth - 24;
+    const int availableHeight = work.bottom - work.top - frameHeight - 24;
+    if (availableWidth <= 0 || availableHeight <= 0) return;
+    const double factor = std::min(double(availableWidth) / client.right,
+                                   double(availableHeight) / client.bottom);
+    if (factor >= 1) return;
+
+    const auto font = (HFONT)SendMessageW(dlg, WM_GETFONT, 0, 0);
+    LOGFONTW style{};
+    if (!font || !GetObjectW(font, sizeof(style), &style)) return;
+    const auto scaled = [factor](int pixels) { return static_cast<int>(std::lround(pixels * factor)); };
+    style.lfHeight = scaled(style.lfHeight);
+    g_compactFont = CreateFontIndirectW(&style);
+    if (!g_compactFont) return;
+
+    for (HWND child = GetWindow(dlg, GW_CHILD); child; child = GetWindow(child, GW_HWNDNEXT)) {
+        RECT rect{};
+        if (!GetWindowRect(child, &rect)) continue;
+        RECT dropped{};
+        wchar_t type[16]{};
+        GetClassNameW(child, type, 16);
+        if (!_wcsicmp(type, L"ComboBox") && SendMessageW(child, CB_GETDROPPEDCONTROLRECT, 0, (LPARAM)&dropped))
+            rect.bottom = rect.top + std::max(rect.bottom - rect.top, dropped.bottom - dropped.top);
+        MapWindowPoints(nullptr, dlg, reinterpret_cast<POINT*>(&rect), 2);
+        SendMessageW(child, WM_SETFONT, (WPARAM)g_compactFont, FALSE);
+        SetWindowPos(child, nullptr, scaled(rect.left), scaled(rect.top),
+                     scaled(rect.right - rect.left), scaled(rect.bottom - rect.top),
+                     SWP_NOACTIVATE | SWP_NOZORDER);
+    }
+    SendMessageW(dlg, WM_SETFONT, (WPARAM)g_compactFont, FALSE);
+    const int width = scaled(client.right) + frameWidth;
+    const int height = scaled(client.bottom) + frameHeight;
+    SetWindowPos(dlg, nullptr, work.left + (work.right - work.left - width) / 2,
+                 work.top + (work.bottom - work.top - height) / 2, width, height,
+                 SWP_NOACTIVATE | SWP_NOZORDER);
+}
+
+static void ApplySetupFonts(HWND dlg)
+{
+    const auto font = (HFONT)SendMessageW(dlg, WM_GETFONT, 0, 0);
+    LOGFONTW style{};
+    if (!font || !GetObjectW(font, sizeof(style), &style)) return;
+    style.lfWeight = FW_SEMIBOLD;
+    g_stepFont = CreateFontIndirectW(&style);
+    if (g_stepFont) {
+        for (int id : {IDC_STEP, IDC_DONE_TITLE})
+            SendDlgItemMessageW(dlg, id, WM_SETFONT, (WPARAM)g_stepFont, TRUE);
+    }
+    style.lfHeight = MulDiv(style.lfHeight, 18, 9);
+    g_headingFont = CreateFontIndirectW(&style);
+    if (g_headingFont)
+        SendDlgItemMessageW(dlg, IDC_HEAD, WM_SETFONT, (WPARAM)g_headingFont, TRUE);
 }
 
 static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam)
@@ -2171,7 +2576,15 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
     case WM_INITDIALOG: {
         g_dlg = dlg;
         g_state = S_IDLE;
-        SetProgress(dlg, -1);
+        SetProgress(dlg, 0);
+        HINSTANCE instance = GetModuleHandleW(nullptr);
+        SendMessageW(dlg, WM_SETICON, ICON_BIG, (LPARAM)LoadIconW(instance, MAKEINTRESOURCEW(IDI_SETUP)));
+        SendMessageW(dlg, WM_SETICON, ICON_SMALL,
+            (LPARAM)LoadImageW(instance, MAKEINTRESOURCEW(IDI_SETUP), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON),
+                              GetSystemMetrics(SM_CYSMICON), LR_SHARED));
+        FitSetupToWorkArea(dlg);
+        ApplySetupFonts(dlg);
+        g_showLauncher = false;
 
         // language: German Windows or an already German installation -> German
         LANGID ui = GetUserDefaultUILanguage();
@@ -2180,7 +2593,7 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
 
         Detect(g_found);
         HWND cb = GetDlgItem(dlg, IDC_RES);
-        for (const wchar_t* r : {L"1280x720", L"1600x900", L"1920x1080", L"2560x1440", L"3440x1440", L"3840x2160"})
+        for (const wchar_t* r : {L"1280x720", L"1600x900", L"1920x1080", L"1920x1200", L"2560x1440", L"3440x1440", L"3840x2160"})
             SendMessageW(cb, CB_ADDSTRING, 0, (LPARAM)r);
         wchar_t desktop[32];
         swprintf(desktop, 32, L"%dx%d", GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
@@ -2188,56 +2601,31 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
 
         SetDlgItemTextW(dlg, IDC_NAME, L"Soldier");
         CheckDlgButton(dlg, IDC_FULL, BST_CHECKED);
-        CheckDlgButton(dlg, IDC_SP, BST_CHECKED);
-        CheckDlgButton(dlg, IDC_UF, BST_CHECKED);
-        EnableWindow(GetDlgItem(dlg, IDC_SP), FALSE);
-        EnableWindow(GetDlgItem(dlg, IDC_UF), FALSE);
         CheckDlgButton(dlg, IDC_DE, g_game == L_DE ? BST_CHECKED : BST_UNCHECKED);
         CheckDlgButton(dlg, IDC_EN, g_game == L_DE ? BST_UNCHECKED : BST_CHECKED);
         SendMessageW(GetDlgItem(dlg, IDC_Q), CB_SETCURSEL, Q_HIGH, 0);
 
         ApplyLanguage(dlg);
         PopulateList(dlg, L"");
-        if (g_found.empty()) {
-            SetWindowTextW(GetDlgItem(dlg, IDC_INFO),
-                           L("Keine Installation gefunden - bitte \"Anderer Ordner...\" waehlen.",
-                             "No installation found - please choose \"Another folder...\"."));
-        } else {
-            // German pack already there? then German stays selected
-            int sel = (int)SendMessageW(GetDlgItem(dlg, IDC_LIST), LB_GETCURSEL, 0, 0);
-            if (sel >= 0) {
-                std::wstring main = FindChild(g_found[sel], L"Main");
-                bool german = !main.empty() && (Exists(main + L"\\.cod-coop-german") ||
-                                                !FindChild(main, L"localized_german_pak0.pk3").empty());
-                g_game = german ? L_DE : L_EN;
-                CheckDlgButton(dlg, IDC_DE, g_game == L_DE ? BST_CHECKED : BST_UNCHECKED);
-                CheckDlgButton(dlg, IDC_EN, g_game == L_DE ? BST_UNCHECKED : BST_CHECKED);
-            }
-        }
-        UpdateFov(dlg);
-        SetFocus(GetDlgItem(dlg, IDC_INSTALL));
+        ShowSetupPage(dlg, SetupPage::Folder);
         return FALSE;
     }
     case WM_COMMAND: {
         int id = LOWORD(wParam), code = HIWORD(wParam);
         switch (id) {
         case IDC_LIST:
-            if (code == LBN_SELCHANGE) LoadFromInstall(dlg);
+            if (code == CBN_SELCHANGE) LoadFromInstall(dlg);
             return TRUE;
         case IDC_BROWSE: {
-            std::wstring d = PickDir(dlg);
+            auto d = PickDir(dlg);
             if (d.empty()) return TRUE;
-            if (!GamesIn(d)) {
-                MessageBoxW(dlg, L("In diesem Ordner liegt kein CoDSP.exe.\n"
-                                   "Bitte den Ordner waehlen, in dem Call of Duty installiert ist.",
-                                   "That folder has no CoDSP.exe.\n"
-                                   "Choose the folder where Call of Duty is installed."),
+            d = AbsolutePath(d);
+            if (!Add(g_found, d, PathSource(d), true)) {
+                MessageBoxW(dlg, L("Wähle den Ordner mit CoDSP.exe und Main\\pak0.pk3. CoDMP.exe allein reicht nicht.",
+                                   "Choose the folder containing CoDSP.exe and Main\\pak0.pk3. CoDMP.exe alone is insufficient."),
                             TITLE, MB_ICONWARNING);
                 return TRUE;
             }
-            bool known = false;
-            for (const std::wstring& x : g_found) if (!_wcsicmp(x.c_str(), d.c_str())) known = true;
-            if (!known) g_found.insert(g_found.begin(), d);
             PopulateList(dlg, d);
             return TRUE;
         }
@@ -2253,14 +2641,42 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
         case IDC_RES:
             if (code == CBN_SELCHANGE) UpdateFov(dlg);
             return TRUE;
+        case IDC_BACK:
+            if (g_state == S_IDLE && g_page == SetupPage::Settings)
+                ShowSetupPage(dlg, SetupPage::Folder);
+            return TRUE;
         case IDC_INSTALL:
-            if (g_state == S_IDLE) OnInstall(dlg);
-            else if (g_state == S_DONE && !g_rollbackMode)
-                ShellExecuteW(dlg, L"open", g_job.dir.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-            else if (g_state == S_DONE || g_state == S_FAILED) EndDialog(dlg, 0);
+            if (g_state == S_IDLE && g_page == SetupPage::Folder) {
+                if (SendDlgItemMessageW(dlg, IDC_LIST, CB_GETCURSEL, 0, 0) != CB_ERR)
+                    ShowSetupPage(dlg, SetupPage::Settings);
+            } else if (g_state == S_IDLE && g_page == SetupPage::Settings) {
+                OnInstall(dlg);
+            } else if (g_state == S_FAILED) {
+                g_state = S_IDLE;
+                ShowSetupPage(dlg, g_rollbackMode ? SetupPage::Folder : SetupPage::Settings);
+            } else if (g_state == S_DONE && g_showLauncher) {
+                if (OpenInstalledLauncher(g_job.dir))
+                    EndDialog(dlg, 0);
+                else
+                    MessageBoxW(dlg, L("Der Launcher konnte nicht geöffnet werden. Öffne CoDCoop oder Start-CoD-Coop.bat im Spielordner.",
+                                       "Could not open the launcher. Open CoDCoop or Start-CoD-Coop.bat in the game folder."),
+                                TITLE, MB_ICONWARNING);
+            } else if (g_state == S_DONE) EndDialog(dlg, 0);
+            return TRUE;
+        case IDC_OPEN_FOLDER:
+            if (g_state == S_DONE && !g_rollbackMode) {
+                const auto result = ShellExecuteW(dlg, L"open", g_job.dir.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+                if (reinterpret_cast<INT_PTR>(result) > 32)
+                    EndDialog(dlg, 0);
+                else
+                    MessageBoxW(dlg, L("Der Spielordner konnte nicht geöffnet werden.",
+                                       "Could not open the game folder."), TITLE, MB_ICONWARNING);
+            }
             return TRUE;
         case IDC_ROLLBACK:
-            if(g_state!=S_RUNNING)OnRollback(dlg);
+        case IDC_UNINSTALL:
+            if (g_state == S_IDLE && g_page == SetupPage::Folder)
+                OnRestore(dlg, id == IDC_UNINSTALL);
             return TRUE;
         case IDC_QUIT:
         case IDCANCEL:
@@ -2270,14 +2686,30 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
         }
         return FALSE;
     }
+    case WM_CTLCOLORDLG:
+        return (INT_PTR)GetSysColorBrush(COLOR_WINDOW);
+    case WM_CTLCOLORSTATIC:
+        SetBkMode((HDC)wParam, TRANSPARENT);
+        return (INT_PTR)GetSysColorBrush(COLOR_WINDOW);
+    case WM_DESTROY:
+        if (g_headingFont) DeleteObject(g_headingFont);
+        if (g_stepFont) DeleteObject(g_stepFont);
+        if (g_compactFont) DeleteObject(g_compactFont);
+        return FALSE;
     case WM_CLOSE:
         if (g_state == S_RUNNING) return TRUE;
         EndDialog(dlg, 0);
         return TRUE;
     case WM_APP_STATUS: {
         std::wstring* text = (std::wstring*)lParam;
+        const int percent = (int)wParam;
+        if (percent >= 0 && text->find(L'%') == std::wstring::npos) {
+            const auto line = text->find(L"\r\n");
+            text->insert(line == std::wstring::npos ? text->size() : line,
+                         L" (" + std::to_wstring(percent) + L"%)");
+        }
         SetWindowTextW(GetDlgItem(dlg, IDC_STATUS), text->c_str());
-        SetProgress(dlg, (int)wParam);
+        SetProgress(dlg, percent);
         delete text;
         return TRUE;
     }
@@ -2285,15 +2717,23 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
         std::wstring* text = (std::wstring*)lParam;
         bool ok = wParam != 0;
         g_state = ok ? S_DONE : S_FAILED;
-        EnableInputs(dlg, TRUE);
-        EnableWindow(GetDlgItem(dlg, IDC_QUIT), TRUE);
-        EnableWindow(GetDlgItem(dlg, IDC_INSTALL), TRUE);
         SetProgress(dlg, ok ? 100 : 0);
-        SetWindowTextW(GetDlgItem(dlg, IDC_STATUS),
-                       ok ? L("Fertig.", "Done.") : L("Fehlgeschlagen.", "Failed."));
-        SetWindowTextW(GetDlgItem(dlg, IDC_INSTALL), ok && !g_rollbackMode
-                       ? L("Spielordner oeffnen", "Open game folder") : L("Schliessen", "Close"));
-        MessageBoxW(dlg, text->c_str(), TITLE, ok ? MB_ICONINFORMATION : MB_ICONERROR);
+        SetDlgItemTextW(dlg, IDC_STATUS, ok ? L("Fertig · 100 %", "Done · 100%")
+                                            : L("Fehlgeschlagen", "Failed"));
+        if (ok) {
+            CompletePage(dlg, *text);
+        } else {
+            SetDlgItemTextW(dlg, IDC_DONE_TITLE, g_uninstallMode
+                ? L("Deinstallation fehlgeschlagen", "Uninstall failed")
+                : g_rollbackMode
+                ? L("Rücknahme fehlgeschlagen", "Rollback failed")
+                : L("Installation fehlgeschlagen", "Installation failed"));
+            SetDlgItemTextW(dlg, IDC_DONE_GUIDE,
+                L("Lies die Details und gehe zurück, um die Auswahl zu prüfen.",
+                  "Read the details and go back to check your selection."));
+            SetDlgItemTextW(dlg, IDC_SUMMARY, text->c_str());
+            ShowSetupPage(dlg, SetupPage::Install);
+        }
         delete text;
 
         return TRUE;
@@ -2305,7 +2745,7 @@ static INT_PTR CALLBACK DlgProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int)
 {
     SetProcessDPIAware();
-    CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    const HRESULT com = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     INITCOMMONCONTROLSEX icc{sizeof icc, ICC_PROGRESS_CLASS | ICC_STANDARD_CLASSES};
     InitCommonControlsEx(&icc);
 
@@ -2313,9 +2753,12 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int)
     // No release URL, executable or command is accepted from the network.
     int argc=0; LPWSTR* argv=CommandLineToArgvW(GetCommandLineW(),&argc);
     bool unattended=false,repairRequested=false,configureRequested=false;
+    bool uninstall=false,dryRun=false;
     for (int i=1;argv && i<argc;++i) {
         if (!wcscmp(argv[i],L"--yes")) unattended=true;
         else if (!wcscmp(argv[i],L"--rollback")) g_rollbackMode=true;
+        else if (!wcscmp(argv[i],L"--uninstall")) uninstall=true;
+        else if (!wcscmp(argv[i],L"--dry-run")) dryRun=true;
         else if (!wcscmp(argv[i],L"--game") && i+1<argc) g_job.dir=argv[++i];
         else if (!wcscmp(argv[i],L"--suite-source") && i+1<argc) g_overlayOverride=argv[++i];
         else if (!wcscmp(argv[i],L"--language") && i+1<argc) {
@@ -2327,13 +2770,15 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int)
         else { LocalFree(argv); return 2; }
     }
     if (argv) LocalFree(argv);
-    if ((repairRequested&&configureRequested)||(g_rollbackMode&&(repairRequested||configureRequested)))return 2;
+    const bool restoring = g_rollbackMode || uninstall;
+    if ((repairRequested&&configureRequested)||(restoring&&(repairRequested||configureRequested))
+        || (uninstall&&g_rollbackMode) || (dryRun&&!uninstall)) return 2;
     if (unattended) {
-        if (g_job.dir.empty() || (g_rollbackMode?!g_overlayOverride.empty():g_overlayOverride.empty())) return 2;
+        if (g_job.dir.empty() || (restoring?!g_overlayOverride.empty():g_overlayOverride.empty())) return 2;
         std::wstring error; bool ok=false;
-        try { ok=g_rollbackMode?RollbackLastInstall(g_job.dir,error):RunInstall(error); }
+        try { ok=restoring?RestoreInstallation(g_job.dir,uninstall,dryRun,error):RunInstall(error); }
         catch (const std::exception& e) { error=Widen(e.what()); }
-        if (!g_rollbackMode) {
+        if (!restoring) {
             if (!ok) RollbackFiles();
             else {
                 g_transactionActive=false;
@@ -2341,19 +2786,31 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int)
                 catch (const std::exception& e) { error=Widen(e.what());RollbackFiles();ok=false; }
             }
         }
-        auto message=ok?(g_rollbackMode?std::string("CoDCoop: rollback complete; current personal settings and saves retained.\n"):std::string("CoDCoop: installation complete; required suite files verified.\n")):std::string("CoDCoop: ")+suite::Utf8(error)+"\n";
+        std::string message = "CoDCoop: ";
+        if (!ok)
+            message += suite::Utf8(error) + "\n";
+        else if (dryRun)
+            message += "uninstall verified. Run again without --dry-run to remove CoDCoop.\n";
+        else if (uninstall)
+            message += "removed. Original files, personal settings and saves were retained.\n";
+        else if (g_rollbackMode)
+            message += "rollback complete; current personal settings and saves retained.\n";
+        else
+            message += "installation complete; required suite files verified.\n";
+        if (ok && !dryRun && (FAILED(com) || !UpdateStartMenuShortcut(g_job.dir, restoring)))
+            message += "CoDCoop: could not update the Start menu shortcut.\n";
         HANDLE output=GetStdHandle(ok?STD_OUTPUT_HANDLE:STD_ERROR_HANDLE);DWORD written=0;
         if(output&&output!=INVALID_HANDLE_VALUE)WriteFile(output,message.data(),(DWORD)message.size(),&written,nullptr);
-        CoUninitialize();
+        if (SUCCEEDED(com)) CoUninitialize();
         return ok?0:1;
     }
-    if (g_rollbackMode || !g_job.dir.empty() || !g_overlayOverride.empty()) return 2;
+    if (restoring || !g_job.dir.empty() || !g_overlayOverride.empty()) return 2;
     HRSRC r = FindResourceW(nullptr, MAKEINTRESOURCEW(200), MAKEINTRESOURCEW(5));  // RT_DIALOG
     if (!r) {
         MessageBoxW(nullptr, L"Installer resource missing.", TITLE, MB_ICONERROR);
         return 1;
     }
     DialogBoxParamW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(200), nullptr, DlgProc, 0);
-    CoUninitialize();
+    if (SUCCEEDED(com)) CoUninitialize();
     return 0;
 }

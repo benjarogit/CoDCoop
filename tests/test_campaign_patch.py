@@ -13,6 +13,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parents[1] / 'tools'
 sys.path.insert(0, str(TOOLS))
 import build_campaign_patch as patch
+import make_ui
 from campaign_inventory import analyze_script, uncomment
 from qa_campaign_probe import final_probe_status
 from qa_campaign_resources import entity_models, summarize_references
@@ -21,6 +22,27 @@ from qa_uf_kits import kit_fixture, selection_ack_matches, cgame_selection_match
 
 
 class CampaignPatchTests(unittest.TestCase):
+    def test_base_menu_archive_does_not_depend_on_build_time(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            main = root / 'Main'
+            main.mkdir()
+            source = 'localized_english_pak0.pk3'
+            with zipfile.ZipFile(main / source, 'w') as archive:
+                archive.writestr('ui/main.menu', b'original menu')
+
+            outputs = []
+            with mock.patch.object(make_ui, 'transform_menu', return_value=b'coop menu'):
+                for year in (2024, 2026):
+                    with mock.patch.object(zipfile.time, 'localtime', return_value=(year, 1, 1, 0, 0, 0)):
+                        make_ui.build(root, 'Main', (source,))
+                    outputs.append((main / 'pakz_coop.pk3').read_bytes())
+
+            self.assertEqual(outputs[0], outputs[1])
+            with zipfile.ZipFile(main / 'pakz_coop.pk3') as archive:
+                self.assertEqual(archive.read('ui/main.menu'), b'coop menu')
+                self.assertEqual(archive.getinfo('ui/main.menu').compress_type, zipfile.ZIP_DEFLATED)
+
     def test_selection_ack_cannot_reuse_old_world_ticket_even_with_same_sequence(self):
         values = {'coop_select_1_status':'APPLIED'}
         for key,value in {'seq':'1','ticket':'7','world':'22','session_a':'5','session_b':'9','session_c':'1'}.items():
@@ -227,6 +249,28 @@ class CampaignPatchTests(unittest.TestCase):
         self.assertEqual(len(patch.blocks(output, 'menuDef')), 3)
         self.assertEqual(uncomment(output).count('name coop_popmenu'), 1)
 
+    def test_coop_is_above_secondary_actions_and_only_mods_is_removed(self):
+        menu = b'''{
+         menuDef { name main
+          itemDef { name loadgame text "@MENU_LOADGAME" rect 385 290 115 15 }
+          itemDef { name options text "@MENU_OPTIONS" rect 385 320 80 15 }
+          itemDef { name options text "@MENU_MODS" rect 385 350 60 15
+                    cvarTest "cl_paused" showCvar { "0" } }
+          itemDef { name quit text "@MENU_QUIT" rect 385 420 45 15 }
+         }
+         menuDef { name unrelated itemDef { text "@MENU_MODS" } }
+        }'''
+        output = patch.transform_menu(menu).decode('latin-1')
+        _, _, end = patch.blocks(output, 'menuDef')[0]
+        main = output[:end]
+        self.assertNotIn('@MENU_MODS', main)
+        self.assertIn('text "@MENU_MODS"', output[end:])
+        self.assertLess(main.index('@MENU_LOADGAME'), main.index('name coop'))
+        self.assertLess(main.index('name coop'), main.index('@MENU_OPTIONS'))
+        self.assertIn('rect 385 317 120 15', main)
+        self.assertIn('rect 385 344 80 15', main)
+        self.assertIn('rect 385 371 45 15', main)
+
     def test_does_not_nest_popup_inside_main(self):
         text = patch.transform_menu(self.sample(), button='itemDef { name coop }', popup='menuDef { name coop_popmenu }').decode()
         menus = patch.blocks(text, 'menuDef')
@@ -234,6 +278,35 @@ class CampaignPatchTests(unittest.TestCase):
         self.assertIn('name coop', first)
         self.assertNotIn('name coop_popmenu', first)
         self.assertGreater(menus[-1][0], menus[1][2])
+
+    def test_host_badge_aligns_with_and_leaves_room_for_the_first_lobby_player(self):
+        menu = patch.transform_menu(self.sample()).decode('latin-1')
+        rows = {}
+        for start, _, end in patch.blocks(menu, 'itemDef'):
+            item = menu[start:end]
+            name = re.search(r'\bname\s+(\w+)', item)
+            if name and name[1] in ('lobbyhostbadge', 'lobbyplayer1'):
+                rectangle = re.search(r'\brect\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)', item)
+                self.assertIsNotNone(rectangle)
+                self.assertIn('cvarTest "ui_coop_lobby"', item)
+                self.assertRegex(item, r'(?i)\bshowcvar\s*\{\s*"1"\s*\}')
+                rows[name[1]] = tuple(map(int, rectangle.groups()))
+        badge_x, badge_y, badge_width, badge_height = rows['lobbyhostbadge']
+        player_x, player_y, _, player_height = rows['lobbyplayer1']
+        self.assertEqual((badge_y, badge_height), (player_y, player_height))
+        self.assertLess(badge_x + badge_width, player_x)
+
+    def test_join_feedback_switches_between_main_and_coop_popup(self):
+        menu = patch.transform_menu(self.sample()).decode('latin-1')
+        items = [menu[start:end] for start, _, end in patch.blocks(menu, 'itemDef')]
+        main_status = next(item for item in items if 'name coop_join_status' in item)
+        popup_status = next(item for item in items if 'cvar "ui_coop_status"' in item)
+        self.assertIn('cvar "ui_coop_join_status"', main_status)
+        self.assertIn('cvarTest "ui_coop_popup_open"', main_status)
+        self.assertIn('hideCvar { "1" }', main_status)
+        self.assertNotIn('ui_coop_popup_open', popup_status)
+        self.assertIn('onOpen { setcvar ui_coop_popup_open "1"; }', menu)
+        self.assertIn('onClose { setcvar ui_coop_popup_open "0"; }', menu)
 
     def test_repatch_or_broken_layout_is_rejected(self):
         transformed = patch.transform_menu(self.sample())

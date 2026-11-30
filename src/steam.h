@@ -339,6 +339,29 @@ inline void Latin1(const char* s, char* out, int size)
     out[n] = 0;
 }
 
+// CoD1/UO display fields use single-byte glyphs. Keep displayable Steam
+// characters and let the caller choose a fallback for an unreadable name.
+inline void DisplayLatin1(const char* name, char* out, int size)
+{
+    if (size <= 0) return;
+    out[0] = 0;
+    if (!name) return;
+
+    wchar_t decoded[128];
+    const int count = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
+                                         name, -1, decoded, 128);
+    int written = 0;
+    bool readable = false;
+    for (int i = 0; i + 1 < count && written < size - 1; ++i) {
+        const wchar_t c = decoded[i];
+        if ((c >= 32 && c < 127) || (c >= 160 && c <= 255)) {
+            out[written++] = static_cast<char>(c);
+            readable |= c != 32 && c != 160;
+        }
+    }
+    out[readable ? written : 0] = 0;
+}
+
 inline bool SelfTest()
 {
     uint64_t t[MAX_PEERS] = {};

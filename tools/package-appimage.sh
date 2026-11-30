@@ -21,13 +21,14 @@ if [ -z "$PYTHON" ]; then
 fi
 # The isolated builder provides these pinned distributions; do not upgrade them.
 "$PYTHON" -c 'import importlib.metadata as m; assert m.version("PySide6")=="6.12.0"; assert m.version("PyInstaller")=="6.22.3"; assert m.version("pyinstaller-hooks-contrib")=="2026.10"; assert m.version("altgraph")=="0.17.5"'
-"$PYTHON" -m PyInstaller --noconfirm --clean --onedir --name CoDCoop-Setup \
+# Give PyInstaller a stable iteration order when building base_library.zip.
+PYTHONHASHSEED=0 "$PYTHON" -m PyInstaller --noconfirm --clean --onedir --name CoDCoop-Setup \
     --distpath build/appimage-dist --workpath build/appimage-work --specpath build \
     --hidden-import coop_localization --hidden-import build_coop_localization --hidden-import frozen_runtime --hidden-import runtime_protocol --hidden-import configparser --hidden-import zipfile --hidden-import urllib.request \
     --hidden-import ssl --hidden-import hashlib --hidden-import shlex --hidden-import subprocess \
     --hidden-import tempfile --hidden-import json --hidden-import shutil --hidden-import struct \
     --add-data "$ROOT/tools/install-linux.py:." --add-data "$ROOT/tools/coop_suite.py:." \
-    --add-data "$ROOT/tools/extract_installer.py:." "$ROOT/tools/install-gui.py"
+    --add-data "$ROOT/tools/extract_installer.py:." --add-data "$ROOT/tools/codcoop-icon.png:." "$ROOT/tools/install-gui.py"
 APPDIR=build/CoDCoop-Setup.AppDir
 # This is a generated build tree; do not retain removed dependencies between builds.
 rm -rf -- "$APPDIR"
@@ -57,9 +58,7 @@ Icon=codcoop-setup
 Categories=Game;
 Terminal=false
 DESKTOP
-cat > "$APPDIR/codcoop-setup.svg" <<'SVG'
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120" rx="22" fill="#263b31"/><path d="M32 44h64v46H32z" fill="none" stroke="#fff" stroke-width="7"/><path d="M64 22v44m-15-15 15 15 15-15" fill="none" stroke="#e8bd57" stroke-width="7"/></svg>
-SVG
+cp "$ROOT/tools/codcoop-icon.png" "$APPDIR/codcoop-setup.png"
 # Match license and distro notices to the actual interpreter and collected ELF
 # dependencies, including setup-specific Qt plugins. No host-specific paths.
 "$PYTHON" - "$ROOT" <<'PYNOTICE'
@@ -96,6 +95,11 @@ case "$APPIMAGE_PROCESSORS" in ''|*[!0-9]*) echo "Invalid COOP_APPIMAGE_PROCESSO
 if [ "$APPIMAGE_PROCESSORS" -lt 1 ] || [ "$APPIMAGE_PROCESSORS" -gt 64 ]; then
     echo "COOP_APPIMAGE_PROCESSORS must be between 1 and 64." >&2; exit 1
 fi
+# Normalize the SquashFS creation time and the timestamps of its entries.
+# The explicit mksquashfs timestamps supersede an inherited SOURCE_DATE_EPOCH.
+unset SOURCE_DATE_EPOCH
 ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 appimagetool --runtime-file "$APPIMAGE_RUNTIME" \
-    --mksquashfs-opt=-processors --mksquashfs-opt="$APPIMAGE_PROCESSORS" "$APPDIR" "$APPIMAGE_OUTPUT"
+    --mksquashfs-opt=-processors --mksquashfs-opt="$APPIMAGE_PROCESSORS" \
+    --mksquashfs-opt=-all-time --mksquashfs-opt=946684800 \
+    --mksquashfs-opt=-mkfs-time --mksquashfs-opt=946684800 "$APPDIR" "$APPIMAGE_OUTPUT"
 sha256sum "$APPIMAGE_OUTPUT"

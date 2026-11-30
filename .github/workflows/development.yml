@@ -59,6 +59,7 @@ jobs:
       - run: g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined tests/test_world_wire.cpp -o build/test_world_wire && ./build/test_world_wire
       - run: g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined tests/test_host_body_ownership.cpp -o build/test_host_body_ownership && ./build/test_host_body_ownership
       - run: g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined tests/test_host_body_policy.cpp -o build/test_host_body_policy && ./build/test_host_body_policy
+      - run: g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined tests/test_teammate_nameplate.cpp -o build/test_teammate_nameplate && ./build/test_teammate_nameplate
       - run: g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined tests/test_peer_inventory.cpp -o build/test_peer_inventory && ./build/test_peer_inventory
       - run: g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined tests/test_peer_pose.cpp -o build/test_peer_pose && ./build/test_peer_pose
       - run: g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined tests/test_party_native_bridge.cpp -o build/test_party_native_bridge && ./build/test_party_native_bridge
@@ -86,8 +87,13 @@ jobs:
           -Wl,--disable-dynamicbase,--image-base,0x400000
           -o build/test-mt-epoch.exe
       - run: i686-w64-mingw32-g++ -std=c++17 -Wall -Wextra -Werror -O2 -static tests/test_asset_bootstrap.cpp -o build/test-asset-bootstrap.exe
-      - run: i686-w64-mingw32-g++ -std=c++17 -O2 -s -static -municode -Wl,--no-insert-timestamp tests/native_download_probe.cpp -o build/native-download-probe.exe -lole32 -lshell32 -lurlmon -lcomctl32 -loleaut32 -luuid -ladvapi32
+      - run: i686-w64-mingw32-g++ -std=c++17 -O2 -s -static -municode -Wl,--no-insert-timestamp tests/native_download_probe.cpp -o build/native-download-probe.exe -lole32 -lshell32 -lurlmon -lcomctl32 -loleaut32 -luuid -ladvapi32 -lgdi32
       - run: i686-w64-mingw32-g++ -std=c++17 -O2 -static tests/test_suite_identity.cpp -o build/native-identity.exe -ladvapi32
+      - run: i686-w64-mingw32-g++ -std=c++17 -O2 -static -municode tests/native_setup_discovery_probe.cpp -o build/native-setup-discovery.exe -lole32 -lshell32 -luuid -ladvapi32
+      - name: Build native setup recovery probes
+        run: |
+          i686-w64-mingw32-g++ -std=c++17 -O2 -static -municode tests/native_retirement_probe.cpp -o build/native-retirement-probe.exe -lole32 -lshell32 -lurlmon -lcomctl32 -loleaut32 -luuid -ladvapi32 -lgdi32
+          i686-w64-mingw32-g++ -std=c++17 -O2 -static -municode tests/native_public_rollback_probe.cpp -o build/native-rollback-probe.exe -lole32 -lshell32 -lurlmon -lcomctl32 -loleaut32 -luuid -ladvapi32 -lgdi32
       - name: Upload development binaries (not a gameplay certification)
         uses: actions/upload-artifact@v4
         with:
@@ -102,6 +108,9 @@ jobs:
             build/test-asset-bootstrap.exe
             build/native-download-probe.exe
             build/native-identity.exe
+            build/native-setup-discovery.exe
+            build/native-retirement-probe.exe
+            build/native-rollback-probe.exe
   native-checker-windows:
     needs: engine-build
     runs-on: windows-2022
@@ -119,6 +128,18 @@ jobs:
           path: build
       - name: Native receipt interoperability (no game or Windows 10/11 certification)
         run: python -m unittest discover -s tests -p test_installer_native.py -v
+      - name: Native setup discovery with fixture installations
+        run: ./build/native-setup-discovery.exe
+      - name: Native setup recovery and locale checks with fixture installations
+        timeout-minutes: 5
+        env:
+          COOP_NATIVE_RETIREMENT_PROBE: build/native-retirement-probe.exe
+          COOP_PUBLIC_ROLLBACK_PROBE: build/native-rollback-probe.exe
+        run: |
+          python -m unittest discover -s tests -p test_installer_retirement_native.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_installer_public_rollback_native.py -v
+          exit $LASTEXITCODE
       - name: Native 32-bit calling and hook fixtures (no game certification)
         run: |
           ./build/test-dobj-abi.exe

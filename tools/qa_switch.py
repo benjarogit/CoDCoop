@@ -397,7 +397,7 @@ def main(argv=None):
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as endpoint:
             endpoint.bind(('127.0.0.1', 0)); args.port = endpoint.getsockname()[1]
     results = {'status': 'FAIL', 'coverage': 'two-player process/campaign transition; not a campaign playthrough',
-               'identity': 'QA isolation flag with verified profile.ini gameplay fingerprint; mandatory full receipt checks',
+               'identity': 'QA isolation flag with verified profile.ini gameplay fingerprint and mandatory receipt validation',
                'source': str(source), 'payload': str(payload), 'port': args.port, 'checks': [],
                'harness_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                'core_sha256': hashlib.sha256((payload/'codcoop_core.dll').read_bytes()).hexdigest(),

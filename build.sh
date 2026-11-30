@@ -5,7 +5,7 @@
 #   ./build.sh --install       additionally copy the DLLs into game/ (and build the menu pak if possible)
 #   ./build.sh --installer     also build "Install CoD Coop.exe" (needs every file listed in installer/installer.rc)
 #
-# The sources are the same as build.bat; nothing here is Linux-specific. Requirements:
+# The sources are the same as build.bat; nothing here is Linux-specific. Requirements include Python 3:
 #   Debian/Ubuntu: sudo apt install g++-mingw-w64-i686
 #   Fedora:        sudo dnf install mingw32-gcc-c++
 #   Arch:          sudo pacman -S mingw-w64-gcc
@@ -36,13 +36,13 @@ if ! command -v "$CXX" >/dev/null 2>&1; then
 fi
 
 OPT="-std=c++17 -O2 -s -shared -static -static-libgcc -static-libstdc++ -Wl,--no-insert-timestamp"
-# version del arbol en el log: sin esto el reporte de un jugador no dice que build corrio
-VERSION=$(git describe --always --dirty 2>/dev/null || echo local)
-BUILD_DEF="-DCOOP_BUILD=\"$VERSION\""
+# Report the suite version independently of a checkout's most recent tag.
+RELEASE=$(python3 -I -c 'import json; print(json.load(open("content/variants.json", encoding="utf-8"))["suite_version"])')
+REVISION=$(git describe --always --dirty --abbrev=12 --exclude '*' 2>/dev/null || echo local)
 mkdir -p build
 
 echo "== ddraw.dll"
-"$CXX" $OPT $BUILD_DEF -o build/ddraw.dll src/loader.cpp src/ddraw.def
+"$CXX" $OPT "-DCOOP_RELEASE=\"$RELEASE\"" "-DCOOP_BUILD=\"$REVISION\"" -o build/ddraw.dll src/loader.cpp src/ddraw.def
 echo "== codcoop_core.dll"
 "$CXX" $OPT -o build/codcoop_core.dll src/core.cpp -lws2_32 -ladvapi32 -lwinhttp
 echo "== suite-check.exe"

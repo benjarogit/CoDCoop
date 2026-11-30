@@ -1,5 +1,6 @@
 import importlib.util
 import argparse
+import io
 import json
 import queue
 import subprocess
@@ -14,9 +15,111 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import coop_session as session
+import coop_suite as suite
 from qa_coop import assess_liveness
 
 class SessionTests(unittest.TestCase):
+    def test_windows_start_archives_only_a_stale_engine_marker(self):
+        with tempfile.TemporaryDirectory() as directory:
+            game = Path(directory)
+            (game / 'coop').mkdir()
+            marker = game / '__CoDUOSP'
+            marker.write_bytes(b'legacy marker')
+            stopping = threading.Event()
+            with mock.patch.object(suite, 'os', mock.Mock(name='windows', environ={})) as platform, \
+                 mock.patch.object(session.subprocess, 'CREATE_NO_WINDOW', 0, create=True), \
+                 mock.patch.object(session.subprocess, 'run') as query:
+                platform.name = 'nt'
+                query.return_value = subprocess.CompletedProcess([], 0, json.dumps([str(game / 'CoDUOSP.exe')]).encode())
+                self.assertFalse(suite.archive_exit_marker(game, [str(game / 'CoDUOSP.exe')], stopping))
+                self.assertTrue(marker.exists())
+                query.return_value = subprocess.CompletedProcess([], 0, b'[""]')
+                self.assertFalse(suite.archive_exit_marker(game, [str(game / 'CoDUOSP.exe')], stopping))
+                self.assertTrue(marker.exists())
+                query.return_value = subprocess.CompletedProcess([], 1, b'')
+                self.assertFalse(suite.archive_exit_marker(game, [str(game / 'CoDUOSP.exe')], stopping))
+                self.assertTrue(marker.exists())
+                query.return_value = subprocess.CompletedProcess([], 0, json.dumps([r'C:\Other game\CoDUOSP.exe']).encode())
+                stopping.set()
+                self.assertFalse(suite.archive_exit_marker(game, [str(game / 'CoDUOSP.exe')], stopping))
+                self.assertTrue(marker.exists())
+                stopping.clear()
+                self.assertTrue(suite.archive_exit_marker(game, [str(game / 'CoDUOSP.exe')], stopping))
+                self.assertFalse(marker.exists())
+                self.assertEqual((game / 'coop/__CoDUOSP.last-unclean-exit').read_bytes(), b'legacy marker')
+
+    def test_proton_runner_archives_only_the_selected_engine_marker(self):
+        with tempfile.TemporaryDirectory() as directory:
+            game = Path(directory)
+            (game / 'coop').mkdir()
+            (game / '__CoDSP').write_bytes(b'other engine')
+            marker = game / '__CoDUOSP'
+            marker.write_bytes(b'legacy marker')
+            command = ['env', 'SteamAppId=480', '/installed proton/proton', 'run',
+                       str(game / 'CoDUOSP.exe'), '+set', 'r_fullscreen', '0']
+            with mock.patch.object(suite, 'engine_is_running', return_value=True) as running:
+                self.assertFalse(suite.archive_exit_marker(game, command))
+                running.assert_called_once_with(game / 'CoDUOSP.exe')
+                self.assertTrue(marker.exists())
+                running.return_value = False
+                self.assertTrue(suite.archive_exit_marker(game, command))
+            self.assertFalse(marker.exists())
+            self.assertTrue((game / '__CoDSP').exists())
+            self.assertEqual((game / 'coop/__CoDUOSP.last-unclean-exit').read_bytes(), b'legacy marker')
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), "requires Linux process paths")
+    def test_proton_process_from_another_installation_does_not_block_archiving(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            game = root / 'installed game'
+            game.mkdir()
+            engine = game / 'CoDUOSP.exe'
+            engine.touch()
+            other_engine = root / engine.name
+            other_engine.touch()
+            process = root / '123'
+            process.mkdir()
+            (process / 'comm').write_text('CoDUOSP.exe\n')
+            command_line = process / 'cmdline'
+            with mock.patch.object(suite.sys, 'platform', 'linux'), \
+                 mock.patch.object(Path, 'iterdir', side_effect=lambda: iter([process])):
+                command_line.write_bytes(('Z:' + str(other_engine).replace('/', '\\') + '\0').encode())
+                self.assertFalse(suite.engine_is_running(engine))
+                command_line.write_bytes(('Z:' + str(engine).replace('/', '\\') + '\0').encode())
+                self.assertTrue(suite.engine_is_running(engine))
+
+    def test_stop_during_required_launch_check_prevents_game_spawn(self):
+        with tempfile.TemporaryDirectory() as directory:
+            game = Path(directory)
+            (game / 'coop').mkdir()
+            prior_switch = game / 'coop/switch.json'
+            prior_ack = game / 'coop/switch.ack'
+            prior_switch.write_text('previous switch')
+            prior_ack.write_text('previous acknowledgement')
+            args = argparse.Namespace(game=game, variant='cod1', host=None, hosting=True,
+                                      port=28960, difficulty=1, map_name=None, runner=None)
+            with mock.patch.object(session.threading, 'Thread') as reader, \
+                 mock.patch.object(session.sys, 'stdin', io.StringIO('{"action":"stop"}\n')), \
+                 mock.patch.object(session.signal, 'signal'), \
+                 mock.patch.object(session, 'check_installation', return_value={'ok': True}), \
+                 mock.patch.object(session, 'InstallationVerifier'), \
+                 mock.patch.object(session, 'event') as event, \
+                 mock.patch.object(session, 'launch_arguments') as launch, \
+                 mock.patch.object(session, 'spawn_owned') as spawn:
+                def finish_check(*_args, cancelled, **_kwargs):
+                    reader.call_args.kwargs['target']()
+                    self.assertTrue(cancelled())
+                    raise session.VerificationCancelled()
+
+                launch.side_effect = finish_check
+                self.assertEqual(session.supervise(args), 0)
+                spawn.assert_not_called()
+                self.assertEqual(event.call_args_list, [mock.call('launch_check'), mock.call('stopped')])
+            self.assertFalse((game / 'coop/session.lock').exists())
+            self.assertFalse((game / 'coop/supervisor.json').exists())
+            self.assertEqual(prior_switch.read_text(), 'previous switch')
+            self.assertEqual(prior_ack.read_text(), 'previous acknowledgement')
+
     def request(self, action='prepare', transaction=3):
         return {'action':action,'transaction':transaction,'variant':'uo','role':'host','port':28960,'host':''}
     def test_commit_requires_matching_preparation(self):
@@ -47,6 +150,24 @@ class SessionTests(unittest.TestCase):
         with self.assertRaises(ValueError):assess_liveness(before,frozen,2)
 
 class SessionRecoveryRegressionTests(unittest.TestCase):
+    def test_host_chapter_must_match_verified_local_campaign(self):
+        game = Path('/fixture')
+        digest = 'ab' * 32
+        state = {'variant': 'sp_improved', 'joined': False,
+                 'host_chapter': {'variant': 'united_fronts', 'digest': digest}}
+        with mock.patch.object(session, 'check_installation',
+                               return_value={'ok': True, 'variants': {'united_fronts': digest}}) as check:
+            self.assertIsNone(session.verified_host_chapter(game, dict(state, joined=True), 'sp_improved', None))
+            invalid = dict(state, host_chapter={'variant': 'uo', 'digest': digest})
+            self.assertIsNone(session.verified_host_chapter(game, invalid, 'sp_improved', None))
+            check.assert_not_called()
+            self.assertEqual(session.verified_host_chapter(game, state, 'sp_improved', None), 'united_fronts')
+            check.assert_called_once_with(game, quick=True, cancelled=None)
+        with mock.patch.object(session, 'check_installation',
+                               return_value={'ok': True, 'variants': {'united_fronts': 'cd' * 32}}):
+            with self.assertRaisesRegex(ValueError, 'host.*campaign files differ'):
+                session.verified_host_chapter(game, state, 'sp_improved', None)
+
     def test_resume_requires_requested_map_role_and_actual_render_readiness(self):
         peer = {'variant': 'sp_improved', 'map': 'pathfinder', 'role': 'joiner',
                 'joined': True, 'render_ready': True}
@@ -133,7 +254,8 @@ class SessionRecoveryRegressionTests(unittest.TestCase):
                 def poll(self):
                     return self.returncode
 
-            def launch(*arguments):
+            def launch(*arguments, windowed=False, cancelled=None):
+                self.assertTrue(windowed)
                 launches.append(arguments)
                 return ['fixture-game'], {}
 
@@ -178,7 +300,7 @@ class SessionRecoveryRegressionTests(unittest.TestCase):
                     return (request, True, '') if request else None
 
             args = argparse.Namespace(game=root, variant='cod1', host=None, hosting=True,
-                                      port=28960, difficulty=1, map_name='pathfinder', runner=None)
+                                      port=28960, difficulty=1, map_name='pathfinder', runner=None, windowed=True)
             with mock.patch.object(session, 'check_installation', return_value={'ok': True, 'errors': [], 'variants': {'uo': 'digest'}}), \
                  mock.patch.object(session, 'target_map_exists', return_value=True), \
                  mock.patch.object(session, 'launch_arguments', side_effect=launch), \
@@ -226,7 +348,8 @@ class AsyncVerificationTests(unittest.TestCase):
     def test_slow_read_does_not_block_submit_and_cancelled_result_cannot_ack_replacement(self):
         entered, release = threading.Event(), threading.Event()
         calls = []
-        def check(_game):
+        def check(_game, *, quick):
+            self.assertTrue(quick)
             calls.append(len(calls))
             if len(calls) == 1:
                 entered.set()
@@ -256,14 +379,20 @@ class AsyncVerificationTests(unittest.TestCase):
                 release.set(); verifier.cancel()
 
     def test_read_failure_returns_negative_verification_without_killing_session(self):
-        for failure in (OSError('unreadable package'), RuntimeError('unexpected verifier failure')):
+        cases = (
+            (OSError('unreadable package'), 'unreadable package'),
+            (RuntimeError('unexpected verifier failure'), 'unexpected verifier failure'),
+            (RuntimeError(), 'RuntimeError'),
+            (MemoryError(), 'Not enough memory to check the campaign files. Close other games or apps and try again.'),
+        )
+        for failure, expected in cases:
             with self.subTest(failure=failure), mock.patch.object(session, 'check_installation', side_effect=failure):
                 verifier = session.InstallationVerifier(Path('/owned-test'))
                 verifier.submit(self.request())
                 request, ok, error = self.wait_result(verifier)
                 self.assertEqual(request['transaction'], 1)
                 self.assertFalse(ok)
-                self.assertEqual(error, str(failure))
+                self.assertEqual(error, expected)
 
     def test_missing_target_is_not_a_successful_preparation(self):
         with mock.patch.object(session, 'check_installation', return_value={'ok': True, 'errors': [], 'variants': {'uo': 'digest'}}), \
@@ -298,7 +427,7 @@ class AsyncVerificationTests(unittest.TestCase):
                 if clock[0] >= 21: controls.put({'action': 'stop'})
                 if clock[0] > 30: self.fail('stop control blocked behind verification')
             args = argparse.Namespace(game=root, variant='cod1', host=None, hosting=True,
-                                      port=28960, difficulty=1, map_name='training', runner=None)
+                                      port=28960, difficulty=1, map_name='training', runner=None, windowed=False)
             with mock.patch.object(session, 'check_installation', return_value={'ok': True}), \
                  mock.patch.object(session, 'InstallationVerifier', return_value=verifier), \
                  mock.patch.object(session, 'launch_arguments', return_value=(['fixture'], {})), \

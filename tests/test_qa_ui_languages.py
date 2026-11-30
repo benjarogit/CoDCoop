@@ -55,6 +55,7 @@ class QaUiLanguages(unittest.TestCase):
             self.assertEqual(sentinel.read_bytes(),b'live')
             with self.assertRaisesRegex(ValueError,'owned'):qa_coop.prepare_qa_ui_locale(output,live,'en')
 
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'requires the Linux QA fixture copy command')
     def test_prepare_only_generates_each_folder_before_launch_without_source_writes(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);source=root/'source';(source/'Main').mkdir(parents=True)

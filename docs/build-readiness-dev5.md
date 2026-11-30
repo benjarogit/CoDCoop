@@ -50,7 +50,7 @@ rebuild of an already proven DLL. MinGW auto ImageBase can vary by output path.
 
 ```bash
 set -euo pipefail
-ROOT=/mnt/intern-1tb/.cod-work/CoDCoop
+ROOT="/mnt/intern-1tb/Projekte - Vibe Coding/call-of-duty-coop-mod"
 TAG=dev5-party-next-20261122-01
 SNAP="$ROOT/run/$TAG-source"
 OUT="$ROOT/run/$TAG"

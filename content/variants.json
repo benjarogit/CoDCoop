@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "suite_version": "0.6.3",
+  "suite_version": "0.6.4",
   "protocol": 9,
   "complete_suite_required": true,
   "required": [
@@ -76,7 +76,7 @@
     },
     {
       "path": "plugins/yap/DDRAW.dll",
-      "sha256": "9111847c9ed2f1afbdb513d22f2f87f60e23766ba48df60f813d22e1dcaaf431"
+      "sha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
     },
     {
       "path": "Main/zzzz_coop_triggers.pk3"
@@ -230,17 +230,17 @@
       "kind": "coop_localization",
       "install_source": "suite",
       "sha256_any": [
-        "bea6ef3a24f586631569408f51efc3f9d857ee948951fd4a8b4ef3ef909c96c2",
-        "908ce0bdfdd78a95a736b23de87b56c19e72be5256f7db3fb269ec7618659741"
+        "902aed41506e7b9fd22090d1372b6841cc747fe29af351218a874b5d19ccce19",
+        "628ff3e5ceec9d35ced4c93f3e2c2957097b9d684df72ba413eb1aa68454c97c"
       ],
       "locales": {
         "en": {
-          "sha256": "bea6ef3a24f586631569408f51efc3f9d857ee948951fd4a8b4ef3ef909c96c2",
-          "size": 1029
+          "sha256": "902aed41506e7b9fd22090d1372b6841cc747fe29af351218a874b5d19ccce19",
+          "size": 1449
         },
         "de": {
-          "sha256": "908ce0bdfdd78a95a736b23de87b56c19e72be5256f7db3fb269ec7618659741",
-          "size": 1107
+          "sha256": "628ff3e5ceec9d35ced4c93f3e2c2957097b9d684df72ba413eb1aa68454c97c",
+          "size": 1551
         }
       }
     },
@@ -248,15 +248,15 @@
       "path": "coop/languages/en/Main/localized_english_codcoop_ui.pk3",
       "kind": "coop_locale_bank",
       "install_source": "suite",
-      "sha256": "bea6ef3a24f586631569408f51efc3f9d857ee948951fd4a8b4ef3ef909c96c2",
-      "size": 1029
+      "sha256": "902aed41506e7b9fd22090d1372b6841cc747fe29af351218a874b5d19ccce19",
+      "size": 1449
     },
     {
       "path": "coop/languages/de/Main/localized_english_codcoop_ui.pk3",
       "kind": "coop_locale_bank",
       "install_source": "suite",
-      "sha256": "908ce0bdfdd78a95a736b23de87b56c19e72be5256f7db3fb269ec7618659741",
-      "size": 1107
+      "sha256": "628ff3e5ceec9d35ced4c93f3e2c2957097b9d684df72ba413eb1aa68454c97c",
+      "size": 1551
     }
   ],
   "packages": {
@@ -399,8 +399,8 @@
       "6f21a4e4bdb9f22d3c4b852f1da14eae9df62f334677999a377afb018ad96c30"
     ],
     "Main/localized_english_codcoop_ui.pk3": [
-      "bea6ef3a24f586631569408f51efc3f9d857ee948951fd4a8b4ef3ef909c96c2",
-      "908ce0bdfdd78a95a736b23de87b56c19e72be5256f7db3fb269ec7618659741"
+      "902aed41506e7b9fd22090d1372b6841cc747fe29af351218a874b5d19ccce19",
+      "628ff3e5ceec9d35ced4c93f3e2c2957097b9d684df72ba413eb1aa68454c97c"
     ]
   },
   "core_features_required": 63

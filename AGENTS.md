@@ -9,11 +9,48 @@ release notes bilingual.
 
 ## Upstream integration
 
-For each development or release cycle, review incoming commits from
-`TheTiranix/CoDCoop`. Cherry-pick applicable features, bug fixes, and required
-dependencies. Adapt conflicting patches to the fork and record the source
-commit. Keep the existing player workflows and compatibility checks covered by
-regression tests. Record the platforms, transport, and build actually tested.
+For each development or release cycle, run `tools/upstream_check.sh` and review
+incoming commits from these sources:
+
+- [TheTiranix/CoDCoop](https://github.com/TheTiranix/CoDCoop) is the direct upstream.
+- [Clippy95/CoDUO-YAP](https://github.com/Clippy95/CoDUO-YAP) is the United Offensive plugin upstream. Compare with the pinned integration.
+- [opencoduo/coduomp](https://github.com/opencoduo/coduomp) is a related United Offensive multiplayer engine. Review its fixes and tests for applicability to campaign co-op.
+
+Cherry-pick compatible commits and necessary dependencies with `-x` where
+the code and licensing apply. Port compatible fixes when the runtime boundary
+differs and record the source commit. Keep YAP changes under the component's
+license and record matching-source provenance for any binary change. Check
+license coverage before reusing source from a related project. Record review
+decisions, any affected player workflows, and the exact platforms, transport,
+and builds actually tested.
+
+## Release acceptance
+
+Add user-reported findings to the current release section in `docs/HANDOFF-0.6.md`
+as they are reported. Record the observed build, platform, reproduction steps or
+evidence, and whether a fix and packaged retest are still pending. Keep the
+connection test result with its actual host, guest, transport, and topology.
+Update this handoff before planning the release.
+
+## Project website
+
+The website publishes automatically. A push to the default branch that touches
+`site/`, the setup/connect/Linux guides, `docs/screenshots/`, the release notes,
+`CHANGELOG.md`, `content/variants.json` or the site tools builds, checks and
+deploys. Pull requests run the same build and checks without deploying. There is
+no manual deploy step.
+
+`tools/check-project-site.py` must pass before a release candidate is announced.
+It verifies links and anchors, English/German guide parity, required pages,
+release asset names, image integrity, private paths and the suite version. Do not
+publish a candidate whose site check fails.
+
+`docs/screenshots/manifest.json` carries the launcher build, suite version, screen,
+language and date for every guide image. Refresh the affected captures in the same
+change as any launcher, setup or guide step, and record the new build there.
+`tools/capture-guide-screenshots.py` reproduces the launcher views on Linux under
+Xvfb; setup and in-game captures still need the matching Windows/Linux setup and a
+game session.
 
 ## Disk space and QA cleanup
 

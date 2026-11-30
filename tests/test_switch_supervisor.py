@@ -140,8 +140,52 @@ class SupervisorLifetimeTests(unittest.TestCase):
                  patch.object(session.signal, 'signal'), patch.object(session.sys, 'stdin', io.StringIO('')):
                 with self.assertRaises(Finished):
                     session.supervise(args)
-            self.assertEqual(sent, ['coopswitch united_fronts default 2'])
+            self.assertEqual(sent, ['coopswitch united_fronts intro 2'])
             event.assert_any_call('mainline_finished', variant='sp_improved')
+
+    def test_join_is_reported_once_after_the_engine_connects_and_renders(self):
+        import io
+        import json
+        import tempfile
+        from unittest.mock import Mock, patch
+        import coop_session as session
+
+        with tempfile.TemporaryDirectory() as directory:
+            game = Path(directory)
+            (game / 'coop').mkdir()
+            runtime_file = game / 'coop/runtime-state.json'
+            ready = {'role': 'joiner', 'variant': 'uo', 'map': 'pathfinder',
+                     'joined': True, 'render_ready': True}
+            states = iter(({**ready, 'joined': False}, {**ready, 'render_ready': False},
+                           {**ready, 'variant': 'cod1'}, {**ready, 'map': ''}, ready, ready))
+            process = Mock(pid=100, returncode=0)
+            process.poll.return_value = None
+            observed_after = []
+            phases = []
+
+            def advance(_):
+                observed_after.append(phases.count('joined'))
+                state = next(states, None)
+                if state is None:
+                    process.poll.return_value = 0
+                else:
+                    runtime_file.write_text(json.dumps(state))
+
+            def record(phase, **_):
+                phases.append(phase)
+
+            with (patch.object(session, 'check_installation', return_value={'ok': True}),
+                  patch.object(session, 'launch_arguments', return_value=(['fake-game'], {})),
+                  patch.object(session, 'spawn_owned', return_value=process),
+                  patch.object(session, 'stop_owned'),
+                  patch.object(session, 'event', side_effect=record),
+                  patch.object(session.time, 'sleep', side_effect=advance),
+                  patch.object(session.signal, 'signal'),
+                  patch.object(session.sys, 'stdin', io.StringIO(''))):
+                self.assertEqual(session.main(['--game', str(game), '--variant', 'uo',
+                                               '--host', '127.0.0.1']), 0)
+            self.assertEqual(observed_after, [0, 0, 0, 0, 0, 1, 1])
+            self.assertEqual(phases, ['launch_check', 'launching', 'running', 'joined', 'exited'])
 
     def test_supervisor_loop_clears_previous_quit_before_restart(self):
         import argparse
