@@ -318,7 +318,7 @@ class InstallerTests(unittest.TestCase):
 
     def test_uninstall_recovers_files_after_a_restore_error(self):
         with tempfile.TemporaryDirectory() as tmp:
-            game = Path(tmp)
+            game = Path(tmp).resolve()
             runtime = game / 'runtime.dll'
             runtime.write_bytes(b'original runtime')
             tx = installer.InstallTransaction(game)
