@@ -143,7 +143,10 @@ def main(argv=None):
     if sys.platform == "win32":
         command.extend(["--icon", str(root / "installer/codcoop.ico")])
     command.append(str(root / "tools/launch-gui.py"))
-    result = subprocess.run(command, cwd=root, check=False)
+    # PyInstaller uses Python's hash seed when collecting startup modules,
+    # and uses the build time for the Windows PE header unless given an epoch.
+    build_env = dict(os.environ, PYTHONHASHSEED="0", SOURCE_DATE_EPOCH="946684800")
+    result = subprocess.run(command, cwd=root, env=build_env, check=False)
     if result.returncode:
         return result.returncode
     executable = destination / name / (name + (".exe" if sys.platform == "win32" else ""))
