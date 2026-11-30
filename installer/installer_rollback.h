@@ -124,15 +124,21 @@ static bool ContainsInstallBaseline(const suite::Json &journal) {
   return false;
 }
 
-static constexpr char GuardedBackupRequired[] =
-    "No guarded completed setup backup. Legacy backups require manual "
-    "recovery; install or repair with the current setup first.";
+static std::runtime_error GuardedBackupRequired() {
+  return std::runtime_error(suite::Utf8(L(
+      "Keine geprüfte Sicherung vorhanden. Ältere Änderungen müssen manuell "
+      "wiederhergestellt werden. Eine Reparatur mit dem aktuellen Setup "
+      "legt eine neue Sicherung an. Bewahre deine bisherigen Sicherungen auf.",
+      "No verified setup backup is available. Legacy changes require manual "
+      "recovery. Repairing with the current setup records a new backup. "
+      "Keep any existing backup files.")));
+}
 
 static suite::Json SingleInstallJournal(suite::Json journal) {
   if (!journal.is_object() || !journal.contains("schema") ||
       !journal.at("schema").is_number_integer() ||
       (journal.at("schema") != 2 && journal.at("schema") != 3))
-    throw std::runtime_error(GuardedBackupRequired);
+    throw GuardedBackupRequired();
   if (journal.at("schema") == 3) {
     if (!journal.at("earlier").is_array() ||
         !journal.at("verified_baseline").is_boolean())
@@ -186,8 +192,15 @@ static void SaveInstallJournal(const std::wstring &folder) {
   auto earlier = suite::Json::array();
   bool baseline = ContainsInstallBaseline(journal);
   if (Exists(path)) {
-    auto previous = suite::Json::parse(suite::Read(path));
-    if (previous.value("state", std::string()) == "complete" &&
+    const auto previousBytes = suite::Read(path);
+    auto previous = suite::Json::parse(previousBytes);
+    if (previous.is_array()) {
+      // Older installers wrote arrays without a verified original baseline.
+      const auto backup = BackupExistingFile(path, g_changes.size());
+      if (suite::Read(backup) != previousBytes)
+        throw std::runtime_error("previous setup journal changed while backing it up");
+      baseline = false;
+    } else if (previous.value("state", std::string()) == "complete" &&
         (previous.value("schema", 0) == 2 || previous.value("schema", 0) == 3)) {
       auto prior = SingleInstallJournal(previous);
       if (_wcsicmp(suite::Wide(prior.at("root")).c_str(), root.c_str()))
@@ -239,7 +252,7 @@ PublicRestorePlan(const std::wstring &root, const suite::Json &journal) {
   if (!journal.is_object() || !journal.contains("schema") ||
       !journal.at("schema").is_number_integer() || journal.at("schema") != 2 ||
       journal.value("state", std::string()) != "complete")
-    throw std::runtime_error(GuardedBackupRequired);
+    throw GuardedBackupRequired();
   if (journal.size() != 5 || !journal.at("root").is_string() ||
       _wcsicmp(suite::Wide(journal.at("root")).c_str(), root.c_str()) ||
       !journal.at("entries").is_array() || journal.at("entries").size() > 8192)
@@ -429,7 +442,7 @@ static bool RestoreInstallation(const std::wstring &folder,
     }
   } catch (const std::exception &failure) {
     error = uninstall
-      ? L"Deinstallation / Uninstall: "
+      ? L("Deinstallation nicht möglich.\n", "Could not uninstall.\n")
       : L("Ruecknahme nicht ausgefuehrt. Persoenliche Einstellungen und "
               "Spielstaende bleiben erhalten.\n",
               "Rollback could not complete. Personal settings and saves are "

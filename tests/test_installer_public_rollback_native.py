@@ -12,11 +12,11 @@ class PublicRollback(unittest.TestCase):
   self.journal_path=self.game/'coop/last-install-backup.json';self.journal=json.loads(self.journal_path.read_text());self.assertEqual(self.journal['schema'],3)
  def write(self,rel,data):p=self.game/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
  def tree(self):return {p.relative_to(self.game).as_posix():sha(p) for p in self.game.rglob('*') if p.is_file()}
- def call(self,action):
+ def call(self,action,language='en'):
   exe=os.environ['COOP_PUBLIC_ROLLBACK_PROBE'];command=[exe,action,str(self.game)];env=os.environ.copy()
   if os.name!='nt':
    prefix=Path(os.environ['COOP_WINE_PREFIX']).resolve();self.assertNotEqual(prefix,Path.home()/'.wine');env.update(WINEPREFIX=str(prefix),WINEDEBUG='-all');command=['wine',exe,action,'Z:'+str(self.game).replace('/','\\')]
-  p=subprocess.run(command,env=env,capture_output=True,text=True,timeout=30);return p.returncode,json.loads(p.stdout)
+  p=subprocess.run([*command,language],env=env,capture_output=True,encoding='utf-8',timeout=30);return p.returncode,json.loads(p.stdout)
  def save_journal(self):self.journal_path.write_text(json.dumps(self.journal))
  def refused_unchanged(self):
   before=self.tree();code,result=self.call('rollback');self.assertEqual(code,1,result);self.assertFalse(result['ok']);self.assertEqual(self.tree(),before);return result['error']
@@ -27,7 +27,7 @@ class PublicRollback(unittest.TestCase):
   code,result=self.call('rollback');self.assertEqual(code,0,result)
   for rel in ('ddraw.dll','Main/zzzz_coop_triggers.pk3'):self.assertEqual((self.game/rel).read_bytes(),self.before[rel])
   self.assertFalse((self.game/'coop/new-runtime.txt').exists());self.assertEqual((self.game/'Main/config.cfg').read_bytes(),b'USER EDIT AFTER CONFIGURE');self.assertEqual((self.game/'Main/save/autosave/progress.svg').read_bytes(),b'NEWER USER SAVE');self.assertEqual(json.loads(self.journal_path.read_text())['state'],'rolled_back')
-  self.assertIn('guarded',self.refused_unchanged())
+  self.assertIn('verified setup backup',self.refused_unchanged())
  def test_modified_runtime_fails_before_any_mutation(self):
   self.write('ddraw.dll',b'USER CUSTOM DLL');self.assertIn('runtime changed',self.refused_unchanged())
  def test_modified_missing_and_unowned_backup_refused(self):
@@ -41,6 +41,39 @@ class PublicRollback(unittest.TestCase):
     self.journal['schema'] = schema
     self.save_journal()
     self.assertIn('Legacy', self.refused_unchanged())
+ def test_legacy_journal_is_preserved_when_recording_a_current_repair(self):
+  legacy=b'[{"path":"ddraw.dll","backup":"original-runtime.bak"}]\n'
+  self.journal_path.write_bytes(legacy)
+  repaired_before=self.tree()
+  code,result=self.call('record-repair')
+  self.assertEqual(code,0,result)
+  self.assertEqual((self.game/'ddraw.dll').read_bytes(),b'repaired:ddraw.dll')
+  saved=list(self.journal_path.parent.glob('last-install-backup.json.coop-backup.*'))
+  self.assertEqual([item.read_bytes() for item in saved],[legacy])
+  journal=json.loads(self.journal_path.read_bytes())
+  self.assertEqual(journal['schema'],3)
+  self.assertFalse(journal['verified_baseline'])
+  self.assertEqual(journal['earlier'],[])
+  before_preview=self.tree()
+  code,result=self.call('uninstall-preview')
+  self.assertEqual(code,1,result)
+  self.assertIn('no verified original baseline',result['error'])
+  self.assertEqual(self.tree(),before_preview)
+  code,result=self.call('rollback')
+  self.assertEqual(code,0,result)
+  self.assertEqual((self.game/'ddraw.dll').read_bytes(),b'installed:ddraw.dll')
+  self.assertEqual(sha(self.game/'ddraw.dll'),repaired_before['ddraw.dll'])
+  self.assertEqual(saved[0].read_bytes(),legacy)
+ def test_legacy_recovery_guidance_is_localized(self):
+  self.journal_path.write_bytes(b'[]')
+  before=self.tree()
+  for action in ('rollback','uninstall-preview'):
+   with self.subTest(action=action):
+    code,result=self.call(action,'de')
+    self.assertEqual(code,1,result)
+    self.assertIn('Ältere Änderungen müssen manuell wiederhergestellt werden.',result['error'])
+    self.assertIn('Bewahre deine bisherigen Sicherungen auf.',result['error'])
+    self.assertEqual(self.tree(),before)
  def test_outside_path_and_case_duplicate_refused(self):
   old=self.journal['entries'][0]['path']
   for path in ('../outside.dll','Z:/outside.dll','/outside.dll','ddraw.dll\x00hidden','ddraw.dll.','Main/CON'):

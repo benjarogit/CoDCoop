@@ -89,6 +89,16 @@ static std::vector<ChangedFile> g_changes;
 static bool g_transactionActive=false;
 static bool g_rollbackMode=false;
 static bool g_uninstallMode=false;
+static std::wstring BackupExistingFile(const std::wstring& path, size_t index) {
+    const auto base=path+L".coop-backup."+std::to_wstring(GetCurrentProcessId())+L"."+std::to_wstring(index);
+    for (unsigned attempt=0;attempt<1000;++attempt) {
+        const auto backup=base+(attempt?L"."+std::to_wstring(attempt):L"");
+        if (CopyFileW(path.c_str(),backup.c_str(),TRUE)) return backup;
+        const DWORD error=GetLastError();
+        if (error!=ERROR_FILE_EXISTS && error!=ERROR_ALREADY_EXISTS) break;
+    }
+    throw std::runtime_error("cannot back up "+suite::Utf8(path));
+}
 static void RememberFile(const std::wstring& path) {
     if (!g_transactionActive) return;
     for (const auto& change:g_changes) if (!_wcsicmp(change.path.c_str(),path.c_str())) return;
@@ -96,18 +106,7 @@ static void RememberFile(const std::wstring& path) {
     bool exists=attributes!=INVALID_FILE_ATTRIBUTES;
     if (exists && (attributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)))
         throw std::runtime_error("unsafe destination: "+suite::Utf8(path));
-    std::wstring backup;
-    if (exists) {
-        const auto base=path+L".coop-backup."+std::to_wstring(GetCurrentProcessId())+L"."+std::to_wstring(g_changes.size());
-        bool copied=false;
-        for (unsigned attempt=0;attempt<1000;++attempt) {
-            backup=base+(attempt?L"."+std::to_wstring(attempt):L"");
-            if (CopyFileW(path.c_str(),backup.c_str(),TRUE)) { copied=true;break; }
-            const DWORD error=GetLastError();
-            if (error!=ERROR_FILE_EXISTS && error!=ERROR_ALREADY_EXISTS) break;
-        }
-        if (!copied) throw std::runtime_error("cannot back up "+suite::Utf8(path));
-    }
+    const auto backup=exists?BackupExistingFile(path,g_changes.size()):std::wstring();
     g_changes.push_back({path,backup,exists,exists?suite::Hash(backup):std::string()});
 }
 static void RollbackFiles() {

@@ -11,13 +11,15 @@ static BOOL WINAPI ProbeCopyFileW(LPCWSTR from,LPCWSTR to,BOOL exclusive) {
 #define CopyFileW ProbeCopyFileW
 #include "../installer/installer.cpp"
 int wmain(int argc,wchar_t** argv) {
- if(argc!=3)return 2;
+ if(argc!=3 && argc!=4)return 2;
+ if(argc==4 && std::wstring(argv[3])==L"de")g_ui=L_DE;
  try {
   std::wstring action=argv[1],root=argv[2];
-  if(action==L"record") {
+  if(action==L"record" || action==L"record-repair") {
    g_changes.clear();g_transactionActive=true;
+   const std::string contents = action==L"record" ? "installed:" : "repaired:";
    for(auto relative:{"ddraw.dll","Main/zzzz_coop_triggers.pk3","Main/config.cfg","Main/save/autosave/progress.svg","coop/new-runtime.txt"}) {
-    auto path=suite::Resolve(root,relative);RememberFile(path);suite::Write(path,std::string("installed:")+relative);
+    auto path=suite::Resolve(root,relative);RememberFile(path);suite::Write(path,contents+relative);
    }
    g_transactionActive=false;SaveInstallJournal(root);std::cout<<"{\"ok\":true}\n";return 0;
   }
@@ -25,6 +27,12 @@ int wmain(int argc,wchar_t** argv) {
    failRestoreCopy = action == L"rollback-fail-mid";
    std::wstring error;
    const bool ok = RestoreInstallation(root, false, false, error);
+   std::cout << suite::Canonical({{"ok", ok}, {"error", suite::Utf8(error)}}) << "\n";
+   return ok ? 0 : 1;
+  }
+  if (action == L"uninstall-preview") {
+   std::wstring error;
+   const bool ok = RestoreInstallation(root, true, true, error);
    std::cout << suite::Canonical({{"ok", ok}, {"error", suite::Utf8(error)}}) << "\n";
    return ok ? 0 : 1;
   }
