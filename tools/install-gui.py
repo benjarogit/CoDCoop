@@ -59,6 +59,17 @@ def main(argv=None):
         QPushButton, QScrollArea, QSpinBox, QStackedWidget, QStyle, QToolButton, QVBoxLayout, QWidget,
     )
 
+    class FormComboBox(QComboBox):
+        def wheelEvent(self, event):
+            if self.view().isVisible():
+                super().wheelEvent(event)
+            else:
+                event.ignore()
+
+    class FormSpinBox(QSpinBox):
+        def wheelEvent(self, event):
+            event.ignore()
+
     app = QApplication(sys.argv)
     german = options.ui_language == 'de' or (options.ui_language is None and
                                               QLocale.system().language() == QLocale.German)
@@ -193,7 +204,7 @@ def main(argv=None):
         selection.addWidget(label(tr('Detected launchers: ', 'Erkannte Launcher: ') + clients, secondary=True))
     choices = None
     if detected:
-        choices = QComboBox()
+        choices = FormComboBox()
         choices.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         choices.setMinimumContentsLength(28)
         choices.addItem(tr('Choose a detected installation', 'Erkannte Installation auswählen'))
@@ -232,13 +243,13 @@ def main(argv=None):
     settings.addWidget(destination)
     form = QFormLayout()
     settings.addLayout(form)
-    language = QComboBox()
+    language = FormComboBox()
     language.addItem('English', 'en')
     language.addItem('Deutsch', 'de')
     form.addRow(tr('Game language', 'Spielsprache'), language)
     name = QLineEdit(installer.default_config_player_name())
     form.addRow(tr('Player name', 'Spielername'), name)
-    resolution = QComboBox()
+    resolution = FormComboBox()
     resolution.setEditable(True)
     resolution.addItems(installer.RESOLUTIONS)
     resolution.setCurrentText('1920x1080')
@@ -248,12 +259,12 @@ def main(argv=None):
         scale = screen.devicePixelRatio()
         resolution.setCurrentText(f'{round(size.width() * scale)}x{round(size.height() * scale)}')
     form.addRow(tr('Resolution', 'Auflösung'), resolution)
-    fov = QSpinBox()
+    fov = FormSpinBox()
     fov.setRange(60, 130)
     fov.setValue(installer.recommended_fov(resolution.currentText()))
     resolution.currentTextChanged.connect(lambda value: fov.setValue(installer.recommended_fov(value)))
     form.addRow(tr('Field of view (FOV)', 'Sichtfeld (FOV)'), fov)
-    quality = QComboBox()
+    quality = FormComboBox()
     for en, de, value in [('High', 'Hoch', 'hoch'), ('Medium', 'Mittel', 'mittel'), ('Low', 'Niedrig', 'niedrig')]:
         quality.addItem(tr(en, de), value)
     form.addRow(tr('Graphics quality', 'Grafikqualität'), quality)

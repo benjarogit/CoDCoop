@@ -6,6 +6,8 @@
 
 [Release notes / Versionshinweise](docs/release-0.6.4.md)
 
+- **EN:** On Linux, scrolling the setup form leaves closed lists and number fields unchanged.
+- **DE:** Beim Scrollen durch das Linux-Setup bleiben geschlossene Auswahllisten und Zahlenfelder unverändert.
 - **EN:** Under Windows, campaigns using the United Offensive engine handle
   absolute mouse coordinates from virtual tablets without sudden camera
   jumps. Regular mice retain relative input.

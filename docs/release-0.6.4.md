@@ -38,6 +38,7 @@ open as the group moves into United Fronts.
 - The launcher keeps the start and installation check buttons visible on
   smaller displays at high scaling. On Linux, United Offensive profiles can
   start with their saved custom window size.
+- On Linux, scrolling the setup form leaves closed lists and number fields unchanged.
 - Under Windows, campaigns using the United Offensive engine handle
   absolute mouse coordinates from virtual tablets without sudden camera
   jumps. Regular mice retain relative input.
@@ -103,6 +104,7 @@ anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
 - Der Launcher hält die Start- und Prüfknöpfe auch auf kleineren Bildschirmen
   bei hoher Skalierung sichtbar. United-Offensive-Profile können unter Linux
   in ihrer gespeicherten benutzerdefinierten Fenstergröße starten.
+- Beim Scrollen durch das Linux-Setup bleiben geschlossene Auswahllisten und Zahlenfelder unverändert.
 - Unter Windows verarbeiten Kampagnen mit der United-Offensive-Engine
   absolute Mauskoordinaten virtueller Tablets ohne plötzliche Kamerasprünge.
   Reguläre Mäuse verwenden weiterhin relative Eingaben.
