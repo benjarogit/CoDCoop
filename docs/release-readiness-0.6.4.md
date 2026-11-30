@@ -55,6 +55,14 @@ errors out of 463 tests, and `native-checker-windows` reported 13 failures out o
 - `native-checker-windows`: the native rollback probe returned exit 1 for `record`
   in the shared fixture, so 13 of 14 rollback tests fail during setup.
 
+**The second hosted run at `1ff9e20f` is green.** All four jobs passed:
+`engine-build` in 1m41s, `tools (ubuntu-24.04)` in 1m5s, `tools (windows-2022)`
+in 2m10s, and `native-checker-windows` in 31s, which now includes all 14 public
+rollback tests. The Pages workflow passed and kept `deploy` skipped on the pull
+request as designed.
+[Green development gates / Grüne Entwicklungsprüfungen](https://github.com/benjarogit/CoDCoop/actions/runs/46399940493) ·
+[Pages run / Pages-Lauf](https://github.com/benjarogit/CoDCoop/actions/runs/46399952829)
+
 Triage of the ten Windows failures and the native probe is complete. The
 involved files were identical to `d45b237d` and only this branch's hosted run
 executed them on Windows. They split into two real product defects, two
@@ -91,12 +99,18 @@ Windows path-identity defects, and two test assumptions:
   it. Fixes `test_quick_check_only_rehashes_content_with_a_changed_stamp` and
   `test_launch_verification_can_abort_during_a_content_hash`.
 
-Verification so far: the full local suite reports 472 passes and 55 skips. The
-native probe was cross-compiled with `i686-w64-mingw32-g++` and run under Wine:
-14 of 14 public rollback tests pass, including `record` through an 8.3 short
-path and rollback through the long path. The retirement probe compiles and its
-9 tests pass under Wine. A fresh hosted run at the next commit must confirm the
-Windows matrix; the earlier run is not evidence for these fixes. /
+Verification: the full local suite reports 472 passes and 55 skips. The native
+probe was cross-compiled with `i686-w64-mingw32-g++` and run under Wine: 14 of
+14 public rollback tests pass, including `record` through an 8.3 short path and
+rollback through the long path. The retirement probe compiles and its 9 tests
+pass under Wine. The green hosted run at `1ff9e20f` confirms the Windows matrix
+for these fixes. /
+
+**Der zweite gehostete Lauf bei `1ff9e20f` ist grün.** Alle vier Jobs bestanden:
+`engine-build` in 1m41s, `tools (ubuntu-24.04)` in 1m5s, `tools (windows-2022)`
+in 2m10s und `native-checker-windows` in 31s, der jetzt alle 14 Tests der
+öffentlichen Rücknahme enthält. Die Website-Prüfung bestand und ließ `deploy`
+im Pull Request wie vorgesehen übersprungen.
 
 Die Triage der zehn Windows-Fehlschläge und der native Probe ist abgeschlossen.
 Die beteiligten Dateien waren identisch zu `d45b237d`; nur der gehostete Lauf
@@ -137,13 +151,13 @@ Produktfehler, zwei Windows-Pfadidentitätsfehler und zwei Testannahmen:
   `test_quick_check_only_rehashes_content_with_a_changed_stamp` und
   `test_launch_verification_can_abort_during_a_content_hash`.
 
-Bisheriger Nachweis: Die vollständige lokale Suite meldet 472 bestandene und 55
+Nachweis: Die vollständige lokale Suite meldet 472 bestandene und 55
 übersprungene Tests. Die native Probe wurde mit `i686-w64-mingw32-g++`
 gekreuzt übersetzt und unter Wine ausgeführt: Alle 14 Tests der öffentlichen
 Rücknahme bestehen, einschließlich `record` über einen 8.3-Kurznpfad und
 Rücknahme über den langen Pfad. Die Retirement-Probe kompiliert, ihre 9 Tests
-bestehen unter Wine. Ein neuer gehosteter Lauf am nächsten Commit muss die
-Windows-Matrix bestätigen; der frühere Lauf belegt diese Korrekturen nicht.
+bestehen unter Wine. Der grüne gehostete Lauf bei `1ff9e20f` bestätigt die
+Windows-Matrix für diese Korrekturen.
 
 ## Product and changes / Produkt und Änderungen
 
@@ -1282,7 +1296,7 @@ lokal getestet.
 18. **Partial / Teilweise.** Late chapter joins passed. Candidate 31 passed the targeted original CoD credits-to-Bastogne handoff and the mixed Windows-host UO credits-to-United-Fronts Intro handoff. Full campaign progression still needs evidence. / Spätere Abschnittsbeitritte bestanden. Kandidat 31 bestand den gezielten Abspannübergang vom ursprünglichen CoD nach Bastogne und den gemischten Übergang vom UO-Abspann zum United-Fronts-Intro mit Windows-Host. Der Gesamtdurchlauf braucht noch Nachweise. [CoD credits / CoD-Abspann](../run/qa-mainline064-run31/evidence/installed-cod1-credits/result.json) · [Mixed credits / Gemischter Abspann](../run/qa-mainline064-run31/evidence/windows-host-credits/mixed-credits-reconnect.json)
 19. **Partial / Teilweise.** The exact candidate 31 packages passed all four local direct UDP host and guest combinations. External and physical-platform acceptance remains open. / Die exakten Pakete von Kandidat 31 bestanden alle vier lokalen Host-/Gast-Paarungen über direktes UDP. Die externe Abnahme und die Prüfung mit physischer Hardware stehen aus. [All four candidate 31 pairings / Alle vier Paarungen von Kandidat 31](../run/qa-mainline064-run31/evidence/local-platform-matrix31.json)
 20. **Partial / Teilweise.** The candidate 31 45-minute local Linux/Wine run passed over 270 samples with both game clocks advancing and the guest holding slot 1. Extended stability and broader campaign coverage are pending. / Der 45-Minuten-Lauf von Kandidat 31 unter Linux/Wine bestand über 270 Messpunkte, beide Spielzeiten liefen weiter und der Gast behielt Platz 1. Erweiterte Stabilität und Kampagnenabdeckung stehen aus. [Soak results / Dauertest](../run/qa-mainline064-run31/evidence/installed-session-soak/result.json)
-21. **Partial / Teilweise.** The site workflow passed at the exact revision. The ten Windows failures from the first development run are triaged and fixed: a Windows clock-granularity backup collision, an 8.3 short-root rollback comparison, two path-identity hardenings and one test assumption. The local suite passes 472 tests and the native rollback probe passes 14 of 14 under Wine. A fresh hosted run must confirm the Windows matrix. / Die Website-Prüfung bestand am exakten Stand. Die zehn Windows-Fehlschläge des ersten Entwicklungslaufs sind triagiert und behoben: eine Kollision der Sicherungskennung durch die Windows-Zeitauflösung, ein 8.3-Kurzwurzelvergleich der Rücknahme, zwei Pfadidentitäts-Härtungen und eine Testannahme. Die lokale Suite besteht mit 472 Tests, die native Rücknahme-Probe mit 14 von 14 unter Wine. Ein neuer gehosteter Lauf muss die Windows-Matrix bestätigen. [Development gates / Entwicklungsprüfungen](https://github.com/benjarogit/CoDCoop/actions/runs/46394311586)
+21. **Pass / Bestanden.** The site workflow passed at the exact revision. The ten Windows failures from the first development run were triaged and fixed: a Windows clock-granularity backup collision, an 8.3 short-root rollback comparison, two path-identity hardenings and one test assumption. The second hosted run at `1ff9e20f` passed all four jobs, including `tools (windows-2022)` and `native-checker-windows`, and the pages workflow kept deploy skipped on the pull request. / Die Website-Prüfung bestand am exakten Stand. Die zehn Windows-Fehlschläge des ersten Entwicklungslaufs wurden triagiert und behoben: eine Kollision der Sicherungskennung durch die Windows-Zeitauflösung, ein 8.3-Kurzwurzelvergleich der Rücknahme, zwei Pfadidentitäts-Härtungen und eine Testannahme. Der zweite gehostete Lauf bei `1ff9e20f` bestand alle vier Jobs, einschließlich `tools (windows-2022)` und `native-checker-windows`; die Website-Prüfung ließ `deploy` im Pull Request übersprungen. [Green gates / Grüne Prüfungen](https://github.com/benjarogit/CoDCoop/actions/runs/46399940493)
 22. **Partial / Teilweise.** Windows packages were built and locally validated. Final acceptance remains open. / Windows-Pakete sind gebaut und lokal geprüft. Endabnahme steht aus.
 23. **Partial / Teilweise.** Linux AppImage was built and locally validated. Final acceptance remains open. / Das Linux-AppImage ist gebaut und lokal geprüft. Endabnahme steht aus.
 24. **Partial / Teilweise.** On both platforms, candidate 31 passed a fresh command-line install, repair and uninstall. A separate test on each platform passed upgrade from the published 0.6.3 installer and rollback. The Windows guided first-use retry also passed on the exact package: Next and Back, installation, completion through Open CoDCoop, the installed launcher, retained personal files and restored shortcuts. The guided Linux first use opened the exact packaged launcher on a clean profile. The packaged Linux launch-to-play path passed from both launcher windows: Start campaign to Pathfinder, Join campaign, two players on the host and Leave session. The packaged skip-check retest also passed: with the quick check paused, the launcher kept Skip preliminary check available, the session worker verified the required game files and started Pathfinder, and Leave session stopped it. The Windows launch-to-play path remains a separate case. / Kandidat 31 bestand unter Windows und Linux die Neuinstallation, Reparatur und Deinstallation per Kommandozeile. Ein separater Test je Plattform bestätigte das Upgrade vom veröffentlichten 0.6.3-Installer und die Rücknahme. Der geführte Windows-Erstinstallations-Nachtest bestand ebenfalls mit dem exakten Paket: Weiter und Zurück, Installation, Abschluss über „CoDCoop öffnen“, der installierte Launcher, erhaltene persönliche Dateien und wiederhergestellte Verknüpfungen. Die geführte Linux-Erstinstallation öffnete den exakten gepackten Launcher in einem frischen Profil. Der Weg vom Launcher ins Spiel aus beiden Launcher-Fenstern bestand mit dem Paket: Kampagne starten auf Pathfinder, Kampagne beitreten, zwei Spieler am Host und Sitzung verlassen. Der Paketnachtest für die übersprungene Vorprüfung bestand ebenfalls: Bei angehaltener Schnellprüfung blieb „Vorprüfung überspringen“ verfügbar, der Sitzungsprozess prüfte die für den Start erforderlichen Spieldateien und startete Pathfinder, und „Sitzung verlassen“ beendete das Spiel. Der Weg vom Launcher ins Spiel unter Windows bleibt ein eigener Fall. [Linux upgrade and rollback / Linux-Upgrade und Rücknahme](../run/qa-mainline064-run31/evidence/linux-upgrade-063/result.json) · [Windows upgrade and rollback / Windows-Upgrade und Rücknahme](../run/qa-mainline064-run31/evidence/windows-upgrade-063/result.json) · [Windows guided first use / Geführte Windows-Erstinstallation](../run/qa-mainline064-run31/evidence/windows-guided-first-use-retry.json)

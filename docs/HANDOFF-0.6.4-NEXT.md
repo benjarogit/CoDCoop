@@ -82,10 +82,13 @@ backup identifier collision and an 8.3 short-root comparison in the native
 rollback — plus two Windows path-identity hardenings (desktop menu entry and
 engine marker) and one test assumption are fixed. The local suite passes 472
 tests; the native rollback probe was cross-compiled and passes 14 of 14 under
-Wine, including a short-path `record`. A fresh hosted run must confirm the
-Windows matrix before merging, otherwise `master` turns red.
-[Development gates](https://github.com/benjarogit/CoDCoop/actions/runs/46394311586) ·
-[Pages run](https://github.com/benjarogit/CoDCoop/actions/runs/46394311683)
+Wine, including a short-path `record`. The second hosted run at `1ff9e20f`
+passed all four development jobs and the Pages build, with deploy correctly
+skipped on the pull request.
+[Green development gates](https://github.com/benjarogit/CoDCoop/actions/runs/46399940493) ·
+[Pages run](https://github.com/benjarogit/CoDCoop/actions/runs/46399952829) ·
+[First red gates](https://github.com/benjarogit/CoDCoop/actions/runs/46394311586) ·
+[First Pages run](https://github.com/benjarogit/CoDCoop/actions/runs/46394311683)
 
 ## Orqen adapter
 
