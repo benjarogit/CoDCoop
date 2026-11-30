@@ -90,6 +90,15 @@ Du kannst eine Mission alleine testen. Die Coop-Plätze sind für andere Spieler
 
 </details>
 
+## CoDCoop aktualisieren oder reparieren
+
+1. Schließe das Spiel und den CoDCoop-Launcher.
+2. Lade für ein Update das neue Paket für dein System herunter. Unter Windows entpackst du das ganze ZIP und öffnest dessen Setup. Unter Linux öffnest du das neue AppImage. Für eine Reparatur öffnest du das Setup deiner aktuellen Version erneut.
+3. Wähle denselben Call-of-Duty-Ordner wie zuvor. Lass die Option zum Anwenden neuer Einstellungen auf die vorhandene Konfiguration deaktiviert, damit deine Einstellungen erhalten bleiben. Gehe weiter zu **Installieren**. Deine Spielstände bleiben im Spielordner.
+4. Klicke auf **CoDCoop öffnen** und prüfe die Version unter dem Launcher-Titel. Alle in derselben Spielrunde brauchen diese Version.
+
+Wenn du die vorherige Installation wiederherstellen möchtest, schließe Spiel und Launcher erneut. Wähle im Setup von 0.6.4 denselben Spielordner. Klicke unter Windows auf **Rückgängig …** und prüfe den Pfad im Bestätigungsfenster. Prüfe unter Linux den ausgewählten Pfad im Setup und klicke dann auf **Zurücknehmen**.
+
 ## Probleme beheben
 
 | Was du siehst | Erster Schritt |
@@ -104,9 +113,9 @@ Du kannst eine Mission alleine testen. Die Coop-Plätze sind für andere Spieler
 <details>
 <summary>Installation zurücknehmen, getestete Kampagnen und Entwicklung</summary>
 
-- **Windows:** Im Setup **Letzte Installation zurücknehmen** wählen.
+- **Windows 0.6.3:** Im Setup **Letzte Installation zuruecknehmen** wählen.
 - **Wenn das Windows-Setup in 0.6.4 ein altes Sicherungsformat meldet:** Bewahre die alten Sicherungsdateien auf. Repariere die Installation mit dem aktuellen Setup, damit es eine neue Sicherung anlegt. Die Rücknahme stellt den Zustand vor dieser Reparatur wieder her. Für die manuelle Wiederherstellung älterer Änderungen brauchst du die ursprünglichen Sicherungen. Eine vollständige Deinstallation setzt einen Installationsverlauf voraus, mit dem das Setup die Originaldateien prüfen kann.
-- **Linux:** Den Terminal-Installer mit `--game "/Pfad/zu/Call of Duty" --rollback latest` starten. [Terminal-Optionen](linux.de.md#terminal-setup-mit-installsh)
+- **Alternative im Linux-Terminal:** Den Terminal-Installer mit `--game "/Pfad/zu/Call of Duty" --rollback latest` starten. [Terminal-Optionen](linux.de.md#terminal-setup-mit-installsh)
 - **Vollständige Deinstallation ab 0.6.4:** In 0.6.3 nutzt du die Option zum Zurücknehmen der letzten Installation. Schließe Spiel und Launcher. Öffne das Setup, wähle deinen Spielordner und klicke auf **Deinstallieren …**. Bestätige den im Dialog angezeigten Ordner. Das Setup prüft die aufgezeichneten Installationen, bevor es Originaldateien wiederherstellt. Einstellungen, Spielstände und Sicherungen bleiben erhalten.
 - **Deinstallation im Terminal vorab prüfen (ab 0.6.4):** Führe unter Windows in PowerShell `.\Install-CoD-Coop.exe --yes --game "C:\Games\Call of Duty" --uninstall --dry-run` mit deinem Spielpfad aus. Verwende unter Linux `--uninstall --dry-run` mit dem Terminal-Installer. Führe den Befehl nach erfolgreicher Vorschau ohne `--dry-run` aus.
 - Vollständige Kampagnendurchläufe stehen noch aus. Die Unterstützung für Call of Duty 2 ist experimentell und liegt außerhalb der Standard-Installer.

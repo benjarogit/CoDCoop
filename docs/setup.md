@@ -90,6 +90,15 @@ You can test a mission alone. Coop teammate slots are for other players.
 
 </details>
 
+## Update or repair CoDCoop
+
+1. Close the game and the CoDCoop Launcher.
+2. To update, download the new package for your system. On Windows, extract the whole ZIP and open its setup. On Linux, open the new AppImage. To repair your current version, open its setup again.
+3. Select the same Call of Duty folder you used before. Leave the option to apply new settings to the existing configuration unchecked to keep your current settings. Continue to **Install**. Your saves stay in the game folder.
+4. Click **Open CoDCoop** and check the version below the launcher title. Everyone joining the same game needs that version.
+
+If you need the previous installation back, close the game and launcher again. In the 0.6.4 setup, select the same game folder. On Windows choose **Roll back …** and check the path in the confirmation dialog. On Linux check the selected path in setup, then choose **Roll back**.
+
 ## Troubleshooting
 
 | What you see | First step |
@@ -104,9 +113,9 @@ You can test a mission alone. Coop teammate slots are for other players.
 <details>
 <summary>Rollback, tested campaigns and development</summary>
 
-- **Windows:** Choose **Roll back last install** in setup.
+- **Windows 0.6.3:** Choose **Roll back last install** in its setup.
 - **If Windows setup reports an old backup format in 0.6.4:** Keep the old backup files. Repair with the current setup to record a new backup. Rolling back the repair restores the state before that repair. Use the original backups for manual recovery of older changes. Full uninstall requires an installation history that can verify the original files.
-- **Linux:** Run the terminal installer with `--game "/path/to/Call of Duty" --rollback latest`. [Terminal options](linux.md#terminal-setup-with-installsh)
+- **Linux terminal alternative:** Run the terminal installer with `--game "/path/to/Call of Duty" --rollback latest`. [Terminal options](linux.md#terminal-setup-with-installsh)
 - **Full uninstall in 0.6.4:** On 0.6.3, use the rollback option above. Close the game and launcher. Open setup, select your game folder and choose **Uninstall …**. Confirm the path shown in the dialog. Setup checks the recorded installs before restoring original files. It keeps personal settings, saves and backup records.
 - **Uninstall preview in 0.6.4:** On Windows, run `.\Install-CoD-Coop.exe --yes --game "C:\Games\Call of Duty" --uninstall --dry-run` in PowerShell with your game path. On Linux, use `--uninstall --dry-run` with the terminal installer. Run again without `--dry-run` after the preview passes.
 - Full campaign playthroughs remain unverified. Call of Duty 2 support is experimental and outside the standard installers.
