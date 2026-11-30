@@ -167,9 +167,13 @@ class LauncherBehavior(unittest.TestCase):
 
             def check_fit():
                 self.app.processEvents()
+                self.assertEqual(window.width(), 488)
                 self.assertEqual(scroll.horizontalScrollBar().maximum(), 0)
                 self.assertLessEqual(scroll.widget().width(), scroll.viewport().width())
                 self.assertTrue(window.start.isVisible())
+                button = window.start
+                for corner in (button.rect().topLeft(), button.rect().bottomRight()):
+                    self.assertTrue(window.rect().contains(button.mapTo(window, corner)))
 
             for method in ("lan", "tailscale", "steam", "public"):
                 with self.subTest(language=window.lang, method=method):
