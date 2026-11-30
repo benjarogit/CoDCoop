@@ -2,7 +2,7 @@
 
 [English](#061--english) · [Deutsch](#061--deutsch)
 
-## 0.6.4 · Unreleased / In Entwicklung
+## 0.6.4 · 2026-11-30
 
 [Release notes / Versionshinweise](docs/release-0.6.4.md)
 

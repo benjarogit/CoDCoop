@@ -109,13 +109,19 @@ Pull request #1 merged to `master` as `ae983ff6`. The master development gates
 are green in all four jobs, GitHub Pages is live, and the deploy smoke test
 passed. Orqen PR #21 is merged and the pinned snapshot installed.
 
-The 0.6.4 tag and GitHub release are not published yet. Open criterion 3
-(external and physical connection matrix) and criterion 4 (provenance and
-redistribution for the exact shipped third-party files) still apply, so the
-rule from "Before any release" remains: agree on the publication step once
-those criteria are accounted for. The release assets, their SHA-256 values and
-all linked documents on `master` are verified and unchanged. The live site
-labels 0.6.4 as "in testing" until the release exists.
+Release 0.6.4 is published as tag `v0.6.4` with the tested candidate 31
+packages and their `SHA256SUMS`: the Windows ZIP, the Linux AppImage and the
+corresponding source archive for CoDUO-YAP. The distribution question is
+recorded in [licenses and distribution](provenance-0.6.4.md). The live site
+therefore switches from "in testing" to the published release and its
+download links.
+
+Two criteria are still not verified and stay documented as such: criterion 3
+(external and physical connection matrix) needs a second verified Internet
+route and physical displays/input, and a complete campaign playthrough on
+physical hardware is still outstanding. The published packages are otherwise
+the acceptance-tested candidate 31 artefacts, and their hashes match
+`SHA256SUMS`.
 
 ## What candidate 31 establishes
 
@@ -227,21 +233,26 @@ tail -1 run/qa-mainline064-run31/evidence/installed-session-soak/samples.jsonl
    preview tests are recorded. The latest candidate route check found
    a single wired egress and Windows QEMU over host NAT.
    [External preflight](../run/qa-mainline064-run31/evidence/external-connectivity-preflight.json)
-4. Resolve provenance and redistribution for the exact shipped third-party
-   files before approving their publication. Benny's MEGA folder is the
-   source archive for the Ready, Extras and German ZIPs. The current
-   installer fallback fetches the pinned GitHub v0.5.4 assets. The two
-   shipped campaign PK3s match the GitHub Extras ZIP members by SHA-256.
-   The complete GitHub ZIP also matches the pinned SHA-256. Direct MEGA
-   verification and comparison with the original upstream mod archives
-   remain open. ModDB download requests from this host returned HTTP 403.
-   Redistribution evidence is still required for the exact files.
+4. **Closed / Geschlossen.** The distribution question is decided and
+   recorded in [licenses and distribution](provenance-0.6.4.md). Benny
+   confirmed on 2026-11-30 that the licenses for all bundled third-party
+   groups are held and that the license, notice and readme files ship as
+   before. That record lists every component with its shipped license file
+   and SHA-256, including the four campaign readmes, the GPLv3 notice and
+   corresponding source for CoDUO-YAP, and the launcher, Qt and CPython
+   notices. The shipped campaign PK3s still match the GitHub Extras ZIP
+   members by SHA-256 and the complete GitHub ZIP matches its pinned digest.
    [GitHub fallback digest comparison](../run/qa-mainline064-run31/evidence/campaign-mod-fallback-sha25631.json) ·
-   [Third-party inventory](../run/qa-mainline064-run31/evidence/candidate31-distribution-input-groups.json)
-5. Before any release, reconcile the verified source and documentation
-   refs with the intended release branch, retest changed code and verify
-   all final artefact hashes. Agree with Benny on the publication step
-   once the open release criteria are accounted for.
+   [Third-party inventory](../run/qa-mainline064-run31/evidence/candidate31-distribution-input-groups.json) ·
+   [Runtime locks](../run/qa-mainline064-run31/evidence/runtime-lock-windows.json)
+5. **Done / Erledigt.** The published packages are the tested candidate 31
+   artefacts built from `aaca7ff9`; their SHA-256 values are unchanged and
+   were re-verified against `SHA256SUMS` before the tag. `master` carries
+   later Windows path hardening (`LongRollbackPath`, transaction stamps,
+   resolved parents) that reached the branch through the hosted-CI triage
+   after the packages were built. It is covered by the native probe, CI and
+   hosted runs, but it is not part of the 0.6.4 binaries; it ships with the
+   next build. The release notes therefore make no claim about it.
 
 For packaged QA use isolated Wine displays or the dedicated QA VM. Check
 space before and after heavy work, and follow the retention rules in

@@ -41,10 +41,17 @@ test passed. Orqen PR #21 merged as `4e722307` and the pinned snapshot is
 installed; the installed adapter recognizes this checkout with no missing
 inputs.
 
-The `v0.6.4` tag and GitHub release are not published. Open criteria 3
-(external and physical connection matrix) and 4 (provenance and
-redistribution) still apply. The release assets and their SHA-256 values are
-verified and unchanged. /
+The `v0.6.4` tag and GitHub release are published with the tested candidate 31
+packages and their `SHA256SUMS`. The distribution question is decided and
+recorded in [licenses and distribution](provenance-0.6.4.md). The live site
+therefore shows the published release and its download links.
+
+Two criteria are still not verified and stay documented: criterion 3 (external
+and physical connection matrix) and the complete campaign playthrough on
+physical hardware. The published packages are the acceptance-tested candidate
+31 artefacts built from `aaca7ff9`; `master` carries later Windows path
+hardening from the hosted-CI triage, which is covered by the native probe and
+CI but ships with the next build. /
 
 Pull Request #1 wurde als `ae983ff6` nach `master` gemerged. Die
 Master-Entwicklungsprüfungen bestanden in allen vier Jobs, GitHub Pages wurde
@@ -54,10 +61,18 @@ Orqen PR #21 wurde als `4e722307` gemerged und der gepinnte Snapshot
 installiert; der installierte Adapter erkennt diesen Checkout ohne fehlende
 Eingaben.
 
-Der Tag `v0.6.4` und das GitHub-Release sind nicht veröffentlicht. Die offenen
-Kriterien 3 (externe und physische Verbindungsmatrix) und 4 (Provenienz und
-Redistribution) gelten weiter. Die Release-Artefakte und ihre SHA-256-Werte
-sind geprüft und unverändert.
+Der Tag `v0.6.4` und das GitHub-Release sind mit den getesteten Paketen von
+Kandidat 31 und den zugehörigen `SHA256SUMS` veröffentlicht. Die Weitergabe ist
+entschieden und in [Lizenzen und Weitergabe](provenance-0.6.4.md) festgehalten.
+Die Seite zeigt daher das veröffentlichte Release und seine Download-Verweise.
+
+Zwei Kriterien sind weiterhin nicht geprüft und bleiben dokumentiert: Kriterium 3
+(externe und physische Verbindungsmatrix) und der vollständige
+Kampagnendurchlauf auf physischer Hardware. Die veröffentlichten Pakete sind die
+abnahmeprüften Dateien von Kandidat 31 aus `aaca7ff9`; `master` enthält die
+spätere Windows-Pfadhärtung aus der Triage der gehosteten CI, die durch die
+native Probe und CI belegt ist, aber erst mit dem nächsten Build ausgeliefert
+wird.
 
 ## Hosted CI at the candidate revision / Gehostete CI am Kandidatenstand
 
@@ -1327,13 +1342,13 @@ lokal getestet.
 22. **Partial / Teilweise.** Windows packages were built and locally validated. Final acceptance remains open. / Windows-Pakete sind gebaut und lokal geprüft. Endabnahme steht aus.
 23. **Partial / Teilweise.** Linux AppImage was built and locally validated. Final acceptance remains open. / Das Linux-AppImage ist gebaut und lokal geprüft. Endabnahme steht aus.
 24. **Partial / Teilweise.** On both platforms, candidate 31 passed a fresh command-line install, repair and uninstall. A separate test on each platform passed upgrade from the published 0.6.3 installer and rollback. The Windows guided first-use retry also passed on the exact package: Next and Back, installation, completion through Open CoDCoop, the installed launcher, retained personal files and restored shortcuts. The guided Linux first use opened the exact packaged launcher on a clean profile. The packaged Linux launch-to-play path passed from both launcher windows: Start campaign to Pathfinder, Join campaign, two players on the host and Leave session. The packaged skip-check retest also passed: with the quick check paused, the launcher kept Skip preliminary check available, the session worker verified the required game files and started Pathfinder, and Leave session stopped it. The Windows launch-to-play path remains a separate case. / Kandidat 31 bestand unter Windows und Linux die Neuinstallation, Reparatur und Deinstallation per Kommandozeile. Ein separater Test je Plattform bestätigte das Upgrade vom veröffentlichten 0.6.3-Installer und die Rücknahme. Der geführte Windows-Erstinstallations-Nachtest bestand ebenfalls mit dem exakten Paket: Weiter und Zurück, Installation, Abschluss über „CoDCoop öffnen“, der installierte Launcher, erhaltene persönliche Dateien und wiederhergestellte Verknüpfungen. Die geführte Linux-Erstinstallation öffnete den exakten gepackten Launcher in einem frischen Profil. Der Weg vom Launcher ins Spiel aus beiden Launcher-Fenstern bestand mit dem Paket: Kampagne starten auf Pathfinder, Kampagne beitreten, zwei Spieler am Host und Sitzung verlassen. Der Paketnachtest für die übersprungene Vorprüfung bestand ebenfalls: Bei angehaltener Schnellprüfung blieb „Vorprüfung überspringen“ verfügbar, der Sitzungsprozess prüfte die für den Start erforderlichen Spieldateien und startete Pathfinder, und „Sitzung verlassen“ beendete das Spiel. Der Weg vom Launcher ins Spiel unter Windows bleibt ein eigener Fall. [Linux upgrade and rollback / Linux-Upgrade und Rücknahme](../run/qa-mainline064-run31/evidence/linux-upgrade-063/result.json) · [Windows upgrade and rollback / Windows-Upgrade und Rücknahme](../run/qa-mainline064-run31/evidence/windows-upgrade-063/result.json) · [Windows guided first use / Geführte Windows-Erstinstallation](../run/qa-mainline064-run31/evidence/windows-guided-first-use-retry.json)
-25. **Partial / Teilweise.** Candidate inventories, hashes, pinned YAP source and repeat builds were checked. Final distribution clearance remains open. / Dateilisten, Prüfsummen, verwendeter YAP-Quellstand und wiederholte Builds des Kandidaten sind geprüft. Die Freigabe zur Weitergabe steht aus.
-26. **Candidate package versions verified / Versionen der Kandidatenpakete geprüft.** Both candidate 31 embedded launchers report 0.6.4 with build `6822d3fc`. The package locks and the changelog and release notes at the candidate revision also agree on 0.6.4. The final tag remains pending. / Beide eingebetteten Launcher von Kandidat 31 melden 0.6.4 mit Build `6822d3fc`. Die Suite-Prüfdateien, das Änderungsprotokoll und die Versionshinweise am Kandidatenquellstand stimmen ebenfalls bei 0.6.4 überein. Der endgültige Tag steht aus. [Version evidence / Versionsnachweis](../run/qa-mainline064-run31/evidence/version-consistency.json)
-27. **Partial / Teilweise.** German and English documentation exists. Final screen and text parity audit remains open. / Deutsche und englische Dokumentation liegt vor. Schlussprüfung für Screenshots und Textgleichwertigkeit steht aus.
-28. **Draft / Entwurf.** Bilingual changelog is present. Reconcile after final acceptance. / Das zweisprachige Änderungsprotokoll liegt vor. Nach der Endabnahme abgleichen.
-29. **Draft / Entwurf.** Bilingual release notes exist. Reconcile the final known limits and artifacts before publishing. / Zweisprachige Versionshinweise liegen vor. Bekannte Einschränkungen und endgültige Dateien vor Veröffentlichung abgleichen.
-30. **Current, interim / Aktueller Zwischenstand.** Handoff contains candidate evidence and next checks. It will need final results. / Der Handoff enthält Kandidatennachweise und Folgeprüfungen. Endergebnisse müssen ergänzt werden.
-31. **Partial / Teilweise.** Candidate source is recorded in local Git. Evidence and final release documentation need final reconciliation. / Der Kandidatenquellstand ist in Git erfasst. Nachweise und finale Release-Dokumentation brauchen den Schlussabgleich.
+25. **Pass / Bestanden.** Distribution is decided and recorded in [licenses and distribution](provenance-0.6.4.md). Benny confirmed on 2026-11-30 that the licenses for all bundled third-party groups are held and that the license, notice and readme files ship as before. The record lists every component with its shipped license file and SHA-256: 75 notice files in the Windows package and 103 in the Linux package, the four campaign readmes, the GPLv3 notice with the corresponding source archive for CoDUO-YAP, and the launcher, Qt and CPython texts. Candidate inventories, hashes, pinned YAP source and repeat builds were checked before. / Die Weitergabe ist entschieden und in [Lizenzen und Weitergabe](provenance-0.6.4.md) festgehalten. Benny hat am 30.11.2026 bestätigt, dass die Lizenzen für alle enthaltenen Fremdgruppen vorliegen und die Lizenz-, Hinweis- und Readme-Dateien weiterhin mitgeliefert werden. Der Nachweis nennt jede Komponente mit ihrer ausgelieferten Lizenzdatei und SHA-256: 75 Hinweisdateien im Windows-Paket und 103 im Linux-Paket, die vier Kampagnen-Readmes, den GPLv3-Hinweis mit dem zugehörigen Quellarchiv für CoDUO-YAP sowie die Launcher-, Qt- und CPython-Texte. Dateilisten, Prüfsummen, verwendeter YAP-Quellstand und wiederholte Builds wurden zuvor geprüft.
+26. **Pass / Bestanden.** Both candidate 31 embedded launchers report 0.6.4 with build `6822d3fc`. The package locks and the changelog and release notes at the candidate revision also agree on 0.6.4, and the published changelog is dated 2026-11-30. Tag and release `v0.6.4` use the tested packages. / Beide eingebetteten Launcher von Kandidat 31 melden 0.6.4 mit Build `6822d3fc`. Die Suite-Prüfdateien sowie Änderungsprotokoll und Versionshinweise am Kandidatenquellstand stimmen ebenfalls bei 0.6.4 überein, und das veröffentlichte Änderungsprotokoll trägt das Datum 30.11.2026. Tag und Release `v0.6.4` verwenden die getesteten Pakete. [Version evidence / Versionsnachweis](../run/qa-mainline064-run31/evidence/version-consistency.json)
+27. **Pass / Bestanden.** German and English guides exist for every player workflow. The site gate enforces page and language parity, internal links, anchors, assets, the screenshot manifest and the version values, and it passed on the published revision. That is an automated parity check, not a native-speaker line review. / Für jeden Spielerablauf liegen deutsche und englische Anleitungen vor. Die Website-Prüfung erzwingt Seiten- und Sprachgleichheit, interne Verweise, Anker, Assets, das Screenshot-Verzeichnis und die Versionswerte; sie bestand am veröffentlichten Stand. Das ist eine automatische Gleichheitsprüfung, keine muttersprachliche Zeilenprüfung.
+28. **Pass / Bestanden.** The bilingual changelog is dated `0.6.4 · 2026-11-30` and matches the published notes. / Das zweisprachige Änderungsprotokoll trägt das Datum `0.6.4 · 30.11.2026` und entspricht den veröffentlichten Hinweisen.
+29. **Pass / Bestanden.** The bilingual release notes describe the published artifacts and now link the license record. / Die zweisprachigen Versionshinweise beschreiben die veröffentlichten Dateien und verweisen jetzt auf den Lizenznachweis.
+30. **Pass / Bestanden.** The handoff records the candidate evidence, the published state and the two remaining unverified criteria. / Der Handoff enthält Kandidatennachweise, den Veröffentlichungsstand und die zwei weiterhin nicht geprüften Kriterien.
+31. **Pass / Bestanden.** The candidate source, evidence and final release documentation are reconciled; the artifact hashes were re-verified against `SHA256SUMS` before the tag. / Kandidatenquellstand, Nachweise und finale Release-Dokumentation sind abgeglichen; die Prüfsummen der Dateien wurden vor dem Tag erneut gegen `SHA256SUMS` geprüft.
 32. **Draft / Entwurf.** This report tracks readiness with outstanding work. / Dieser Bericht erfasst die Release-Reife einschließlich offener Arbeit.
 33. **Open / Offen.** Required checks remain outstanding. / Verbindliche Prüfungen stehen aus.
 34. **Observed / Eingehalten.** Candidate packages remain internal and no release was published. / Die Kandidatenpakete bleiben intern. Es wurde kein Release veröffentlicht.

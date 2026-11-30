@@ -62,7 +62,10 @@ open as the group moves into United Fronts.
   display name can be shown in its character set.
 
 The corresponding source for the bundled CoDUO-YAP plugin is supplied as
-`CoDUO-YAP-633d5517-source.zip`.
+`CoDUO-YAP-633d5517-source.zip`. The installation folder contains the license
+and notice files of every bundled component; the
+[license and distribution record](https://github.com/benjarogit/CoDCoop/blob/master/docs/provenance-0.6.4.md)
+lists them with their SHA-256 values.
 
 [Installation guide](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.md) ·
 [Update and rollback](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.md#update-or-repair-codcoop) ·
@@ -137,7 +140,10 @@ anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
   gar nicht darstellen, erscheint dein eingestellter Spielername.
 
 Der Quellcode des mitgelieferten CoDUO-YAP-Plugins liegt als
-`CoDUO-YAP-633d5517-source.zip` bei.
+`CoDUO-YAP-633d5517-source.zip` bei. Der Installationsordner enthält die
+Lizenz- und Hinweisdateien aller mitgelieferten Komponenten; der
+[Lizenz- und Weitergabenachweis](https://github.com/benjarogit/CoDCoop/blob/master/docs/provenance-0.6.4.md)
+nennt sie mit ihren SHA-256-Werten.
 
 [Installationsanleitung](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.de.md) ·
 [Aktualisieren und Installation zurücknehmen](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.de.md#codcoop-aktualisieren-oder-reparieren) ·
