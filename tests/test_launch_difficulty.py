@@ -51,19 +51,25 @@ class DifficultyLaunchTests(unittest.TestCase):
                           '+set', 'r_customwidth', '800', '+set', 'r_customheight', '600'])
         self.assertLess(start + 14, args.index('+spmap'))
 
-    def test_linux_uo_keeps_fullscreen_and_automatic_display_preferences(self):
+    def test_linux_uo_preserves_fullscreen_and_automatic_display_preferences(self):
         suite = fixtures.suite
         path = 'sp_improved/uoconfig.cfg'
         custom = b'seta r_mode "-1"\nseta r_customwidth "800"\nseta r_customheight "600"\n'
-        for auto, windowed in [(False, False), (True, True)]:
+        for auto, windowed in [(False, False), (False, True), (True, False), (True, True)]:
             with self.subTest(auto=auto, windowed=windowed):
                 auto_cvar = b'1' if auto else b'0'
                 self.fixture.write(path, custom + b'seta r_mode_auto "' + auto_cvar + b'"\nseta r_fullscreen "1"\n')
                 with mock.patch.object(suite, 'os', mock.Mock(wraps=suite.os)) as launch_os:
                     launch_os.name = 'posix'
                     args, _ = suite.launch_arguments(self.fixture.game, 'sp_improved', windowed=windowed)
-                self.assertNotIn('r_mode', args)
-                self.assertEqual('r_fullscreen' in args, windowed)
+                if auto:
+                    self.assertNotIn('r_mode', args)
+                    self.assertEqual('r_fullscreen' in args, windowed)
+                else:
+                    self.assertEqual(args[args.index('r_mode') + 1], '-1')
+                    self.assertEqual(args[args.index('r_customwidth') + 1], '800')
+                    self.assertEqual(args[args.index('r_customheight') + 1], '600')
+                    self.assertEqual(args[args.index('r_fullscreen') + 1], '0' if windowed else '1')
 
     def test_linux_uo_does_not_use_other_campaigns_display_settings(self):
         suite = fixtures.suite

@@ -503,15 +503,16 @@ def launch_arguments(game, variant_id, runner=None, host=None, map_name=None, ho
         if windowed:
             args += ["+set", "r_fullscreen", "0"]
         if os.name != "nt" and variant["engine"] == "uo":
-            size = linux_custom_window_size(game, variant, windowed)
-            if size:
+            display = linux_custom_display_mode(game, variant, windowed)
+            if display:
                 # The UO renderer resolves the display mode before the
-                # profile's custom window dimensions take effect in Wine.
+                # profile's custom dimensions take effect in Wine.
+                width, height, fullscreen = display
                 if not windowed:
-                    args += ["+set", "r_fullscreen", "0"]
+                    args += ["+set", "r_fullscreen", fullscreen]
                 args += ["+set", "r_mode", "-1", "+set", "r_mode_auto", "0",
-                         "+set", "r_customwidth", str(size[0]),
-                         "+set", "r_customheight", str(size[1])]
+                         "+set", "r_customwidth", width,
+                         "+set", "r_customheight", height]
     if not isinstance(difficulty, int) or not 0 <= difficulty <= 3:
         raise ValueError("invalid difficulty")
     if type(expected_players) is not int or not 1 <= expected_players <= 4:
@@ -551,16 +552,17 @@ def video_config(game, path):
         data, re.MULTILINE | re.IGNORECASE)}
 
 
-def linux_custom_window_size(game, variant, windowed):
+def linux_custom_display_mode(game, variant, windowed):
     profile = variant["fs_game"] or "uo"
     values = video_config(game, f"{profile}/uoconfig.cfg")
     if values.get("r_mode") != "-1" or values.get("r_mode_auto") != "0":
         return None
-    if not windowed and values.get("r_fullscreen") != "0":
+    fullscreen = "0" if windowed else values.get("r_fullscreen")
+    if fullscreen not in ("0", "1"):
         return None
-    dimensions = (values.get("r_customwidth", ""), values.get("r_customheight", ""))
-    if all(re.fullmatch(r"[0-9]{3,5}", value) and int(value) >= 100 for value in dimensions):
-        return tuple(map(int, dimensions))
+    width, height = values.get("r_customwidth", ""), values.get("r_customheight", "")
+    if all(re.fullmatch(r"[0-9]{3,5}", value) and int(value) >= 100 for value in (width, height)):
+        return str(int(width)), str(int(height)), fullscreen
     return None
 
 
