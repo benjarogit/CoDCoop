@@ -1319,7 +1319,7 @@ lokal getestet.
 ## Required acceptance §18 / Verbindliche Abnahme §18
 
 1. **Open / Offen.** Development completion depends on the outstanding checks below. / Der Entwicklungsabschluss hängt von den folgenden offenen Prüfungen ab.
-2. **Open / Offen.** Distribution evidence and final external acceptance remain pending. / Weitergabenachweis und externe Endabnahme stehen aus.
+2. **Partial / Teilweise.** Distribution is decided and the release is published. Final external and physical acceptance remains pending. / Die Weitergabe ist entschieden und das Release veröffentlicht. Externe und physische Endabnahme stehen aus.
 3. **Partial / Teilweise.** Candidate 31 passed the targeted mixed Windows-host UO credits-to-United-Fronts handoff. Extended stability and other memory scenarios remain open. / Kandidat 31 bestand den gezielten gemischten Abspannwechsel vom UO-Abspann zum United-Fronts-Intro mit Windows-Host. Erweiterte Stabilität und weitere Speicherszenarien sind offen. [Mixed credits / Gemischter Abspann](../run/qa-mainline064-run31/evidence/windows-host-credits/mixed-credits-reconnect.json)
 4. **Evidenced this cycle / Für diesen Zyklus belegt.** Orqen coordination, native QA and independent review have distinct records. / Orqen-Koordination, Projekt-QA und unabhängige Prüfung sind getrennt belegt.
 5. **Partial / Teilweise.** Modernized setup and launcher are built. Final end-to-end UI review remains open. / Modernisiertes Setup und Launcher sind gebaut. Die durchgängige Schlussprüfung der Oberfläche steht aus.
@@ -1351,7 +1351,7 @@ lokal getestet.
 31. **Pass / Bestanden.** The candidate source, evidence and final release documentation are reconciled; the artifact hashes were re-verified against `SHA256SUMS` before the tag. / Kandidatenquellstand, Nachweise und finale Release-Dokumentation sind abgeglichen; die Prüfsummen der Dateien wurden vor dem Tag erneut gegen `SHA256SUMS` geprüft.
 32. **Draft / Entwurf.** This report tracks readiness with outstanding work. / Dieser Bericht erfasst die Release-Reife einschließlich offener Arbeit.
 33. **Open / Offen.** Required checks remain outstanding. / Verbindliche Prüfungen stehen aus.
-34. **Observed / Eingehalten.** Candidate packages remain internal and no release was published. / Die Kandidatenpakete bleiben intern. Es wurde kein Release veröffentlicht.
+34. **Changed / Geändert.** Release 0.6.4 is published as tag `v0.6.4` on `1e2a1ed8` with the tested candidate 31 packages, after Benny's approval on 2026-11-30. / Release 0.6.4 ist als Tag `v0.6.4` auf `1e2a1ed8` mit den getesteten Paketen von Kandidat 31 veröffentlicht, nach Bennys Freigabe am 30.11.2026.
 
 ## Additional acceptance §28 / Ergänzende Abnahme §28
 
