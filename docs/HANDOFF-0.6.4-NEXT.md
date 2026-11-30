@@ -70,6 +70,18 @@ revisions: YAP `f9126b51…` in `content/variants.json`, `reviewed_yap_dll` in
 Updating the default branch and publishing the site still require Benny's
 explicit approval. The branch must pass hosted CI at its exact revision first.
 
+First hosted result at this revision (pull request #1): the Pages workflow is
+green — build and site check 19 seconds, deploy skipped on a pull request as
+designed. The development gates are red on Windows. Ubuntu tools and
+engine-build passed, `tools (windows-2022)` reported 8 failures and 2 errors of
+463 tests, and `native-checker-windows` reported 13 of 14 rollback tests failing
+in setup because the native rollback probe returns exit 1 for `record`. All
+involved test, tool and installer files are identical to `d45b237d`, and the
+tests are new relative to `master`. Triage each case as a platform assumption or
+a defect before merging; otherwise `master` turns red.
+[Development gates](https://github.com/benjarogit/CoDCoop/actions/runs/46394311586) ·
+[Pages run](https://github.com/benjarogit/CoDCoop/actions/runs/46394311683)
+
 ## Orqen adapter
 
 Orqen now recognizes this checkout directly. `codex/codcoop-adapter` in

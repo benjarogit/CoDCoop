@@ -32,6 +32,56 @@ Vorprüfung. Der letzte lokale Release-Tag ist `v0.6.3`.
 [Windows upgrade / Windows-Update](../run/qa-mainline064-run31/evidence/windows-upgrade-063/result.json)
 
 
+## Hosted CI at the candidate revision / Gehostete CI am Kandidatenstand
+
+The site workflow passed on pull request #1 at `release/0.6.4-site-automation`:
+build and site check took 19 seconds, and the deploy job stayed skipped on a
+pull request by design. [Pages run / Pages-Lauf](https://github.com/benjarogit/CoDCoop/actions/runs/46394311683)
+
+The development gates ran on the same revision and are red on Windows. Ubuntu
+tools and engine-build passed. `tools (windows-2022)` reported 8 failures and 2
+errors out of 463 tests, and `native-checker-windows` reported 13 failures out of
+14. [Development gates / Entwicklungsprüfungen](https://github.com/benjarogit/CoDCoop/actions/runs/46394311586)
+
+- `tools (windows-2022)`: `test_coop_suite.SuiteTest.test_quick_check_only_rehashes_content_with_a_changed_stamp`,
+  `test_launch_verification_can_abort_during_a_content_hash`,
+  `test_installer_suite.InstallerTests.test_uninstall_checks_both_updates_and_restores_original_files`,
+  `test_uninstall_rejects_edits_between_updates_before_removing_files`,
+  `test_uninstall_recovers_files_after_a_restore_error`,
+  `test_each_completed_transaction_records_before_and_after_digests`,
+  `test_rollback_removes_only_the_managed_application_icon` for `managed` and
+  `custom` icons, `test_coop_session.SessionTests.test_proton_runner_archives_only_the_selected_engine_marker`
+  and `test_windows_start_archives_only_a_stale_engine_marker`.
+- `native-checker-windows`: the native rollback probe returned exit 1 for `record`
+  in the shared fixture, so 13 of 14 rollback tests fail during setup.
+
+Every involved test, tool and installer file is identical to `d45b237d`; this
+branch only adds site tooling and documentation. The failing tests are new
+relative to `master`, which is why the green `master` run never covered them. The
+failures are a candidate 31 finding, not a site-automation regression.
+
+Consequence: merging this branch into `master` without triage would turn the
+default branch red. Publication stays blocked until each failure is classified
+as a platform assumption or a defect and then fixed or correctly gated. /
+
+Die Website-Prüfung bestand in Pull Request #1 auf `release/0.6.4-site-automation`:
+Build und Seitenprüfung dauerten 19 Sekunden, der Veröffentlichungsschritt blieb
+im Pull Request wie vorgesehen übersprungen. Die Entwicklungsprüfungen liefen am
+selben Stand und sind unter Windows rot. Ubuntu-Tools und Engine-Build bestanden.
+`tools (windows-2022)` meldete 8 Fehlschläge und 2 Fehler von 463 Tests,
+`native-checker-windows` 13 Fehlschläge von 14.
+
+Alle beteiligten Test-, Werkzeug- und Installerdateien sind identisch zu
+`d45b237d`; dieser Branch ergänzt nur Website-Werkzeuge und Dokumentation. Die
+fehlschlagenden Tests sind neu gegenüber `master`, deshalb deckte der grüne
+`master`-Lauf sie nie ab. Die Fehlschläge sind ein Befund zu Kandidat 31, keine
+Regression der Website-Automatisierung.
+
+Folge: Ein Merge dieses Branches nach `master` ohne Triage würde den
+Standardbranch rot machen. Die Veröffentlichung bleibt gesperrt, bis jeder
+Fehlschlag als Plattformannahme oder Defekt eingeordnet und dann behoben oder
+korrekt übersprungen ist.
+
 ## Product and changes / Produkt und Änderungen
 
 - The default campaign runs SP Improved, United Offensive and United Fronts. The launcher can detect the host's active campaign chapter on IP joins and supervise relaunches. / Standardmäßig läuft die Folge SP Improved, United Offensive und United Fronts. Der Launcher erkennt beim IP-Beitritt den aktuellen Kampagnenabschnitt und begleitet den Neustart.
@@ -1169,7 +1219,7 @@ lokal getestet.
 18. **Partial / Teilweise.** Late chapter joins passed. Candidate 31 passed the targeted original CoD credits-to-Bastogne handoff and the mixed Windows-host UO credits-to-United-Fronts Intro handoff. Full campaign progression still needs evidence. / Spätere Abschnittsbeitritte bestanden. Kandidat 31 bestand den gezielten Abspannübergang vom ursprünglichen CoD nach Bastogne und den gemischten Übergang vom UO-Abspann zum United-Fronts-Intro mit Windows-Host. Der Gesamtdurchlauf braucht noch Nachweise. [CoD credits / CoD-Abspann](../run/qa-mainline064-run31/evidence/installed-cod1-credits/result.json) · [Mixed credits / Gemischter Abspann](../run/qa-mainline064-run31/evidence/windows-host-credits/mixed-credits-reconnect.json)
 19. **Partial / Teilweise.** The exact candidate 31 packages passed all four local direct UDP host and guest combinations. External and physical-platform acceptance remains open. / Die exakten Pakete von Kandidat 31 bestanden alle vier lokalen Host-/Gast-Paarungen über direktes UDP. Die externe Abnahme und die Prüfung mit physischer Hardware stehen aus. [All four candidate 31 pairings / Alle vier Paarungen von Kandidat 31](../run/qa-mainline064-run31/evidence/local-platform-matrix31.json)
 20. **Partial / Teilweise.** The candidate 31 45-minute local Linux/Wine run passed over 270 samples with both game clocks advancing and the guest holding slot 1. Extended stability and broader campaign coverage are pending. / Der 45-Minuten-Lauf von Kandidat 31 unter Linux/Wine bestand über 270 Messpunkte, beide Spielzeiten liefen weiter und der Gast behielt Platz 1. Erweiterte Stabilität und Kampagnenabdeckung stehen aus. [Soak results / Dauertest](../run/qa-mainline064-run31/evidence/installed-session-soak/result.json)
-21. **Partial / Teilweise.** Local automated suites completed within their recorded scope. Hosted exact-head CI and practical regression coverage remain open. / Lokale automatisierte Suiten liefen im dokumentierten Umfang. Gehostete CI am exakten Commit und praktische Regressionstests stehen aus.
+21. **Blocked / Blockiert.** The site workflow passed at the exact revision. The development gates are red on Windows at the same revision: `tools (windows-2022)` reported 8 failures and 2 errors, `native-checker-windows` 13 of 14 rollback tests in setup, all in tests that are new relative to `master`. Triage decides per case between a platform assumption and a defect. / Die Website-Prüfung bestand am exakten Stand. Die Entwicklungsprüfungen sind am selben Stand unter Windows rot: `tools (windows-2022)` meldete 8 Fehlschläge und 2 Fehler, `native-checker-windows` 13 von 14 Rücknahme-Tests schon im Aufbau, alle in Tests, die gegenüber `master` neu sind. Die Triage entscheidet je Fall zwischen Plattformannahme und Defekt. [Development gates / Entwicklungsprüfungen](https://github.com/benjarogit/CoDCoop/actions/runs/46394311586)
 22. **Partial / Teilweise.** Windows packages were built and locally validated. Final acceptance remains open. / Windows-Pakete sind gebaut und lokal geprüft. Endabnahme steht aus.
 23. **Partial / Teilweise.** Linux AppImage was built and locally validated. Final acceptance remains open. / Das Linux-AppImage ist gebaut und lokal geprüft. Endabnahme steht aus.
 24. **Partial / Teilweise.** On both platforms, candidate 31 passed a fresh command-line install, repair and uninstall. A separate test on each platform passed upgrade from the published 0.6.3 installer and rollback. The Windows guided first-use retry also passed on the exact package: Next and Back, installation, completion through Open CoDCoop, the installed launcher, retained personal files and restored shortcuts. The guided Linux first use opened the exact packaged launcher on a clean profile. The packaged Linux launch-to-play path passed from both launcher windows: Start campaign to Pathfinder, Join campaign, two players on the host and Leave session. The packaged skip-check retest also passed: with the quick check paused, the launcher kept Skip preliminary check available, the session worker verified the required game files and started Pathfinder, and Leave session stopped it. The Windows launch-to-play path remains a separate case. / Kandidat 31 bestand unter Windows und Linux die Neuinstallation, Reparatur und Deinstallation per Kommandozeile. Ein separater Test je Plattform bestätigte das Upgrade vom veröffentlichten 0.6.3-Installer und die Rücknahme. Der geführte Windows-Erstinstallations-Nachtest bestand ebenfalls mit dem exakten Paket: Weiter und Zurück, Installation, Abschluss über „CoDCoop öffnen“, der installierte Launcher, erhaltene persönliche Dateien und wiederhergestellte Verknüpfungen. Die geführte Linux-Erstinstallation öffnete den exakten gepackten Launcher in einem frischen Profil. Der Weg vom Launcher ins Spiel aus beiden Launcher-Fenstern bestand mit dem Paket: Kampagne starten auf Pathfinder, Kampagne beitreten, zwei Spieler am Host und Sitzung verlassen. Der Paketnachtest für die übersprungene Vorprüfung bestand ebenfalls: Bei angehaltener Schnellprüfung blieb „Vorprüfung überspringen“ verfügbar, der Sitzungsprozess prüfte die für den Start erforderlichen Spieldateien und startete Pathfinder, und „Sitzung verlassen“ beendete das Spiel. Der Weg vom Launcher ins Spiel unter Windows bleibt ein eigener Fall. [Linux upgrade and rollback / Linux-Upgrade und Rücknahme](../run/qa-mainline064-run31/evidence/linux-upgrade-063/result.json) · [Windows upgrade and rollback / Windows-Upgrade und Rücknahme](../run/qa-mainline064-run31/evidence/windows-upgrade-063/result.json) · [Windows guided first use / Geführte Windows-Erstinstallation](../run/qa-mainline064-run31/evidence/windows-guided-first-use-retry.json)
