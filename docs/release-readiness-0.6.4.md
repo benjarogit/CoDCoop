@@ -32,6 +32,33 @@ Vorprüfung. Der letzte lokale Release-Tag ist `v0.6.3`.
 [Windows upgrade / Windows-Update](../run/qa-mainline064-run31/evidence/windows-upgrade-063/result.json)
 
 
+## Publication status / Veröffentlichungsstatus
+
+Pull request #1 merged to `master` as `ae983ff6`. The master development gates
+passed in all four jobs, GitHub Pages was enabled with `build_type: workflow`,
+the site is live at https://benjarogit.github.io/CoDCoop/, and the deploy smoke
+test passed. Orqen PR #21 merged as `4e722307` and the pinned snapshot is
+installed; the installed adapter recognizes this checkout with no missing
+inputs.
+
+The `v0.6.4` tag and GitHub release are not published. Open criteria 3
+(external and physical connection matrix) and 4 (provenance and
+redistribution) still apply. The release assets and their SHA-256 values are
+verified and unchanged. /
+
+Pull Request #1 wurde als `ae983ff6` nach `master` gemerged. Die
+Master-Entwicklungsprüfungen bestanden in allen vier Jobs, GitHub Pages wurde
+mit `build_type: workflow` aktiviert, die Seite ist unter
+https://benjarogit.github.io/CoDCoop/ live, und der Deploy-Smoke-Test bestand.
+Orqen PR #21 wurde als `4e722307` gemerged und der gepinnte Snapshot
+installiert; der installierte Adapter erkennt diesen Checkout ohne fehlende
+Eingaben.
+
+Der Tag `v0.6.4` und das GitHub-Release sind nicht veröffentlicht. Die offenen
+Kriterien 3 (externe und physische Verbindungsmatrix) und 4 (Provenienz und
+Redistribution) gelten weiter. Die Release-Artefakte und ihre SHA-256-Werte
+sind geprüft und unverändert.
+
 ## Hosted CI at the candidate revision / Gehostete CI am Kandidatenstand
 
 The site workflow passed on pull request #1 at `release/0.6.4-site-automation`:

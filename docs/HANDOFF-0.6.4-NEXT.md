@@ -98,8 +98,24 @@ identity from `content/variants.json` and `tools/stage_suite.py`, the native CI
 workflow and a launcher test as required inputs, and `AGENTS.md` plus `docs/` as
 instructions. Versioned handoff and release documents are deliberately not
 bound, so a release cycle cannot turn a healthy checkout into `incomplete`.
-Merge and reinstall of the pinned Orqen snapshot need Benny's approval; until
-then use the reviewed checkout directly with `python3 -m orqen`.
+PR #21 merged as `4e7223079bf4aebb30c1bebd74158ac1793ec5d6`, and the pinned
+snapshot is installed at that commit. The installed skill lists `codcoop` and
+recognizes the checkout with `status: recognized`, `missing: []` and
+`execution_authorized: false`. The merged `main` passes 635 tests.
+
+## Publication status
+
+Pull request #1 merged to `master` as `ae983ff6`. The master development gates
+are green in all four jobs, GitHub Pages is live, and the deploy smoke test
+passed. Orqen PR #21 is merged and the pinned snapshot installed.
+
+The 0.6.4 tag and GitHub release are not published yet. Open criterion 3
+(external and physical connection matrix) and criterion 4 (provenance and
+redistribution for the exact shipped third-party files) still apply, so the
+rule from "Before any release" remains: agree on the publication step once
+those criteria are accounted for. The release assets, their SHA-256 values and
+all linked documents on `master` are verified and unchanged. The live site
+labels 0.6.4 as "in testing" until the release exists.
 
 ## What candidate 31 establishes
 
@@ -239,8 +255,12 @@ and 284 internal references. This covers active guide navigation,
 terminal-copy buttons, screenshot viewers, the new upgrade/rollback
 section and platform download selection and counts with mocked GitHub
 release data. The implemented GitHub API request updates the published
-version, date, platform downloads and counts at page load. Both public Pages URLs returned HTTP 404 during handoff.
-Verify the deployment when publishing, then check the Windows, Linux, source and
+version, date, platform downloads and counts at page load. GitHub Pages is now
+enabled with `build_type: workflow`; the site is live at
+https://benjarogit.github.io/CoDCoop/ and the deploy smoke test passed at
+`ae983ff6`. Because the latest GitHub release is still v0.6.3, the page shows
+"Next version 0.6.4 in testing" and falls back to the v0.6.3 downloads. When
+the release is published, recheck the Windows, Linux, source and
 checksum links against the approved release. The release notes link to
 setup headings on `master`, so those guides must be available there when
 the notes become public. Keep player documentation and screenshots
