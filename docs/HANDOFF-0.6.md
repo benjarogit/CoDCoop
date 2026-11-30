@@ -5276,30 +5276,28 @@ Das anfängliche Arbeitsverzeichnis gehörte zum Nachbarprojekt
 jeweilige Testumgebung.
 
 **Checkout and release scope.** The active checkout is
-`/mnt/intern-1tb/.cod-work/CoDCoop`, on `master` at `629ea8f`, eight
-commits ahead of the local `origin/master` ref at `45561d1`. The latest local
-release tag is `v0.6.3`. The suite manifest specifies 0.6.4 and protocol 9.
-The 0.6.4 changelog is unreleased. The committed work covers the setup
-wizards and shortcuts, launcher dropdowns and windowed start, the optional
-preliminary check and placement of Co-op controls. The working tree also
-contains changes in the runtime, launcher, setup, tests, CI workflow and
-bilingual guides. At intake the nameplate header and its C++ test were
-untracked. Include them when assembling the eventual release changes.
-Remote release and exact-revision CI status were outside this local audit. /
+`/mnt/intern-1tb/Projekte - Vibe Coding/call-of-duty-coop-mod` on `master`,
+currently at `611c9117`. The published tag `v0.6.4` points to `1e2a1ed8` and
+carries the tested candidate 31 packages built from `aaca7ff9`. The suite
+manifest specifies 0.6.4 and protocol 9, and the changelog is dated
+2026-11-30. The site work ran in the
+`/mnt/intern-1tb/.cod-work/codcoop-site-automation` worktree and is merged.
+`master` also carries Windows path hardening that reached the branch after
+the packages were built; it ships with the next build. The main checkout
+still holds the pre-relocation working-tree state and must be reconciled
+with `origin/master` before it is used for new work. /
 
 **Checkout und Releaseumfang.** Der aktive Checkout ist
-`/mnt/intern-1tb/.cod-work/CoDCoop` auf `master` bei `629ea8f`. Er liegt
-acht Commits vor der lokalen Referenz `origin/master` bei `45561d1`.
-Der neueste lokale Release-Tag ist `v0.6.3`. Das Paketmanifest legt 0.6.4
-und Protokoll 9 fest. Im Changelog steht 0.6.4 als unveröffentlicht.
-Die Commits enthalten die Installationsassistenten und Verknüpfungen,
-Korrekturen an den Auswahllisten und den Fensterstart, die optionale
-Vorprüfung sowie die Position der Coop-Bedienelemente. Im Arbeitsbaum
-liegen weitere Änderungen an Laufzeit, Launcher, Setup, Tests, CI-Workflow
-und zweisprachigen Anleitungen. Der Header für Spielernamen und sein
-C++-Test waren bei der Bestandsaufnahme noch unversioniert. Beide gehören
-in die späteren Release-Änderungen. Der aktuelle Stand der Veröffentlichung
-und der CI auf dem exakten Release-Commit war nicht Teil dieser lokalen Prüfung.
+`/mnt/intern-1tb/Projekte - Vibe Coding/call-of-duty-coop-mod` auf `master`,
+derzeit bei `611c9117`. Der veröffentlichte Tag `v0.6.4` zeigt auf
+`1e2a1ed8` und enthält die getesteten Pakete von Kandidat 31 aus
+`aaca7ff9`. Das Paketmanifest legt 0.6.4 und Protokoll 9 fest, das
+Änderungsprotokoll trägt das Datum 30.11.2026. Die Arbeit an der Website
+lief im Worktree `/mnt/intern-1tb/.cod-work/codcoop-site-automation` und
+ist gemerged. `master` enthält außerdem die Windows-Pfadhärtung, die erst
+nach dem Paketbau dazukam; sie wird mit dem nächsten Build ausgeliefert.
+Der Haupt-Checkout führt noch den Arbeitsbaumstand vor dem Umzug mit und
+muss vor neuer Arbeit mit `origin/master` abgeglichen werden.
 
 **Project map.** `src/loader.cpp`, `src/core.cpp` and
 `src/session_switch.inc` implement the 32-bit engine integration, in-game
