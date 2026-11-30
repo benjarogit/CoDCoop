@@ -159,6 +159,9 @@ class LauncherBehavior(unittest.TestCase):
         self.run_window(operation)
 
     def test_compact_launcher_fits_connection_controls_without_horizontal_scrolling(self):
+        if sys.platform == "win32" and self.app.platformName() == "offscreen":
+            self.skipTest("compact geometry on Windows requires native Qt fonts and metrics")
+
         def operation(window):
             # 1024 physical pixels at 200% leave 488 logical pixels after decoration margins.
             window.setMinimumWidth(0)
