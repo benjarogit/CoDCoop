@@ -113,7 +113,7 @@ Wenn du die vorherige Installation wiederherstellen möchtest, schließe Spiel u
 <details>
 <summary>Installation zurücknehmen, getestete Kampagnen und Entwicklung</summary>
 
-- **Windows 0.6.3:** Im Setup **Letzte Installation zuruecknehmen** wählen.
+- **CoDCoop 0.6.3:** Wähle im Windows-Setup **Letzte Installation zuruecknehmen** oder im Linux-AppImage **Zurücknehmen**.
 - **Wenn das Windows-Setup in 0.6.4 ein altes Sicherungsformat meldet:** Bewahre die alten Sicherungsdateien auf. Repariere die Installation mit dem aktuellen Setup, damit es eine neue Sicherung anlegt. Die Rücknahme stellt den Zustand vor dieser Reparatur wieder her. Für die manuelle Wiederherstellung älterer Änderungen brauchst du die ursprünglichen Sicherungen. Eine vollständige Deinstallation setzt einen Installationsverlauf voraus, mit dem das Setup die Originaldateien prüfen kann.
 - **Alternative im Linux-Terminal:** Den Terminal-Installer mit `--game "/Pfad/zu/Call of Duty" --rollback latest` starten. [Terminal-Optionen](linux.de.md#terminal-setup-mit-installsh)
 - **Vollständige Deinstallation ab 0.6.4:** In 0.6.3 nutzt du die Option zum Zurücknehmen der letzten Installation. Schließe Spiel und Launcher. Öffne das Setup, wähle deinen Spielordner und klicke auf **Deinstallieren …**. Bestätige den im Dialog angezeigten Ordner. Das Setup prüft die aufgezeichneten Installationen, bevor es Originaldateien wiederherstellt. Einstellungen, Spielstände und Sicherungen bleiben erhalten.
