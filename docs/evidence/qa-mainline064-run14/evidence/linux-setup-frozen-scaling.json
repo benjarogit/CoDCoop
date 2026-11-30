@@ -1,0 +1,24 @@
+{
+  "setup_executable_sha256": "fca08b3624ddadce48b34b918599266c77231709861cc26f4c9b9af926cd0d6c",
+  "display": "private Xvfb",
+  "runs": [
+    {
+      "locale": "en",
+      "scale": 1,
+      "client_pixels": [
+        720,
+        580
+      ],
+      "screenshot_sha256": "200cd254305d22f1f93fa5ada5e15fb2a74d90caec0f6599e8683323d305fc6d"
+    },
+    {
+      "locale": "de",
+      "scale": 2,
+      "client_pixels": [
+        1440,
+        1160
+      ],
+      "screenshot_sha256": "43a172fe32424dc909afe4f043d59b87e2a82a19fbf8bcb82ca06efea80c1893"
+    }
+  ]
+}

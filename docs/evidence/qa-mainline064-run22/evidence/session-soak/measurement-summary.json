@@ -1,0 +1,56 @@
+{
+  "runtime_install_candidate": 22,
+  "identical_linux_artifact_in_candidate": 26,
+  "linux_appimage_sha256": "14b860ac32eb4f92cd4082e5c34f3dea73ecf7c9843e9be54e505f3953e3fdfe",
+  "elapsed_seconds": 2700.0,
+  "samples": 270,
+  "maximum_sample_gap_seconds": 10.52,
+  "guest_slot": 1,
+  "host_server_ms_advanced": 2699038,
+  "guest_snapshot_ms_advanced": 2699350,
+  "input_pulses": 45,
+  "sampled_rss_plus_swap_kib": {
+    "host": {
+      "first": 563248,
+      "last": 401008,
+      "peak": 563776,
+      "last_five_minutes_median": 401012,
+      "last_five_minutes_range": [
+        401008,
+        401020
+      ],
+      "sampled_cpu_ticks": 511341
+    },
+    "guest": {
+      "first": 570624,
+      "last": 396436,
+      "peak": 570660,
+      "last_five_minutes_median": 396436,
+      "last_five_minutes_range": [
+        396432,
+        396444
+      ],
+      "sampled_cpu_ticks": 517994
+    }
+  },
+  "passed_45_minute_observation": true,
+  "guest_restarted_rejoined_and_nameplate_preference_restored": false,
+  "combined_driver_passed": false,
+  "combined_driver_error": "TimeoutError('guest preference saved and local')",
+  "game_exits": [
+    {
+      "phase": "game_stopped",
+      "pid": 1328928,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 1329230,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "temporary_removed": true,
+  "scope": "One local UO Training session, two Linux/Wine peers on private Xvfb, 30 fps cap. Process RSS plus swap is sampled and is distinct from frame time and leak detection."
+}

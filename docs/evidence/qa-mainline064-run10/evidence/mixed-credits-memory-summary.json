@@ -1,0 +1,20 @@
+{
+  "samples": 215,
+  "observed_seconds": 655.1,
+  "windows_games": {
+    "credits": {
+      "pid": 8968,
+      "samples": 206,
+      "max_working_set_bytes": 518000640,
+      "max_private_bytes": 561016832
+    },
+    "united_fronts_intro": {
+      "pid": 8036,
+      "samples": 8,
+      "max_working_set_bytes": 368295936,
+      "max_private_bytes": 758427648
+    }
+  },
+  "max_worker_private_bytes": 32624640,
+  "scope": "Observed Windows VM process memory in one exact-package credits transition"
+}

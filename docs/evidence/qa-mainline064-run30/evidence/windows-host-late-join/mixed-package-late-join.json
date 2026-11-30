@@ -1,0 +1,111 @@
+{
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "entry_map": "grave",
+  "package_run": 30,
+  "ok": true,
+  "installer_sha256": {
+    "Install-CoD-Coop-Linux-x86_64.AppImage": {
+      "sha256": "e2a97c8551300083d4413004e30f2cc174ce554dab27aec78e45161e7096a96a",
+      "bytes": 1371888120
+    },
+    "Install-CoD-Coop-Windows-x86_64.zip": {
+      "sha256": "39aca61e352833d3fe4dff191b516a58f84bcd6c347c67ed398e319c4a0410d3",
+      "bytes": 1453299715
+    }
+  },
+  "launcher_graph": "9844d79f8de5ec34499aacb180701df881bf32c0cfe4d8151d6f0cb596836eab",
+  "installed_core_sha256": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+  "installed_yap_sha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d",
+  "host_launch_observed_after_seconds": 5.2,
+  "host_before_join": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 65522718,
+    "map": "grave",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "seconds_to_party_ready": 56.0,
+  "runtime": [
+    {
+      "variant": "united_fronts",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 65578968,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    {
+      "variant": "united_fronts",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 65915925,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  ],
+  "host_pids": [
+    8200
+  ],
+  "guest_pids": [
+    1580413,
+    1580633
+  ],
+  "guest_launch_variants": [
+    "sp_improved",
+    "united_fronts"
+  ],
+  "automatic_late_join": true,
+  "temporary_removed": true,
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 8200,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "guest_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1580413,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 1580633,
+      "code": 0,
+      "forced": false
+    }
+  ]
+}

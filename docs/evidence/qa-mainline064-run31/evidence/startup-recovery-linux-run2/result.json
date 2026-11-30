@@ -1,0 +1,34 @@
+{
+  "candidate": 31,
+  "scope": "Candidate 31 Linux/Wine Pathfinder on private Xvfb with a synthetic previous exit and changed hardware values, using a freshly sealed copy of an installed fixture and an existing game profile with a config checksum.",
+  "results": {
+    "800x600": {
+      "ok": true,
+      "mode": "800x600",
+      "display_mode": "windowed",
+      "graph": "6822d3fc5b4bbc2863a51110ea297b493253d83c328152fbd37b3562e580b86c",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 15.11,
+      "previous_exit_archived": true,
+      "hardware_values_before": {
+        "sys_cpuMHz": "1",
+        "sys_sysMB": "16",
+        "sys_vidMB": "16"
+      },
+      "hardware_values_after": {
+        "sys_cpuMHz": "2903.94",
+        "sys_sysMB": "1024",
+        "sys_vidMB": "1024"
+      },
+      "hardware_prompt_handled": true,
+      "requested_mode_in_renderer": true,
+      "saved_config_retained": true,
+      "normal_exit": true,
+      "driver_exit": 0
+    }
+  },
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "appimage_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "temporary_removed": true,
+  "passed": true
+}

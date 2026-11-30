@@ -1,0 +1,25 @@
+test_missing_target_is_not_a_successful_preparation (test_coop_session.AsyncVerificationTests.test_missing_target_is_not_a_successful_preparation) ... ok
+test_only_explicit_native_wait_enables_retry_projection (test_coop_session.AsyncVerificationTests.test_only_explicit_native_wait_enables_retry_projection) ... ok
+test_pending_verification_keeps_heartbeat_and_stop_control_responsive (test_coop_session.AsyncVerificationTests.test_pending_verification_keeps_heartbeat_and_stop_control_responsive) ... ok
+test_read_failure_returns_negative_verification_without_killing_session (test_coop_session.AsyncVerificationTests.test_read_failure_returns_negative_verification_without_killing_session) ... ok
+test_slow_read_does_not_block_submit_and_cancelled_result_cannot_ack_replacement (test_coop_session.AsyncVerificationTests.test_slow_read_does_not_block_submit_and_cancelled_result_cannot_ack_replacement) ... ok
+test_known_ignored_pak_placeholder_does_not_hide_uo_mission (test_coop_session.SessionRecoveryRegressionTests.test_known_ignored_pak_placeholder_does_not_hide_uo_mission) ... ok
+test_non_object_bridge_requests_are_rejected_cleanly (test_coop_session.SessionRecoveryRegressionTests.test_non_object_bridge_requests_are_rejected_cleanly) ... ok
+test_owned_unresponsive_process_is_killed_after_graceful_attempts (test_coop_session.SessionRecoveryRegressionTests.test_owned_unresponsive_process_is_killed_after_graceful_attempts) ... ok
+test_recovery_preserves_target_map_difficulty_and_endpoint (test_coop_session.SessionRecoveryRegressionTests.test_recovery_preserves_target_map_difficulty_and_endpoint) ... ok
+test_resume_requires_requested_map_role_and_actual_render_readiness (test_coop_session.SessionRecoveryRegressionTests.test_resume_requires_requested_map_role_and_actual_render_readiness) ... ok
+test_retry_consumes_failed_switch_before_launching_target (test_coop_session.SessionRecoveryRegressionTests.test_retry_consumes_failed_switch_before_launching_target)
+Exercise the real supervisor loop with owned fake processes only. ... ok
+test_cancel_never_restarts (test_coop_session.SessionTests.test_cancel_never_restarts) ... ok
+test_commit_requires_matching_preparation (test_coop_session.SessionTests.test_commit_requires_matching_preparation) ... ok
+test_proton_process_from_another_installation_does_not_block_archiving (test_coop_session.SessionTests.test_proton_process_from_another_installation_does_not_block_archiving) ... ok
+test_proton_runner_archives_only_the_selected_engine_marker (test_coop_session.SessionTests.test_proton_runner_archives_only_the_selected_engine_marker) ... ok
+test_qa_scorer_rejects_frozen_reserved_and_singleplayer (test_coop_session.SessionTests.test_qa_scorer_rejects_frozen_reserved_and_singleplayer) ... ok
+test_stop_during_required_launch_check_prevents_game_spawn (test_coop_session.SessionTests.test_stop_during_required_launch_check_prevents_game_spawn) ... ok
+test_untrusted_requests_never_become_paths_or_commands (test_coop_session.SessionTests.test_untrusted_requests_never_become_paths_or_commands) ... ok
+test_windows_start_archives_only_a_stale_engine_marker (test_coop_session.SessionTests.test_windows_start_archives_only_a_stale_engine_marker) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.031s
+
+OK

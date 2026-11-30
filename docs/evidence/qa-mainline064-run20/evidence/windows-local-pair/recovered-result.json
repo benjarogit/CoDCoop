@@ -1,0 +1,60 @@
+{
+  "candidate": 20,
+  "ok": true,
+  "scope": "two native Windows games in the same Windows 11 QEMU guest via loopback UDP",
+  "runtime": {
+    "codcoop_core.dll": "c7144afcbbd2a4c5450d6900d8ad8d069f397077af173ef62060b85bc7172474",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c"
+  },
+  "pair": {
+    "host": {
+      "variant": "united_fronts",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 35085203,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    "guest": {
+      "variant": "united_fronts",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 35085015,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  },
+  "guestExit": {
+    "phase": "game_stopped",
+    "pid": 7476,
+    "code": 0,
+    "forced": false
+  },
+  "hostExit": {
+    "phase": "game_stopped",
+    "pid": 2720,
+    "code": 0,
+    "forced": false
+  },
+  "temporary_removed": true,
+  "native_scheduler_exit": 0,
+  "observer_recovery": "Windows native task completed successfully. The first Python observer failed deserializing its nested result. Native result and per-player event logs were recovered directly without rerunning gameplay."
+}

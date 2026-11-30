@@ -1,0 +1,11 @@
+{
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "package_base": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "changed_package_files": [
+    "tools/build-launcher.py"
+  ],
+  "build_environment": {
+    "PYTHONHASHSEED": "0",
+    "SOURCE_DATE_EPOCH": "946684800"
+  }
+}

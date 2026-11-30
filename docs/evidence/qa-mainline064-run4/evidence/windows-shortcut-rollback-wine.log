@@ -1,0 +1,17 @@
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+CoDCoop: rollback complete; current personal settings and saves retained.
+managed shortcut verified
+CoDCoop: rollback complete; current personal settings and saves retained.
+foreign shortcut verified

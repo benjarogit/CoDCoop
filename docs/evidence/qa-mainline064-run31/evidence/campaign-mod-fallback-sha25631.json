@@ -1,0 +1,14 @@
+{
+  "scope": "Complete GitHub fallback ZIP streamed once and compared with the manifest and candidate 31 campaign payloads",
+  "archive": "https://github.com/benjarogit/CoDCoop/releases/download/v0.5.4/CoD-SP-Extras.zip",
+  "archive_sha256": "9630d73e2e87331f8a115816cfda38636c10917211419a11d0d72b49c1366d3c",
+  "archive_bytes_read": 922302300,
+  "package_members_matching_sha256": {
+    "sp_improved/sp_improved_1.5.pk3": "25c1978fb48ec9324babed270be78d2f647e0d8a3e24c2415cd88aabb012e678",
+    "UnitedFronts/ZUnitedFronts_1.1_beta.pk3": "b4f6bb7d03477d7e77e5150af4ca88eeb3dee30e0f715edfa1e2338d3e9d1cbe"
+  },
+  "archive_saved": false,
+  "direct_mega_verification": false,
+  "redistribution_clearance_verified": false,
+  "passed": true
+}

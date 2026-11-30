@@ -1,0 +1,51 @@
+{
+  "build": "876a1c62",
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "ok": false,
+  "before": {
+    "runtime": [
+      {
+        "variant": "sp_improved",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 1680906,
+        "map": "pathfinder",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "sp_improved",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 2016738,
+        "map": "pathfinder",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      2964,
+      122437
+    ]
+  },
+  "host_hardware_prompt_bypassed": false,
+  "error": "both workers restarted after campaign preparation"
+}

@@ -1,0 +1,22 @@
+{
+  "platforms": [
+    "Linux/Wine",
+    "Linux/Wine"
+  ],
+  "transport": "Steam QA stub over loopback",
+  "fixture_personas": [
+    "山田太郎",
+    "François ★"
+  ],
+  "host_local_profile": "Jäger",
+  "observed_native_cvars": {
+    "lobby-host": {
+      "1": "Jäger",
+      "2": "François "
+    },
+    "lobby-join1": {
+      "1": "Jäger",
+      "2": "François "
+    }
+  }
+}

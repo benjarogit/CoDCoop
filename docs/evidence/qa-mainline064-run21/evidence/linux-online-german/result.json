@@ -1,0 +1,17 @@
+{
+  "candidate": 21,
+  "scope": "Fresh isolated Linux directory with verified CoD1 and UO test data, German, actual GitHub source",
+  "artifact_sha256": "9d7e590d3b9beff8a43bd1c1197474329ce8dd1834d19a44daa9e5a149c3917f",
+  "passed": true,
+  "original_base_files": 19,
+  "clean_download_cache": true,
+  "setup_exit": 0,
+  "download_requested": true,
+  "downloaded_bytes": 657419767,
+  "verified_archive_sha256": "5f1113e82aa11c12c3769275a5048a5e3d0fe5e38fb5929c1305883cdf515b5c",
+  "profile_count": 4,
+  "original_base_unchanged": true,
+  "application_menu_entry": true,
+  "german_language_marker": true,
+  "temporary_removed": true
+}

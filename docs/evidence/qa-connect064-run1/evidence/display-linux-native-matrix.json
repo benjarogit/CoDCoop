@@ -1,0 +1,26 @@
+[
+  {
+    "requested": "1920x1080",
+    "window": "1920x1080",
+    "render_ready": true,
+    "pass": true
+  },
+  {
+    "requested": "1920x1200",
+    "window": "1920x1200",
+    "render_ready": true,
+    "pass": true
+  },
+  {
+    "requested": "2560x1440",
+    "window": "2560x1440",
+    "render_ready": true,
+    "pass": true
+  },
+  {
+    "requested": "3440x1440",
+    "window": "3440x1440",
+    "render_ready": true,
+    "pass": true
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "source": "/mnt/intern-1tb/Projekte - Vibe Coding/home-cleanup",
+  "target": "/mnt/intern-1tb/Projekte - Vibe Coding/call-of-duty-coop-mod/run/legacy-home-cleanup-run1/evidence",
+  "moved_entries": [
+    "COD-COOP-FINDINGS.md",
+    "PROMPT-codcoop-agent.md",
+    "cod-coop-pr"
+  ],
+  "moved_shared_notes_section": "COOP-QA-DISK-INCIDENT.md",
+  "soak_passed_before_move": true
+}

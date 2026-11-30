@@ -1,0 +1,27 @@
+{
+  "commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "compiler": "i686-w64-mingw32-g++ (GCC) 16.2.0",
+  "scope": "Native installer fixture execution in Windows 11 QEMU, using exact candidate tests, cross-compiled probes and the packaged suite checker. Separate from hosted CI.",
+  "fixtures": {
+    "native-download-probe.exe": {
+      "sha256": "1ded15e3b9ce264d17c3d51595b09a395264309bbc9f02365b6511f7f135f3d2"
+    },
+    "native-identity.exe": {
+      "sha256": "8dd9d4b7bd1c079360379613289f0f1584f0289a7b6d2287268ce331dd57e2a4"
+    },
+    "native-retirement-probe.exe": {
+      "sha256": "9df56c23fc05d48214898a3de1bc4a0a64a16ca599961c514ab4e5f1234a09fc"
+    },
+    "native-rollback-probe.exe": {
+      "sha256": "cc0d2a6a64ddfc3d870c8c22bda62b005b0d63abafe7eba8843f0cdcfac6ead0"
+    },
+    "suite-check.exe": {
+      "sha256": "0cd064f6d495114db2def1fecbd5cded9898c92a7c77d30083781594724637a8"
+    }
+  },
+  "exit_code": 0,
+  "summary": "Ran 53 tests in 52.743s",
+  "outcome": "OK (skipped=3)",
+  "temporary_removed": true,
+  "passed": true
+}

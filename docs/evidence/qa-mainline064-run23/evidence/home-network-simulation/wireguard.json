@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "topology": "two-home-networks",
+  "isolation": "Linux network namespaces",
+  "transport": "wireguard",
+  "checks": [
+    "game UDP blocked without a host port forward",
+    "bidirectional game UDP over WireGuard",
+    "public game UDP still blocked with the tunnel active"
+  ],
+  "host_lan": "10.61.1.2",
+  "host_wan": "198.18.61.1",
+  "joiner_wan": "198.18.61.2",
+  "join_address": [
+    "100.64.61.1",
+    28960
+  ],
+  "game_port": 28960,
+  "forwarded_udp_port": 51820
+}

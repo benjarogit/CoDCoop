@@ -1,0 +1,22 @@
+Nov 29 19:28:35 cachyos-x8664 systemd[926]: Started [systemd-run] /bin/bash /mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run18/test-after-candidate17.sh.
+Nov 29 19:35:41 cachyos-x8664 bash[1076647]: transfer-reattached.json
+Nov 29 19:35:42 cachyos-x8664 bash[1076647]: settings-before.json
+Nov 29 19:40:36 cachyos-x8664 bash[1076647]: repair.log
+Nov 29 19:40:37 cachyos-x8664 bash[1076647]: settings-after.json
+Nov 29 19:40:38 cachyos-x8664 bash[1076647]: launcher.json
+Nov 29 19:40:45 cachyos-x8664 bash[1076647]: validated.json
+Nov 29 19:40:46 cachyos-x8664 bash[1076647]: shortcuts.json
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]: Traceback (most recent call last):
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]:   File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run18/run-windows-host-late-join.py", line 193, in <module>
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]:     (evidence / 'mainline-candidate18-host-driver-stage.json').write_text(output)
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]:   File "/usr/lib/python3.14/pathlib/__init__.py", line 809, in write_text
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]:     with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]:          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]:   File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]:     return io.open(self, mode, buffering, encoding, errors, newline)
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]:            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Nov 29 19:41:32 cachyos-x8664 bash[1081555]: FileNotFoundError: [Errno 2] No such file or directory: '/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run18/evidence/windows-host-late-join/mainline-candidate18-host-driver-stage.json'
+Nov 29 19:41:32 cachyos-x8664 systemd[926]: codcoop-064-package18.service: Main process exited, code=exited, status=1/FAILURE
+Nov 29 19:41:32 cachyos-x8664 systemd[926]: codcoop-064-package18.service: Failed with result 'exit-code'.
+Nov 29 19:41:32 cachyos-x8664 systemd[926]: codcoop-064-package18.service: Consumed 27.350s CPU time over 12min 56.548s wall clock time, 3.8G memory peak, 18.9M memory swap peak.

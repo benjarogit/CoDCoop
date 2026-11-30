@@ -1,0 +1,52 @@
+{
+  "candidate": 21,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players, same-machine UDP",
+  "arrangement": "UO menu lobby, owned guest game process exit, reconnect, and start Training",
+  "phases": {
+    "guest_ownership": {
+      "verified_pid": 1232845,
+      "process_name": "start.exe",
+      "private_prefix": true,
+      "private_game_tree": true,
+      "game_executable": true
+    },
+    "lobby": {
+      "host_roster_counts": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "old_guest_pid": 1232845,
+      "replacement_guest_pid": 1233121
+    },
+    "mission": {
+      "map": "training",
+      "slot": 1,
+      "joined": true,
+      "snapshot_num": 12
+    },
+    "replacement_guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1233121,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1232506,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "runtime": {
+    "codcoop_core.dll": "c7144afcbbd2a4c5450d6900d8ad8d069f397077af173ef62060b85bc7172474",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c"
+  },
+  "temporary_removed": true
+}

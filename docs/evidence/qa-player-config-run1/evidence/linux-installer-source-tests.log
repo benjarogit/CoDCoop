@@ -1,0 +1,81 @@
+CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpicvddv6_/game
+Overlay: /tmp/tmpicvddv6_/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Required suite patch missing or changed in payload: Main/zzz_patch.pk3. Rebuild or download the complete matching suite payload.
+CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmp24zzk_vd/game
+Overlay: /tmp/tmp24zzk_vd/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Required suite patch missing or changed in payload: Main/zzz_patch.pk3. Rebuild or download the complete matching suite payload.
+.CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpublkhgpb/game
+Overlay: /tmp/tmpublkhgpb/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Original CoD campaign content is missing: Main/pak4.pk3. Restore your complete owned CoD 1.5 installation or use a verified full suite payload; the UO Ready ZIP does not contain this base game data.
+.  removed known invalid one-byte pakb placeholder (backed up)
+...  Einstellungen: 3440x1440, Vollbild, FOV 112 (Hor+), hoch, Name "Player"
+  PCGamingWiki-Fixes: Intro aus, Multicore, maxfps 125, hunkmegs 256,
+                      kein Maus-Lag, korrekte Helligkeit nach Alt+Tab
+....Extracting bad.zip
+..  installed  ddraw.dll
+Installation restored from backup: 20261129-154835-795494-1795963715020480642
+  installed  ddraw.dll
+Installation restored from backup: 20261129-154835-795494-1795963715023427698
+..  preserved  Main/config.cfg
+  preserved  uo/config_mp.cfg
+  preserved  sp_improved/uoconfig.cfg
+  preserved  uo/save/test.svg
+.CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmphqq6pjsl/game
+Overlay: /tmp/tmphqq6pjsl/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 3
+CoD-Coop-Launcher
+  installed  coop/launcher/CoD-Coop-Launcher
+Checking and copying Co-op files · file 2 / 3
+variants.json
+  installed  coop/variants.json
+Checking and copying Co-op files · file 3 / 3
+ddraw.dll
+  installed  ddraw.dll
+Verifying the installation
+INSTALLATION FAILED: full-suite validation failed; no successful installation receipt was accepted
+Restoring files changed by this attempt.
+.  preserved  Main/config.cfg
+.  skipped package personal file  Main/config.cfg
+  skipped package personal file  uo/save/autosave.svg
+..Installation restored from backup: 20261129-154835-795494-1795963715037081909
+..Installation restored from backup: 20261129-154835-795494-1795963715040314301
+...Downloading asset.zip  0.0 / 0.0 MiB (36%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+.CoDCoop added to the application menu.
+Installation restored from backup: 20261129-154835-795494-1795963715047733256
+CoDCoop added to the application menu.
+Installation restored from backup: 20261129-154835-795494-1795963715300075192
+CoDCoop added to the application menu.
+Installation restored from backup: 20261129-154835-795494-1795963715304712510
+.  installed  ddraw.dll
+  installed  new.dll
+.Downloading asset.zip  0.0 / 0.0 MiB (31%)
+Downloading asset.zip  0.0 / 0.0 MiB (0%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+.CoDCoop added to the application menu.
+Uninstall would restore or remove 4 managed files. Personal files stay in place.
+CoDCoop removed. Original files, personal settings and saves were retained.
+...  retired previous owned file  sp_improved/pakzz_codcoop.pk3
+.Verifying asset.zip
+Downloading asset.zip  0.0 / 0.0 MiB (0%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+...
+----------------------------------------------------------------------
+Ran 34 tests in 0.347s
+
+OK

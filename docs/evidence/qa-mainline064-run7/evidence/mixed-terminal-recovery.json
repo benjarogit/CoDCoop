@@ -1,0 +1,232 @@
+{
+  "run_exit_code": 143,
+  "host_state_after_observer_exit": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 1,
+    "tick": 12444046,
+    "map": "intro",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "guest_last_state": {
+    "variant": "united_fronts",
+    "role": "joiner",
+    "joined": true,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 12773898,
+    "map": "intro",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "host_events_before_cleanup": [
+    {
+      "phase": "qa_driver_launching"
+    },
+    {
+      "phase": "qa_supervisor_started",
+      "pid": 4972
+    },
+    {
+      "phase": "previous_unclean_exit"
+    },
+    {
+      "phase": "running",
+      "variant": "sp_improved",
+      "pid": 5928,
+      "recovering": false
+    },
+    {
+      "phase": "mainline_finished",
+      "variant": "sp_improved"
+    },
+    {
+      "phase": "verifying",
+      "variant": "united_fronts",
+      "transaction": 395621121
+    },
+    {
+      "phase": "prepared",
+      "variant": "united_fronts",
+      "transaction": 395621121
+    },
+    {
+      "phase": "restarting",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 5928,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "running",
+      "variant": "united_fronts",
+      "pid": 2380,
+      "recovering": true
+    },
+    {
+      "phase": "reconnecting",
+      "variant": "united_fronts",
+      "pid": 2380,
+      "committed": true
+    },
+    {
+      "phase": "resumed",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 2380,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "stopped"
+    }
+  ],
+  "guest_events": [
+    {
+      "phase": "running",
+      "variant": "sp_improved",
+      "pid": 683027,
+      "recovering": false
+    },
+    {
+      "phase": "joined",
+      "variant": "sp_improved"
+    },
+    {
+      "phase": "verifying",
+      "variant": "united_fronts",
+      "transaction": 395621121
+    },
+    {
+      "phase": "prepared",
+      "variant": "united_fronts",
+      "transaction": 395621121
+    },
+    {
+      "phase": "restarting",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 683027,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "running",
+      "variant": "united_fronts",
+      "pid": 705783,
+      "recovering": true
+    },
+    {
+      "phase": "reconnecting",
+      "variant": "united_fronts",
+      "pid": 705783,
+      "committed": true
+    },
+    {
+      "phase": "resumed",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 705783,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "stopped"
+    }
+  ],
+  "host_worker_exit": 0,
+  "host_events_after_cleanup": [
+    {
+      "phase": "qa_driver_launching"
+    },
+    {
+      "phase": "qa_supervisor_started",
+      "pid": 4972
+    },
+    {
+      "phase": "previous_unclean_exit"
+    },
+    {
+      "phase": "running",
+      "variant": "sp_improved",
+      "pid": 5928,
+      "recovering": false
+    },
+    {
+      "phase": "mainline_finished",
+      "variant": "sp_improved"
+    },
+    {
+      "phase": "verifying",
+      "variant": "united_fronts",
+      "transaction": 395621121
+    },
+    {
+      "phase": "prepared",
+      "variant": "united_fronts",
+      "transaction": 395621121
+    },
+    {
+      "phase": "restarting",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 5928,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "running",
+      "variant": "united_fronts",
+      "pid": 2380,
+      "recovering": true
+    },
+    {
+      "phase": "reconnecting",
+      "variant": "united_fronts",
+      "pid": 2380,
+      "committed": true
+    },
+    {
+      "phase": "resumed",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 2380,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "stopped"
+    }
+  ],
+  "scheduled_task_removed": true,
+  "udp_forward_removed": true,
+  "cleanup_confirmed": true
+}

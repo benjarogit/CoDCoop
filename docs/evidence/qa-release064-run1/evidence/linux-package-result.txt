@@ -1,0 +1,1 @@
+PASS: frozen AppImage fresh install, start script UI and launcher capabilities, and repair retaining the profile

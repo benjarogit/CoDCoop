@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "launcher_graph": "55e02476b2d2383c4fd6916847ac66433f08c10d5014072e173ab34ed0634718",
+  "suite_version": "0.6.4",
+  "variant_fingerprints": {
+    "cod1": "96c1845cf57bd85507a133cf2fc89513132b7fc97ca210e5d037655b809355d8",
+    "sp_improved": "fd918437e0bd262ec7ca644089f1f4ee61a478d17103c837e97d0e0456fcc8fb",
+    "united_fronts": "a39d7226de9c5df4fd35502e92dc9cec279026d5411d8cff494473efa2871a2f",
+    "uo": "532719f5d31556bc760639ad983baf2318f335d81773d2c569108f6b1fffd7b3"
+  },
+  "scope": "installed launcher verification after Windows 11 QEMU and Linux AppImage repair/update"
+}

@@ -1,0 +1,5 @@
+e6285297cea8dc55fe25a3cbaa028e8a3407e83e984a93d53ffd1ceaafa40133  1/build/CoDCoop-Setup-only.AppImage
+e6285297cea8dc55fe25a3cbaa028e8a3407e83e984a93d53ffd1ceaafa40133  2/build/CoDCoop-Setup-only.AppImage
+b2095690c7423cb1f7c29f08bc7de9ed1462a0e0c7bbd3119d7aa52aad5b6611  1/build/CoDCoop-Setup.AppDir/usr/bin/CoDCoop-Setup/_internal/base_library.zip
+b2095690c7423cb1f7c29f08bc7de9ed1462a0e0c7bbd3119d7aa52aad5b6611  2/build/CoDCoop-Setup.AppDir/usr/bin/CoDCoop-Setup/_internal/base_library.zip
+Both clean app-only builds are byte-identical

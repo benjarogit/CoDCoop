@@ -1,0 +1,100 @@
+{
+  "candidate": 27,
+  "ok": true,
+  "scope": "two native Windows games in the same Windows 11 QEMU guest via loopback UDP",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "plugins/yap/DDRAW.dll": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d",
+    "coop/launcher/CoD-Coop-Launcher.exe": "537733740c38883de8dc986f375ee854919e39a91b8437c081de1dcb8ee69b54",
+    "steam_api.dll": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003",
+    "coop/suite-check.exe": "0cd064f6d495114db2def1fecbd5cded9898c92a7c77d30083781594724637a8"
+  },
+  "pair": {
+    "host": {
+      "variant": "united_fronts",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 56222500,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    "guest": {
+      "variant": "united_fronts",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 56222515,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  },
+  "advancing": {
+    "host": {
+      "variant": "united_fronts",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 56226718,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    "guest": {
+      "variant": "united_fronts",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 56226703,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  },
+  "guestExit": {
+    "phase": "game_stopped",
+    "pid": 4972,
+    "code": 0,
+    "forced": false
+  },
+  "hostExit": {
+    "phase": "game_stopped",
+    "pid": 3124,
+    "code": 0,
+    "forced": false
+  },
+  "runtime_install_candidate": 27,
+  "windows_archive_sha256": "4fdc2607a33fff79b5ceeb5c782cb6cc45351d29c6e5a4c6daed69265b07c13a",
+  "temporary_removed": true
+}

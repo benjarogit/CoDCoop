@@ -1,0 +1,40 @@
+{
+  "transport": "QA-only Steam API stub on IPv4 loopback",
+  "systems": [
+    "Linux/Wine",
+    "Linux/Wine"
+  ],
+  "core_sha256": "d22de680bf8150a15dd81430ca691ccdb3e5e4f01c04f800e4524c6c8a46ec42",
+  "port": 28981,
+  "passed": true,
+  "missions": {},
+  "coverage": "both native lobby rosters with UTF-8 Steam personas",
+  "fixture_file_count": 591,
+  "rosters": {
+    "lobby-host": [
+      "\"ui_coop_player1\" is:\"J\u00e4ger^7\"",
+      "\"ui_coop_player2\" is:\"Fran\u00e7ois ^7\""
+    ],
+    "lobby-join1": [
+      "\"ui_coop_player1\" is:\"J\u00e4ger^7\"",
+      "\"ui_coop_player2\" is:\"Fran\u00e7ois ^7\""
+    ]
+  },
+  "guest_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1061837,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1061639,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "temporary_removed": true
+}

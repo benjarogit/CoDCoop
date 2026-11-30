@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-28",
+  "transport": "Steam Networking",
+  "join_method": "Steam address in launcher",
+  "different_public_ipv4": true,
+  "windows_host": {
+    "host_map": "pathfinder",
+    "host_live_players": 2,
+    "steam_session_accepted": true,
+    "tailscale": "Stopped"
+  },
+  "linux_guest": {
+    "joined": true,
+    "map": "pathfinder",
+    "tailscale": "Stopped"
+  }
+}

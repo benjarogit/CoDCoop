@@ -1,0 +1,16 @@
+{
+  "candidate": 25,
+  "branch": "release/0.6.4-candidate25",
+  "commit": "0c0a5efc0fe5fc5bd0f754abfc4c89f7777a0724",
+  "parent": "6a66f261050700838bc91bea924c0c1832bdb4d1",
+  "package_source_manifest_sha256": "d434b97228900df47c086187bf78265f7733199bcdc20f764c421b37e53ee137",
+  "package_manifest_paths_verified": 276,
+  "tested_delta": {
+    "installer/installer.cpp": "f67ec794f942cc787360c210a0e18a0b6f81e92c891e27d2b0b2b53f53ac007e",
+    "installer/installer_rollback.h": "d187eea06477b89508b1a31fa365e83617c7306ee53df68202904ce161dc2b2c",
+    "tests/native_public_rollback_probe.cpp": "3014902c982b658b0ced4043412634b38076d90797a31114f27dd2c30fb914dc",
+    "tests/test_installer_public_rollback_native.py": "fc82c29d0b1d15574c24565b8e754ce4e9bb7da934efae5180142b63b9d3e478"
+  },
+  "primary_worktree_unchanged": true,
+  "changes_pushed": false
+}

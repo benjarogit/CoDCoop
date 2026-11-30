@@ -1,0 +1,721 @@
+In file included from src/dllmain.cpp:3:
+In file included from src/pch.h:11:
+In file included from src/framework.h:13:
+include/Hooking.Patterns.h:200:21: warning: use 'template' keyword to treat 'get' as a dependent template name
+  200 |                         return get_one().get<T>(offset);
+      |                                          ^
+      |                                          template 
+In file included from src/dllmain.cpp:4:
+In file included from src/game/game.h:4:
+src/game/../loader/component_loader.h:32:15: warning: expression with side effects will be evaluated despite being used as an operand to 'typeid' [-Wpotentially-evaluated-expression]
+   32 |                         if (typeid(*component_.get()) == typeid(T))
+      |                                    ^
+In file included from src/dllmain.cpp:11:
+src/cexception.hpp:24:10: warning: non-portable path to file '<dbghelp.h>'; specified path differs in case from file name on disk [-Wnonportable-include-path]
+   24 | #include <DbgHelp.h>
+      |          ^~~~~~~~~~~
+      |          <dbghelp.h>
+src/cexception.hpp:165:60: warning: format specifies type 'void *' but the argument has type 'uintptr_t' (aka 'unsigned int') [-Wformat]
+  165 |     len += sprintf(message + len, "Crash Address: 0x%p\n", address);
+      |                                                     ~~     ^~~~~~~
+      |                                                     %u
+src/cexception.hpp:177:9: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  176 |     len += sprintf(message + len, "Exception: 0x%08X - %s\n",
+      |                                                 ~~~~
+      |                                                 %08lX
+  177 |         record.ExceptionCode, GetExceptionCodeString(record.ExceptionCode));
+      |         ^~~~~~~~~~~~~~~~~~~~
+src/cexception.hpp:186:13: warning: format specifies type 'void *' but the argument has type 'ULONG_PTR' (aka 'unsigned long') [-Wformat]
+  184 |         len += sprintf(message + len, "Access Type: %s address 0x%p\n",
+      |                                                                  ~~
+      |                                                                  %lu
+  185 |             rw == 0 ? "Reading" : rw == 1 ? "Writing" : rw == 8 ? "DEP violation at" : "Unknown access to",
+  186 |             addr);
+      |             ^~~~
+src/cexception.hpp:196:69: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  196 |         len += sprintf(message + len, "EAX: 0x%08X  EBX: 0x%08X\n", context.Eax, context.Ebx);
+      |                                               ~~~~                  ^~~~~~~~~~~
+      |                                               %08lX
+src/cexception.hpp:196:82: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  196 |         len += sprintf(message + len, "EAX: 0x%08X  EBX: 0x%08X\n", context.Eax, context.Ebx);
+      |                                                            ~~~~                  ^~~~~~~~~~~
+      |                                                            %08lX
+src/cexception.hpp:197:69: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  197 |         len += sprintf(message + len, "ECX: 0x%08X  EDX: 0x%08X\n", context.Ecx, context.Edx);
+      |                                               ~~~~                  ^~~~~~~~~~~
+      |                                               %08lX
+src/cexception.hpp:197:82: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  197 |         len += sprintf(message + len, "ECX: 0x%08X  EDX: 0x%08X\n", context.Ecx, context.Edx);
+      |                                                            ~~~~                  ^~~~~~~~~~~
+      |                                                            %08lX
+src/cexception.hpp:198:69: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  198 |         len += sprintf(message + len, "ESI: 0x%08X  EDI: 0x%08X\n", context.Esi, context.Edi);
+      |                                               ~~~~                  ^~~~~~~~~~~
+      |                                               %08lX
+src/cexception.hpp:198:82: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  198 |         len += sprintf(message + len, "ESI: 0x%08X  EDI: 0x%08X\n", context.Esi, context.Edi);
+      |                                                            ~~~~                  ^~~~~~~~~~~
+      |                                                            %08lX
+src/cexception.hpp:213:69: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  213 |         len += sprintf(message + len, "EBP: 0x%08X  ESP: 0x%08X\n", context.Ebp, context.Esp);
+      |                                               ~~~~                  ^~~~~~~~~~~
+      |                                               %08lX
+src/cexception.hpp:213:82: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  213 |         len += sprintf(message + len, "EBP: 0x%08X  ESP: 0x%08X\n", context.Ebp, context.Esp);
+      |                                                            ~~~~                  ^~~~~~~~~~~
+      |                                                            %08lX
+src/cexception.hpp:214:69: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  214 |         len += sprintf(message + len, "EIP: 0x%08X  EFL: 0x%08X\n", context.Eip, context.EFlags);
+      |                                               ~~~~                  ^~~~~~~~~~~
+      |                                               %08lX
+src/cexception.hpp:214:82: warning: format specifies type 'unsigned int' but the argument has type 'DWORD' (aka 'unsigned long') [-Wformat]
+  214 |         len += sprintf(message + len, "EIP: 0x%08X  EFL: 0x%08X\n", context.Eip, context.EFlags);
+      |                                                            ~~~~                  ^~~~~~~~~~~~~~
+      |                                                            %08lX
+src/dllmain.cpp:747:5: error: no matching function for call to object of type 'symbolp<int (const char *, void *)>'
+  747 |     game::Cmd_AddCommand("qol_showallcvars", PrintRegisteredCvars);
+      |     ^~~~~~~~~~~~~~~~~~~~
+src/game/game.h:107:9: note: conversion candidate of type 'int (*)(const char *, void *)'
+  107 |         operator T* () const
+      |         ^
+src/dllmain.cpp:1220:33: warning: address of array 'menu->items' will always evaluate to 'true' [-Wpointer-bool-conversion]
+ 1220 |     if (config && menu && menu->items && menu->items[0] == item /*|| item && item->window.name && (strcmp(item->window.name,"main_back_top") == 0)*/ ) {
+      |                        ~~ ~~~~~~^~~~~
+src/dllmain.cpp:1564:21: error: use of undeclared identifier 'min'; did you mean 'fmin'?
+ 1564 |     int menuCount = min((int)uniqueResolutions.size(), MAX_MULTI_CVARS);
+      |                     ^~~
+      |                     fmin
+/usr/i686-w64-mingw32/include/math.h:1002:25: note: 'fmin' declared here
+ 1002 |   extern double __cdecl fmin (double, double);
+      |                         ^
+src/dllmain.cpp:1588:25: error: use of undeclared identifier 'min'; did you mean 'fmin'?
+ 1588 |     for (int i = 0; i < min(5, (int)r_vidModes_menu_dynamic.size()); i++) {
+      |                         ^~~
+      |                         fmin
+/usr/i686-w64-mingw32/include/math.h:1002:25: note: 'fmin' declared here
+ 1002 |   extern double __cdecl fmin (double, double);
+      |                         ^
+src/dllmain.cpp:1739:82: error: use of undeclared identifier 'FLT_MAX'
+ 1739 |         g_enemyFireDist = Cevar_Get("g_enemyFireDist", 4096.f, CVAR_ARCHIVE,-1.f,FLT_MAX);
+      |                                                                                  ^~~~~~~
+src/dllmain.cpp:1757:31: warning: logical not is only applied to the left hand side of this comparison [-Wlogical-not-parentheses]
+ 1757 |         if (allowed_to_tag && !(ctx.eflags & 0x40) == 0) {
+      |                               ^                    ~~
+src/dllmain.cpp:1757:31: note: add parentheses after the '!' to evaluate the comparison first
+ 1757 |         if (allowed_to_tag && !(ctx.eflags & 0x40) == 0) {
+      |                               ^                        
+      |                                (                       )
+src/dllmain.cpp:1757:31: note: add parentheses around left hand side expression to silence this warning
+ 1757 |         if (allowed_to_tag && !(ctx.eflags & 0x40) == 0) {
+      |                               ^
+      |                               (                   )
+src/dllmain.cpp:1802:73: error: use of undeclared identifier 'FLT_MAX'
+ 1802 |         *current_weapon_fov *= std::clamp(cg_fovscale_ads->value, 0.1f, FLT_MAX);
+      |                                                                         ^~~~~~~
+src/dllmain.cpp:2333:64: error: use of undeclared identifier 'FLT_MAX'
+ 2333 |                 const char* min_str = (cevar->limits.f.min == -FLT_MAX) ? "any" : nullptr;
+      |                                                                ^~~~~~~
+src/dllmain.cpp:2334:63: error: use of undeclared identifier 'FLT_MAX'
+ 2334 |                 const char* max_str = (cevar->limits.f.max == FLT_MAX) ? "any" : nullptr;
+      |                                                               ^~~~~~~
+src/dllmain.cpp:2459:9: error: no matching function for call to 'MessageBoxW'
+ 2459 |         MessageBoxW(NULL, L"Unsupported game", TEXT(MOD_NAME), MB_OK | MB_ICONWARNING);
+      |         ^~~~~~~~~~~
+/usr/i686-w64-mingw32/include/winuser.h:3716:25: note: candidate function not viable: no known conversion from 'const char[10]' to 'LPCWSTR' (aka 'const wchar_t *') for 3rd argument
+ 3716 |   WINUSERAPI int WINAPI MessageBoxW(HWND hWnd,LPCWSTR lpText,LPCWSTR lpCaption,UINT uType);
+      |                         ^                                    ~~~~~~~~~~~~~~~~~
+src/dllmain.cpp:2496:33: error: no matching function for call to 'GetPrivateProfileIntW'
+ 2496 |     auto nDontLoadFromDllMain = GetPrivateProfileIntW(TEXT("globalsets"), TEXT("dontloadfromdllmain"), TRUE, iniPaths);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~
+src/dllmain.cpp:2394:6: note: candidate function not viable: no known conversion from 'const char[11]' to 'LPCWSTR' (aka 'const wchar_t *') for 1st argument
+ 2394 | UINT GetPrivateProfileIntW(LPCWSTR lpAppName, LPCWSTR lpKeyName, INT nDefault, const std::vector<std::wstring>& fileNames)
+      |      ^                     ~~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/winbase.h:2086:26: note: candidate function not viable: no known conversion from 'const char[11]' to 'LPCWSTR' (aka 'const wchar_t *') for 1st argument
+ 2086 |   WINBASEAPI UINT WINAPI GetPrivateProfileIntW (LPCWSTR lpAppName, LPCWSTR lpKeyName, INT nDefault, LPCWSTR lpFileName);
+      |                          ^                      ~~~~~~~~~~~~~~~~~
+src/dllmain.cpp:2500:45: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 2500 |     if (!UALPresent && thisModuleFileName() != LIBRARYW) {
+      |                                             ^  ~~~~~~~~
+src/dllmain.cpp:2500:45: error: invalid operands to binary expression ('std::wstring' (aka 'basic_string<wchar_t>') and 'const char[10]')
+ 2500 |     if (!UALPresent && thisModuleFileName() != LIBRARYW) {
+      |                        ~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~
+/usr/i686-w64-mingw32/include/guiddef.h:180:15: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const GUID' (aka 'const struct _GUID') for 1st argument
+  180 | __inline bool operator== (REFGUID guidOne, REFGUID guidOther) { return !!IsEqualGUID (guidOne, guidOther); }
+      |               ^           ~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/guiddef.h:181:15: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const GUID' (aka 'const struct _GUID') for 1st argument
+  181 | __inline bool operator!= (REFGUID guidOne, REFGUID guidOther) { return ! (guidOne == guidOther); }
+      |               ^           ~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/allocator.h:230:7: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const allocator<wchar_t>' for 1st argument
+  230 |       operator==(const allocator&, const allocator&) _GLIBCXX_NOTHROW
+      |       ^          ~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/system_error:451:3: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const error_code' for 1st argument
+  451 |   operator==(const error_code& __lhs, const error_code& __rhs) noexcept
+      |   ^          ~~~~~~~~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/system_error:467:3: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const error_code' for 1st argument
+  467 |   operator==(const error_code& __lhs, const error_condition& __rhs) noexcept
+      |   ^          ~~~~~~~~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/system_error:467:3: note: candidate function (with reversed parameter order) not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const error_condition' for 1st argument
+  467 |   operator==(const error_code& __lhs, const error_condition& __rhs) noexcept
+      |   ^          ~~~~~~~~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/system_error:482:3: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const error_condition' for 1st argument
+  482 |   operator==(const error_condition& __lhs,
+      |   ^          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/monostate.h:47:18: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'monostate' for 1st argument
+   47 |   constexpr bool operator==(monostate, monostate) noexcept { return true; }
+      |                  ^          ~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/std_thread.h:335:3: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'thread::id' for 1st argument
+  335 |   operator==(thread::id __x, thread::id __y) noexcept
+      |   ^          ~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/basic_string.h:4117:5: note: candidate template ignored: deduced conflicting types for parameter '_CharT' ('wchar_t' vs. 'char')
+ 4117 |     operator==(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_pair.h:1034:5: note: candidate template ignored: could not match 'pair' against 'basic_string'
+ 1034 |     operator==(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_pair.h:1034:5: note: candidate template ignored: could not match 'const pair<_T1, _T2>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:529:5: note: candidate template ignored: could not match 'reverse_iterator' against 'basic_string'
+  529 |     operator==(const reverse_iterator<_IteratorL>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:537:5: note: candidate template ignored: could not match 'reverse_iterator' against 'basic_string'
+  537 |     operator!=(const reverse_iterator<_IteratorL>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:588:5: note: candidate template ignored: could not match 'reverse_iterator' against 'basic_string'
+  588 |     operator==(const reverse_iterator<_Iterator>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:1675:5: note: candidate template ignored: could not match 'move_iterator' against 'basic_string'
+ 1675 |     operator==(const move_iterator<_IteratorL>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:1675:5: note: candidate template ignored: could not match 'const move_iterator<_IteratorL>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:1745:5: note: candidate template ignored: could not match 'move_iterator' against 'basic_string'
+ 1745 |     operator==(const move_iterator<_Iterator>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/postypes.h:197:5: note: candidate template ignored: could not match 'fpos' against 'basic_string'
+  197 |     operator==(const fpos<_StateT>& __lhs, const fpos<_StateT>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/postypes.h:202:5: note: candidate template ignored: could not match 'fpos' against 'basic_string'
+  202 |     operator!=(const fpos<_StateT>& __lhs, const fpos<_StateT>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/new_allocator.h:227:2: note: candidate template ignored: could not match 'const __new_allocator<_Up>' against 'const char[10]'
+  227 |         operator==(const __new_allocator&, const __new_allocator<_Up>&)
+      |         ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/new_allocator.h:227:2: note: candidate template ignored: could not match '__new_allocator' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/allocator.h:251:5: note: candidate template ignored: could not match 'allocator' against 'basic_string'
+  251 |     operator==(const allocator<_T1>&, const allocator<_T2>&)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/allocator.h:251:5: note: candidate template ignored: could not match 'const allocator<_T1>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/string_view:627:5: note: candidate template ignored: could not match 'basic_string_view' against 'basic_string'
+  627 |     operator==(basic_string_view<_CharT, _Traits> __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/string_view:627:5: note: candidate template ignored: could not match 'basic_string_view<_CharT, _Traits>' against 'const char *'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/basic_string.h:4100:5: note: candidate template ignored: could not match 'const basic_string<_CharT, _Traits, _Alloc>' against 'const char[10]'
+ 4100 |     operator==(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/basic_string.h:4117:5: note: candidate template ignored: could not match 'const basic_string<_CharT, _Traits, _Alloc>' against 'const char[10]'
+ 4117 |     operator==(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/tuple:2589:5: note: candidate template ignored: could not match 'tuple' against 'basic_string'
+ 2589 |     operator== [[nodiscard]] (const tuple<_Tps...>& __t,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/tuple:2589:5: note: candidate template ignored: could not match 'const tuple<_Tps...>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/array:305:5: note: candidate template ignored: could not match 'array' against 'basic_string'
+  305 |     operator==(const array<_Tp, _Nm>& __one, const array<_Tp, _Nm>& __two)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/streambuf_iterator.h:236:5: note: candidate template ignored: could not match 'istreambuf_iterator' against 'basic_string'
+  236 |     operator==(const istreambuf_iterator<_CharT, _Traits>& __a,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:1874:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 1874 |     operator==(const optional<_Tp>& __lhs, const optional<_Up>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:1886:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 1886 |     operator!=(const optional<_Tp>& __lhs, const optional<_Up>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:1958:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 1958 |     operator==(const optional<_Tp>& __lhs, nullopt_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:1958:5: note: candidate template ignored: could not match 'const optional<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:2036:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 2036 |     operator== [[nodiscard]] (const optional<_Tp>& __lhs, const _Up& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:2047:5: note: candidate template ignored: could not match 'const optional<_Up>' against 'const char[10]'
+ 2047 |     operator== [[nodiscard]] (const _Tp& __lhs, const optional<_Up>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:2058:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 2058 |     operator!= [[nodiscard]] (const optional<_Tp>& __lhs, const _Up& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:2069:5: note: candidate template ignored: could not match 'const optional<_Up>' against 'const char[10]'
+ 2069 |     operator!= [[nodiscard]] (const _Tp& __lhs, const optional<_Up>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/variant:1281:5: note: candidate template ignored: could not match 'variant' against 'basic_string'
+ 1281 |     operator== [[nodiscard]] (const variant<_Types...>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/variant:1297:5: note: candidate template ignored: could not match 'variant' against 'basic_string'
+ 1297 |     operator!= [[nodiscard]] (const variant<_Types...>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_vector.h:2333:5: note: candidate template ignored: could not match 'vector' against 'basic_string'
+ 2333 |     operator==(const vector<_Tp, _Alloc>& __x, const vector<_Tp, _Alloc>& __y)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unique_ptr.h:866:5: note: candidate template ignored: could not match 'unique_ptr' against 'basic_string'
+  866 |     operator==(const unique_ptr<_Tp, _Dp>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unique_ptr.h:866:5: note: candidate template ignored: could not match 'const unique_ptr<_Tp, _Dp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unique_ptr.h:874:5: note: candidate template ignored: could not match 'unique_ptr' against 'basic_string'
+  874 |     operator==(const unique_ptr<_Tp, _Dp>& __x, nullptr_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unique_ptr.h:874:5: note: candidate template ignored: could not match 'const unique_ptr<_Tp, _Dp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr_base.h:1897:5: note: candidate template ignored: could not match '__shared_ptr' against 'basic_string'
+ 1897 |     operator==(const __shared_ptr<_Tp1, _Lp>& __a,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr_base.h:1897:5: note: candidate template ignored: could not match 'const __shared_ptr<_Tp1, _Lp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr_base.h:1903:5: note: candidate template ignored: could not match '__shared_ptr' against 'basic_string'
+ 1903 |     operator==(const __shared_ptr<_Tp, _Lp>& __a, nullptr_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr_base.h:1903:5: note: candidate template ignored: could not match 'const __shared_ptr<_Tp, _Lp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr.h:554:5: note: candidate template ignored: could not match 'shared_ptr' against 'basic_string'
+  554 |     operator==(const shared_ptr<_Tp>& __a, const shared_ptr<_Up>& __b) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr.h:554:5: note: candidate template ignored: could not match 'const shared_ptr<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr.h:560:5: note: candidate template ignored: could not match 'shared_ptr' against 'basic_string'
+  560 |     operator==(const shared_ptr<_Tp>& __a, nullptr_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr.h:560:5: note: candidate template ignored: could not match 'const shared_ptr<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/std_function.h:734:5: note: candidate template ignored: could not match 'function' against 'basic_string'
+  734 |     operator==(const function<_Res(_Args...)>& __f, nullptr_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/std_function.h:734:5: note: candidate template ignored: could not match 'const function<_Res (_Args...)>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unordered_map.h:2534:5: note: candidate template ignored: could not match 'unordered_map' against 'basic_string'
+ 2534 |     operator==(const unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unordered_map.h:2548:5: note: candidate template ignored: could not match 'unordered_multimap' against 'basic_string'
+ 2548 |     operator==(const unordered_multimap<_Key, _Tp, _Hash, _Pred, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_deque.h:2436:5: note: candidate template ignored: could not match 'deque' against 'basic_string'
+ 2436 |     operator==(const deque<_Tp, _Alloc>& __x, const deque<_Tp, _Alloc>& __y)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_set.h:1096:5: note: candidate template ignored: could not match 'set' against 'basic_string'
+ 1096 |     operator==(const set<_Key, _Compare, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_multiset.h:1040:5: note: candidate template ignored: could not match 'multiset' against 'basic_string'
+ 1040 |     operator==(const multiset<_Key, _Compare, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/forward_list.tcc:389:5: note: candidate template ignored: could not match 'forward_list' against 'basic_string'
+  389 |     operator==(const forward_list<_Tp, _Alloc>& __lx,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_map.h:1726:5: note: candidate template ignored: could not match 'map' against 'basic_string'
+ 1726 |     operator==(const map<_Key, _Tp, _Compare, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_multimap.h:1209:5: note: candidate template ignored: could not match 'multimap' against 'basic_string'
+ 1209 |     operator==(const multimap<_Key, _Tp, _Compare, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+  419 |     _DEFINE_EXPR_BINARY_OPERATOR(==, struct std::__equal_to)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:346:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  346 |     operator _Op(const _Expr<_Dom1, typename _Dom1::value_type>& __v,   \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:359:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  359 |     operator _Op(const _Expr<_Dom, typename _Dom::value_type>& __v,     \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match 'const _Expr<_Dom, typename _Dom::value_type>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:372:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  372 |     operator _Op(const typename _Dom::value_type& __t,                  \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:385:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  385 |     operator _Op(const _Expr<_Dom,typename _Dom::value_type>& __e,      \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match 'const _Expr<_Dom, typename _Dom::value_type>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:398:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  398 |     operator _Op(const valarray<typename _Dom::value_type>& __v,        \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+  420 |     _DEFINE_EXPR_BINARY_OPERATOR(!=, struct std::__not_equal_to)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:346:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  346 |     operator _Op(const _Expr<_Dom1, typename _Dom1::value_type>& __v,   \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:359:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  359 |     operator _Op(const _Expr<_Dom, typename _Dom::value_type>& __v,     \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match 'const _Expr<_Dom, typename _Dom::value_type>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:372:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  372 |     operator _Op(const typename _Dom::value_type& __t,                  \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:385:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  385 |     operator _Op(const _Expr<_Dom,typename _Dom::value_type>& __e,      \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match 'const _Expr<_Dom, typename _Dom::value_type>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:398:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  398 |     operator _Op(const valarray<typename _Dom::value_type>& __v,        \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1210:1: note: candidate template ignored: could not match 'valarray' against 'basic_string'
+ 1210 | _DEFINE_BINARY_OPERATOR(==, __equal_to)
+      | ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1168:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1168 |     operator _Op(const valarray<_Tp>& __v, const valarray<_Tp>& __w)    \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1210:1: note: candidate template ignored: could not match 'valarray' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1179:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1179 |     operator _Op(const valarray<_Tp>& __v,                              \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1210:1: note: candidate template ignored: could not match 'const valarray<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1190:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1190 |     operator _Op(const typename valarray<_Tp>::value_type& __t,         \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1211:1: note: candidate template ignored: could not match 'valarray' against 'basic_string'
+ 1211 | _DEFINE_BINARY_OPERATOR(!=, __not_equal_to)
+      | ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1168:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1168 |     operator _Op(const valarray<_Tp>& __v, const valarray<_Tp>& __w)    \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1211:1: note: candidate template ignored: could not match 'valarray' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1179:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1179 |     operator _Op(const valarray<_Tp>& __v,                              \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1211:1: note: candidate template ignored: could not match 'const valarray<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1190:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1190 |     operator _Op(const typename valarray<_Tp>::value_type& __t,         \
+      |     ^
+src/dllmain.cpp:2503:49: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 2503 |     else if (UALPresent && thisModuleFileName() != LIBRARYW && nDontLoadFromDllMain) {
+      |                                                 ^  ~~~~~~~~
+src/dllmain.cpp:2503:49: error: invalid operands to binary expression ('std::wstring' (aka 'basic_string<wchar_t>') and 'const char[10]')
+ 2503 |     else if (UALPresent && thisModuleFileName() != LIBRARYW && nDontLoadFromDllMain) {
+      |                            ~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~
+/usr/i686-w64-mingw32/include/guiddef.h:180:15: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const GUID' (aka 'const struct _GUID') for 1st argument
+  180 | __inline bool operator== (REFGUID guidOne, REFGUID guidOther) { return !!IsEqualGUID (guidOne, guidOther); }
+      |               ^           ~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/guiddef.h:181:15: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const GUID' (aka 'const struct _GUID') for 1st argument
+  181 | __inline bool operator!= (REFGUID guidOne, REFGUID guidOther) { return ! (guidOne == guidOther); }
+      |               ^           ~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/allocator.h:230:7: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const allocator<wchar_t>' for 1st argument
+  230 |       operator==(const allocator&, const allocator&) _GLIBCXX_NOTHROW
+      |       ^          ~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/system_error:451:3: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const error_code' for 1st argument
+  451 |   operator==(const error_code& __lhs, const error_code& __rhs) noexcept
+      |   ^          ~~~~~~~~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/system_error:467:3: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const error_code' for 1st argument
+  467 |   operator==(const error_code& __lhs, const error_condition& __rhs) noexcept
+      |   ^          ~~~~~~~~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/system_error:467:3: note: candidate function (with reversed parameter order) not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const error_condition' for 1st argument
+  467 |   operator==(const error_code& __lhs, const error_condition& __rhs) noexcept
+      |   ^          ~~~~~~~~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/system_error:482:3: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'const error_condition' for 1st argument
+  482 |   operator==(const error_condition& __lhs,
+      |   ^          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/monostate.h:47:18: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'monostate' for 1st argument
+   47 |   constexpr bool operator==(monostate, monostate) noexcept { return true; }
+      |                  ^          ~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/std_thread.h:335:3: note: candidate function not viable: no known conversion from 'std::wstring' (aka 'basic_string<wchar_t>') to 'thread::id' for 1st argument
+  335 |   operator==(thread::id __x, thread::id __y) noexcept
+      |   ^          ~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/basic_string.h:4117:5: note: candidate template ignored: deduced conflicting types for parameter '_CharT' ('wchar_t' vs. 'char')
+ 4117 |     operator==(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_pair.h:1034:5: note: candidate template ignored: could not match 'pair' against 'basic_string'
+ 1034 |     operator==(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_pair.h:1034:5: note: candidate template ignored: could not match 'const pair<_T1, _T2>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:529:5: note: candidate template ignored: could not match 'reverse_iterator' against 'basic_string'
+  529 |     operator==(const reverse_iterator<_IteratorL>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:537:5: note: candidate template ignored: could not match 'reverse_iterator' against 'basic_string'
+  537 |     operator!=(const reverse_iterator<_IteratorL>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:588:5: note: candidate template ignored: could not match 'reverse_iterator' against 'basic_string'
+  588 |     operator==(const reverse_iterator<_Iterator>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:1675:5: note: candidate template ignored: could not match 'move_iterator' against 'basic_string'
+ 1675 |     operator==(const move_iterator<_IteratorL>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:1675:5: note: candidate template ignored: could not match 'const move_iterator<_IteratorL>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_iterator.h:1745:5: note: candidate template ignored: could not match 'move_iterator' against 'basic_string'
+ 1745 |     operator==(const move_iterator<_Iterator>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/postypes.h:197:5: note: candidate template ignored: could not match 'fpos' against 'basic_string'
+  197 |     operator==(const fpos<_StateT>& __lhs, const fpos<_StateT>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/postypes.h:202:5: note: candidate template ignored: could not match 'fpos' against 'basic_string'
+  202 |     operator!=(const fpos<_StateT>& __lhs, const fpos<_StateT>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/new_allocator.h:227:2: note: candidate template ignored: could not match 'const __new_allocator<_Up>' against 'const char[10]'
+  227 |         operator==(const __new_allocator&, const __new_allocator<_Up>&)
+      |         ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/new_allocator.h:227:2: note: candidate template ignored: could not match '__new_allocator' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/allocator.h:251:5: note: candidate template ignored: could not match 'allocator' against 'basic_string'
+  251 |     operator==(const allocator<_T1>&, const allocator<_T2>&)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/allocator.h:251:5: note: candidate template ignored: could not match 'const allocator<_T1>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/string_view:627:5: note: candidate template ignored: could not match 'basic_string_view' against 'basic_string'
+  627 |     operator==(basic_string_view<_CharT, _Traits> __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/string_view:627:5: note: candidate template ignored: could not match 'basic_string_view<_CharT, _Traits>' against 'const char *'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/basic_string.h:4100:5: note: candidate template ignored: could not match 'const basic_string<_CharT, _Traits, _Alloc>' against 'const char[10]'
+ 4100 |     operator==(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/basic_string.h:4117:5: note: candidate template ignored: could not match 'const basic_string<_CharT, _Traits, _Alloc>' against 'const char[10]'
+ 4117 |     operator==(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/tuple:2589:5: note: candidate template ignored: could not match 'tuple' against 'basic_string'
+ 2589 |     operator== [[nodiscard]] (const tuple<_Tps...>& __t,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/tuple:2589:5: note: candidate template ignored: could not match 'const tuple<_Tps...>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/array:305:5: note: candidate template ignored: could not match 'array' against 'basic_string'
+  305 |     operator==(const array<_Tp, _Nm>& __one, const array<_Tp, _Nm>& __two)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/streambuf_iterator.h:236:5: note: candidate template ignored: could not match 'istreambuf_iterator' against 'basic_string'
+  236 |     operator==(const istreambuf_iterator<_CharT, _Traits>& __a,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:1874:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 1874 |     operator==(const optional<_Tp>& __lhs, const optional<_Up>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:1886:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 1886 |     operator!=(const optional<_Tp>& __lhs, const optional<_Up>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:1958:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 1958 |     operator==(const optional<_Tp>& __lhs, nullopt_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:1958:5: note: candidate template ignored: could not match 'const optional<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:2036:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 2036 |     operator== [[nodiscard]] (const optional<_Tp>& __lhs, const _Up& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:2047:5: note: candidate template ignored: could not match 'const optional<_Up>' against 'const char[10]'
+ 2047 |     operator== [[nodiscard]] (const _Tp& __lhs, const optional<_Up>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:2058:5: note: candidate template ignored: could not match 'optional' against 'basic_string'
+ 2058 |     operator!= [[nodiscard]] (const optional<_Tp>& __lhs, const _Up& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/optional:2069:5: note: candidate template ignored: could not match 'const optional<_Up>' against 'const char[10]'
+ 2069 |     operator!= [[nodiscard]] (const _Tp& __lhs, const optional<_Up>& __rhs)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/variant:1281:5: note: candidate template ignored: could not match 'variant' against 'basic_string'
+ 1281 |     operator== [[nodiscard]] (const variant<_Types...>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/variant:1297:5: note: candidate template ignored: could not match 'variant' against 'basic_string'
+ 1297 |     operator!= [[nodiscard]] (const variant<_Types...>& __lhs,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_vector.h:2333:5: note: candidate template ignored: could not match 'vector' against 'basic_string'
+ 2333 |     operator==(const vector<_Tp, _Alloc>& __x, const vector<_Tp, _Alloc>& __y)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unique_ptr.h:866:5: note: candidate template ignored: could not match 'unique_ptr' against 'basic_string'
+  866 |     operator==(const unique_ptr<_Tp, _Dp>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unique_ptr.h:866:5: note: candidate template ignored: could not match 'const unique_ptr<_Tp, _Dp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unique_ptr.h:874:5: note: candidate template ignored: could not match 'unique_ptr' against 'basic_string'
+  874 |     operator==(const unique_ptr<_Tp, _Dp>& __x, nullptr_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unique_ptr.h:874:5: note: candidate template ignored: could not match 'const unique_ptr<_Tp, _Dp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr_base.h:1897:5: note: candidate template ignored: could not match '__shared_ptr' against 'basic_string'
+ 1897 |     operator==(const __shared_ptr<_Tp1, _Lp>& __a,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr_base.h:1897:5: note: candidate template ignored: could not match 'const __shared_ptr<_Tp1, _Lp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr_base.h:1903:5: note: candidate template ignored: could not match '__shared_ptr' against 'basic_string'
+ 1903 |     operator==(const __shared_ptr<_Tp, _Lp>& __a, nullptr_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr_base.h:1903:5: note: candidate template ignored: could not match 'const __shared_ptr<_Tp, _Lp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr.h:554:5: note: candidate template ignored: could not match 'shared_ptr' against 'basic_string'
+  554 |     operator==(const shared_ptr<_Tp>& __a, const shared_ptr<_Up>& __b) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr.h:554:5: note: candidate template ignored: could not match 'const shared_ptr<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr.h:560:5: note: candidate template ignored: could not match 'shared_ptr' against 'basic_string'
+  560 |     operator==(const shared_ptr<_Tp>& __a, nullptr_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/shared_ptr.h:560:5: note: candidate template ignored: could not match 'const shared_ptr<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/std_function.h:734:5: note: candidate template ignored: could not match 'function' against 'basic_string'
+  734 |     operator==(const function<_Res(_Args...)>& __f, nullptr_t) noexcept
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/std_function.h:734:5: note: candidate template ignored: could not match 'const function<_Res (_Args...)>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unordered_map.h:2534:5: note: candidate template ignored: could not match 'unordered_map' against 'basic_string'
+ 2534 |     operator==(const unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/unordered_map.h:2548:5: note: candidate template ignored: could not match 'unordered_multimap' against 'basic_string'
+ 2548 |     operator==(const unordered_multimap<_Key, _Tp, _Hash, _Pred, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_deque.h:2436:5: note: candidate template ignored: could not match 'deque' against 'basic_string'
+ 2436 |     operator==(const deque<_Tp, _Alloc>& __x, const deque<_Tp, _Alloc>& __y)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_set.h:1096:5: note: candidate template ignored: could not match 'set' against 'basic_string'
+ 1096 |     operator==(const set<_Key, _Compare, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_multiset.h:1040:5: note: candidate template ignored: could not match 'multiset' against 'basic_string'
+ 1040 |     operator==(const multiset<_Key, _Compare, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/forward_list.tcc:389:5: note: candidate template ignored: could not match 'forward_list' against 'basic_string'
+  389 |     operator==(const forward_list<_Tp, _Alloc>& __lx,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_map.h:1726:5: note: candidate template ignored: could not match 'map' against 'basic_string'
+ 1726 |     operator==(const map<_Key, _Tp, _Compare, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/stl_multimap.h:1209:5: note: candidate template ignored: could not match 'multimap' against 'basic_string'
+ 1209 |     operator==(const multimap<_Key, _Tp, _Compare, _Alloc>& __x,
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+  419 |     _DEFINE_EXPR_BINARY_OPERATOR(==, struct std::__equal_to)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:346:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  346 |     operator _Op(const _Expr<_Dom1, typename _Dom1::value_type>& __v,   \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:359:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  359 |     operator _Op(const _Expr<_Dom, typename _Dom::value_type>& __v,     \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match 'const _Expr<_Dom, typename _Dom::value_type>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:372:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  372 |     operator _Op(const typename _Dom::value_type& __t,                  \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:385:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  385 |     operator _Op(const _Expr<_Dom,typename _Dom::value_type>& __e,      \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:419:5: note: candidate template ignored: could not match 'const _Expr<_Dom, typename _Dom::value_type>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:398:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  398 |     operator _Op(const valarray<typename _Dom::value_type>& __v,        \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+  420 |     _DEFINE_EXPR_BINARY_OPERATOR(!=, struct std::__not_equal_to)
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:346:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  346 |     operator _Op(const _Expr<_Dom1, typename _Dom1::value_type>& __v,   \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:359:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  359 |     operator _Op(const _Expr<_Dom, typename _Dom::value_type>& __v,     \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match 'const _Expr<_Dom, typename _Dom::value_type>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:372:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  372 |     operator _Op(const typename _Dom::value_type& __t,                  \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match '_Expr' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:385:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  385 |     operator _Op(const _Expr<_Dom,typename _Dom::value_type>& __e,      \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:420:5: note: candidate template ignored: could not match 'const _Expr<_Dom, typename _Dom::value_type>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/bits/valarray_after.h:398:5: note: expanded from macro '_DEFINE_EXPR_BINARY_OPERATOR'
+  398 |     operator _Op(const valarray<typename _Dom::value_type>& __v,        \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1210:1: note: candidate template ignored: could not match 'valarray' against 'basic_string'
+ 1210 | _DEFINE_BINARY_OPERATOR(==, __equal_to)
+      | ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1168:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1168 |     operator _Op(const valarray<_Tp>& __v, const valarray<_Tp>& __w)    \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1210:1: note: candidate template ignored: could not match 'valarray' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1179:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1179 |     operator _Op(const valarray<_Tp>& __v,                              \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1210:1: note: candidate template ignored: could not match 'const valarray<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1190:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1190 |     operator _Op(const typename valarray<_Tp>::value_type& __t,         \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1211:1: note: candidate template ignored: could not match 'valarray' against 'basic_string'
+ 1211 | _DEFINE_BINARY_OPERATOR(!=, __not_equal_to)
+      | ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1168:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1168 |     operator _Op(const valarray<_Tp>& __v, const valarray<_Tp>& __w)    \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1211:1: note: candidate template ignored: could not match 'valarray' against 'basic_string'
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1179:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1179 |     operator _Op(const valarray<_Tp>& __v,                              \
+      |     ^
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1211:1: note: candidate template ignored: could not match 'const valarray<_Tp>' against 'const char[10]'
+/usr/i686-w64-mingw32/include/c++/16.2.0/valarray:1190:5: note: expanded from macro '_DEFINE_BINARY_OPERATOR'
+ 1190 |     operator _Op(const typename valarray<_Tp>::value_type& __t,         \
+      |     ^
+src/dllmain.cpp:2505:9: error: no matching function for call to 'WritePrivateProfileStringW_UAL'
+ 2505 |         WritePrivateProfileStringW_UAL(TEXT("globalsets"), TEXT("dontloadfromdllmain"), TEXT("0"), iniPaths);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/dllmain.cpp:2419:6: note: candidate function not viable: no known conversion from 'const char[11]' to 'LPCWSTR' (aka 'const wchar_t *') for 1st argument
+ 2419 | BOOL WritePrivateProfileStringW_UAL(LPCWSTR lpAppName, LPCWSTR lpKeyName, LPCWSTR lpString, std::vector<std::wstring> fileNames)
+      |      ^                              ~~~~~~~~~~~~~~~~~
+src/dllmain.cpp:2612:72: error: use of undeclared identifier 'FLT_MAX'
+ 2612 |                         const char* min_str = (cevar->limits.f.min == -FLT_MAX) ? "any" : nullptr;
+      |                                                                        ^~~~~~~
+src/dllmain.cpp:2613:71: error: use of undeclared identifier 'FLT_MAX'
+ 2613 |                         const char* max_str = (cevar->limits.f.max == FLT_MAX) ? "any" : nullptr;
+      |                                                                       ^~~~~~~
+src/dllmain.cpp:2684:54: warning: format specifies type 'void *' but the argument has type 'int' [-Wformat]
+ 2684 |                     printf("first %p\n second %p\n", *(int*)(ctx.esp + 0x5C), *(int*)(ctx.esp + 0x4));
+      |                                   ~~                 ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                   %d
+src/dllmain.cpp:2684:79: warning: format specifies type 'void *' but the argument has type 'int' [-Wformat]
+ 2684 |                     printf("first %p\n second %p\n", *(int*)(ctx.esp + 0x5C), *(int*)(ctx.esp + 0x4));
+      |                                               ~~                              ^~~~~~~~~~~~~~~~~~~~~~
+      |                                               %d
+src/dllmain.cpp:2758:25: error: no matching function for call to 'SetWindowsHookExA'
+ 2758 |     HHOOK windowsHook = SetWindowsHookExA(WH_CALLWNDPROC, [](int code, WPARAM w, LPARAM l) -> LRESULT {
+      |                         ^~~~~~~~~~~~~~~~~
+/usr/i686-w64-mingw32/include/winuser.h:4000:27: note: candidate function not viable: no known conversion from '(lambda at src/dllmain.cpp:2758:59)' to 'HOOKPROC' (aka 'long (*)(int, unsigned int, long) __attribute__((stdcall))') for 2nd argument
+ 4000 |   WINUSERAPI HHOOK WINAPI SetWindowsHookExA (int idHook, HOOKPROC lpfn, HINSTANCE hmod, DWORD dwThreadId);
+      |                           ^                              ~~~~~~~~~~~~~
+In file included from src/dllmain.cpp:4:
+src/game/game.h:166:21: warning: enumeration values 'EXE' and 'MAX_GAME_MODULE' not handled in switch [-Wswitch]
+  166 |             switch (module)
+      |                     ^~~~~~
+src/game/game.h:132:32: note: in instantiation of member function 'game::symbolp<int>::resolve' requested here
+  132 |                         owner->resolve();
+      |                                ^
+src/game/game.h:124:19: note: in instantiation of member function 'game::symbolp<int>::register_as_component()::symbolp_resolver::post_start' requested here
+  124 |             class symbolp_resolver : public component_interface
+      |                   ^
+src/game/game.h:99:13: note: in instantiation of member function 'game::symbolp<int>::register_as_component' requested here
+   99 |             register_as_component();
+      |             ^
+src/game/game.h:380:29: note: in instantiation of member function 'game::symbolp<int>::symbolp' requested here
+  380 |     WEAK symbolp<qhandle_t> whiteShader{ "A1 ? ? ? ? 8B 15 ? ? ? ? ? ? ? 83 C4",1,game::EXE,true};
+      |                             ^
+src/game/game.h:166:21: warning: enumeration values 'EXE' and 'MAX_GAME_MODULE' not handled in switch [-Wswitch]
+  166 |             switch (module)
+      |                     ^~~~~~
+src/game/game.h:132:32: note: in instantiation of member function 'game::symbolp<void (float, float, float, float, float, float, float, float, int)>::resolve' requested here
+  132 |                         owner->resolve();
+      |                                ^
+src/game/game.h:124:19: note: in instantiation of member function 'game::symbolp<void (float, float, float, float, float, float, float, float, int)>::register_as_component()::symbolp_resolver::post_start' requested here
+  124 |             class symbolp_resolver : public component_interface
+      |                   ^
+src/game/game.h:93:13: note: in instantiation of member function 'game::symbolp<void (float, float, float, float, float, float, float, float, int)>::register_as_component' requested here
+   93 |             register_as_component();
+      |             ^
+src/game/game.h:381:119: note: in instantiation of member function 'game::symbolp<void (float, float, float, float, float, float, float, float, int)>::symbolp' requested here
+  381 |     WEAK symbolp<void(float x, float y, float w, float h, float s1, float t1, float s2, float t2, qhandle_t hShader)> drawStretchPic{ "8B 0D ? ? ? ? 8B 81 ? ? ? ? 83 C0 ? 3D ? ? ? ? 0F 87 ? ? ? ? 56 8D B4 08 ? ? ? ? 85 F6 89 81 ? ? ? ? 74" };
+      |                                                                                                                       ^
+src/game/game.h:166:21: warning: enumeration values 'EXE' and 'MAX_GAME_MODULE' not handled in switch [-Wswitch]
+  166 |             switch (module)
+      |                     ^~~~~~
+src/game/game.h:132:32: note: in instantiation of member function 'game::symbolp<int (const char *, void *)>::resolve' requested here
+  132 |                         owner->resolve();
+      |                                ^
+src/game/game.h:124:19: note: in instantiation of member function 'game::symbolp<int (const char *, void *)>::register_as_component()::symbolp_resolver::post_start' requested here
+  124 |             class symbolp_resolver : public component_interface
+      |                   ^
+src/game/game.h:99:13: note: in instantiation of member function 'game::symbolp<int (const char *, void *)>::register_as_component' requested here
+   99 |             register_as_component();
+      |             ^
+src/game/game.h:383:65: note: in instantiation of member function 'game::symbolp<int (const char *, void *)>::symbolp' requested here
+  383 |     WEAK symbolp<int(const char* command_name, void* function)> Cmd_AddCommand{ "85 C0 53 55 8B 6C 24 ? 56 57 8B F8 74 ? 8B 77",-5 };
+      |                                                                 ^
+src/game/game.h:166:21: warning: enumeration values 'EXE' and 'MAX_GAME_MODULE' not handled in switch [-Wswitch]
+  166 |             switch (module)
+      |                     ^~~~~~
+src/game/game.h:132:32: note: in instantiation of member function 'game::symbolp<void *(unsigned int)>::resolve' requested here
+  132 |                         owner->resolve();
+      |                                ^
+src/game/game.h:124:19: note: in instantiation of member function 'game::symbolp<void *(unsigned int)>::register_as_component()::symbolp_resolver::post_start' requested here
+  124 |             class symbolp_resolver : public component_interface
+      |                   ^
+src/game/game.h:99:13: note: in instantiation of member function 'game::symbolp<void *(unsigned int)>::register_as_component' requested here
+   99 |             register_as_component();
+      |             ^
+src/game/game.h:385:35: note: in instantiation of member function 'game::symbolp<void *(unsigned int)>::symbolp' requested here
+  385 |         WEAK symbolp<void*(size_t size)> Hunk_AllocateTempMemory{ "85 C9 56 57 75 ? 8B 7C 24",-6 };
+      |                                          ^
+In file included from src/dllmain.cpp:10:
+src/utils/common.h:40:77: warning: expression result unused [-Wunused-value]
+   40 |     ((pattern = hook::pattern(args), !pattern.count_hint(count).empty()) || ...);
+      |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~    ^
+src/dllmain.cpp:2736:11: note: in instantiation of function template specialization 'find_pattern<1U, const char *, const char *>' requested here
+ 2736 |     pat = find_pattern("? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? E8 ? ? ? ? 83 F8 ? 89 44 24 ? 7D ? 89 6C 24","? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? E8 ? ? ? ? 83 F8 ? 89 44 24 ? 7D ? C7 44 24 ? 00 00 00 00");
+      |           ^
+27 warnings and 15 errors generated.
+exit=1

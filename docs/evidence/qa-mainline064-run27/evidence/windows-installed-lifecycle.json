@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "installedYapSha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d",
+  "validatedVariants": [
+    "cod1",
+    "sp_improved",
+    "united_fronts",
+    "uo"
+  ],
+  "originalHashes": 36,
+  "personalHashes": 2,
+  "previewReadOnly": true,
+  "managedShortcutsRemoved": true,
+  "setupSha": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+  "originalShortcutRestored": true,
+  "temporaryRemoved": true
+}

@@ -1,0 +1,96 @@
+game module
+exit=0
+rinput translation unit
+In file included from src/rinput.cpp:1:
+In file included from src/framework.h:13:
+include/Hooking.Patterns.h:200:21: warning: use 'template' keyword to treat 'get' as a dependent template name
+  200 |                         return get_one().get<T>(offset);
+      |                                          ^
+      |                                          template 
+In file included from src/rinput.cpp:11:
+In file included from src/game/game.h:4:
+src/game/../loader/component_loader.h:32:15: warning: expression with side effects will be evaluated despite being used as an operand to 'typeid' [-Wpotentially-evaluated-expression]
+   32 |                         if (typeid(*component_.get()) == typeid(T))
+      |                                    ^
+In file included from src/rinput.cpp:11:
+src/game/game.h:166:21: warning: enumeration values 'EXE' and 'MAX_GAME_MODULE' not handled in switch [-Wswitch]
+  166 |             switch (module)
+      |                     ^~~~~~
+src/game/game.h:132:32: note: in instantiation of member function 'game::symbolp<int>::resolve' requested here
+  132 |                         owner->resolve();
+      |                                ^
+src/game/game.h:124:19: note: in instantiation of member function 'game::symbolp<int>::register_as_component()::symbolp_resolver::post_start' requested here
+  124 |             class symbolp_resolver : public component_interface
+      |                   ^
+src/game/game.h:99:13: note: in instantiation of member function 'game::symbolp<int>::register_as_component' requested here
+   99 |             register_as_component();
+      |             ^
+src/game/game.h:380:29: note: in instantiation of member function 'game::symbolp<int>::symbolp' requested here
+  380 |     WEAK symbolp<qhandle_t> whiteShader{ "A1 ? ? ? ? 8B 15 ? ? ? ? ? ? ? 83 C4",1,game::EXE,true};
+      |                             ^
+src/game/game.h:166:21: warning: enumeration values 'EXE' and 'MAX_GAME_MODULE' not handled in switch [-Wswitch]
+  166 |             switch (module)
+      |                     ^~~~~~
+src/game/game.h:132:32: note: in instantiation of member function 'game::symbolp<void (float, float, float, float, float, float, float, float, int)>::resolve' requested here
+  132 |                         owner->resolve();
+      |                                ^
+src/game/game.h:124:19: note: in instantiation of member function 'game::symbolp<void (float, float, float, float, float, float, float, float, int)>::register_as_component()::symbolp_resolver::post_start' requested here
+  124 |             class symbolp_resolver : public component_interface
+      |                   ^
+src/game/game.h:93:13: note: in instantiation of member function 'game::symbolp<void (float, float, float, float, float, float, float, float, int)>::register_as_component' requested here
+   93 |             register_as_component();
+      |             ^
+src/game/game.h:381:119: note: in instantiation of member function 'game::symbolp<void (float, float, float, float, float, float, float, float, int)>::symbolp' requested here
+  381 |     WEAK symbolp<void(float x, float y, float w, float h, float s1, float t1, float s2, float t2, qhandle_t hShader)> drawStretchPic{ "8B 0D ? ? ? ? 8B 81 ? ? ? ? 83 C0 ? 3D ? ? ? ? 0F 87 ? ? ? ? 56 8D B4 08 ? ? ? ? 85 F6 89 81 ? ? ? ? 74" };
+      |                                                                                                                       ^
+src/game/game.h:166:21: warning: enumeration values 'EXE' and 'MAX_GAME_MODULE' not handled in switch [-Wswitch]
+  166 |             switch (module)
+      |                     ^~~~~~
+src/game/game.h:132:32: note: in instantiation of member function 'game::symbolp<int (const char *, void *)>::resolve' requested here
+  132 |                         owner->resolve();
+      |                                ^
+src/game/game.h:124:19: note: in instantiation of member function 'game::symbolp<int (const char *, void *)>::register_as_component()::symbolp_resolver::post_start' requested here
+  124 |             class symbolp_resolver : public component_interface
+      |                   ^
+src/game/game.h:99:13: note: in instantiation of member function 'game::symbolp<int (const char *, void *)>::register_as_component' requested here
+   99 |             register_as_component();
+      |             ^
+src/game/game.h:383:65: note: in instantiation of member function 'game::symbolp<int (const char *, void *)>::symbolp' requested here
+  383 |     WEAK symbolp<int(const char* command_name, void* function)> Cmd_AddCommand{ "85 C0 53 55 8B 6C 24 ? 56 57 8B F8 74 ? 8B 77",-5 };
+      |                                                                 ^
+src/game/game.h:166:21: warning: enumeration values 'EXE' and 'MAX_GAME_MODULE' not handled in switch [-Wswitch]
+  166 |             switch (module)
+      |                     ^~~~~~
+src/game/game.h:132:32: note: in instantiation of member function 'game::symbolp<void *(unsigned int)>::resolve' requested here
+  132 |                         owner->resolve();
+      |                                ^
+src/game/game.h:124:19: note: in instantiation of member function 'game::symbolp<void *(unsigned int)>::register_as_component()::symbolp_resolver::post_start' requested here
+  124 |             class symbolp_resolver : public component_interface
+      |                   ^
+src/game/game.h:99:13: note: in instantiation of member function 'game::symbolp<void *(unsigned int)>::register_as_component' requested here
+   99 |             register_as_component();
+      |             ^
+src/game/game.h:385:35: note: in instantiation of member function 'game::symbolp<void *(unsigned int)>::symbolp' requested here
+  385 |         WEAK symbolp<void*(size_t size)> Hunk_AllocateTempMemory{ "85 C9 56 57 75 ? 8B 7C 24",-6 };
+      |                                          ^
+6 warnings generated.
+exit=0
+full plugin dllmain feasibility
+In file included from src/dllmain.cpp:3:
+In file included from src/pch.h:11:
+In file included from src/framework.h:13:
+include/Hooking.Patterns.h:200:21: warning: use 'template' keyword to treat 'get' as a dependent template name
+  200 |                         return get_one().get<T>(offset);
+      |                                          ^
+      |                                          template 
+In file included from src/dllmain.cpp:4:
+In file included from src/game/game.h:4:
+src/game/../loader/component_loader.h:32:15: warning: expression with side effects will be evaluated despite being used as an operand to 'typeid' [-Wpotentially-evaluated-expression]
+   32 |                         if (typeid(*component_.get()) == typeid(T))
+      |                                    ^
+In file included from src/dllmain.cpp:11:
+src/cexception.hpp:24:10: fatal error: 'DbgHelp.h' file not found
+   24 | #include <DbgHelp.h>
+      |          ^~~~~~~~~~~
+2 warnings and 1 error generated.
+exit=1

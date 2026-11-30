@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "mode": "1920x1080",
+  "graph": "428bbb6a67781b33ffb95d53833aae7c341c1aef68ff3fd7d6b7c2bb816f9765",
+  "restarted_from_saved_profile": false,
+  "ready_seconds": 28.68,
+  "previous_exit_archived": true,
+  "hardware_values_before": {
+    "sys_cpuMHz": "1",
+    "sys_sysMB": "16",
+    "sys_vidMB": "16"
+  },
+  "hardware_values_after": {
+    "sys_cpuMHz": "2903.94",
+    "sys_sysMB": "1024",
+    "sys_vidMB": "1024"
+  },
+  "hardware_prompt_handled": true,
+  "requested_mode_in_renderer": true,
+  "saved_config_retained": true,
+  "normal_exit": true
+}

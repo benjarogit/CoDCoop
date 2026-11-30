@@ -1,0 +1,100 @@
+{
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "entry_map": "grave",
+  "package_run": 15,
+  "ok": true,
+  "launcher_graph": "891d5425d4059015cee7f544e777b9cf054528f90015ac76ead035d3f3e1e733",
+  "installed_core_sha256": "1809acaade162e8909245298af7c051704240127812ec6c90e2c55b86d6e66e2",
+  "host_launch_observed_after_seconds": 5.2,
+  "host_before_join": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 25742562,
+    "map": "grave",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "seconds_to_party_ready": 74.9,
+  "runtime": [
+    {
+      "variant": "united_fronts",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 25817390,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    {
+      "variant": "united_fronts",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 26154080,
+      "map": "grave",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  ],
+  "host_pids": [
+    7720
+  ],
+  "guest_pids": [
+    1040078,
+    1040307
+  ],
+  "guest_launch_variants": [
+    "sp_improved",
+    "united_fronts"
+  ],
+  "automatic_late_join": true,
+  "temporary_removed": true,
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 7720,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "guest_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1040078,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 1040307,
+      "code": 0,
+      "forced": false
+    }
+  ]
+}

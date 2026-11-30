@@ -1,0 +1,8 @@
+{
+  "candidate": 28,
+  "artifact": "Install-CoD-Coop-Linux-x86_64.AppImage",
+  "expected": "1b523e630c910e0d636134d33a483ea204604a12c507a4c2b8e916750c0e4ba1",
+  "repeated": "1b523e630c910e0d636134d33a483ea204604a12c507a4c2b8e916750c0e4ba1",
+  "matches": true,
+  "scope": "Outer AppImage only, using the already-built frozen installer and suite"
+}

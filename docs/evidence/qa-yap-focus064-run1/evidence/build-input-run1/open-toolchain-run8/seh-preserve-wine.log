@@ -1,0 +1,31 @@
+wine: created the configuration directory '/tmp/codcoop-preserve-bridge-wine-1m4fu9f8/prefix'
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+C++ exception retained; valid reads complete and denied reads remain guarded.
+XIO:  fatal IO error 2 (No such file or directory) on X server ":99"
+      after 234 requests (220 known processed) with 0 events remaining.
+X connection to :99 broken (explicit kill or server shutdown).

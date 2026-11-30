@@ -1,0 +1,66 @@
+{
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "scope": "Local direct UDP only",
+  "combinations": [
+    {
+      "host": "windows",
+      "guest": "windows",
+      "scope": "native Windows 11 QEMU VM, loopback UDP",
+      "map": "grave",
+      "players": 2,
+      "evidence": "windows-local-pair-run2/result.json",
+      "evidence_sha256": "dcd03063ba9bf35f6a7fd84f6c4bb4429fd7cd57363c79b1a26f0d8082bdd4d2",
+      "installers_sha256": {
+        "windows": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413"
+      },
+      "passed": true,
+      "temporary_removed": true
+    },
+    {
+      "host": "linux",
+      "guest": "linux",
+      "scope": "Linux/Wine, loopback UDP",
+      "map": "training",
+      "players": 4,
+      "evidence": "installed-four-player/result.json",
+      "evidence_sha256": "9e4ca55d2af0d97a0f5c2db5cd3047e1b18b0f69c4199ccec01032ac4abb5d9a",
+      "installers_sha256": {
+        "linux": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3"
+      },
+      "passed": true,
+      "temporary_removed": true
+    },
+    {
+      "host": "windows",
+      "guest": "linux",
+      "scope": "Windows 11 QEMU host \u2192 Linux/Wine, forwarded local UDP",
+      "map": "grave",
+      "players": 2,
+      "evidence": "windows-host-late-join/mixed-package-late-join.json",
+      "evidence_sha256": "ad68fb7ee89f890d1016f39c9ca832e0f2026416260e1352059535645c071599",
+      "installers_sha256": {
+        "linux": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+        "windows": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413"
+      },
+      "passed": true,
+      "temporary_removed": true
+    },
+    {
+      "host": "linux",
+      "guest": "windows",
+      "scope": "Linux/Wine host \u2192 Windows 11 QEMU, local UDP through QEMU NAT",
+      "map": "kuban1",
+      "players": 2,
+      "evidence": "late-join-mixed/mixed-package-late-join.json",
+      "evidence_sha256": "7661f67e131e8b9769503f38373037d11346a60a04ded0811e16e0aa8e3460c2",
+      "installers_sha256": {
+        "linux": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+        "windows": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413"
+      },
+      "passed": true,
+      "temporary_removed": true
+    }
+  ],
+  "passed": true
+}

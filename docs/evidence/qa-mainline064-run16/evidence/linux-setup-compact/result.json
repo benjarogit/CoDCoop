@@ -1,0 +1,20 @@
+{
+  "candidate": 16,
+  "screen": [
+    1366,
+    768
+  ],
+  "scale_factor": 2,
+  "locale": "de",
+  "client_pixels": [
+    1318,
+    704
+  ],
+  "setup_executable_sha256": "3eecdfc9884cf8ec72769e761340311bf8067b41ef7ffec6fdb8d7825a97074e",
+  "screenshots": {
+    "page1.png": "254a5f14a82fed00475d2d75ce870b2eca248a4d2388dffb4f82e8321cce6ab7",
+    "page2.png": "9b58a405a493797f50f01fdad4e02278d0c11c4328e957d29aeaa3fa82fcef81"
+  },
+  "observed": "Clicked Continue on folder page and reached settings page with Install and Back visible",
+  "scope": "genuine extracted AppImage on private Xvfb, synthetic game folder, no installation attempted"
+}

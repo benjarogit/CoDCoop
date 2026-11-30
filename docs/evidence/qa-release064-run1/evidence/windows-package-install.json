@@ -1,0 +1,22 @@
+{
+  "platform": "Windows 11 QEMU",
+  "zip_sha256": "618a374e46ee22c39cabb0d36aafaec05b106e68ca535efaab9c9bedca54b4ba",
+  "transfer_and_base": "PASS",
+  "install": "CoDCoop: installation complete; required suite files verified.",
+  "shortcut": "C:\\CoopQA\\release064-run1\\game\\coop\\launcher\\CoD-Coop-Launcher.exe",
+  "status": "PASS",
+  "worker": {
+    "kind": "codcoop_launcher",
+    "schema": 1,
+    "protocol": 9,
+    "core_features_supported": 63,
+    "capabilities": [
+      "campaign-supervisor-v1",
+      "installation-receipt-v1",
+      "native-party-proof-worker-v1",
+      "signed-party-v1"
+    ],
+    "source_graph_sha256": "2023f20105bf4588699587736c3c5d4184551f0ea715633091d845c2aa7ff618"
+  },
+  "repair": "CoDCoop: installation complete; required suite files verified."
+}

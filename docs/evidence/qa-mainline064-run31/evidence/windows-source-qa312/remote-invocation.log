@@ -1,0 +1,10 @@
+{"Python":"3.12.10 6.12.0 50.0.2 2.1.1","ExitCode":1,"ExactArchive":true}
+Traceback (most recent call last):
+  File "C:\CoopQA\release064-run4\windows-source312-run3\driver.py", line 7, in <module>
+    completed = subprocess.run([sys.executable, '-X', 'utf8', '-B', '-m', 'unittest',
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "subprocess.py", line 550, in run
+  File "subprocess.py", line 1228, in communicate
+  File "subprocess.py", line 1264, in wait
+  File "subprocess.py", line 1593, in _wait
+subprocess.TimeoutExpired: Command '['C:\\CoopQA\\release064-run4\\windows-source312-run3\\python\\python.exe', '-X', 'utf8', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v']' timed out after 330.0 seconds

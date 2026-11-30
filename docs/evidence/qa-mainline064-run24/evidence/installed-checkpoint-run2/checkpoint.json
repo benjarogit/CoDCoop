@@ -1,0 +1,147 @@
+{
+  "scope": "installed UO Training checkpoint with two local Linux/Wine peers",
+  "movement": [
+    {
+      "slot": 0,
+      "actions": [
+        "back"
+      ],
+      "distance": 73.92738817244944
+    },
+    {
+      "slot": 1,
+      "actions": [
+        "back"
+      ],
+      "distance": 54.56958347834495
+    }
+  ],
+  "passed": false,
+  "before_save": {
+    "generation": 2,
+    "host_time": 6510,
+    "guest_time": 6600,
+    "owners": [
+      {
+        "slot": 0,
+        "active": false,
+        "state": 1,
+        "command_time": 6369,
+        "health": 600,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          4281.891,
+          -4616.599,
+          -90.506
+        ]
+      },
+      {
+        "slot": 1,
+        "active": true,
+        "state": 1,
+        "command_time": 6271,
+        "health": 550,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          4127.091,
+          -4616.999,
+          -87.264
+        ]
+      }
+    ]
+  },
+  "checkpoint_files": {
+    "qa_paired_checkpoint.svg": {
+      "sha256": "4266c77a42b1533a59f13ff5e1e45edac2a0bbdaf89624312c4712fa74826a74",
+      "size": 302474
+    },
+    "qa_paired_checkpoint.svg.coopowners": {
+      "sha256": "7d5d7e541d434a0adaa4eee7b29a769b5c211de2b19cd4c8d41320fd7c691c6f",
+      "size": 224
+    }
+  },
+  "changed_after_save": {
+    "generation": 2,
+    "host_time": 8741,
+    "guest_time": 8750,
+    "owners": [
+      {
+        "slot": 0,
+        "active": false,
+        "state": 1,
+        "command_time": 8603,
+        "health": 600,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          4375.452,
+          -4616.185,
+          -87.875
+        ]
+      },
+      {
+        "slot": 1,
+        "active": true,
+        "state": 1,
+        "command_time": 8568,
+        "health": 540,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          4051.24,
+          -4617.116,
+          -82.575
+        ]
+      }
+    ]
+  },
+  "last_snapshot": {
+    "generation": 3,
+    "host_time": 96566,
+    "guest_time": 96800,
+    "owners": [
+      {
+        "slot": 0,
+        "active": false,
+        "state": 1,
+        "command_time": 96438,
+        "health": 600,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          4281.891,
+          -4616.599,
+          -90.506
+        ]
+      },
+      {
+        "slot": 1,
+        "active": true,
+        "state": 1,
+        "command_time": 96415,
+        "health": 550,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          4127.091,
+          -4616.999,
+          -87.264
+        ]
+      }
+    ]
+  }
+}

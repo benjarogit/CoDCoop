@@ -1,0 +1,65 @@
+{
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "entry_map": "credits",
+  "ok": false,
+  "launcher_graph": "43ed1ef32bb72d566f575193ea87ca2f17ff8a7fb870981e19f919987ad8f8d5",
+  "package_run": 13,
+  "installed_core_sha256": "5549c2f80b02a6dc02bcd6f45baae6c621e53528facfb6410c5360fe63992e23",
+  "host_launch_observed_after_seconds": 6.5,
+  "host_ready_after_launch_seconds": 13.0,
+  "before": {
+    "runtime": [
+      {
+        "variant": "sp_improved",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 21985156,
+        "map": "credits",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "sp_improved",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 22321280,
+        "map": "credits",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      7596,
+      978639
+    ]
+  },
+  "error": "Orchestrator session terminated with exit status 143 before natural credits completion",
+  "recovered_windows_game_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 7596,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "temporary_removed": true,
+  "loopback_forward_removed": true
+}

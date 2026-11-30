@@ -1,0 +1,136 @@
+{
+  "audio_files": 26,
+  "audio_formats": [
+    [
+      1,
+      44100,
+      2
+    ],
+    [
+      1,
+      48000,
+      2
+    ]
+  ],
+  "existing_installation_matches": {
+    "Main": {
+      "matching_asset_paths": 26,
+      "matching_alias_paths": 23,
+      "alias_paths": [
+        "sound/weapons/antitank/rat_01.wav",
+        "sound/weapons/bar/bar_01.wav",
+        "sound/weapons/bren/bren_01.wav",
+        "sound/weapons/colt/colt45_01.wav",
+        "sound/weapons/enfield/enfield_01.wav",
+        "sound/weapons/fg42/fg42_01_temp.wav",
+        "sound/weapons/kar98k/kar98_01.wav",
+        "sound/weapons/kar98k/kar98_sniper.wav",
+        "sound/weapons/luger/luger_01.wav",
+        "sound/weapons/m1carbine/m1carbine_01.wav",
+        "sound/weapons/m1garand/m1garand_01.wav",
+        "sound/weapons/m1garand/m1garand_ping01.wav",
+        "sound/weapons/mg42/mg42_cooldown.wav",
+        "sound/weapons/mg42/mg42_loop02.wav",
+        "sound/weapons/mp40/mp40_01.wav",
+        "sound/weapons/mp44/mp44_01.wav",
+        "sound/weapons/nagant/nagant_01.wav",
+        "sound/weapons/nagant/nagant_sniper.wav",
+        "sound/weapons/panzerfaust/panzerfaust_fire.wav",
+        "sound/weapons/ppsh/ppsh_01.wav",
+        "sound/weapons/springfield/springfield_01.wav",
+        "sound/weapons/sten/sten_01.wav",
+        "sound/weapons/thompson/thompson_01.wav"
+      ]
+    },
+    "uo": {
+      "matching_asset_paths": 1,
+      "matching_alias_paths": 24,
+      "alias_paths": [
+        "sound/weapons/antitank/rat_01.wav",
+        "sound/weapons/bar/bar_01.wav",
+        "sound/weapons/bren/bren_01.wav",
+        "sound/weapons/colt/colt45_01.wav",
+        "sound/weapons/enfield/enfield_01.wav",
+        "sound/weapons/fg42/fg42_01_temp.wav",
+        "sound/weapons/kar98k/kar98_01.wav",
+        "sound/weapons/kar98k/kar98_sniper.wav",
+        "sound/weapons/luger/luger_01.wav",
+        "sound/weapons/m1carbine/m1carbine_01.wav",
+        "sound/weapons/m1garand/m1garand_01.wav",
+        "sound/weapons/m1garand/m1garand_ping01.wav",
+        "sound/weapons/mg42/mg42_cooldown.wav",
+        "sound/weapons/mg42/mg42_loop.wav",
+        "sound/weapons/mg42/mg42_loop02.wav",
+        "sound/weapons/mp40/mp40_01.wav",
+        "sound/weapons/mp44/mp44_01.wav",
+        "sound/weapons/nagant/nagant_01.wav",
+        "sound/weapons/nagant/nagant_sniper.wav",
+        "sound/weapons/panzerfaust/panzerfaust_fire.wav",
+        "sound/weapons/ppsh/ppsh_01.wav",
+        "sound/weapons/springfield/springfield_01.wav",
+        "sound/weapons/sten/sten_01.wav",
+        "sound/weapons/thompson/thompson_01.wav"
+      ]
+    },
+    "sp_improved": {
+      "matching_asset_paths": 0,
+      "matching_alias_paths": 24,
+      "alias_paths": [
+        "sound/weapons/antitank/rat_01.wav",
+        "sound/weapons/bar/bar_01.wav",
+        "sound/weapons/bren/bren_01.wav",
+        "sound/weapons/colt/colt45_01.wav",
+        "sound/weapons/enfield/enfield_01.wav",
+        "sound/weapons/fg42/fg42_01_temp.wav",
+        "sound/weapons/kar98k/kar98_01.wav",
+        "sound/weapons/kar98k/kar98_sniper.wav",
+        "sound/weapons/luger/luger_01.wav",
+        "sound/weapons/m1carbine/m1carbine_01.wav",
+        "sound/weapons/m1garand/m1garand_01.wav",
+        "sound/weapons/m1garand/m1garand_ping01.wav",
+        "sound/weapons/mg42/mg42_cooldown.wav",
+        "sound/weapons/mg42/mg42_loop.wav",
+        "sound/weapons/mg42/mg42_loop02.wav",
+        "sound/weapons/mp40/mp40_01.wav",
+        "sound/weapons/mp44/mp44_01.wav",
+        "sound/weapons/nagant/nagant_01.wav",
+        "sound/weapons/nagant/nagant_sniper.wav",
+        "sound/weapons/panzerfaust/panzerfaust_fire.wav",
+        "sound/weapons/ppsh/ppsh_01.wav",
+        "sound/weapons/springfield/springfield_01.wav",
+        "sound/weapons/sten/sten_01.wav",
+        "sound/weapons/thompson/thompson_01.wav"
+      ]
+    },
+    "UnitedFronts": {
+      "matching_asset_paths": 25,
+      "matching_alias_paths": 23,
+      "alias_paths": [
+        "sound/weapons/antitank/rat_01.wav",
+        "sound/weapons/bar/bar_01.wav",
+        "sound/weapons/bren/bren_01.wav",
+        "sound/weapons/colt/colt45_01.wav",
+        "sound/weapons/enfield/enfield_01.wav",
+        "sound/weapons/fg42/fg42_01_temp.wav",
+        "sound/weapons/kar98k/kar98_01.wav",
+        "sound/weapons/kar98k/kar98_sniper.wav",
+        "sound/weapons/luger/luger_01.wav",
+        "sound/weapons/m1carbine/m1carbine_01.wav",
+        "sound/weapons/m1garand/m1garand_01.wav",
+        "sound/weapons/m1garand/m1garand_ping01.wav",
+        "sound/weapons/mg42/mg42_cooldown.wav",
+        "sound/weapons/mg42/mg42_loop.wav",
+        "sound/weapons/mp40/mp40_01.wav",
+        "sound/weapons/mp44/mp44_01.wav",
+        "sound/weapons/nagant/nagant_01.wav",
+        "sound/weapons/nagant/nagant_sniper.wav",
+        "sound/weapons/panzerfaust/panzerfaust_fire.wav",
+        "sound/weapons/ppsh/ppsh_01.wav",
+        "sound/weapons/springfield/springfield_01.wav",
+        "sound/weapons/sten/sten_01.wav",
+        "sound/weapons/thompson/thompson_01.wav"
+      ]
+    }
+  },
+  "runtime_verified": false
+}

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "installed_game_package": "876a1c62b33a9218a698c579c59045da85621c63a289940076778be8be114590",
+  "launcher_graph": "dcbd6030b68cbaf6635bbcc5617db66d7896313daa59e052c80df16044250501",
+  "session_worker": "frozen Linux launcher",
+  "before": {
+    "sys_cpuMHz": "1",
+    "sys_sysMB": "16",
+    "sys_vidMB": "16",
+    "s_volume": "0.37"
+  },
+  "exit_code": 0,
+  "after": {
+    "sys_cpuMHz": "2903.91",
+    "sys_sysMB": "1024",
+    "sys_vidMB": "1024",
+    "s_volume": "0.37"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "test_run_commit": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "native_fixture_count": 36,
+  "native_test_inputs_git_ids": {
+    ".github/workflows/development.yml": "9d543f4922adaf360931aa0e6cd51d24a8757498",
+    "src": "e475e473c7f04e50432ee2a6cb1231db49f73df5",
+    "tests": "f8918169bea94455985662880e548b63f68392dd",
+    "installer": "8875f1061e1f49f425e6cdded56d19681e80c584"
+  },
+  "compilation_inputs": [
+    "tests/test_actor_eligibility.cpp",
+    "tests/test_anim_fragments.cpp",
+    "tests/test_archive_rules.cpp",
+    "tests/test_asset_bootstrap.cpp",
+    "tests/test_cinematics.cpp",
+    "tests/test_first_use_resources.cpp",
+    "tests/test_host_body_ownership.cpp",
+    "tests/test_host_body_policy.cpp",
+    "tests/test_host_rules.cpp",
+    "tests/test_input_frame_clock.cpp",
+    "tests/test_inventory_preservation.cpp",
+    "tests/test_mt_epoch.cpp",
+    "tests/test_near_body_draw.cpp",
+    "tests/test_party_native_bridge.cpp",
+    "tests/test_patch_ownership.cpp",
+    "tests/test_peer_inventory.cpp",
+    "tests/test_peer_pose.cpp",
+    "tests/test_peer_vitals.cpp",
+    "tests/test_pregame_gate.cpp",
+    "tests/test_qa_deferred_models.cpp",
+    "tests/test_qa_dobj_mapping_barrier.cpp",
+    "tests/test_qa_renderer_preload.cpp",
+    "tests/test_reload_delivery.cpp",
+    "tests/test_resource_approval_save.cpp",
+    "tests/test_resource_bootstrap_state.cpp",
+    "tests/test_resource_mapping_barrier.cpp",
+    "tests/test_resource_model_shadow.cpp",
+    "tests/test_save_provenance.cpp",
+    "tests/test_saved_ghost_cleanup.cpp",
+    "tests/test_saved_remote_patch.cpp",
+    "tests/test_spawn_ticket.cpp",
+    "tests/test_suite_protocol.cpp",
+    "tests/test_teammate_nameplate.cpp",
+    "tests/test_tree_ownership.cpp",
+    "tests/test_weapon_selection.cpp",
+    "tests/test_world_wire.cpp"
+  ],
+  "platforms": {
+    "linux": {
+      "verified_non_launcher_locks": 136,
+      "core_sha256": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+      "yap_sha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+    },
+    "windows": {
+      "verified_non_launcher_locks": 136,
+      "core_sha256": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+      "yap_sha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+    }
+  },
+  "baseline_result": "../../qa-mainline064-run30/evidence/exact-native-sanitizers/result.json",
+  "scope": "Prior passing native C++ ASan and UBSan results with identical fixture input trees and shared runtime locks. Exact candidate gameplay and hosted CI are separate."
+}

@@ -1,0 +1,16 @@
+{
+  "candidate": 26,
+  "ok": false,
+  "scope": "native Windows input in the CoDCoop QEMU guest",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "coop/launcher/CoD-Coop-Launcher.exe": "7f09ff1faa0489a5d316126f000f46faa0d8b5c94afae0d631387ef1a438f293",
+    "steam_api.dll": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003",
+    "coop/suite-check.exe": "0cd064f6d495114db2def1fecbd5cded9898c92a7c77d30083781594724637a8"
+  },
+  "experimentalSealExit": 1,
+  "experimentalSealOutput": "",
+  "experimentalSealError": "CoDCoop: wrong pinned content: plugins/yap/DDRAW.dll\r\n",
+  "error": "Experimental fixture sealing failed"
+}

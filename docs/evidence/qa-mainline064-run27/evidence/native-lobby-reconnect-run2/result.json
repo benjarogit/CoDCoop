@@ -1,0 +1,55 @@
+{
+  "candidate": 27,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players, same-machine UDP",
+  "arrangement": "UO menu lobby, owned guest game process exit, reconnect, and start Training",
+  "phases": {
+    "guest_ownership": {
+      "verified_pid": 1449836,
+      "process_name": "start.exe",
+      "private_prefix": true,
+      "private_game_tree": true,
+      "game_executable": true
+    },
+    "lobby": {
+      "host_roster_counts": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "old_guest_pid": 1449836,
+      "replacement_guest_pid": 1450152
+    },
+    "mission": {
+      "map": "training",
+      "slot": 1,
+      "joined": true,
+      "snapshot_num": 1
+    },
+    "replacement_guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1450152,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1449537,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "plugins/yap/DDRAW.dll": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+  },
+  "artifact_sha256": "0f53a4129dab3e41bd4f0f3c38e2aab2a02a24b817fa46c1a0d64262ab703bd4",
+  "package_source_commit": "5c4bfe4916126a8a81cc22b3ffe0de76973e35a4",
+  "temporary_removed": true
+}

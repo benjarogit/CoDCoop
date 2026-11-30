@@ -1,0 +1,27 @@
+{
+  "candidate": 31,
+  "package_source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "archive_sha256": {
+    "Install-CoD-Coop-Linux-x86_64.AppImage": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+    "Install-CoD-Coop-Windows-x86_64.zip": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413"
+  },
+  "input_audit_sha256": "d8432855cc7997a19b5c6a6d3b2ce09b2ee9d1093cbdcc24cbbe017b8bc5d06a",
+  "selected_scope": "Selected third-party paths shared by both installer archives",
+  "groups": {
+    "additional_visual_mod_archives": 2,
+    "english_game_language_archives": 7,
+    "original_campaign_mod_archives": 2,
+    "original_executables_and_engine_modules": 10
+  },
+  "selected_paths": 21,
+  "manifest_listed_complete_base_archives_present": false,
+  "public_references": {
+    "sp_improved_list": "https://www.moddb.com/mods/singleplayer-improved/downloads",
+    "sp_improved_full": "https://www.moddb.com/mods/singleplayer-improved/downloads/singleplayer-improved-15-full",
+    "united_fronts": "https://www.moddb.com/mods/call-of-duty-united-fronts/downloads/united-fronts-11",
+    "steamworks_sdk": "https://partner.steamgames.com/doc/sdk/api",
+    "rad_licensing": "https://www.radgametools.com/sales.htm"
+  },
+  "public_references_scope": "Download listings, SDK instructions and licensing information. No candidate archive or DLL bytes were compared against those sources.",
+  "candidate_redistribution_evidence": "unresolved"
+}

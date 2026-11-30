@@ -1,0 +1,20 @@
+{
+  "launchers": {
+    "linux": {
+      "executable_sha256": "c3b1bbb0326adb5313241467a37b96d78e668d6da1992784d770c75a5f57f47e",
+      "source_graph_sha256": "be2cacd15124e0e25f632f73efbeb9ef333d11e535d05f44832d2209a5022bbf"
+    },
+    "windows": {
+      "executable_sha256": "0991ae26e05b245a22ac5e4b09f8a07f73ab4fc00e9856637f778ac2557be0c6",
+      "source_graph_sha256": "be2cacd15124e0e25f632f73efbeb9ef333d11e535d05f44832d2209a5022bbf"
+    }
+  },
+  "linux_abi": {
+    "root": "build/launcher/CoD-Coop-Launcher",
+    "maximum_allowed": "2.35",
+    "elf_files": 200,
+    "maximum_required": "2.35",
+    "violations": [],
+    "ok": true
+  }
+}

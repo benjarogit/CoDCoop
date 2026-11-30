@@ -1,0 +1,135 @@
+{
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "entry_map": "credits",
+  "package_run": 31,
+  "ok": true,
+  "package_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "installer_sha256": {
+    "Install-CoD-Coop-Linux-x86_64.AppImage": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+    "Install-CoD-Coop-Windows-x86_64.zip": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413"
+  },
+  "launcher_graph": "6822d3fc5b4bbc2863a51110ea297b493253d83c328152fbd37b3562e580b86c",
+  "installed_core_sha256": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+  "installed_yap_sha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d",
+  "host_launch_observed_after_seconds": 5.8,
+  "host_ready_after_launch_seconds": 44.8,
+  "before": {
+    "runtime": [
+      {
+        "variant": "sp_improved",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 77186078,
+        "map": "credits",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "sp_improved",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 77523148,
+        "map": "credits",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      1668,
+      1769160
+    ]
+  },
+  "credits_finished_seconds": 621.0,
+  "both_restarted_after_seconds": 5.3,
+  "both_ready_after_seconds": 24.2,
+  "after": {
+    "runtime": [
+      {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 77762296,
+        "map": "intro",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "united_fronts",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 78099078,
+        "map": "intro",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      3620,
+      1779065
+    ]
+  },
+  "automatic_mixed_reconnect": true,
+  "temporary_removed": true,
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1668,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 3620,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "guest_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1769160,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 1779065,
+      "code": 0,
+      "forced": false
+    }
+  ]
+}

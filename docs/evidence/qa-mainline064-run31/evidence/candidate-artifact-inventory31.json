@@ -1,0 +1,36 @@
+{
+  "candidate": 31,
+  "version": "0.6.4",
+  "source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "launcher_build": "6822d3fc",
+  "tested_documentation_revision": "aa12da7f9ceee92f0de62fbdbfe48a9467ed8ac9",
+  "verification_file_sha256": "73ca3930ca7b7495ab26993b21ef04727427bc6060a6efd73734ab244ec91d77",
+  "artifacts": {
+    "Install-CoD-Coop-Windows-x86_64.zip": {
+      "role": "windows_player_package",
+      "sha256": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413",
+      "bytes": 1453300057
+    },
+    "Install-CoD-Coop-Linux-x86_64.AppImage": {
+      "role": "linux_player_package",
+      "sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+      "bytes": 1371888120
+    },
+    "CoDUO-YAP-633d5517-source.zip": {
+      "role": "corresponding_source",
+      "sha256": "1b4e17af211842bb11290595177f9edb86f2c01030f973854a91d77c3280ac3c",
+      "bytes": 943961
+    },
+    "Install-CoD-Coop.exe": {
+      "role": "member_of_windows_package",
+      "sha256": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+      "bytes": 3749376
+    }
+  },
+  "private_workdir_files": [
+    "Install-CoD-Coop.provenance.json",
+    "native-repair-delta.zip"
+  ],
+  "scope": "Internal inventory. The four recorded artifacts and SHA256SUMS were hashed. The standalone setup hash also matches the member of the Windows ZIP. No upload was attempted.",
+  "release_approval_pending": true
+}

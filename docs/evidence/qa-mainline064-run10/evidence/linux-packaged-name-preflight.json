@@ -1,0 +1,6 @@
+{
+  "setup_sha256": "fca08b3624ddadce48b34b918599266c77231709861cc26f4c9b9af926cd0d6c",
+  "exit_code": 2,
+  "profile_byte_exact": true,
+  "preflight_before_installation": true
+}

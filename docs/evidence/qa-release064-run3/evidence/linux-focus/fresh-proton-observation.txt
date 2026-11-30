@@ -1,0 +1,10 @@
+Window property before dismissing:
+WM_NAME(STRING) = "WIN_COMPUTER_CHANGE_TITLE"
+
+The captured dialog body reads WIN_COMPUTER_CHANGE_BODY.
+After focusing the modal and sending Tab then Enter via the isolated
+KWin input interface, its X11 window disappeared from _NET_CLIENT_LIST.
+
+Compositor check while the game was starting, before the modal:
+_NET_SHOWING_DESKTOP went through CARDINAL values 0 and 1 after Super+D
+and returned to 0. This did not check focus from a running mission.

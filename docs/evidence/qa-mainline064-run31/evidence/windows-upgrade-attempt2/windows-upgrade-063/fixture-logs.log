@@ -1,0 +1,51 @@
+check-063.err
+check-063.out
+    "cod1": {
+      "count": 0,
+      "latest": null
+    },
+    "uo": {
+      "count": 0,
+      "latest": null
+    },
+    "sp_improved": {
+      "count": 0,
+      "latest": null
+    },
+    "united_fronts": {
+      "count": 0,
+      "latest": null
+    }
+  }
+}
+check-candidate31.err
+check-candidate31.out
+    "uo": {
+      "count": 1,
+      "latest": {
+        "name": "autosave/upgrade31.svg",
+        "modified": "2026-11-30T06:16:48.196947+00:00"
+      }
+    },
+    "sp_improved": {
+      "count": 0,
+      "latest": null
+    },
+    "united_fronts": {
+      "count": 0,
+      "latest": null
+    }
+  },
+  "reused_verification": false
+}
+install-063.err
+install-063.out
+CoDCoop: installation complete; required suite files verified.
+legacy-preview.err
+legacy-preview.out
+CoDCoop: uninstall verified. Run again without --dry-run to remove CoDCoop.
+upgrade.err
+upgrade.out
+CoDCoop: installation complete; required suite files verified.
+#< CLIXML
+<Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">2</I64><PR N="Record"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>

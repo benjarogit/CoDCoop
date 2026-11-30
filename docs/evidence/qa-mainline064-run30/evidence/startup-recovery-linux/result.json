@@ -1,0 +1,31 @@
+{
+  "candidate": 30,
+  "scope": "Candidate 30 Linux/Wine Pathfinder on private Xvfb with a synthetic previous exit and changed hardware values, using a freshly sealed copy of an installed fixture.",
+  "results": {
+    "800x600": {
+      "ok": false,
+      "mode": "800x600",
+      "display_mode": "windowed",
+      "graph": "9844d79f8de5ec34499aacb180701df881bf32c0cfe4d8151d6f0cb596836eab",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 15.13,
+      "previous_exit_archived": true,
+      "hardware_values_before": {
+        "sys_cpuMHz": "1",
+        "sys_sysMB": "16",
+        "sys_vidMB": "16"
+      },
+      "hardware_values_after": {
+        "sys_cpuMHz": "2903.93",
+        "sys_sysMB": "1024",
+        "sys_vidMB": "1024"
+      },
+      "error": "The engine did not take its hardware-change prompt path",
+      "driver_exit": 1
+    }
+  },
+  "commit": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "appimage_sha256": "e2a97c8551300083d4413004e30f2cc174ce554dab27aec78e45161e7096a96a",
+  "temporary_removed": true,
+  "passed": false
+}

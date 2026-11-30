@@ -1,0 +1,27 @@
+{
+  "candidate": 31,
+  "version": "0.6.4",
+  "source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "launcher_build": "6822d3fc",
+  "proposed_release_assets_verified": {
+    "Install-CoD-Coop-Windows-x86_64.zip": {
+      "role": "windows_player_package",
+      "sha256": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413",
+      "bytes": 1453300057
+    },
+    "Install-CoD-Coop-Linux-x86_64.AppImage": {
+      "role": "linux_player_package",
+      "sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+      "bytes": 1371888120
+    },
+    "CoDUO-YAP-633d5517-source.zip": {
+      "role": "corresponding_source",
+      "sha256": "1b4e17af211842bb11290595177f9edb86f2c01030f973854a91d77c3280ac3c",
+      "bytes": 943961
+    }
+  },
+  "checksum_file_sha256": "0292141e5266910aacab52c4972ccde859120ef6edda0668e13b85d1c641ea31",
+  "windows_setup_member_sha256": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+  "released": false,
+  "release_approval_pending": true
+}

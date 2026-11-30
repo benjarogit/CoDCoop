@@ -1,0 +1,1 @@
+XWAYLAND: error marshalling arguments for lock_pointer (signature noo?ou): null value passed for arg 2

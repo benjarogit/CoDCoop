@@ -1,0 +1,87 @@
+{
+  "transport": "IPv4 UDP loopback",
+  "systems": [
+    "Linux/Wine",
+    "Linux/Wine"
+  ],
+  "core_sha256": "1809acaade162e8909245298af7c051704240127812ec6c90e2c55b86d6e66e2",
+  "port": 28981,
+  "passed": true,
+  "missions": {
+    "kuban1": {
+      "before_join": {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 24000249,
+        "map": "kuban1",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      "runtime": [
+        {
+          "variant": "united_fronts",
+          "role": "host",
+          "joined": false,
+          "render_ready": true,
+          "live_players": 2,
+          "tick": 24015859,
+          "map": "kuban1",
+          "mainline_finished": false,
+          "reserved_members": false,
+          "switch": {
+            "transaction": 0,
+            "phase": 0,
+            "retry_round": 0,
+            "waiting": false
+          }
+        },
+        {
+          "variant": "united_fronts",
+          "role": "joiner",
+          "joined": true,
+          "render_ready": true,
+          "live_players": 0,
+          "tick": 24015899,
+          "map": "kuban1",
+          "mainline_finished": false,
+          "reserved_members": false,
+          "switch": {
+            "transaction": 0,
+            "phase": 0,
+            "retry_round": 0,
+            "waiting": false
+          }
+        }
+      ],
+      "join_seconds": 15.55,
+      "guest_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1003200,
+          "code": 0,
+          "forced": false
+        }
+      ],
+      "host_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1002971,
+          "code": 0,
+          "forced": false
+        }
+      ]
+    }
+  },
+  "coverage": "mission load, late join and clean exit; no campaign completion",
+  "fixture_file_count": 591,
+  "temporary_removed": true
+}

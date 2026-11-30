@@ -1,0 +1,22 @@
+{
+  "candidate": 28,
+  "source_commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "scope": "Isolated suite reconstruction with local test sources. The production installers and archives still ship their original payloads.",
+  "platforms": {
+    "linux": {
+      "verified_files": 554,
+      "separate_qa_game_inputs": 20,
+      "missing_steam_dll_rejected": true,
+      "matches_original_candidate_inventory": true
+    },
+    "windows": {
+      "verified_files": 395,
+      "separate_qa_game_inputs": 20,
+      "missing_steam_dll_rejected": true,
+      "matches_original_candidate_inventory": true
+    }
+  },
+  "temporary_removed": true,
+  "requires_public_steam_dll_source_proof": true,
+  "distribution_clearance_established": false
+}

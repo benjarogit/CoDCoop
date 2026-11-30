@@ -1,0 +1,16 @@
+{
+  "branch": "release/0.6.4-candidate28-guides",
+  "base": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "commit": "c78c8991eabe4131e175b3cea17816fae2bd19e1",
+  "changed": [
+    "docs/linux.md",
+    "docs/linux.de.md",
+    "docs/screenshots/coop-launcher-host-en.png",
+    "docs/screenshots/coop-launcher-join-en.png",
+    "docs/screenshots/coop-launcher-host-de.png",
+    "docs/screenshots/coop-launcher-join-de.png",
+    "docs/screenshots/setup-linux-folder-en.png",
+    "docs/screenshots/setup-linux-folder-de.png"
+  ],
+  "publication": "local only"
+}

@@ -1,0 +1,34 @@
+01:55:45.422 cmd: savegame qai26_absb
+01:55:45.516 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=3162112 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:45.516 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=3162112 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:45.663 inventory: native save copy ownership recorded: save/temp.svg -> save/qai26_absb.svg
+01:55:48.086 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=3145728 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:48.086 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=3145728 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:48.229 cmd: savegame qai26_absa
+01:55:48.352 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=3145728 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:48.352 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=3145728 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:48.372 inventory: native save copy ownership recorded: save/temp.svg -> save/qai26_absa.svg
+01:55:54.792 cmd: savegame qai26_rstb
+01:55:54.884 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=0 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:54.884 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=0 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:54.915 inventory: native save copy ownership recorded: save/temp.svg -> save/qai26_rstb.svg
+01:55:58.002 cmd: savegame qai26_rsta
+01:55:58.102 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=0 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:58.102 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=0 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:58.170 inventory: native save copy ownership recorded: save/temp.svg -> save/qai26_rsta.svg
+01:55:58.799 cmd: savegame qai26_tabb
+01:55:58.966 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=0 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:58.966 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=0 health=600 view=0.000000,29.998169,0.000000 prone=0.000000,0.000000,0.000000
+01:55:59.002 inventory: native save copy ownership recorded: save/temp.svg -> save/qai26_tabb.svg
+01:56:01.596 cmd: savegame qai26_taba
+01:56:01.652 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=0 health=600 view=87.890625,-165.981445,0.000000 prone=0.000000,0.000000,0.000000
+01:56:01.652 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=0 health=600 view=87.890625,-165.981445,0.000000 prone=0.000000,0.000000,0.000000
+01:56:01.689 inventory: native save copy ownership recorded: save/temp.svg -> save/qai26_taba.svg
+01:56:02.342 cmd: savegame qai26_relb
+01:56:02.393 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=0 health=600 view=87.890625,-165.981445,0.000000 prone=0.000000,0.000000,0.000000
+01:56:02.393 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=0 health=600 view=87.890625,-165.981445,0.000000 prone=0.000000,0.000000,0.000000
+01:56:02.427 inventory: native save copy ownership recorded: save/temp.svg -> save/qai26_relb.svg
+01:56:06.388 cmd: savegame qai26_rela
+01:56:06.486 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=0 health=600 view=87.890625,-168.618164,0.000000 prone=0.000000,0.000000,0.000000
+01:56:06.486 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=0 health=600 view=87.890625,-168.618164,0.000000 prone=0.000000,0.000000,0.000000
+01:56:06.509 inventory: native save copy ownership recorded: save/temp.svg -> save/qai26_rela.svg

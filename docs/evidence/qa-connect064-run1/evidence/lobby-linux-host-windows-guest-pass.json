@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-28",
+  "build": "v0.6.4-preview",
+  "method": "Manual lobby join via Steam address",
+  "linux_host": {
+    "lobby_players": 2,
+    "lobby_players_at": "17:07:42.533",
+    "mission_initialized_at": "17:08:39.713",
+    "map": "pathfinder",
+    "live_players": 2
+  },
+  "windows_guest": {
+    "lobby_players": 2,
+    "lobby_players_at": "17:07:40.507",
+    "joined": true,
+    "slot": 1,
+    "map": "pathfinder",
+    "joined_at": "17:08:48.096"
+  },
+  "user_confirmed_automatic_mission_join": true
+}

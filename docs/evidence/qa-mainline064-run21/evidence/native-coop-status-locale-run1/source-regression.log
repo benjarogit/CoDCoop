@@ -1,0 +1,301 @@
+........................ok: /tmp/tmpu_aab9yt/Main/pakz_coop.pk3
+ok: /tmp/tmpu_aab9yt/Main/pakz_coop.pk3
+..............................................CoDCoop 0.6.4 setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmplqfxg604/game
+Overlay: /tmp/tmpazdx0k34
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 51
+CoDSP.exe
+  installed  CoDSP.exe
+  installed  CoDUOSP.exe
+  installed  Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 4 / 51
+pak0.pk3
+  installed  Main/pak0.pk3
+  installed  Main/pak1.pk3
+  installed  Main/pak2.pk3
+Checking and copying Co-op files · file 7 / 51
+pak3.pk3
+  installed  Main/pak3.pk3
+  installed  Main/pak4.pk3
+Checking and copying Co-op files · file 9 / 51
+pak5.pk3
+  installed  Main/pak5.pk3
+  installed  Main/pak6.pk3
+  installed  Main/pak8.pk3
+Checking and copying Co-op files · file 12 / 51
+pak9.pk3
+  installed  Main/pak9.pk3
+  installed  Main/paka.pk3
+Checking and copying Co-op files · file 14 / 51
+pakz_coop.pk3
+  installed  Main/pakz_coop.pk3
+  installed  Main/zzz_patch.pk3
+  installed  Main/zzzz_coop_triggers.pk3
+Checking and copying Co-op files · file 17 / 51
+zzzzzzz_kar98k_firing_anim_fix.pk3
+  installed  Main/zzzzzzz_kar98k_firing_anim_fix.pk3
+  installed  UnitedFronts/ZUnitedFronts_1.1_beta.pk3
+Checking and copying Co-op files · file 19 / 51
+zzzz_codcoop.pk3
+  installed  UnitedFronts/zzzz_codcoop.pk3
+  installed  UnitedFronts/zzzz_coop_triggers.pk3
+  installed  cgamex86.dll
+Checking and copying Co-op files · file 22 / 51
+codcoop_core.dll
+  installed  codcoop_core.dll
+  installed  coop/languages/de/Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 24 / 51
+localized_english_codcoop_ui.pk3
+  installed  coop/languages/en/Main/localized_english_codcoop_ui.pk3
+  installed  coop/languages/en/manifest.json
+  installed  coop/launcher/CoD-Coop-Launcher
+Checking and copying Co-op files · file 27 / 51
+runtime-lock.json
+  installed  coop/runtime-lock.json
+  installed  coop/variants.json
+  installed  ddraw.dll
+Checking and copying Co-op files · file 30 / 51
+gamex86.dll
+  installed  gamex86.dll
+  installed  plugins/yap/DDRAW.dll
+Checking and copying Co-op files · file 32 / 51
+sp_improved_1.5.pk3
+  installed  sp_improved/sp_improved_1.5.pk3
+  installed  sp_improved/zzzz_codcoop.pk3
+  installed  sp_improved/zzzz_coop_triggers.pk3
+Checking and copying Co-op files · file 35 / 51
+zzzzzz_codcoop_mainline.pk3
+  installed  sp_improved/zzzzzz_codcoop_mainline.pk3
+  installed  steam_api.dll
+Checking and copying Co-op files · file 37 / 51
+uix86.dll
+  installed  uix86.dll
+  installed  uo/pakuo00.pk3
+  installed  uo/pakuo01.pk3
+Checking and copying Co-op files · file 40 / 51
+pakuo02.pk3
+  installed  uo/pakuo02.pk3
+  installed  uo/pakuo03.pk3
+Checking and copying Co-op files · file 42 / 51
+pakuo04.pk3
+  installed  uo/pakuo04.pk3
+  installed  uo/pakuo05.pk3
+  installed  uo/pakuo06.pk3
+Checking and copying Co-op files · file 45 / 51
+pakuo06_lowres.pk3
+  installed  uo/pakuo06_lowres.pk3
+  installed  uo/pakuo07.pk3
+Checking and copying Co-op files · file 47 / 51
+pakz_coop.pk3
+  installed  uo/pakz_coop.pk3
+  installed  uo/zzzz_coop_triggers.pk3
+  installed  uo_cgamex86.dll
+Checking and copying Co-op files · file 50 / 51
+uo_gamex86.dll
+  installed  uo_gamex86.dll
+Checking and copying Co-op files · file 51 / 51
+uo_uix86.dll
+  installed  uo_uix86.dll
+Installing English language files
+  installed  Main/localized_english_codcoop_ui.pk3
+Verifying the installation
+CoDCoop: seal complete
+CoDCoop added to the application menu.
+INSTALLATION COMPLETE: required suite files verified. Gameplay acceptance is tracked separately.
+CoDCoop 0.6.4 setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmplqfxg604/game
+Overlay: /tmp/tmpazdx0k34
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 51
+CoDSP.exe
+  installed  Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 4 / 51
+pak0.pk3
+Checking and copying Co-op files · file 7 / 51
+pak3.pk3
+Checking and copying Co-op files · file 9 / 51
+pak5.pk3
+Checking and copying Co-op files · file 12 / 51
+pak9.pk3
+Checking and copying Co-op files · file 14 / 51
+pakz_coop.pk3
+Checking and copying Co-op files · file 17 / 51
+zzzzzzz_kar98k_firing_anim_fix.pk3
+Checking and copying Co-op files · file 19 / 51
+zzzz_codcoop.pk3
+Checking and copying Co-op files · file 22 / 51
+codcoop_core.dll
+Checking and copying Co-op files · file 24 / 51
+localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 27 / 51
+runtime-lock.json
+Checking and copying Co-op files · file 30 / 51
+gamex86.dll
+Checking and copying Co-op files · file 32 / 51
+sp_improved_1.5.pk3
+Checking and copying Co-op files · file 35 / 51
+zzzzzz_codcoop_mainline.pk3
+Checking and copying Co-op files · file 37 / 51
+uix86.dll
+Checking and copying Co-op files · file 40 / 51
+pakuo02.pk3
+Checking and copying Co-op files · file 42 / 51
+pakuo04.pk3
+Checking and copying Co-op files · file 45 / 51
+pakuo06_lowres.pk3
+Checking and copying Co-op files · file 47 / 51
+pakz_coop.pk3
+Checking and copying Co-op files · file 50 / 51
+uo_gamex86.dll
+Checking and copying Co-op files · file 51 / 51
+uo_uix86.dll
+Installing English language files
+  installed  Main/localized_english_codcoop_ui.pk3
+Verifying the installation
+CoDCoop: seal complete
+CoDCoop added to the application menu.
+INSTALLATION COMPLETE: required suite files verified. Gameplay acceptance is tracked separately.
+Installation restored from backup: 20261129-224613-1250792-1795988773271213205
+...............................................................................ssssssDownloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+.Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Verifying asset.zip
+.Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+.Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+.Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (50%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+.sssssssssssssssssssssssssssssssssssssssCoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmp9tj33qjy/game
+Overlay: /tmp/tmp9tj33qjy/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Required suite patch missing or changed in payload: Main/zzz_patch.pk3. Rebuild or download the complete matching suite payload.
+CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpyqdi63tw/game
+Overlay: /tmp/tmpyqdi63tw/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Required suite patch missing or changed in payload: Main/zzz_patch.pk3. Rebuild or download the complete matching suite payload.
+.CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmp5cu874kc/game
+Overlay: /tmp/tmp5cu874kc/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Original CoD campaign content is missing: Main/pak4.pk3. Restore your complete owned CoD 1.5 installation or use a verified full suite payload; the UO Ready ZIP does not contain this base game data.
+.  removed known invalid one-byte pakb placeholder (backed up)
+...  Einstellungen: 3440x1440, Vollbild, FOV 112 (Hor+), hoch, Name "Player"
+  PCGamingWiki-Fixes: Intro aus, Multicore, maxfps 125, hunkmegs 256,
+                      kein Maus-Lag, korrekte Helligkeit nach Alt+Tab
+....Extracting bad.zip
+..  installed  ddraw.dll
+Installation restored from backup: 20261129-224617-1250792-1795988777657166436
+  installed  ddraw.dll
+Installation restored from backup: 20261129-224617-1250792-1795988777658747415
+..  preserved  Main/config.cfg
+  preserved  uo/config_mp.cfg
+  preserved  sp_improved/uoconfig.cfg
+  preserved  uo/save/test.svg
+.CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmp0cgn4fhq/game
+Overlay: /tmp/tmp0cgn4fhq/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 3
+CoD-Coop-Launcher
+  installed  coop/launcher/CoD-Coop-Launcher
+Checking and copying Co-op files · file 2 / 3
+variants.json
+  installed  coop/variants.json
+Checking and copying Co-op files · file 3 / 3
+ddraw.dll
+  installed  ddraw.dll
+Verifying the installation
+INSTALLATION FAILED: full-suite validation failed; no successful installation receipt was accepted
+Restoring files changed by this attempt.
+.  preserved  Main/config.cfg
+.  skipped package personal file  Main/config.cfg
+  skipped package personal file  uo/save/autosave.svg
+..Installation restored from backup: 20261129-224617-1250792-1795988777667864312
+..Installation restored from backup: 20261129-224617-1250792-1795988777670296751
+...Downloading asset.zip  0.0 / 0.0 MiB (36%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+.CoDCoop added to the application menu.
+Installation restored from backup: 20261129-224617-1250792-1795988777675058417
+CoDCoop added to the application menu.
+Installation restored from backup: 20261129-224617-1250792-1795988777678315341
+CoDCoop added to the application menu.
+Installation restored from backup: 20261129-224617-1250792-1795988777680296191
+.  installed  ddraw.dll
+  installed  new.dll
+.Downloading asset.zip  0.0 / 0.0 MiB (31%)
+Downloading asset.zip  0.0 / 0.0 MiB (0%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+.CoDCoop added to the application menu.
+Uninstall would restore or remove 4 managed files. Personal files stay in place.
+CoDCoop removed. Original files, personal settings and saves were retained.
+...  retired previous owned file  sp_improved/pakzz_codcoop.pk3
+.Verifying asset.zip
+Downloading asset.zip  0.0 / 0.0 MiB (0%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+...........................................................................ss...................................................................  retired previous owned file  Main/zzzzz_codcoop_triggers.pk3
+  installed  Main/zzzz_coop_triggers.pk3
+  retired previous owned file  Main/zzzzz_coop_triggers.pk3
+  installed  Main/zzzz_coop_triggers.pk3
+............................................................................................
+----------------------------------------------------------------------
+Ran 466 tests in 46.292s
+
+OK (skipped=47)

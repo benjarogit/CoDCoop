@@ -1,0 +1,347 @@
+{
+  "candidate": 22,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players, same-machine UDP",
+  "arrangement": "QA directed facing and separation in the real training map; native renderer and launcher",
+  "phases": {
+    "initial": {
+      "host": {
+        "nameplate_drawn_mask": 2,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 22,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.94,
+            207.48
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 1,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "4672616ee76f6973",
+          "",
+          ""
+        ],
+        "slot": 1,
+        "nameplate_probe": {
+          "bodies": 1,
+          "projected": 1,
+          "scenes": 30,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.46,
+            223.3
+          ],
+          "fraction": 1.0
+        }
+      }
+    },
+    "turned_away": {
+      "host": {
+        "nameplate_drawn_mask": 0,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 2,
+          "projected": 0,
+          "scenes": 37,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            646.76,
+            197.17
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 0,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "4672616ee76f6973",
+          "",
+          ""
+        ],
+        "slot": 1,
+        "nameplate_probe": {
+          "bodies": 1,
+          "projected": 0,
+          "scenes": 42,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            628.55,
+            218.52
+          ],
+          "fraction": 1.0
+        }
+      }
+    },
+    "recentered": {
+      "host": {
+        "nameplate_drawn_mask": 2,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 50,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.78,
+            207.49
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 1,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "4672616ee76f6973",
+          "",
+          ""
+        ],
+        "slot": 1,
+        "nameplate_probe": {
+          "bodies": 1,
+          "projected": 1,
+          "scenes": 53,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.74,
+            203.16
+          ],
+          "fraction": 1.0
+        }
+      }
+    },
+    "local_toggle": {
+      "host": {
+        "nameplate_drawn_mask": 2,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 62,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.78,
+            207.49
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 0,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "4672616ee76f6973",
+          "",
+          ""
+        ],
+        "slot": 1,
+        "nameplate_probe": {
+          "bodies": 0,
+          "projected": 0,
+          "scenes": 62,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.52,
+            223.27
+          ],
+          "fraction": 1.0
+        }
+      }
+    },
+    "first_guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1368749,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "restart": {
+      "host": {
+        "nameplate_drawn_mask": 4,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 4,
+          "projected": 4,
+          "scenes": 422,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            320.54,
+            207.45
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 0,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "",
+          "4672616ee76f6973",
+          ""
+        ],
+        "slot": 2,
+        "nameplate_probe": {
+          "bodies": 0,
+          "projected": 0,
+          "scenes": 4,
+          "view": [
+            0,
+            0
+          ],
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "fraction": 0.0
+        }
+      }
+    },
+    "restored": {
+      "host": {
+        "nameplate_drawn_mask": 4,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 4,
+          "projected": 4,
+          "scenes": 450,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.85,
+            207.46
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 1,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "",
+          "4672616ee76f6973",
+          ""
+        ],
+        "slot": 2,
+        "nameplate_probe": {
+          "bodies": 1,
+          "projected": 1,
+          "scenes": 26,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.59,
+            223.31
+          ],
+          "fraction": 1.0
+        }
+      }
+    },
+    "restarted_guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1369110,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1368402,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "artifact_sha256": "14b860ac32eb4f92cd4082e5c34f3dea73ecf7c9843e9be54e505f3953e3fdfe",
+  "source_snapshot_sha256": "31e95a67151de53c91f63774543fdc95018bc6db136fdfd7ec0d883b1d12f2ac",
+  "verified_installed_launcher_sha256": "8663d457f7c6860419b699f5f9b8baa89bd45c210e98c23df87ff78995359c19",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c"
+  },
+  "screenshot_luminance": {
+    "host-name": 0.418374,
+    "guest-name": 0.471328,
+    "guest-hidden": 0.471085,
+    "guest-after-restart": 0.439261,
+    "guest-restored": 0.471654
+  },
+  "temporary_removed": true
+}

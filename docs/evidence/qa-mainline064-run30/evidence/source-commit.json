@@ -1,0 +1,8 @@
+{
+  "commit": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "package_base": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "changed_package_files": [
+    "tools/coop_suite.py",
+    "tools/launch-gui.py"
+  ]
+}

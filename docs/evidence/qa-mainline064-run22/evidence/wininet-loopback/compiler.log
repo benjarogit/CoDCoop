@@ -1,0 +1,9 @@
+/usr/i686-w64-mingw32/bin/ld: /tmp/ccWxvQGW.o:native_download_probe.cpp:(.text+0x19fd2): undefined reference to `_imp__SetBkMode@8'
+/usr/i686-w64-mingw32/bin/ld: /tmp/ccWxvQGW.o:native_download_probe.cpp:(.text+0x1a00e): undefined reference to `_imp__DeleteObject@4'
+/usr/i686-w64-mingw32/bin/ld: /tmp/ccWxvQGW.o:native_download_probe.cpp:(.text+0x1a023): undefined reference to `_imp__DeleteObject@4'
+/usr/i686-w64-mingw32/bin/ld: /tmp/ccWxvQGW.o:native_download_probe.cpp:(.text+0x1a038): undefined reference to `_imp__DeleteObject@4'
+/usr/i686-w64-mingw32/bin/ld: /tmp/ccWxvQGW.o:native_download_probe.cpp:(.text+0x1a68a): undefined reference to `_imp__GetObjectW@12'
+/usr/i686-w64-mingw32/bin/ld: /tmp/ccWxvQGW.o:native_download_probe.cpp:(.text+0x1a6a5): undefined reference to `_imp__CreateFontIndirectW@4'
+/usr/i686-w64-mingw32/bin/ld: /tmp/ccWxvQGW.o:native_download_probe.cpp:(.text+0x1a9da): undefined reference to `_imp__GetObjectW@12'
+/usr/i686-w64-mingw32/bin/ld: /tmp/ccWxvQGW.o:native_download_probe.cpp:(.text+0x1aa16): undefined reference to `_imp__CreateFontIndirectW@4'
+collect2: error: ld gab 1 als Ende-Status zurück

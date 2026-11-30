@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "launcher_graph": "876a1c62b33a9218a698c579c59045da85621c63a289940076778be8be114590",
+  "before": {
+    "sys_cpuMHz": "1",
+    "sys_sysMB": "16",
+    "sys_vidMB": "16",
+    "s_volume": "0.37"
+  },
+  "exit_code": 0,
+  "after": {
+    "sys_cpuMHz": "2903.9",
+    "sys_sysMB": "1024",
+    "sys_vidMB": "1024",
+    "s_volume": "0.37"
+  }
+}

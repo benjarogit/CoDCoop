@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-28",
+  "build": "v0.6.4-preview",
+  "test": "automated leave and rejoin on active mission using game command bridge",
+  "host_os": "Linux",
+  "guest_os": "Windows VM",
+  "map": "pathfinder",
+  "transport": "Steam Networking",
+  "linux_host": {
+    "initial_players": 2,
+    "after_leave_players": 1,
+    "after_rejoin_players": 2,
+    "initial_tick": 37714006,
+    "final_tick": 37725021
+  },
+  "windows_guest": {
+    "pid": 7564,
+    "map": "pathfinder",
+    "joined": true,
+    "slot": 1,
+    "tick": 31923609,
+    "used_steam": true,
+    "same_process": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "commit": "0cf409d003fef0058f85d752eb07235b5f137813",
+  "pages": [
+    "de/guide/connect/index.html",
+    "de/guide/index.html",
+    "de/guide/linux/index.html",
+    "de/index.html",
+    "guide/connect/index.html",
+    "guide/index.html",
+    "guide/linux/index.html",
+    "index.html"
+  ],
+  "checked_guides": {
+    "guide/index.html": [
+      "Rolling back the repair restores the state before that repair.",
+      "Full uninstall requires an installation history"
+    ],
+    "de/guide/index.html": [
+      "Die R\u00fccknahme stellt den Zustand vor dieser Reparatur wieder her.",
+      "Eine vollst\u00e4ndige Deinstallation setzt einen Installationsverlauf voraus"
+    ]
+  },
+  "sources": {
+    "docs/setup.md": "56f6ae94b81d493e0f8902e0a2713628c2dbc2bc81847f9158103f96aaa6d78d",
+    "docs/setup.de.md": "10b7b338ac7c86aeb60d138c59fcdc1b7a27cd6577718042f1d0183c95dea134",
+    "docs/release-0.6.4.md": "3dad0dfc94fe12e7be61a0d50047e30e33fb9a3e5bfe2289e547668f993b452e",
+    "CHANGELOG.md": "6d8828c0eebf89493c673566a33f94005a2d709d5d1d5d3a69413083db678395"
+  },
+  "temporary_removed": true,
+  "deployed": false
+}

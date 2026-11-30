@@ -1,0 +1,13 @@
+{
+  "candidate": 23,
+  "branch": "release/0.6.4-candidate23",
+  "commit": "d650bfb242d8421b4301f910ddf19fd3de4e12df",
+  "parent": "44c38d1414a8fb2271cbf58f65db55cce79949f6",
+  "package_source_manifest_sha256": "dc4f88fca58f11a322a70ee625bc8386e4330850bd775d4c0bb93c00952960f7",
+  "package_manifest_paths_verified": 276,
+  "staged_package_delta_paths": 36,
+  "supplementary_test_and_build_paths": 17,
+  "primary_worktree_unchanged": true,
+  "temporary_worktree_removed": true,
+  "changes_pushed": false
+}

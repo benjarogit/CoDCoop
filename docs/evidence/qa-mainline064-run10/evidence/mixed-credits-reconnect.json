@@ -1,0 +1,126 @@
+{
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "entry_map": "credits",
+  "ok": true,
+  "launcher_graph": "7e12188b7288c5f0b0956b5cb750e622a7f88aa79a2626ad30d43e245f0fc5c6",
+  "host_launch_observed_after_seconds": 5.1,
+  "host_ready_after_launch_seconds": 18.9,
+  "before": {
+    "runtime": [
+      {
+        "variant": "sp_improved",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 17503890,
+        "map": "credits",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "sp_improved",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 17840250,
+        "map": "credits",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      8968,
+      906576
+    ]
+  },
+  "credits_finished_seconds": 623.0,
+  "both_restarted_after_seconds": 9.8,
+  "both_ready_after_seconds": 24.1,
+  "after": {
+    "runtime": [
+      {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 18108250,
+        "map": "intro",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "united_fronts",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 18444815,
+        "map": "intro",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      8036,
+      917938
+    ]
+  },
+  "automatic_mixed_reconnect": true,
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 8968,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 8036,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "guest_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 906576,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 917938,
+      "code": 0,
+      "forced": false
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "environment": "Windows 11 QEMU with local Mesa software OpenGL",
+  "native_state": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 35969234,
+    "map": "training",
+    "mainline_finished": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "native_profile": [
+    "seta coop_mesa_resolution \"2560x1440:1280x720\"",
+    "seta r_customheight \"720\"",
+    "seta r_customwidth \"1280\""
+  ],
+  "larger_display": {
+    "r_customwidth": "2560",
+    "r_customheight": "1440",
+    "coop_mesa_resolution": "0"
+  },
+  "status": "PASS",
+  "supervisor": "{\"phase\": \"running\", \"variant\": \"united_fronts\", \"pid\": 7808, \"recovering\": false}",
+  "native_restart_same_display": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 36051484,
+    "map": "training",
+    "mainline_finished": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "native_clean_exit_log": "{\"phase\": \"previous_unclean_exit\"}\r\n{\"phase\": \"running\", \"variant\": \"united_fronts\", \"pid\": 7224, \"recovering\": false}\r\n{\"phase\": \"exited\", \"code\": 0}\r\n{\"phase\": \"game_stopped\", \"pid\": 7224, \"code\": 0, \"forced\": false}",
+  "larger_display_after_clean_exit": {
+    "r_customwidth": "2560",
+    "r_customheight": "1440",
+    "coop_mesa_resolution": "0"
+  },
+  "clean_exit_status": "PASS"
+}

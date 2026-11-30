@@ -1,0 +1,113 @@
+{
+  "package_run": 27,
+  "host": "Linux/Wine",
+  "guest": "Windows 11 QEMU",
+  "transport": "QEMU user-mode NAT to host through 10.0.2.2:28978",
+  "ok": true,
+  "installer_sha256": {
+    "Install-CoD-Coop-Linux-x86_64.AppImage": {
+      "bytes": 1371879928,
+      "sha256": "0f53a4129dab3e41bd4f0f3c38e2aab2a02a24b817fa46c1a0d64262ab703bd4"
+    },
+    "Install-CoD-Coop-Windows-x86_64.zip": {
+      "bytes": 1453299771,
+      "sha256": "4fdc2607a33fff79b5ceeb5c782cb6cc45351d29c6e5a4c6daed69265b07c13a"
+    }
+  },
+  "launcher_graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+  "installed_core_sha256": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+  "installed_yap_sha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d",
+  "host_before_join": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 55759189,
+    "map": "kuban1",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "seconds_to_party_ready": 48.7,
+  "redirect": {
+    "phase": "matching_host_chapter",
+    "variant": "united_fronts"
+  },
+  "host_pids": [
+    1435316
+  ],
+  "guest_pids": [
+    6456,
+    4680
+  ],
+  "guest_launch_variants": [
+    "sp_improved",
+    "united_fronts"
+  ],
+  "runtime": [
+    {
+      "variant": "united_fronts",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 55807077,
+      "map": "kuban1",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    {
+      "variant": "united_fronts",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 55470859,
+      "map": "kuban1",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  ],
+  "automatic_late_join": true,
+  "temporary_removed": true,
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1435316,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "guest_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 6456,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 4680,
+      "code": 0,
+      "forced": false
+    }
+  ]
+}

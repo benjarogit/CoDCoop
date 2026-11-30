@@ -1,0 +1,10 @@
+{
+  "commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "marker_source_tests_passed": [
+    "test_windows_start_archives_only_a_stale_engine_marker",
+    "test_proton_runner_archives_only_the_selected_engine_marker",
+    "test_proton_process_from_another_installation_does_not_block_archiving"
+  ],
+  "scope": "Three focused existing marker tests and local website check with working-tree Linux guide and screenshot changes. No packaged engine was started.",
+  "temporary_removed": true
+}

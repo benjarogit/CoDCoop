@@ -1,0 +1,26 @@
+{
+  "candidate": 26,
+  "baseline": 25,
+  "suite_version": "0.6.4",
+  "source_snapshot_sha256": "429563b8e3baa2409afcca415399ff38bef147c367611df7e36c86b16dca8c59",
+  "source_checkout_head": "0c0a5efc0fe5fc5bd0f754abfc4c89f7777a0724",
+  "launcher_graph": "55e02476b2d2383c4fd6916847ac66433f08c10d5014072e173ab34ed0634718",
+  "artifacts": {
+    "Install-CoD-Coop.exe": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+    "Install-CoD-Coop-Linux-x86_64.AppImage": "14b860ac32eb4f92cd4082e5c34f3dea73ecf7c9843e9be54e505f3953e3fdfe",
+    "Install-CoD-Coop-Windows-x86_64.zip": "c83c5bbdeb36df80e49c37926f8738dc5eebbc4287d5c51a380dffec2c46eaa7",
+    "CoDUO-YAP-cfb01070-source.zip": "bfb3eb5e16495d43aaae3f384698f06c0019a07b81d4b6b7fa6e8c59789a7653"
+  },
+  "windows_zip_unchanged_members": 395,
+  "windows_zip_changed_members": [
+    "Install-CoD-Coop.exe"
+  ],
+  "artifact_reused_byte_identical": [
+    "Install-CoD-Coop-Linux-x86_64.AppImage",
+    "CoDUO-YAP-cfb01070-source.zip"
+  ],
+  "package_contents_verified": true,
+  "native_setup_acceptance_pending": true,
+  "play_acceptance_pending": true,
+  "distribution_review_pending": true
+}

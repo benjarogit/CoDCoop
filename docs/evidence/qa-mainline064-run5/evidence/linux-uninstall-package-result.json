@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "original_files_verified": 45,
+  "personal_files_verified": 2,
+  "managed_files_verified_after_uninstall": 559,
+  "completed_transactions_uninstalled": 2,
+  "managed_menu_and_icon_removed": true,
+  "backend": "extracted exact run5 CoDCoop 0.6.4 AppImage"
+}

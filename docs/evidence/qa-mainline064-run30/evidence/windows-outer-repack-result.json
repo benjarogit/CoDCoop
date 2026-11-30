@@ -1,0 +1,9 @@
+{
+  "candidate": 30,
+  "artifact": "Install-CoD-Coop-Windows-x86_64.zip",
+  "expected": "39aca61e352833d3fe4dff191b516a58f84bcd6c347c67ed398e319c4a0410d3",
+  "repeated": "39aca61e352833d3fe4dff191b516a58f84bcd6c347c67ed398e319c4a0410d3",
+  "matches": true,
+  "temporary_removed": true,
+  "scope": "Outer Windows ZIP with the existing frozen installer and staged suite"
+}

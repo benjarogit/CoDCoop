@@ -53,7 +53,10 @@ ALLOWED_DUPLICATES = (
 # The site and hygiene checks carry private paths as detection patterns, not as data.
 MARKER_GUARD_FILES = ("tools/check-project-site.py", "tools/check-repo-hygiene.py")
 LEFTOVER_NAMES = (".DS_Store", "Thumbs.db")
-EVIDENCE_PREFIXES = ("run/", "../run/")
+# docs/evidence holds verbatim QA output cited by the documents. Identical
+# result files, absolute paths from the recording host and old markers are
+# expected there: it is a record, not source.
+ARCHIVED_EVIDENCE = "docs/evidence/"
 LINK = re.compile(r"\[[^\]]*\]\(\s*(<[^>]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\s*\)")
 VERSION_HEADING = re.compile(r"^##\s+(\d+\.\d+\.\d+)", re.MULTILINE)
 
@@ -72,6 +75,8 @@ def digest(data: bytes) -> str:
 def duplicate_paths(contents: dict[str, bytes]) -> list[list[str]]:
     groups: dict[str, list[str]] = {}
     for name, data in contents.items():
+        if name.startswith(ARCHIVED_EVIDENCE):
+            continue
         groups.setdefault(digest(data), []).append(name)
     return sorted(
         (
@@ -86,6 +91,8 @@ def duplicate_paths(contents: dict[str, bytes]) -> list[list[str]]:
 def leftover_paths(paths: list[str]) -> list[str]:
     found = []
     for name in paths:
+        if name.startswith(ARCHIVED_EVIDENCE):
+            continue
         base = name.rsplit("/", 1)[-1]
         if base in LEFTOVER_NAMES or base.endswith(LEFTOVER_SUFFIXES):
             found.append(name)
@@ -202,7 +209,7 @@ def marker_issues(
 ) -> list[str]:
     issues = []
     for name, data in contents.items():
-        if name in skip_files:
+        if name in skip_files or name.startswith(ARCHIVED_EVIDENCE):
             continue
         if not name.endswith((".md", ".json", ".yml", ".yaml", ".py", ".sh", ".txt")):
             continue
@@ -226,7 +233,10 @@ def audit(root: Path) -> dict[str, list[str]]:
     errors.extend(version_issues(contents.get("CHANGELOG.md", b"").decode(), version))
     errors.extend(release_notes_issues(root, version))
     errors.extend(pair_issues(paths, guide_topics(root)))
-    errors.extend(f"legacy marker: {item}" for item in marker_issues(contents, LEGACY_MARKERS))
+    errors.extend(
+        f"legacy marker: {item}"
+        for item in marker_issues(contents, LEGACY_MARKERS, MARKER_GUARD_FILES)
+    )
 
     for name in paths:
         if not name.endswith(".md"):

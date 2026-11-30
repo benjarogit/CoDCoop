@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "initial_folder": "C:\\Users\\coop\\Downloads\\AnkerGames\\Games\\Call of Duty (2003)-3278\\Call of Duty",
+  "menu_count": 2,
+  "menu_entries": [
+    "AnkerGames  �  Call of Duty + United Offensive  �  C:\\Users\\coop\\Downloads\\AnkerGames\\Games\\Call of Duty (2003)-3278\\Call of Duty",
+    "Local installation  �  Call of Duty + United Offensive  �  C:\\CoopQA\\release064-run2\\game"
+  ],
+  "target": "C:\\CoopQA\\release064-run2\\game",
+  "folder_step": "1 of 3 � Choose game folder",
+  "settings_step": "2 of 3 � Game settings",
+  "done": "Installation complete",
+  "profile_preserved": true,
+  "start_menu_target": "C:\\CoopQA\\release064-run2\\game\\coop\\launcher\\CoD-Coop-Launcher.exe",
+  "start_menu_arguments": "--game \"C:\\CoopQA\\release064-run2\\game\\.\"",
+  "setup_to_launcher_title": "Call of Duty Coop",
+  "setup_closed": true,
+  "start_menu_window": "Call of Duty Coop",
+  "original_shortcut_restored": true
+}

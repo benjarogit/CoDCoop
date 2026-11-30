@@ -1,0 +1,13 @@
+{
+  "candidate": 23,
+  "branch": "release/0.6.4-candidate23",
+  "commit": "ff871d2f994cedd03abd5826207cdf83715ed6c9",
+  "parent": "d650bfb242d8421b4301f910ddf19fd3de4e12df",
+  "documentation_paths": 35,
+  "package_source_paths_verified": 276,
+  "committed_site_html_pages": 8,
+  "primary_worktree_unchanged": true,
+  "temporary_workspace_removed": true,
+  "changes_pushed": false,
+  "deployed": false
+}

@@ -1,0 +1,145 @@
+{
+  "build": "f400af5c",
+  "host": "Linux/Wine",
+  "guest": "Windows 11 QEMU",
+  "transport": "QEMU user-mode NAT to host through 10.0.2.2:28967",
+  "ok": true,
+  "before": {
+    "runtime": [
+      {
+        "variant": "sp_improved",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 10342630,
+        "map": "pathfinder",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "sp_improved",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 3297906,
+        "map": "pathfinder",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      230250,
+      1808
+    ]
+  },
+  "checkpoint": {
+    "automatic_rejoin": true,
+    "slot": 1,
+    "original_lease": 1,
+    "restored_lease": 1,
+    "pre_load_server_time": 39528,
+    "pre_load_generation": 2,
+    "rollback": {
+      "server_time": 32385,
+      "generation": 3
+    },
+    "save_sha256": "c698849da09aae42494ad5c17190a702c349adb3c9af5c4b5e94b1feff28fba4",
+    "owner_sidecar_sha256": "1ea6427134d1c49af328fe89b32f535e9feb305b7af2fafaa4e813b32a12815b"
+  },
+  "reserved_seat": {
+    "slot": 1,
+    "lease": 1,
+    "expected_players": 2,
+    "active_during_wait": false,
+    "retained_in_switch_roster": true,
+    "transaction": 25318263,
+    "recovered_before_switch": true
+  },
+  "both_restarted_after_seconds": 86.7,
+  "both_ready_after_seconds": 124.3,
+  "after": {
+    "runtime": [
+      {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 10499228,
+        "map": "training",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "united_fronts",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 3454234,
+        "map": "training",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      236610,
+      7380
+    ]
+  },
+  "automatic_mixed_reconnect": true,
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 230250,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 236610,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "guest_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1808,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 7380,
+      "code": 0,
+      "forced": false
+    }
+  ]
+}

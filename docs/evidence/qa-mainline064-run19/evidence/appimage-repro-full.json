@@ -1,0 +1,9 @@
+{
+  "package_run": 19,
+  "same_appimage_bytes": true,
+  "sha256": "34230c4fa299995aa8f07c9cb2ba576f27668f0a45800eb5a5ecccaa35ac69ab",
+  "matches_candidate19_extracted_entries": 1127,
+  "modes_and_symlinks_verified": true,
+  "changed_fixture_mtimes_between_runs": true,
+  "normalized_inherited_source_date_epoch": true
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "local experimental DLL resealed in a private AppImage game fixture",
+  "dll": "75a26220fe9770fffc67bbbd7bd6418ad7370079238e38543bd66fc8ed78c92f",
+  "original": "9111847c9ed2f1afbdb513d22f2f87f60e23766ba48df60f813d22e1dcaaf431",
+  "locked_files": 579,
+  "updated_fixture_manifest": "85d962b7e114253966008672ec874e76f4e0cd3ddc291802f455b4cc4758b89c",
+  "launcher": "8663d457f7c6860419b699f5f9b8baa89bd45c210e98c23df87ff78995359c19"
+}

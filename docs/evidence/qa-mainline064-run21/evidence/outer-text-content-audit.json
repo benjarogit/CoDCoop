@@ -1,0 +1,44 @@
+{
+  "candidate": 21,
+  "scope": "Selected regular text files in exact setup artifacts. Nested archives and binary contents excluded. Pattern checks are limited to the listed token, key and local path forms.",
+  "text_file_size_limit": 2097152,
+  "extensions": [
+    ".bat",
+    ".cfg",
+    ".cmd",
+    ".conf",
+    ".desktop",
+    ".gsc",
+    ".ini",
+    ".json",
+    ".md",
+    ".ps1",
+    ".py",
+    ".sh",
+    ".toml",
+    ".txt",
+    ".xml",
+    ".yaml",
+    ".yml"
+  ],
+  "patterns": {
+    "private_pem_header": "-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
+    "github_token": "\\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})\\b",
+    "aws_key_id": "\\b(?:AKIA|ASIA)[A-Z0-9]{16}\\b",
+    "literal_checkout_path": "/mnt/intern-1tb/\\.cod-work/CoDCoop|[A-Za-z]:\\\\CoopQA\\\\"
+  },
+  "platforms": {
+    "windows": {
+      "text_files_checked": 167,
+      "over_size_limit": [],
+      "pattern_matches": [],
+      "archive_sha256": "b6596ade93bec05614eee9d0bfcaab3afab4d2ae44453ad3b807752705dbba5a"
+    },
+    "linux": {
+      "text_files_checked": 256,
+      "over_size_limit": [],
+      "pattern_matches": [],
+      "archive_sha256": "9d7e590d3b9beff8a43bd1c1197474329ce8dd1834d19a44daa9e5a149c3917f"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+11:25:32.057 codcoop build 0.6.4-hardware-prompt-source-qa (Nov 29 2026 11:17:58)
+11:25:32.057 codcoop cargado en "Z:\mnt\daten\.codcoop-hardware064-run5\cod1\CoDSP.exe" +set fs_basepath /mnt/daten/.codcoop-hardware064-run5/cod1 +set fs_homepath /mnt/daten/.codcoop-hardware064-run5/cod1 +set fs_cdpath /mnt/daten/.codcoop-hardware064-run5/cod1 +set fs_game "" +set r_fullscreen 0 +set r_mode -1 +set r_mode_auto 0 +set r_customwidth 640 +set r_customheight 480 +set com_introplayed 1 +set com_maxfps 30 +set logfile 2 +spmap training, exe base 00400000
+11:25:32.058 ganchos (CoD1): send 027a0000 getloop 027b0000 sendmsgs 027c0000 svframe 027d0000
+11:25:33.700 memory: pre-init lifecycle=1 QA deferred=0
+11:25:33.700 nucleo listo (rol 0, estado nuevo)
+11:25:33.700 nucleo cargado: Z:\mnt\daten\.codcoop-hardware064-run5\cod1\codcoop_tmp\core_340_1.dll (estado nuevo)
+11:25:33.700 reliable command transport enganchado
+11:25:34.749 modulo de juego cargado en 20000000
+11:25:34.750 checkpoint: carga tambien a los remotos guardados
+11:25:34.752 QA native GAME_INIT engine=cod1 arg1=12320694 arg2=0 save_intent=0 level_time=-1596928511
+11:25:34.752 inventory: observed native init serial=1 intent=0 map=training native_world=12319634 hosting=0
+11:25:36.677 inventory: completed native init serial=1 native_world=12319634

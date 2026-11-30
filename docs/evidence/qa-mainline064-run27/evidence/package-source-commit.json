@@ -1,0 +1,15 @@
+{
+  "base": "0cf409d003fef0058f85d752eb07235b5f137813",
+  "commit": "5c4bfe4916126a8a81cc22b3ffe0de76973e35a4",
+  "branch": "release/0.6.4-candidate27",
+  "source_inputs": 276,
+  "changed_paths": [
+    "content/variants.json",
+    "third_party/yap/NOTICE.md",
+    "tools/stage_suite.py"
+  ],
+  "primary_head": "44c38d1414a8fb2271cbf58f65db55cce79949f6",
+  "packages_built": false,
+  "yap_commit": "633d551790227b7a1cc9a8e13e9883e5e0c38ee9",
+  "yap_dll_sha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "installed_game_package": "876a1c62b33a9218a698c579c59045da85621c63a289940076778be8be114590",
+  "session_worker": "modified Python source",
+  "before": {
+    "sys_cpuMHz": "1",
+    "sys_sysMB": "16",
+    "sys_vidMB": "16",
+    "s_volume": "0.37"
+  },
+  "exit_code": 0,
+  "after": {
+    "sys_cpuMHz": "2903.88",
+    "sys_sysMB": "1024",
+    "sys_vidMB": "1024",
+    "s_volume": "0.37"
+  }
+}

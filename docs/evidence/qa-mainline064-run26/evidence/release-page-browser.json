@@ -1,0 +1,258 @@
+{
+  "candidate": 26,
+  "scope": "Locally generated release pages with simulated GitHub responses",
+  "cases": [
+    {
+      "language": "en",
+      "mode": "full",
+      "shown": {
+        "lang": "en",
+        "title": "Release v0.6.4 on GitHub",
+        "href": "https://github.com/benjarogit/CoDCoop/releases/tag/v0.6.4",
+        "date": "Nov 27, 2026",
+        "notes": "CoDCoop lets two to four players play the Call of Duty (2003) and United Offensive campaigns together. Start with SP Improved in the combined CoDCoop campaign, continue through United Offensive, and keep the launcher open as the group moves into United Fronts.",
+        "assets": [
+          {
+            "name": "Install-CoD-Coop-Windows-x86_64.zip",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.4/Install-CoD-Coop-Windows-x86_64.zip",
+            "label": "Download",
+            "count": "1,234 Downloads"
+          },
+          {
+            "name": "Install-CoD-Coop-Linux-x86_64.AppImage",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.4/Install-CoD-Coop-Linux-x86_64.AppImage",
+            "label": "Download",
+            "count": "1 Download"
+          },
+          {
+            "name": "SHA256SUMS",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.4/SHA256SUMS",
+            "label": "SHA-256 checksums",
+            "count": null
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "mode": "partial",
+      "shown": {
+        "lang": "en",
+        "title": "Release v0.6.4 on GitHub",
+        "href": "https://github.com/benjarogit/CoDCoop/releases/tag/v0.6.4",
+        "date": "Nov 27, 2026",
+        "notes": "CoDCoop lets two to four players play the Call of Duty (2003) and United Offensive campaigns together. Start with SP Improved in the combined CoDCoop campaign, continue through United Offensive, and keep the launcher open as the group moves into United Fronts.",
+        "assets": [
+          {
+            "name": "Install-CoD-Coop-Windows-x86_64.zip",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.4/Install-CoD-Coop-Windows-x86_64.zip",
+            "label": "Download",
+            "count": "1,234 Downloads"
+          },
+          {
+            "name": "Install-CoD-Coop-Linux-x86_64.AppImage",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/tag/v0.6.4",
+            "label": "Open release",
+            "count": ""
+          },
+          {
+            "name": "SHA256SUMS",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/tag/v0.6.4",
+            "label": "Open release",
+            "count": null
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "mode": "prerelease",
+      "shown": {
+        "lang": "en",
+        "title": "Latest GitHub release",
+        "href": "https://github.com/benjarogit/CoDCoop/releases/latest",
+        "date": "",
+        "notes": "",
+        "assets": [
+          {
+            "name": "Install-CoD-Coop-Windows-x86_64.zip",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Windows-x86_64.zip",
+            "label": "Download",
+            "count": ""
+          },
+          {
+            "name": "Install-CoD-Coop-Linux-x86_64.AppImage",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Linux-x86_64.AppImage",
+            "label": "Download",
+            "count": ""
+          },
+          {
+            "name": "SHA256SUMS",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/SHA256SUMS",
+            "label": "SHA-256 checksums",
+            "count": null
+          }
+        ]
+      }
+    },
+    {
+      "language": "en",
+      "mode": "offline",
+      "shown": {
+        "lang": "en",
+        "title": "Latest GitHub release",
+        "href": "https://github.com/benjarogit/CoDCoop/releases/latest",
+        "date": "",
+        "notes": "",
+        "assets": [
+          {
+            "name": "Install-CoD-Coop-Windows-x86_64.zip",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Windows-x86_64.zip",
+            "label": "Download",
+            "count": ""
+          },
+          {
+            "name": "Install-CoD-Coop-Linux-x86_64.AppImage",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Linux-x86_64.AppImage",
+            "label": "Download",
+            "count": ""
+          },
+          {
+            "name": "SHA256SUMS",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/SHA256SUMS",
+            "label": "SHA-256 checksums",
+            "count": null
+          }
+        ]
+      }
+    },
+    {
+      "language": "de",
+      "mode": "full",
+      "shown": {
+        "lang": "de",
+        "title": "Release v0.6.4 auf GitHub",
+        "href": "https://github.com/benjarogit/CoDCoop/releases/tag/v0.6.4",
+        "date": "27.11.2026",
+        "notes": "Mit CoDCoop können zwei bis vier Personen die Kampagnen von Call of Duty (2003) und United Offensive gemeinsam spielen. Die CoDCoop-Kampagne beginnt mit SP Improved, führt durch United Offensive und bringt die Gruppe anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.",
+        "assets": [
+          {
+            "name": "Install-CoD-Coop-Windows-x86_64.zip",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.4/Install-CoD-Coop-Windows-x86_64.zip",
+            "label": "Herunterladen",
+            "count": "1.234 Downloads"
+          },
+          {
+            "name": "Install-CoD-Coop-Linux-x86_64.AppImage",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.4/Install-CoD-Coop-Linux-x86_64.AppImage",
+            "label": "Herunterladen",
+            "count": "1 Download"
+          },
+          {
+            "name": "SHA256SUMS",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.4/SHA256SUMS",
+            "label": "SHA-256-Prüfsummen",
+            "count": null
+          }
+        ]
+      }
+    },
+    {
+      "language": "de",
+      "mode": "partial",
+      "shown": {
+        "lang": "de",
+        "title": "Release v0.6.4 auf GitHub",
+        "href": "https://github.com/benjarogit/CoDCoop/releases/tag/v0.6.4",
+        "date": "27.11.2026",
+        "notes": "Mit CoDCoop können zwei bis vier Personen die Kampagnen von Call of Duty (2003) und United Offensive gemeinsam spielen. Die CoDCoop-Kampagne beginnt mit SP Improved, führt durch United Offensive und bringt die Gruppe anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.",
+        "assets": [
+          {
+            "name": "Install-CoD-Coop-Windows-x86_64.zip",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.4/Install-CoD-Coop-Windows-x86_64.zip",
+            "label": "Herunterladen",
+            "count": "1.234 Downloads"
+          },
+          {
+            "name": "Install-CoD-Coop-Linux-x86_64.AppImage",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/tag/v0.6.4",
+            "label": "Release öffnen",
+            "count": ""
+          },
+          {
+            "name": "SHA256SUMS",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/tag/v0.6.4",
+            "label": "Release öffnen",
+            "count": null
+          }
+        ]
+      }
+    },
+    {
+      "language": "de",
+      "mode": "prerelease",
+      "shown": {
+        "lang": "de",
+        "title": "Aktuellster GitHub-Release",
+        "href": "https://github.com/benjarogit/CoDCoop/releases/latest",
+        "date": "",
+        "notes": "",
+        "assets": [
+          {
+            "name": "Install-CoD-Coop-Windows-x86_64.zip",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Windows-x86_64.zip",
+            "label": "Herunterladen",
+            "count": ""
+          },
+          {
+            "name": "Install-CoD-Coop-Linux-x86_64.AppImage",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Linux-x86_64.AppImage",
+            "label": "Herunterladen",
+            "count": ""
+          },
+          {
+            "name": "SHA256SUMS",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/SHA256SUMS",
+            "label": "SHA-256-Prüfsummen",
+            "count": null
+          }
+        ]
+      }
+    },
+    {
+      "language": "de",
+      "mode": "offline",
+      "shown": {
+        "lang": "de",
+        "title": "Aktuellster GitHub-Release",
+        "href": "https://github.com/benjarogit/CoDCoop/releases/latest",
+        "date": "",
+        "notes": "",
+        "assets": [
+          {
+            "name": "Install-CoD-Coop-Windows-x86_64.zip",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Windows-x86_64.zip",
+            "label": "Herunterladen",
+            "count": ""
+          },
+          {
+            "name": "Install-CoD-Coop-Linux-x86_64.AppImage",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/Install-CoD-Coop-Linux-x86_64.AppImage",
+            "label": "Herunterladen",
+            "count": ""
+          },
+          {
+            "name": "SHA256SUMS",
+            "href": "https://github.com/benjarogit/CoDCoop/releases/latest/download/SHA256SUMS",
+            "label": "SHA-256-Prüfsummen",
+            "count": null
+          }
+        ]
+      }
+    }
+  ],
+  "commit": "0cf409d003fef0058f85d752eb07235b5f137813",
+  "chromium": "Chrome/158.0.8127.88",
+  "ok": true,
+  "temporary_removed": true
+}

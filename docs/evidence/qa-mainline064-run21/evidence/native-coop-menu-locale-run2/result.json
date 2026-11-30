@@ -1,0 +1,44 @@
+{
+  "scope": "Play candidate-21 runtime with locally rebuilt editable menu/locale content.",
+  "profiles": {
+    "de": {
+      "cod1": "0637a5ac3efcdd07086fc3619f1b3fb55265d68006b5cf7611b7b4ecfc9c4a86",
+      "uo": "cb216c2992cdb3cd7007390c9c5ae6be2519a624880ab58ab3f59d58dfd09d6c",
+      "sp_improved": "b60aa9bab5041493be2c468a6d17e370f4e913e7e3e7d762174c91bae3e8d32e",
+      "united_fronts": "a6eac75b12c9ee79ccf2ede8a7a0390dce5c5abf456b68961708bb3ccf07d892"
+    },
+    "en": {
+      "cod1": "0637a5ac3efcdd07086fc3619f1b3fb55265d68006b5cf7611b7b4ecfc9c4a86",
+      "uo": "cb216c2992cdb3cd7007390c9c5ae6be2519a624880ab58ab3f59d58dfd09d6c",
+      "sp_improved": "b60aa9bab5041493be2c468a6d17e370f4e913e7e3e7d762174c91bae3e8d32e",
+      "united_fronts": "a6eac75b12c9ee79ccf2ede8a7a0390dce5c5abf456b68961708bb3ccf07d892"
+    }
+  },
+  "success": true,
+  "same_profile_digests": true,
+  "observations": {
+    "de": {
+      "game_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1247925,
+          "code": 0,
+          "forced": false
+        }
+      ],
+      "localized_popup_seen": true
+    },
+    "en": {
+      "game_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1248349,
+          "code": 0,
+          "forced": false
+        }
+      ],
+      "localized_popup_seen": true
+    }
+  },
+  "fixture_removed": true
+}

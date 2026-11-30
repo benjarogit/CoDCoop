@@ -1,0 +1,30 @@
+{
+  "release": "r169",
+  "tag_commit": "cfb01070cea05ab7055684fa340070731026252b",
+  "embedded_version": "r171",
+  "embedded_commit": "cfb0107",
+  "embedded_build_time_utc": "2026-02-19 09:33:54 UTC",
+  "successful_ci_at_same_commit_and_time": "https://github.com/Clippy95/CoDUO-YAP/actions/runs/22176230688",
+  "dll_sha256": "9111847c9ed2f1afbdb513d22f2f87f60e23766ba48df60f813d22e1dcaaf431",
+  "windows_and_linux_candidate_dlls_match_public_release": true,
+  "archived_source_files_checked_against_git": 62,
+  "source_archive_sha256": "bfb3eb5e16495d43aaae3f384698f06c0019a07b81d4b6b7fa6e8c59789a7653",
+  "release_support_files": [
+    "menuwide/blackscreens.json",
+    "menuwide/hud.json",
+    "menuwide/_hudelem_shaders.json",
+    "uo/ui/options_sound.menu",
+    "YAP_raw/gfx/reticle/side_skinny.tga"
+  ],
+  "release_support_files_exact_at_tag": [
+    "YAP_raw/gfx/reticle/side_skinny.tga"
+  ],
+  "binary_rebuild_performed": false,
+  "release_support_files_differ_only_by_line_endings": [
+    "menuwide/blackscreens.json",
+    "menuwide/hud.json",
+    "menuwide/_hudelem_shaders.json",
+    "uo/ui/options_sound.menu"
+  ],
+  "release_support_files_unexplained": []
+}

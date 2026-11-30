@@ -1,0 +1,46 @@
+{
+  "candidate": 30,
+  "commit": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "package_base": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "package_contents_verified": true,
+  "launcher_graph": "9844d79f8de5ec34499aacb180701df881bf32c0cfe4d8151d6f0cb596836eab",
+  "artifacts": {
+    "Install-CoD-Coop.exe": {
+      "sha256": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+      "bytes": 3749376
+    },
+    "Install-CoD-Coop-Linux-x86_64.AppImage": {
+      "sha256": "e2a97c8551300083d4413004e30f2cc174ce554dab27aec78e45161e7096a96a",
+      "bytes": 1371888120
+    },
+    "Install-CoD-Coop-Windows-x86_64.zip": {
+      "sha256": "39aca61e352833d3fe4dff191b516a58f84bcd6c347c67ed398e319c4a0410d3",
+      "bytes": 1453299715
+    },
+    "CoDUO-YAP-633d5517-source.zip": {
+      "sha256": "1b4e17af211842bb11290595177f9edb86f2c01030f973854a91d77c3280ac3c",
+      "bytes": 943961
+    }
+  },
+  "runtime": {
+    "linux": {
+      "launcher_sha256": "aa99ecea70786626e4bd5c64122798b040ea15af9993ccc3b185bce9936430e3",
+      "runtime_lock_sha256": "799c7d36029176bc85925dcbb3abf33d139b59ed9303ace8b55e3b719e900827",
+      "locked_file_count": 552,
+      "non_launcher_inputs_unchanged": true
+    },
+    "windows": {
+      "launcher_sha256": "617f27ce58ddf22722618aee50e890e1f0a9405983433786b4aed1e7eb3df04b",
+      "runtime_lock_sha256": "a79402c930de6c5bfb7b26dc288606e386e728bb79270e566825b950b82cebc8",
+      "locked_file_count": 393,
+      "non_launcher_inputs_unchanged": true
+    }
+  },
+  "installed_acceptance": {
+    "linux_lifecycle": "passed",
+    "windows_lifecycle": "passed",
+    "linux_fullscreen_initial": "failed",
+    "linux_fullscreen_repeat": "passed"
+  },
+  "version_consistent": true
+}

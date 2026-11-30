@@ -1,0 +1,26 @@
+{
+  "package": "ZUnitedFronts_1.1_beta.pk3",
+  "raw_map_inventory": {
+    "Beyond Rostov": [
+      "beyondrostov",
+      "kuban1",
+      "kuban2",
+      "kuban3",
+      "kuban4",
+      "kuban5",
+      "kuban6"
+    ],
+    "Operation Market Garden": [
+      "grave",
+      "son",
+      "wolfheze",
+      "johannahoeve",
+      "oosterbeek",
+      "hartenstein",
+      "nijmegen",
+      "arnhem",
+      "oosterbeek_final"
+    ]
+  },
+  "runtime_verified_by_this_check": false
+}

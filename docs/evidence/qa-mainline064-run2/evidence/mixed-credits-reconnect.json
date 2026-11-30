@@ -1,0 +1,9 @@
+{
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "entry_map": "credits",
+  "ok": false,
+  "launcher_graph": "9256bdc2964cc5611fe6607ef8d212980652bc05e74ab66e2e5f1ff571594cae",
+  "error": "UO credits render on host"
+}

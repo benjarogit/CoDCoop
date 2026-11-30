@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "topology": "two-home-networks",
+  "isolation": "Linux network namespaces",
+  "transport": "direct",
+  "checks": [
+    "game UDP blocked without a host port forward",
+    "forwarded UDP blocked by the host firewall",
+    "bidirectional UDP with source NAT and destination IP/port translation"
+  ],
+  "host_lan": "10.61.1.2",
+  "host_wan": "198.18.61.1",
+  "joiner_wan": "198.18.61.2",
+  "join_address": [
+    "198.18.61.1",
+    3202
+  ],
+  "game_port": 28960,
+  "forwarded_udp_port": 3202
+}

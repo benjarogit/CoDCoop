@@ -1,0 +1,10 @@
+{
+    "shortcuts":  [
+                      {
+                          "name":  "CoDCoop.lnk",
+                          "target":  "C:\\CoopQA\\release064-run2\\game\\coop\\launcher\\CoD-Coop-Launcher.exe",
+                          "icon":  ",0",
+                          "arguments":  "--game \"C:\\CoopQA\\release064-run2\\game\\.\""
+                      }
+                  ]
+}

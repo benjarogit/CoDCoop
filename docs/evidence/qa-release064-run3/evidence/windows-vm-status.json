@@ -1,0 +1,62 @@
+{
+  "qmp": {
+    "status": "running",
+    "running": true
+  },
+  "block_activity": [
+    [
+      {
+        "device": "pflash0",
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "device": "pflash1",
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "device": "ide0-hd0",
+        "read_bytes": 188719616,
+        "write_bytes": 1142272
+      },
+      {
+        "device": "ide1-cd0",
+        "read_bytes": 112640,
+        "write_bytes": 0
+      },
+      {
+        "device": "floppy0",
+        "read_bytes": 0,
+        "write_bytes": 0
+      }
+    ],
+    [
+      {
+        "device": "pflash0",
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "device": "pflash1",
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "device": "ide0-hd0",
+        "read_bytes": 193591296,
+        "write_bytes": 1179136
+      },
+      {
+        "device": "ide1-cd0",
+        "read_bytes": 112640,
+        "write_bytes": 0
+      },
+      {
+        "device": "floppy0",
+        "read_bytes": 0,
+        "write_bytes": 0
+      }
+    ]
+  ]
+}

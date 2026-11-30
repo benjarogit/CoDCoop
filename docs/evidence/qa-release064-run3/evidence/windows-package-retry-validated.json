@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "errors": [],
+  "suite_version": "0.6.4",
+  "variants": {
+    "cod1": "7397471470113142e1e53de225cda46f9722dc06f1ab564034c0207796a13b41",
+    "sp_improved": "5416b739118774129a45ee7ed6a4402ba1805e72de9ff56741322d32a96c4e3d",
+    "united_fronts": "f30c557f91ba678b469207b61a305e6bf04837f0e7222c1a1dc73db17e9f6379",
+    "uo": "39507f5b46fb7916b6bc5d943cad7245acf7b5d6eb641dcbf04b56cc60ae72c3"
+  },
+  "local_saves": {
+    "cod1": {
+      "count": 0,
+      "latest": null
+    },
+    "uo": {
+      "count": 0,
+      "latest": null
+    },
+    "sp_improved": {
+      "count": 0,
+      "latest": null
+    },
+    "united_fronts": {
+      "count": 0,
+      "latest": null
+    }
+  },
+  "reused_verification": false
+}
+

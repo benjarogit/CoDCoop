@@ -1,0 +1,51 @@
+{
+  "scope": "established Linux/Wine game over isolated direct UDP",
+  "slot": 1,
+  "passed": true,
+  "before": {
+    "host_time": 6394,
+    "guest_snapshot": 6400,
+    "guest_joined": true,
+    "guest_recovering": false,
+    "guest_slot": 1,
+    "host_map": "training",
+    "guest_map": "training"
+  },
+  "interruption": {
+    "host_time": 21594,
+    "guest_snapshot": 6550,
+    "guest_joined": false,
+    "guest_recovering": true,
+    "guest_slot": 1,
+    "host_map": "training",
+    "guest_map": "training"
+  },
+  "blocked_seconds": 15.3,
+  "rejoined": {
+    "host_time": 22814,
+    "guest_snapshot": 22950,
+    "guest_joined": true,
+    "guest_recovering": false,
+    "guest_slot": 1,
+    "host_map": "training",
+    "guest_map": "training"
+  },
+  "advanced_after_rejoin": {
+    "host_time": 24611,
+    "guest_snapshot": 24550,
+    "guest_joined": true,
+    "guest_recovering": false,
+    "guest_slot": 1,
+    "host_map": "training",
+    "guest_map": "training"
+  },
+  "last": {
+    "host_time": 24611,
+    "guest_snapshot": 24550,
+    "guest_joined": true,
+    "guest_recovering": false,
+    "guest_slot": 1,
+    "host_map": "training",
+    "guest_map": "training"
+  }
+}

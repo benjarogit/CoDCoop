@@ -1,0 +1,1 @@
+Clicked the visible Click to Start the Mission prompt on private Xvfb display :2

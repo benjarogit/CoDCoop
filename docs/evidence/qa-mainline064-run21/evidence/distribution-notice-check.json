@@ -1,0 +1,53 @@
+{
+  "candidate": 21,
+  "previous": 20,
+  "matching_selected_distribution_inputs": 21,
+  "archive_notice_index": {
+    "sp_improved/sp_improved_1.5.pk3": {
+      "bytes": 138685803,
+      "sha256": "25c1978fb48ec9324babed270be78d2f647e0d8a3e24c2415cd88aabb012e678",
+      "members": 354,
+      "named_text_notices": []
+    },
+    "UnitedFronts/ZUnitedFronts_1.1_beta.pk3": {
+      "bytes": 743526995,
+      "sha256": "b4f6bb7d03477d7e77e5150af4ca88eeb3dee30e0f715edfa1e2338d3e9d1cbe",
+      "members": 4377,
+      "named_text_notices": []
+    },
+    "Main/zzz_patch.pk3": {
+      "bytes": 544551,
+      "sha256": "4a4f76f0a58176e8e84739740f9487556a29170f6262b4f459294414b0548c04",
+      "members": 40,
+      "named_text_notices": []
+    },
+    "Main/zzzzzzz_kar98k_firing_anim_fix.pk3": {
+      "bytes": 28177,
+      "sha256": "a0ff833f949b2cf8d7cc76570a5e85e73d1a02fea787a6f106bedc83dac8eff8",
+      "members": 12,
+      "named_text_notices": []
+    }
+  },
+  "loose_text_notice_checks": {
+    "UnitedFronts/Readme-UnitedFronts.txt": {
+      "checked": true,
+      "indicator_matches": 0
+    },
+    "sp_improved/readme.txt": {
+      "checked": true,
+      "indicator_matches": 0
+    },
+    "sp_improved/description.txt": {
+      "checked": true,
+      "indicator_matches": 0
+    }
+  },
+  "primary_public_sources": {
+    "sp_improved_current_listing": "https://www.moddb.com/mods/singleplayer-improved/downloads/singleplayer-improved-15",
+    "sp_improved_listing_zip_name": "sp_improved_1.5.6.zip",
+    "united_fronts_listing": "https://www.moddb.com/mods/call-of-duty-united-fronts/downloads/united-fronts-11",
+    "steamworks_distributable_sdk_docs": "https://partner.steamgames.com/doc/sdk/api",
+    "bink_vendor_licensing": "https://www.radgametools.com/sales.htm"
+  },
+  "scope": "Reviewed known exact release inputs, PK3 member filenames and available loose mod readme indicators. No exhaustive search of file contents or conclusion about redistribution rights."
+}

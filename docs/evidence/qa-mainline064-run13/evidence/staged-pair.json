@@ -1,0 +1,58 @@
+{
+  "linux": {
+    "launcher": {
+      "executable_sha256": "0adf682b1bac32d04472b9d15fc0b2746edda3bf98ba08d30e9dfeb973dbd350",
+      "source_graph_sha256": "43ed1ef32bb72d566f575193ea87ca2f17ff8a7fb870981e19f919987ad8f8d5",
+      "actual": {
+        "kind": "codcoop_launcher",
+        "schema": 1,
+        "protocol": 9,
+        "core_features_supported": 63,
+        "capabilities": [
+          "campaign-supervisor-v1",
+          "installation-receipt-v1",
+          "native-party-proof-worker-v1",
+          "signed-party-v1"
+        ],
+        "source_graph_sha256": "43ed1ef32bb72d566f575193ea87ca2f17ff8a7fb870981e19f919987ad8f8d5"
+      }
+    },
+    "locked_files": 554,
+    "native_and_worker_inputs": {
+      "codcoop_core.dll": "5549c2f80b02a6dc02bcd6f45baae6c621e53528facfb6410c5360fe63992e23",
+      "ddraw.dll": "6b43450bc06859f52e9c49c094dc90bcab3b99bd3951406deb080d86082ac643",
+      "steam_api.dll": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003",
+      "coop/suite-check.exe": "0cd064f6d495114db2def1fecbd5cded9898c92a7c77d30083781594724637a8",
+      "coop/coop_session.py": "d0984931c991c734a0df921c1c6723c703b070fc3c8536f424febc1e9eb68180",
+      "coop/launch-gui.py": "8c69e5b2352c38d815a30e042a4cca26606303405ef0c7d6fbfee8aa5d527f46"
+    }
+  },
+  "windows": {
+    "launcher": {
+      "executable_sha256": "342bc96ad77fa81021570c53bce2699ba0745bfda9e9f393523722bebbb06d47",
+      "source_graph_sha256": "43ed1ef32bb72d566f575193ea87ca2f17ff8a7fb870981e19f919987ad8f8d5",
+      "actual": {
+        "kind": "codcoop_launcher",
+        "schema": 1,
+        "protocol": 9,
+        "core_features_supported": 63,
+        "capabilities": [
+          "campaign-supervisor-v1",
+          "installation-receipt-v1",
+          "native-party-proof-worker-v1",
+          "signed-party-v1"
+        ],
+        "source_graph_sha256": "43ed1ef32bb72d566f575193ea87ca2f17ff8a7fb870981e19f919987ad8f8d5"
+      }
+    },
+    "locked_files": 393,
+    "native_and_worker_inputs": {
+      "codcoop_core.dll": "5549c2f80b02a6dc02bcd6f45baae6c621e53528facfb6410c5360fe63992e23",
+      "ddraw.dll": "6b43450bc06859f52e9c49c094dc90bcab3b99bd3951406deb080d86082ac643",
+      "steam_api.dll": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003",
+      "coop/suite-check.exe": "0cd064f6d495114db2def1fecbd5cded9898c92a7c77d30083781594724637a8",
+      "coop/coop_session.py": "d0984931c991c734a0df921c1c6723c703b070fc3c8536f424febc1e9eb68180",
+      "coop/launch-gui.py": "8c69e5b2352c38d815a30e042a4cca26606303405ef0c7d6fbfee8aa5d527f46"
+    }
+  }
+}

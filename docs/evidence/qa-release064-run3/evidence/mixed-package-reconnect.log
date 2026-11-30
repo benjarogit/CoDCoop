@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-release064-run3/run-mixed.py", line 202, in <module>
+    wait_for('Pathfinder host renders', lambda h, g: h.get('map') == 'pathfinder' and h.get('render_ready'))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-release064-run3/run-mixed.py", line 81, in wait_for
+    host_state = host_sample()
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-release064-run3/run-mixed.py", line 55, in host_sample
+        output = remote(r"""
+                 ~~~~~~^^^^^
+    $result=[ordered]@{}
+    ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    ConvertTo-Json -InputObject $result -Compress
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """)
+    ^^^^
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-release064-run3/run-mixed.py", line 37, in remote
+    raise RuntimeError(out + error)
+RuntimeError: Get-Content : The process cannot access the file 'C:\CoopQA\release064-run3\mixed-host-memory.jsonl' because it is 
+being used by another process.
+At line:10 char:40
++     if(Test-Path $path){$result[$name]=Get-Content -Raw $path}
++                                        ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ReadError: (C:\CoopQA\relea...st-memory.jsonl:String) [Get-Content], IOException
+    + FullyQualifiedErrorId : GetContentReaderIOError,Microsoft.PowerShell.Commands.GetContentCommand

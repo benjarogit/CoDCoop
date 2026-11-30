@@ -1,0 +1,20 @@
+{
+  "base_yap_source": "1dc413dbc81faef42265f7e6dc5cb7c7270edb31",
+  "scope": "experimental x86 DLL for input QA",
+  "compiler_versions": {
+    "clang++": "clang version 23.1.5",
+    "ld.lld": "LLD 23.1.5 (compatible with GNU linkers)",
+    "i686-w64-mingw32-g++": "i686-w64-mingw32-g++ (GCC) 16.2.0"
+  },
+  "artifact_sha256": {
+    "DDRAW.dll": "6066fdac76616ad54ab255cf24d29ea3e55272d7254de3b482d914c241cdec2d",
+    "temporary-compatibility.patch": "19b17723521fe32789d10199e61c2bd5fc1719681690d9175a9046fa97ad8f4f",
+    "seh-guard.c": "7e6e77120127cdd2ec5bbb49b9e992ab6e132bab29c3f5bfd6ef82d89800013f",
+    "masm-symbols.txt": "2426197be1f08d979598e80d14760ff72ca016c32517210fe0dec08e2246c5ed",
+    "link.log": "fe5c0c1adb7b88aaf7520ffb7527fa4ef839ba7468af4d5f70eeca4dc1e17892",
+    "pe-inspection.log": "b01bab8de07fab3c87d899f590f6741aab86acae35fe2690c073ccfcc7f96fc2"
+  },
+  "test_driver_sha256": "844fd24843f5b8ebfe098c68b7e38e3483cfc4cf4b8444fee4e50e389b36691f",
+  "native_fixture_observed_hash": "6066fdac76616ad54ab255cf24d29ea3e55272d7254de3b482d914c241cdec2d",
+  "release_package_eligible": false
+}

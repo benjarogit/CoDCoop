@@ -1,0 +1,14 @@
+{
+  "linux": {
+    "unchanged_hardlinked_files": 554,
+    "name_filter_updates": {
+      "codcoop_core.dll": "f8540623273f888c68762942553c1f47a9a32d30857b8d613addab905580a7aa"
+    }
+  },
+  "windows": {
+    "unchanged_hardlinked_files": 393,
+    "name_filter_updates": {
+      "codcoop_core.dll": "f8540623273f888c68762942553c1f47a9a32d30857b8d613addab905580a7aa"
+    }
+  }
+}

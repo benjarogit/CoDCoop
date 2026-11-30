@@ -1,0 +1,41 @@
+exit 0
+{"targetProcessStillRunning":false,"launcherStillRunning":false}
+10:38:30.570 inventory: disposition slot=0 state=FRESH ticket=2 world=2
+10:38:30.698 lobby: 0 players
+10:38:40.878 Resource bootstrap: exported serial=1 models=204 weapons=119 bytes=7850 before slot allocation
+10:38:40.919 stats 5s: snaps=0 ents=0 recv=0 ctrl=67 cls.state=2 serverMsgSeq=1 cl.snap(time=300 num=1)
+10:38:40.919   cgame 18ff0000: cg.snap=19249550 serverTime=300 nextSnap=19249550
+10:38:45.502 Resource bootstrap: native ready ACK serial=1; slot now permitted
+10:38:45.535 inventory: fresh role ticket slot=1 ticket=3
+10:38:45.535 listas de caminos despues de ClientConnect: 2, rotas 0
+10:38:45.535 inventory: disposition slot=1 state=FRESH ticket=3 world=2
+10:38:45.535 host: jugador remoto 10.0.2.2:41801 -> slot 1 (qport 41801)
+10:38:45.538 host: gamestate para el jugador 1: 185 configstrings en 6 partes
+10:38:45.913 stats 5s: snaps=0 ents=0 recv=11 ctrl=129 cls.state=2 serverMsgSeq=1 cl.snap(time=300 num=1)
+10:38:45.913   cgame 18ff0000: cg.snap=19249550 serverTime=300 nextSnap=19249550
+10:38:46.288 mainline: 2 players ready, normal mission-start UI action
+10:38:46.288 movement: cleared trail and vehicle retries for world=2 native=2399035
+10:38:46.288 SV_GetUsercmd enganchado
+10:38:46.288 CL_GetUserCmd enganchado
+10:38:46.288 body memory: track player=0 index=0 bytes=7702 epoch=2
+10:38:46.288 cuerpo 0: creado (character_airborne + basehead4_04 + gear_US_helmet, arma '')
+10:38:46.288 body memory: track player=1 index=0 bytes=7702 epoch=2
+10:38:46.288 cuerpo 1: creado (character_airborne + basehead_01 + gear_US_helmet_net, arma '')
+10:38:48.449 body: native player draw retained for coincident upright teammate 1, self=0
+10:38:50.978 stats 5s: snaps=32 ents=263 recv=150 ctrl=160 cls.state=2 serverMsgSeq=33 cl.snap(time=3100 num=33)
+10:38:50.978   cgame 18ff0000: cg.snap=1925378c serverTime=3000 nextSnap=19249550
+10:38:51.155 save-observe: phase=open save=save/temp.svg slot=0 role=1 flags=0 health=600 view=0.000000,-82.001953,0.000000 prone=0.000000,0.000000,0.000000
+10:38:51.155 save-observe: phase=open save=save/temp.svg slot=1 role=1 flags=0 health=600 view=0.000000,-82.001953,0.000000 prone=0.000000,0.000000,0.000000
+10:38:51.155 save-observe: phase=close save=save/temp.svg slot=0 role=1 flags=0 health=600 view=0.000000,-82.001953,0.000000 prone=0.000000,0.000000,0.000000
+10:38:51.155 save-observe: phase=close save=save/temp.svg slot=1 role=1 flags=0 health=600 view=0.000000,-82.001953,0.000000 prone=0.000000,0.000000,0.000000
+10:38:51.167 inventory: completed native save ownership recorded: save/temp.svg
+10:38:51.179 inventory: native save copy ownership recorded: save/temp.svg -> save/autosave/training.svg
+10:38:55.986 stats 5s: snaps=64 ents=320 recv=55 ctrl=57 cls.state=2 serverMsgSeq=97 cl.snap(time=8050 num=97)
+10:38:55.986   cgame 18ff0000: cg.snap=1925378c serverTime=8000 nextSnap=19249550
+10:38:57.491 cmd: quit
+
+
+10:38:57.582 modulo de juego descargado en 20000000
+
+stderr: #< CLIXML
+<Objs Version="1.1.0.1" xmlns="http://schemas.microsoft.com/powershell/2004/04"><Obj S="progress" RefId="0"><TN RefId="0"><T>System.Management.Automation.PSCustomObject</T><T>System.Object</T></TN><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj><Obj S="progress" RefId="1"><TNRef RefId="0" /><MS><I64 N="SourceId">1</I64><PR N="Record"><AV>Preparing modules for first use.</AV><AI>0</AI><Nil /><PI>-1</PI><PC>-1</PC><T>Completed</T><SR>-1</SR><SD> </SD></PR></MS></Obj></Objs>

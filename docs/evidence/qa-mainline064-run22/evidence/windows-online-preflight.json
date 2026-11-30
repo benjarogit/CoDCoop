@@ -1,0 +1,46 @@
+{
+  "candidate": 22,
+  "scope": "Read-only preflight in Windows 11 QEMU",
+  "installer_zip_sha256": "4826daf6aa2750c6981bf06c55cbaf31133d5bff886264208911a19a74388fed",
+  "verified_cod1_files": 10,
+  "staged_setup_sha256": "0514d6f5c22f09e3c582de32181566560de114d71b484b86d75ab2836a6ab49a",
+  "windows": {
+    "systemFreeBytes": 2950012928,
+    "stagedSetupSha256": "0514d6f5c22f09e3c582de32181566560de114d71b484b86d75ab2836a6ab49a",
+    "stagedLockSha256": "afefcb2cf0545d157d40c22bc4abafecb374fbe20072f44c178b235d33bc1053",
+    "cod1Hashes": {
+      "Main/pak0.pk3": "8de550102fcf82c48b03401a9a8e71edcea9faae055313b925ab367537e4ad20",
+      "Main/pak1.pk3": "9f38d57cf3aa8fbcfca7b1d1ceeb4dc607d69214eee04001f73685a5dcaf3ce7",
+      "Main/pak2.pk3": "8caa5d3f01f0667e27b24f5a102b17f22dc0476f6b26226f95eb020a91c6a6ef",
+      "Main/pak3.pk3": "4a94a890c84604099014bc313a9ef9c1a3aa863e068894625bbc0895e47074b7",
+      "Main/pak4.pk3": "0c8b9cae5f76fe2fedb48f53f7b1b38b7af315d84bf2f092ab7883129c7ce73b",
+      "Main/pak5.pk3": "3c9cdf736a82d7ed1e0307b90fb2cfb32688a80666c3e7856710973856b890b1",
+      "Main/pak6.pk3": "062c7fbef95f32469d9083557724d7e06cd8a639f9a4d40635057b646dee5268",
+      "Main/pak8.pk3": "4b81d18b3950d20176965d2cf7710f4ac2b7d4963b199c4a7dd6c943d4a4392c",
+      "Main/pak9.pk3": "dd8d0258e208054983f89e77e0a2298944b04ad3e7240a51ab07869ac8986561",
+      "Main/paka.pk3": "e6bf22889e51760b036ab404e2677da5d6acac4974406d47181c154a7f3f68f3"
+    },
+    "canonicalShortcutSha256": "af431b48b7084bc04f9b7cdb1f0f0612b7dd21f9b79878923cfc2e6efc6b52d4",
+    "activeGameOrSetup": [],
+    "disks": [
+      {
+        "Number": 0,
+        "BusType": "ATA",
+        "PartitionStyle": "GPT",
+        "IsBoot": true,
+        "IsSystem": true,
+        "Size": 68719476736
+      }
+    ]
+  },
+  "qemu_status": "running",
+  "scratch_volume_present": false,
+  "capacity": {
+    "uo_zip_bytes": 1036938510,
+    "uo_zip_expanded_bytes": 1036931992,
+    "staged_suite_file_bytes": 1447587882,
+    "conservative_scratch_estimate_bytes": 3521458384,
+    "system_free_bytes": 2950012928,
+    "estimate_scope": "Archive plus extracted payload plus full staged suite file sizes. Some files overlap in the final install. Disk metadata, backups and safety margin require additional space."
+  }
+}

@@ -1,0 +1,11 @@
+Suite release 0.6.4
+Source revision 44c38d1414a8-dirty
+54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c  1/build/ddraw.dll
+54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c  2/build/ddraw.dll
+c7144afcbbd2a4c5450d6900d8ad8d069f397077af173ef62060b85bc7172474  1/build/codcoop_core.dll
+c7144afcbbd2a4c5450d6900d8ad8d069f397077af173ef62060b85bc7172474  2/build/codcoop_core.dll
+0cd064f6d495114db2def1fecbd5cded9898c92a7c77d30083781594724637a8  1/build/suite-check.exe
+0cd064f6d495114db2def1fecbd5cded9898c92a7c77d30083781594724637a8  2/build/suite-check.exe
+0.6.4
+44c38d1414a8-dirty
+CoDCoop %s (source %s)

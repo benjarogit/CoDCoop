@@ -1,0 +1,22 @@
+{
+  "candidate": 20,
+  "scope": "Outer setup payload regular file names only; no textual credential inspection or dynamic runtime inspection.",
+  "patterns": "(^|/)(?:\\.git|\\.env|__pycache__|test(?:s|data)?|debug|id_rsa|id_ed25519|steam_appid\\.txt|profile\\.ini|session\\.lock|runtime-state\\.json|userconfig\\.cfg|uoconfig\\.cfg)(/|$)|\\.(?:pdb|log|dmp|qcow2|pem|pfx)$",
+  "packages": {
+    "Install-CoD-Coop-Windows-x86_64.zip": {
+      "sha256": "f3488b1fed39b181aa0f9ed6f42afa5281ce366f21b02c965c0faf41e4a4cd14",
+      "regular_entries": 396,
+      "filename_matches": []
+    },
+    "Install-CoD-Coop-Linux-x86_64.AppImage": {
+      "sha256": "490669b7a935f45929d5d99b2a0aa940bdb354862aafc41e2db946b71c7480f3",
+      "regular_entries": 925,
+      "filename_matches": [
+        "usr/bin/CoDCoop-Setup/licenses/python-distributions/packaging/packaging/licenses/__pycache__/__init__.cpython-310.pyc",
+        "usr/bin/CoDCoop-Setup/licenses/python-distributions/packaging/packaging/licenses/__pycache__/_spdx.cpython-310.pyc",
+        "usr/bin/CoDCoop-Setup/suite/coop/launcher/licenses/python-distributions/packaging/packaging/licenses/__pycache__/__init__.cpython-310.pyc",
+        "usr/bin/CoDCoop-Setup/suite/coop/launcher/licenses/python-distributions/packaging/packaging/licenses/__pycache__/_spdx.cpython-310.pyc"
+      ]
+    }
+  }
+}

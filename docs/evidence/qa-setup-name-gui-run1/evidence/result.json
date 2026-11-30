@@ -1,0 +1,8 @@
+{
+  "windows_setup_sha256": "bfc9acd55ff3474d4057cfce5159dc398d62011d94c24447975edd802aabccdf",
+  "platform": "Win32 under Wine on private Xvfb",
+  "invalid_names_rejected": 3,
+  "focus_returned": true,
+  "existing_profile_byte_exact": true,
+  "installation_not_started": true
+}

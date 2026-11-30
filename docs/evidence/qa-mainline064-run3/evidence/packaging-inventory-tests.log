@@ -1,0 +1,13 @@
+test_appimage_copies_only_files_seen_in_the_validated_inventory (test_appimage_packaging.AppImageSuiteTests.test_appimage_copies_only_files_seen_in_the_validated_inventory) ... ok
+test_corrupt_owned_runtime_cannot_be_embedded (test_appimage_packaging.AppImageSuiteTests.test_corrupt_owned_runtime_cannot_be_embedded) ... ok
+test_missing_mod_cannot_be_relabelled_as_online_base_download (test_appimage_packaging.AppImageSuiteTests.test_missing_mod_cannot_be_relabelled_as_online_base_download) ... ok
+test_online_payload_keeps_only_reviewed_missing_base_as_requirement (test_appimage_packaging.AppImageSuiteTests.test_online_payload_keeps_only_reviewed_missing_base_as_requirement) ... ok
+test_private_configuration_cannot_be_copied_into_either_package (test_appimage_packaging.AppImageSuiteTests.test_private_configuration_cannot_be_copied_into_either_package) ... ok
+test_reviewed_visual_patch_is_required_in_online_payload_too (test_appimage_packaging.AppImageSuiteTests.test_reviewed_visual_patch_is_required_in_online_payload_too) ... ok
+test_unknown_gameplay_pk3_is_not_hidden_by_packaging (test_appimage_packaging.AppImageSuiteTests.test_unknown_gameplay_pk3_is_not_hidden_by_packaging) ... ok
+test_unowned_symlink_cannot_copy_external_files_into_artifact (test_appimage_packaging.AppImageSuiteTests.test_unowned_symlink_cannot_copy_external_files_into_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.317s
+
+OK

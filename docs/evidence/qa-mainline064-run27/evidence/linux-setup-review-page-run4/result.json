@@ -1,0 +1,44 @@
+{
+  "candidate": 27,
+  "setup_program_sha256": "0e7f23c52460484a79c4e4498f913bc13f43ca062fbb20a4ec443b29c52fd8c0",
+  "appimage_sha256": "0f53a4129dab3e41bd4f0f3c38e2aab2a02a24b817fa46c1a0d64262ab703bd4",
+  "screen": [
+    1366,
+    768
+  ],
+  "qt_scale": 2,
+  "scope": "Private Xvfb, first and second setup pages, no install commit",
+  "runs": {
+    "en": {
+      "client_pixels": [
+        1318,
+        704
+      ],
+      "verified_continue_and_back": true,
+      "install_button_visible_after_scroll": true,
+      "scroll_changed_capture": true,
+      "screenshots_sha256": {
+        "folder": "476cbb8430125c0829b5b7d2ce89846929a7da7612482007f91c8ed7b1136503",
+        "settings": "a0a3660b60d15d28978a99df010a691e1a2745ba8a9542bc810373f548258a0f",
+        "settings-scrolled": "fe2bc9032e104cd9d6dcee6bf48f488bcbe8522c5140424771a5f706f5d3c061",
+        "back": "5b6e66d26e5141501fd01331e1c1a869571bd807cb5293ad80c5f1d9627d4054"
+      }
+    },
+    "de": {
+      "client_pixels": [
+        1318,
+        704
+      ],
+      "verified_continue_and_back": true,
+      "install_button_visible_after_scroll": true,
+      "scroll_changed_capture": true,
+      "screenshots_sha256": {
+        "folder": "99feb9c777486ba5cf309a53ac5d668bcabb7c86ed5190652ccd80932af4dcaa",
+        "settings": "0819538c3a8bb70199e41f59a59483e11eed023898cd43fe917b8d3de40f256b",
+        "settings-scrolled": "6ad25d0ae3345291b92a2ffcaa0276e4c03b614b554a1ec591e844957d7dcad2",
+        "back": "c7e3b4aeafcf21e12d23bd734f4fee5ba63308b339c4e94e56ff662982d70973"
+      }
+    }
+  },
+  "temporary_removed": true
+}

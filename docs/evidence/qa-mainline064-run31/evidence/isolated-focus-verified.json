@@ -1,0 +1,19 @@
+{
+  "candidate": 31,
+  "source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "build_graph": "6822d3fc5b4bbc2863a51110ea297b493253d83c328152fbd37b3562e580b86c",
+  "mode": "1920x1080",
+  "scope": "Private Xvfb/Openbox desktop, native game camera samples and injected relative pointer/Alt+Tab events",
+  "yaw_changes": {
+    "focused": 16.49597,
+    "unfocused": 0.0,
+    "focus_return": 0.0,
+    "resumed": 19.80286000000001
+  },
+  "normal_exit": true,
+  "temporary_removed": true,
+  "gameplay_capture_visually_verified": true,
+  "observer_candidate_tag": 22,
+  "observer_tag_explanation": "Hard-coded observer label inherited from the older harness; the installed package identity is checked independently.",
+  "observer_sha256": "e5197f245c12856a2b34035a33d5c9b3b0fee4db3647506c6fa7d1e2ea38f149"
+}

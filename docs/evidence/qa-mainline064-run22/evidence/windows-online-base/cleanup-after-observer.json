@@ -1,0 +1,9 @@
+{
+  "candidate": 22,
+  "temporaryDiskRemoved": true,
+  "qemuDeviceRemoved": true,
+  "qemuBlockNodeRemoved": true,
+  "completedInstallEvidence": "native-install-confirmed.json",
+  "reportProcessHadToStop": true,
+  "originalDriverExit": "1"
+}

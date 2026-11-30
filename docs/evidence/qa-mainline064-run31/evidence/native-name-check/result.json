@@ -1,0 +1,16 @@
+{
+  "latin1": 3,
+  "partial_latin": 1,
+  "unsupported_only": 3,
+  "invalid_utf8_rejected": true,
+  "long_name_bytes": 31,
+  "control_filter_passed": true,
+  "duplicate_peer_slots": 2,
+  "wire_roundtrip": true,
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "probe_sha256": "ba5d718fdbede49e4337aa15a3eca86cd26ad840d87cf1b881f40f32bab4a503",
+  "platform": "Windows 11 QEMU native Win32",
+  "temporary_removed": true,
+  "scope": "Candidate Steam-name conversion and lobby helpers with synthetic inputs. The Steam client and game renderer are outside this check."
+}

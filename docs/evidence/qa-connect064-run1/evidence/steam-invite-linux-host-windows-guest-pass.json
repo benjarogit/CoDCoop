@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-28",
+  "method": "Manual host-sent Steam invitation, guest game open",
+  "invite_observation": "user reported successful acceptance separately from the earlier Steam Friends join",
+  "linux_host": {
+    "map": "pathfinder",
+    "live_players": 2,
+    "steam_session_seen_in_this_run": true,
+    "tailscale": "Stopped"
+  },
+  "windows_guest": {
+    "map": "pathfinder",
+    "joined": true,
+    "slot": 1,
+    "latest_rich_presence_callback": "16:52:01.288",
+    "join_completed_at": "16:52:07.487",
+    "tailscale": "Stopped"
+  }
+}

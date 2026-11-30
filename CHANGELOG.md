@@ -356,7 +356,7 @@ playthrough and Steam with two separate accounts are documented as not covered.*
   surfaces, and a game folder without the shipped `miles/` directory loses every
   Miles 3D provider, which makes the single-player sound init fatal. Details,
   commands and the rejected driver paths are in
-  [`run/qa-win-native1/NOTES.md`](run/qa-win-native1/NOTES.md).
+  [`run/qa-win-native1/NOTES.md`](docs/evidence/qa-win-native1/NOTES.md).
 
 - Foy, Noville, Brecourt and Bastogne1 pass four-player Co-op on the production
   path: native tree adoption, own trees and host player-body trees on the heap
@@ -589,7 +589,7 @@ sind ausdrücklich als nicht abgedeckt dokumentiert.**
   Spielordner ohne das mitgelieferte `miles/`-Verzeichnis verliert sämtliche
   Miles-3D-Provider, wodurch die Singleplayer-Soundinitialisierung fatal endet.
   Einzelheiten, Befehle und die verworfenen Treiberwege stehen in
-  [`run/qa-win-native1/NOTES.md`](run/qa-win-native1/NOTES.md).
+  [`run/qa-win-native1/NOTES.md`](docs/evidence/qa-win-native1/NOTES.md).
 
 - Foy, Noville, Brecourt und Bastogne1 bestehen mit vier Spielern auf dem Produktionspfad:
   Übernahme der nativen Bäume, Eigenbäume und Host-Körperbäume im Heap (keine

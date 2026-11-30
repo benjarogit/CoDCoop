@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "scope": "standalone frozen launcher from bedc4275 with Linux Qt offscreen and isolated home",
+  "languages": [
+    "de"
+  ],
+  "pixel_dimensions": {
+    "1": [
+      740,
+      650
+    ],
+    "2": [
+      1480,
+      1300
+    ]
+  }
+}

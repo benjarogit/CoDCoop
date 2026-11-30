@@ -1,0 +1,17 @@
+{
+  "generated_pages": [
+    "de/guide/connect/index.html",
+    "de/guide/index.html",
+    "de/guide/linux/index.html",
+    "de/index.html",
+    "guide/connect/index.html",
+    "guide/index.html",
+    "guide/linux/index.html",
+    "index.html"
+  ],
+  "recovery_guides_verified": [
+    "guide/index.html",
+    "de/guide/index.html"
+  ],
+  "deployed": false
+}

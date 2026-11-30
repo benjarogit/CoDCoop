@@ -1,0 +1,159 @@
+{
+  "companion_readmes": {
+    "UnitedFronts/Readme-UnitedFronts.txt": {
+      "redistribution_terms_keyword_found": false,
+      "sha256": "ce75eda077ee584d3c9430918b0ce8f85d3e95bba5b1ed69b00facb0e95aeb35"
+    },
+    "sp_improved/readme.txt": {
+      "redistribution_terms_keyword_found": false,
+      "sha256": "2cf5e21a3cf03cecc2f02328b9c870dde27e4adb3a2acc8d23f9673dd69928ac"
+    }
+  },
+  "download_listing_sha256_verified": false,
+  "eligible": 20,
+  "finding": "Public listings identify origin leads. The related Kar98k addon page labels its upload proprietary and credits its specific mirror. No byte identity to our input has been established. Valve API documentation describes SDK redistributables; the packaged DLL has not been traced to a matching official SDK build.",
+  "inputs": {
+    "CoDSP.exe": {
+      "candidate_sha256": "c755c7da411c87039ade462a2299402c3c4ca5c4fc4f1ae5cea6e25b05c69f47",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "CoDSP.exe",
+      "status": "exact"
+    },
+    "CoDUOSP.exe": {
+      "candidate_sha256": "0a0c52e5aa3e15f4b7039bb22593b8b58f594db5061b4fd4e25a2b4ca3a10018",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "CoDUOSP.exe",
+      "status": "exact"
+    },
+    "Main/zzz_patch.pk3": {
+      "candidate_sha256": "4a4f76f0a58176e8e84739740f9487556a29170f6262b4f459294414b0548c04",
+      "category": "additional_visual_mod_archives",
+      "expected_source_entry": "Main/zzz_patch.pk3",
+      "status": "exact"
+    },
+    "Main/zzzzzzz_kar98k_firing_anim_fix.pk3": {
+      "candidate_sha256": "a0ff833f949b2cf8d7cc76570a5e85e73d1a02fea787a6f106bedc83dac8eff8",
+      "category": "additional_visual_mod_archives",
+      "expected_source_entry": "Main/zzzzzzz_kar98k_firing_anim_fix.pk3",
+      "status": "exact"
+    },
+    "UnitedFronts/ZUnitedFronts_1.1_beta.pk3": {
+      "candidate_sha256": "b4f6bb7d03477d7e77e5150af4ca88eeb3dee30e0f715edfa1e2338d3e9d1cbe",
+      "category": "original_campaign_mod_archives",
+      "expected_source_entry": "UnitedFronts/ZUnitedFronts_1.1_beta.pk3",
+      "status": "exact"
+    },
+    "binkw32.dll": {
+      "candidate_sha256": "e9d6d25157b435cf3216794a3ed1b4d8ec6b7c9815885f3bdff342db01d97715",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "binkw32.dll",
+      "status": "exact"
+    },
+    "cgamex86.dll": {
+      "candidate_sha256": "6e51c61f3780654cbaecdef149810ccf3ab665aaeafa5ae75a13f714abc0f29b",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "cgamex86.dll",
+      "status": "exact"
+    },
+    "coop/languages/en/Main/localized_english_pak0.pk3": {
+      "candidate_sha256": "337e86f0b1341fa6316789c8dcf0014df9c631a458b3e981e53d99815ec50779",
+      "category": "english_game_language_archives",
+      "expected_source_entry": "Main/localized_english_pak0.pk3",
+      "status": "exact"
+    },
+    "coop/languages/en/Main/localized_english_pak1.pk3": {
+      "candidate_sha256": "35aae87aa440bbb1b9b7a9620bf811fdb3614f589a3af99b04f1479f3c800415",
+      "category": "english_game_language_archives",
+      "expected_source_entry": "Main/localized_english_pak1.pk3",
+      "status": "exact"
+    },
+    "coop/languages/en/Main/localized_english_pak3.pk3": {
+      "candidate_sha256": "4b388466e6aa6a6bd14e354b0a8195cda897914f3d67cda0bec4adc3bf40d9a0",
+      "category": "english_game_language_archives",
+      "expected_source_entry": "Main/localized_english_pak3.pk3",
+      "status": "exact"
+    },
+    "coop/languages/en/Main/localized_english_pak5.pk3": {
+      "candidate_sha256": "d55073400da20f8a10cfdcc0e18997e56ce5a498f2e14d0756cf0bbd794d56c2",
+      "category": "english_game_language_archives",
+      "expected_source_entry": "Main/localized_english_pak5.pk3",
+      "status": "exact"
+    },
+    "coop/languages/en/uo/localized_english_pakuo00.pk3": {
+      "candidate_sha256": "38fa7e0813fb3d82c51a2809ac85ec059ef0673478a31bd237d466521bc200b0",
+      "category": "english_game_language_archives",
+      "expected_source_entry": "uo/localized_english_pakuo00.pk3",
+      "status": "exact"
+    },
+    "coop/languages/en/uo/localized_english_pakuo01.pk3": {
+      "candidate_sha256": "fe31114cfa1e7323c6d9788642d9cd831cb47a58458b016797df23308a63ed0c",
+      "category": "english_game_language_archives",
+      "expected_source_entry": "uo/localized_english_pakuo01.pk3",
+      "status": "exact"
+    },
+    "coop/languages/en/uo/localized_english_pakuo02.pk3": {
+      "candidate_sha256": "dc86f634c4123a98448c876331aff56ed5c9786760a743401f3bf543f2781ca5",
+      "category": "english_game_language_archives",
+      "expected_source_entry": "uo/localized_english_pakuo02.pk3",
+      "status": "exact"
+    },
+    "gamex86.dll": {
+      "candidate_sha256": "27930aa3f663d0af39a90e6956c980be1e599e0f0c98191a9fb7eaba61481577",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "gamex86.dll",
+      "status": "exact"
+    },
+    "sp_improved/sp_improved_1.5.pk3": {
+      "candidate_sha256": "25c1978fb48ec9324babed270be78d2f647e0d8a3e24c2415cd88aabb012e678",
+      "category": "original_campaign_mod_archives",
+      "expected_source_entry": "sp_improved/sp_improved_1.5.pk3",
+      "status": "exact"
+    },
+    "steam_api.dll": {
+      "candidate_sha256": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "steam_api.dll",
+      "status": "missing_from_test_source"
+    },
+    "uix86.dll": {
+      "candidate_sha256": "dd0738043c287a923357afe53bf2084fda8dd121ece20fcd57828bf5d8c68a4e",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "uix86.dll",
+      "status": "exact"
+    },
+    "uo_cgamex86.dll": {
+      "candidate_sha256": "38f65a0dfb63b69b2029524c8a7445256bf6281bd338213c4cedff17b30e4e9b",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "uo_cgamex86.dll",
+      "status": "exact"
+    },
+    "uo_gamex86.dll": {
+      "candidate_sha256": "9fd3665ba2b67426bfd76df673d7e6575e237224bd5e86c4b979a4287bbeb32e",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "uo_gamex86.dll",
+      "status": "exact"
+    },
+    "uo_uix86.dll": {
+      "candidate_sha256": "dd1c36329c30a89baea4c119a8f19f0d58d52fdc81bc45df2b429d5530959513",
+      "category": "original_executables_and_engine_modules",
+      "expected_source_entry": "uo_uix86.dll",
+      "status": "exact"
+    }
+  },
+  "matching_archive_license_or_coop_permission_established": false,
+  "public_references": {
+    "kar98k_related_public_addon": "https://www.moddb.com/addons/kar98k-fov-fix",
+    "sp_improved_release": "https://www.moddb.com/mods/singleplayer-improved/downloads/singleplayer-improved-15-full",
+    "steam_api_sdk_guidance": "https://partner.steamgames.com/doc/sdk/api",
+    "united_fronts_release": "https://www.moddb.com/mods/call-of-duty-united-fronts/downloads/united-fronts-11"
+  },
+  "requested_inputs": 21,
+  "scope": "Separate project QA source only; not a fresh Steam or retail installation. Read-only hashes.",
+  "source_fixture": "CoDCoop release064 source run4",
+  "stock_mod_archive_license_like_members": {
+    "Main/zzz_patch.pk3": [],
+    "Main/zzzzzzz_kar98k_firing_anim_fix.pk3": [],
+    "UnitedFronts/ZUnitedFronts_1.1_beta.pk3": [],
+    "sp_improved/sp_improved_1.5.pk3": []
+  }
+}

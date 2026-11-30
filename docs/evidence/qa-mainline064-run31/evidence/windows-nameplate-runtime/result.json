@@ -1,0 +1,215 @@
+{
+  "candidate": 31,
+  "ok": true,
+  "scope": "Native Windows 11 QEMU UO Training nameplate, restart and geometry probe over loopback UDP",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "plugins/yap/DDRAW.dll": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d",
+    "coop/launcher/CoD-Coop-Launcher.exe": "f178a3ec7599d767e2f10ca346969bf974ef2fd0e40e88363746e005be77d690",
+    "steam_api.dll": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003",
+    "coop/suite-check.exe": "0cd064f6d495114db2def1fecbd5cded9898c92a7c77d30083781594724637a8"
+  },
+  "initial": {
+    "host": {
+      "bodies": 2,
+      "projected": 2,
+      "scenes": 37,
+      "view": [
+        800,
+        600
+      ],
+      "xy": [
+        319.82,
+        207.39
+      ],
+      "fraction": 1.0
+    },
+    "guest": {
+      "bodies": 1,
+      "projected": 1,
+      "scenes": 44,
+      "view": [
+        800,
+        600
+      ],
+      "xy": [
+        319.64,
+        223.38
+      ],
+      "fraction": 1.0
+    },
+    "names": [
+      "4ae4676572",
+      "4672616ee76f6973",
+      "",
+      ""
+    ],
+    "slot": 1
+  },
+  "geometry": {
+    "samples": [
+      {
+        "requested": 450,
+        "separation": 450.0006337784426,
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 49,
+          "view": [
+            800,
+            600
+          ],
+          "xy": [
+            320.01,
+            231.0
+          ],
+          "fraction": 1.0
+        },
+        "drawn": true
+      },
+      {
+        "requested": 700,
+        "separation": 699.9995892191652,
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 65,
+          "view": [
+            800,
+            600
+          ],
+          "xy": [
+            320.01,
+            234.21
+          ],
+          "fraction": 1.0
+        },
+        "drawn": true
+      },
+      {
+        "requested": 900,
+        "separation": 900.0349543795508,
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 80,
+          "view": [
+            800,
+            600
+          ],
+          "xy": [
+            320.01,
+            239.15
+          ],
+          "fraction": 1.0
+        },
+        "drawn": true
+      },
+      {
+        "requested": 1150,
+        "separation": 1149.9996797890858,
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 89,
+          "view": [
+            800,
+            600
+          ],
+          "xy": [
+            320.01,
+            236.48
+          ],
+          "fraction": 1.0
+        },
+        "drawn": true
+      },
+      {
+        "requested": 1400,
+        "separation": 1400.0224773642028,
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 97,
+          "view": [
+            800,
+            600
+          ],
+          "xy": [
+            320.01,
+            239.46
+          ],
+          "fraction": 0.1106
+        },
+        "drawn": false
+      },
+      {
+        "requested": 1640,
+        "separation": 1639.9998459030417,
+        "probe": {
+          "bodies": 2,
+          "projected": 0,
+          "scenes": 105,
+          "view": [
+            800,
+            600
+          ],
+          "xy": [
+            320.01,
+            239.46
+          ],
+          "fraction": 0.1106
+        },
+        "drawn": false
+      }
+    ],
+    "occlusionObserved": true,
+    "distanceObserved": true
+  },
+  "firstGuestExit": {
+    "phase": "game_stopped",
+    "pid": 6576,
+    "code": 0,
+    "forced": false
+  },
+  "restored": {
+    "slot": 2,
+    "probe": {
+      "bodies": 1,
+      "projected": 1,
+      "scenes": 17,
+      "view": [
+        800,
+        600
+      ],
+      "xy": [
+        318.71,
+        223.91
+      ],
+      "fraction": 1.0
+    },
+    "synchronizedNames": [
+      "4ae4676572",
+      "",
+      "4672616ee76f6973",
+      ""
+    ]
+  },
+  "guestExit": {
+    "phase": "game_stopped",
+    "pid": 8544,
+    "code": 0,
+    "forced": false
+  },
+  "hostExit": {
+    "phase": "game_stopped",
+    "pid": 1648,
+    "code": 0,
+    "forced": false
+  },
+  "runtime_package_candidate": 31,
+  "fixture": "candidate 31 launcher and lock staged from archive-verified files, existing original game inputs, fresh receipt sealed by candidate launcher",
+  "windows_archive_sha256": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413",
+  "temporary_removed": true
+}

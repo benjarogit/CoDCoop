@@ -1,0 +1,113 @@
+{
+  "candidate": 22,
+  "passed": false,
+  "scope": "two packaged Linux/Wine players, same-machine UDP",
+  "arrangement": "QA directed facing and separation in the real training map; native renderer and launcher",
+  "phases": {
+    "initial": {
+      "host": {
+        "nameplate_drawn_mask": 2,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 22,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            320.01,
+            207.5
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 1,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "4672616ee76f6973",
+          "",
+          ""
+        ],
+        "slot": 1,
+        "nameplate_probe": {
+          "bodies": 1,
+          "projected": 1,
+          "scenes": 27,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.55,
+            195.71
+          ],
+          "fraction": 1.0
+        }
+      }
+    }
+  },
+  "artifact_sha256": "14b860ac32eb4f92cd4082e5c34f3dea73ecf7c9843e9be54e505f3953e3fdfe",
+  "source_snapshot_sha256": "31e95a67151de53c91f63774543fdc95018bc6db136fdfd7ec0d883b1d12f2ac",
+  "verified_installed_launcher_sha256": "8663d457f7c6860419b699f5f9b8baa89bd45c210e98c23df87ff78995359c19",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c"
+  },
+  "soak": {
+    "scope": "two Xvfb/Wine players in a single local Training mission",
+    "seconds": 2700.0,
+    "sample_count": 270,
+    "input_pulses": 45,
+    "game_pids": {
+      "host": 1329002,
+      "guest": 1329303
+    },
+    "resource_summary_kib": {
+      "host": {
+        "VmRSS": {
+          "start": 426800,
+          "end": 119908,
+          "peak": 429304
+        },
+        "RssAnon": {
+          "start": 267668,
+          "end": 100128,
+          "peak": 270172
+        },
+        "VmSize": {
+          "start": 9790144,
+          "end": 9790252,
+          "peak": 9800420
+        }
+      },
+      "guest": {
+        "VmRSS": {
+          "start": 570624,
+          "end": 96924,
+          "peak": 570660
+        },
+        "RssAnon": {
+          "start": 404736,
+          "end": 77080,
+          "peak": 404816
+        },
+        "VmSize": {
+          "start": 9790280,
+          "end": 9790280,
+          "peak": 9790280
+        }
+      }
+    }
+  },
+  "error": "TimeoutError('guest preference saved and local')",
+  "temporary_removed": true
+}

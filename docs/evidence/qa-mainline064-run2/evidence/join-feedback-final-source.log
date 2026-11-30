@@ -1,0 +1,723 @@
+test_corrupt_owned_runtime_cannot_be_embedded (test_appimage_packaging.AppImageSuiteTests.test_corrupt_owned_runtime_cannot_be_embedded) ... ok
+test_missing_mod_cannot_be_relabelled_as_online_base_download (test_appimage_packaging.AppImageSuiteTests.test_missing_mod_cannot_be_relabelled_as_online_base_download) ... ok
+test_online_payload_keeps_only_reviewed_missing_base_as_requirement (test_appimage_packaging.AppImageSuiteTests.test_online_payload_keeps_only_reviewed_missing_base_as_requirement) ... ok
+test_reviewed_visual_patch_is_required_in_online_payload_too (test_appimage_packaging.AppImageSuiteTests.test_reviewed_visual_patch_is_required_in_online_payload_too) ... ok
+test_unknown_gameplay_pk3_is_not_hidden_by_packaging (test_appimage_packaging.AppImageSuiteTests.test_unknown_gameplay_pk3_is_not_hidden_by_packaging) ... ok
+test_unowned_symlink_cannot_copy_external_files_into_artifact (test_appimage_packaging.AppImageSuiteTests.test_unowned_symlink_cannot_copy_external_files_into_artifact) ... ok
+test_cod1_alias_is_engine_specific_and_not_a_loaded_disk_name (test_campaign_inventory.NativePackageOrder.test_cod1_alias_is_engine_specific_and_not_a_loaded_disk_name) ... ok
+test_effective_script_provider_uses_each_profile_engine (test_campaign_inventory.NativePackageOrder.test_effective_script_provider_uses_each_profile_engine) ... ok
+test_generated_mission_provider_overrides_variant_pathfinder (test_campaign_inventory.NativePackageOrder.test_generated_mission_provider_overrides_variant_pathfinder) ... ok
+test_native_ascii_fold_and_path_normalization (test_campaign_inventory.NativePackageOrder.test_native_ascii_fold_and_path_normalization) ... ok
+test_observed_native_search_order_is_not_lowercase_sort (test_campaign_inventory.NativePackageOrder.test_observed_native_search_order_is_not_lowercase_sort) ... ok
+test_qa_retirement_archives_only_known_generated_old_layers (test_campaign_inventory.NativePackageOrder.test_qa_retirement_archives_only_known_generated_old_layers) ... ok
+test_actor_kit_adapter_is_opt_in_and_preserves_original_actor_give_ammo_calls (test_campaign_patch.CampaignPatchTests.test_actor_kit_adapter_is_opt_in_and_preserves_original_actor_give_ammo_calls) ... ok
+test_actor_processors_reject_global_gameplay_coupling_but_keep_resource_union_hints (test_campaign_patch.CampaignPatchTests.test_actor_processors_reject_global_gameplay_coupling_but_keep_resource_union_hints) ... ok
+test_ai_melee_uses_actual_enemy_stance_for_every_player (test_campaign_patch.CampaignPatchTests.test_ai_melee_uses_actual_enemy_stance_for_every_player) ... ok
+test_air_precache_covers_every_plane_option_and_both_weather_fx (test_campaign_patch.CampaignPatchTests.test_air_precache_covers_every_plane_option_and_both_weather_fx) ... ok
+test_aircraft_comes_from_host_world_and_preserves_original_special_cases (test_campaign_patch.CampaignPatchTests.test_aircraft_comes_from_host_world_and_preserves_original_special_cases) ... ok
+test_axis_swap_precache_guards_each_sparse_weapon_array (test_campaign_patch.CampaignPatchTests.test_axis_swap_precache_guards_each_sparse_weapon_array) ... ok
+test_axis_weapon_loop_gets_a_bounded_yield (test_campaign_patch.CampaignPatchTests.test_axis_weapon_loop_gets_a_bounded_yield) ... ok
+test_brolio_alias_preserves_item_and_bsp_and_requires_exact_sources (test_campaign_patch.CampaignPatchTests.test_brolio_alias_preserves_item_and_bsp_and_requires_exact_sources) ... ok
+test_cold_save_native_proof_precedes_external_receipt_and_never_refills_preserved_actor (test_campaign_patch.CampaignPatchTests.test_cold_save_native_proof_precedes_external_receipt_and_never_refills_preserved_actor) ... ok
+test_coop_is_above_secondary_actions_and_only_mods_is_removed (test_campaign_patch.CampaignPatchTests.test_coop_is_above_secondary_actions_and_only_mods_is_removed) ... ok
+test_does_not_nest_popup_inside_main (test_campaign_patch.CampaignPatchTests.test_does_not_nest_popup_inside_main) ... ok
+test_equipment_menu_comments_and_blank_icon_controls_are_not_choices (test_campaign_patch.CampaignPatchTests.test_equipment_menu_comments_and_blank_icon_controls_are_not_choices) ... ok
+test_four_native_fixture_uses_legal_individual_roles_and_does_not_fire_unmounted_mg (test_campaign_patch.CampaignPatchTests.test_four_native_fixture_uses_legal_individual_roles_and_does_not_fire_unmounted_mg) ... ok
+test_individual_roster_preserves_distinct_kits_and_alt_resources (test_campaign_patch.CampaignPatchTests.test_individual_roster_preserves_distinct_kits_and_alt_resources) ... ok
+test_inventory_records_ai_parameters_without_claiming_effectiveness (test_campaign_patch.CampaignPatchTests.test_inventory_records_ai_parameters_without_claiming_effectiveness) ... ok
+test_inventory_skips_commented_transitions_and_records_dynamic_edges (test_campaign_patch.CampaignPatchTests.test_inventory_skips_commented_transitions_and_records_dynamic_edges) ... ok
+test_known_revision_build_is_deterministic_and_not_gameplay_certificate (test_campaign_patch.CampaignPatchTests.test_known_revision_build_is_deterministic_and_not_gameplay_certificate) ... ok
+test_live_model_references_use_negative_dobj_flags_and_keep_incomplete_snapshots_invalid (test_campaign_patch.CampaignPatchTests.test_live_model_references_use_negative_dobj_flags_and_keep_incomplete_snapshots_invalid) ... ok
+test_mainline_berlin_preserves_objectives_and_original_movie (test_campaign_patch.CampaignPatchTests.test_mainline_berlin_preserves_objectives_and_original_movie) ... ok
+test_mainline_credit_completion_keeps_waits_and_targets_uo (test_campaign_patch.CampaignPatchTests.test_mainline_credit_completion_keeps_waits_and_targets_uo) ... ok
+test_mainline_sound_aliases_keep_only_original_credit_rows (test_campaign_patch.CampaignPatchTests.test_mainline_sound_aliases_keep_only_original_credit_rows) ... ok
+test_model_budget_deduplicates_exact_names_and_never_expands_byte_capacity (test_campaign_patch.CampaignPatchTests.test_model_budget_deduplicates_exact_names_and_never_expands_byte_capacity) ... ok
+test_normal_brecourt_handoff_requires_native_eligibility_and_keeps_old_core_host_gate (test_campaign_patch.CampaignPatchTests.test_normal_brecourt_handoff_requires_native_eligibility_and_keeps_old_core_host_gate) ... ok
+test_original_unavailable_family_and_bad_slots_fail_before_planning (test_campaign_patch.CampaignPatchTests.test_original_unavailable_family_and_bad_slots_fail_before_planning) ... ok
+test_pathfinder_classic_recipe_waits_for_fresh_native_owner_and_never_refills_preserved (test_campaign_patch.CampaignPatchTests.test_pathfinder_classic_recipe_waits_for_fresh_native_owner_and_never_refills_preserved) ... ok
+test_pathfinder_preserves_intro_inventory_and_single_shared_use_actions (test_campaign_patch.CampaignPatchTests.test_pathfinder_preserves_intro_inventory_and_single_shared_use_actions) ... ok
+test_preservation_proof_requires_current_owner_world_and_explicit_native_decision (test_campaign_patch.CampaignPatchTests.test_preservation_proof_requires_current_owner_world_and_explicit_native_decision) ... ok
+test_preserves_mod_controls_and_only_rewrites_pause_predicates (test_campaign_patch.CampaignPatchTests.test_preserves_mod_controls_and_only_rewrites_pause_predicates) ... ok
+test_probe_scorer_uses_engine_log_byte_offsets (test_campaign_patch.CampaignPatchTests.test_probe_scorer_uses_engine_log_byte_offsets) ... ok
+test_repatch_or_broken_layout_is_rejected (test_campaign_patch.CampaignPatchTests.test_repatch_or_broken_layout_is_rejected) ... ok
+test_resource_ranking_reads_only_reviewed_bsp_entity_lump (test_campaign_patch.CampaignPatchTests.test_resource_ranking_reads_only_reviewed_bsp_entity_lump) ... ok
+test_selected_weapon_needs_actual_own_snapshot_and_both_local_states (test_campaign_patch.CampaignPatchTests.test_selected_weapon_needs_actual_own_snapshot_and_both_local_states) ... ok
+test_selected_world_candidate_keeps_original_availability_and_actor_workers (test_campaign_patch.CampaignPatchTests.test_selected_world_candidate_keeps_original_availability_and_actor_workers) ... ok
+test_selection_ack_cannot_reuse_old_world_ticket_even_with_same_sequence (test_campaign_patch.CampaignPatchTests.test_selection_ack_cannot_reuse_old_world_ticket_even_with_same_sequence) ... ok
+test_shared_air_resources_preserve_original_choice_costs_and_world_actions (test_campaign_patch.CampaignPatchTests.test_shared_air_resources_preserve_original_choice_costs_and_world_actions) ... ok
+test_shared_trigger_package_does_not_depend_on_variant_asset_aliases (test_campaign_patch.CampaignPatchTests.test_shared_trigger_package_does_not_depend_on_variant_asset_aliases) ... ok
+test_support_result_requires_both_world_scenario_and_real_client_checks (test_campaign_patch.CampaignPatchTests.test_support_result_requires_both_world_scenario_and_real_client_checks) ... ok
+test_trigger_patch_preserves_single_world_action_and_camera_protagonist (test_campaign_patch.CampaignPatchTests.test_trigger_patch_preserves_single_world_action_and_camera_protagonist) ... ok
+test_uf_mg_precache_uses_native_weapon_media_without_world_viewmodels (test_campaign_patch.CampaignPatchTests.test_uf_mg_precache_uses_native_weapon_media_without_world_viewmodels) ... ok
+test_uf_pathfinder_precaches_existing_alias_models_without_changing_mission (test_campaign_patch.CampaignPatchTests.test_uf_pathfinder_precaches_existing_alias_models_without_changing_mission) ... ok
+test_uf_resource_precache_precedes_random_loadout_and_is_not_qa_only (test_campaign_patch.CampaignPatchTests.test_uf_resource_precache_precedes_random_loadout_and_is_not_qa_only) ... ok
+test_uf_worker_rewrites_only_reviewed_functions (test_campaign_patch.CampaignPatchTests.test_uf_worker_rewrites_only_reviewed_functions) ... ok
+test_unknown_mainline_sources_are_rejected (test_campaign_patch.CampaignPatchTests.test_unknown_mainline_sources_are_rejected) ... ok
+test_unknown_package_rejected_and_source_preserved (test_campaign_patch.CampaignPatchTests.test_unknown_package_rejected_and_source_preserved) ... ok
+test_unknown_trigger_revision_is_rejected (test_campaign_patch.CampaignPatchTests.test_unknown_trigger_revision_is_rejected) ... ok
+test_unknown_uf_gameplay_revision_is_rejected (test_campaign_patch.CampaignPatchTests.test_unknown_uf_gameplay_revision_is_rejected) ... ok
+test_unknown_uf_pathfinder_revision_is_rejected (test_campaign_patch.CampaignPatchTests.test_unknown_uf_pathfinder_revision_is_rejected) ... ok
+test_uo_mainline_signals_after_credits_without_changing_standalone_exit (test_campaign_patch.CampaignPatchTests.test_uo_mainline_signals_after_credits_without_changing_standalone_exit) ... ok
+test_compressed_localized_member_is_found_case_insensitively (test_cinematic_assets.CinematicAssetsTests.test_compressed_localized_member_is_found_case_insensitively) ... ok
+test_invalid_placeholder_truncation_and_empty_member_fail_closed (test_cinematic_assets.CinematicAssetsTests.test_invalid_placeholder_truncation_and_empty_member_fail_closed) ... ok
+test_oversized_directory_is_rejected_before_allocation (test_cinematic_assets.CinematicAssetsTests.test_oversized_directory_is_rejected_before_allocation) ... ok
+test_actual_backend_offline_repair_transaction_and_rollback_on_tiny_fixture (test_coop_locale_install.CoopLocaleInstall.test_actual_backend_offline_repair_transaction_and_rollback_on_tiny_fixture) ... CoDCoop 0.6.4 setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpeflxt_le/game
+Overlay: /tmp/tmp5lkv2dvb
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 51
+CoDSP.exe
+  installed  CoDSP.exe
+  installed  CoDUOSP.exe
+  installed  Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 4 / 51
+pak0.pk3
+  installed  Main/pak0.pk3
+  installed  Main/pak1.pk3
+  installed  Main/pak2.pk3
+Checking and copying Co-op files · file 7 / 51
+pak3.pk3
+  installed  Main/pak3.pk3
+  installed  Main/pak4.pk3
+Checking and copying Co-op files · file 9 / 51
+pak5.pk3
+  installed  Main/pak5.pk3
+  installed  Main/pak6.pk3
+  installed  Main/pak8.pk3
+Checking and copying Co-op files · file 12 / 51
+pak9.pk3
+  installed  Main/pak9.pk3
+  installed  Main/paka.pk3
+Checking and copying Co-op files · file 14 / 51
+pakz_coop.pk3
+  installed  Main/pakz_coop.pk3
+  installed  Main/zzz_patch.pk3
+  installed  Main/zzzz_coop_triggers.pk3
+Checking and copying Co-op files · file 17 / 51
+zzzzzzz_kar98k_firing_anim_fix.pk3
+  installed  Main/zzzzzzz_kar98k_firing_anim_fix.pk3
+  installed  UnitedFronts/ZUnitedFronts_1.1_beta.pk3
+Checking and copying Co-op files · file 19 / 51
+zzzz_codcoop.pk3
+  installed  UnitedFronts/zzzz_codcoop.pk3
+  installed  UnitedFronts/zzzz_coop_triggers.pk3
+  installed  cgamex86.dll
+Checking and copying Co-op files · file 22 / 51
+codcoop_core.dll
+  installed  codcoop_core.dll
+  installed  coop/languages/de/Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 24 / 51
+localized_english_codcoop_ui.pk3
+  installed  coop/languages/en/Main/localized_english_codcoop_ui.pk3
+  installed  coop/languages/en/manifest.json
+  installed  coop/launcher/CoD-Coop-Launcher
+Checking and copying Co-op files · file 27 / 51
+runtime-lock.json
+  installed  coop/runtime-lock.json
+  installed  coop/variants.json
+  installed  ddraw.dll
+Checking and copying Co-op files · file 30 / 51
+gamex86.dll
+  installed  gamex86.dll
+  installed  plugins/yap/DDRAW.dll
+Checking and copying Co-op files · file 32 / 51
+sp_improved_1.5.pk3
+  installed  sp_improved/sp_improved_1.5.pk3
+  installed  sp_improved/zzzz_codcoop.pk3
+  installed  sp_improved/zzzz_coop_triggers.pk3
+Checking and copying Co-op files · file 35 / 51
+zzzzzz_codcoop_mainline.pk3
+  installed  sp_improved/zzzzzz_codcoop_mainline.pk3
+  installed  steam_api.dll
+Checking and copying Co-op files · file 37 / 51
+uix86.dll
+  installed  uix86.dll
+  installed  uo/pakuo00.pk3
+  installed  uo/pakuo01.pk3
+Checking and copying Co-op files · file 40 / 51
+pakuo02.pk3
+  installed  uo/pakuo02.pk3
+  installed  uo/pakuo03.pk3
+Checking and copying Co-op files · file 42 / 51
+pakuo04.pk3
+  installed  uo/pakuo04.pk3
+  installed  uo/pakuo05.pk3
+  installed  uo/pakuo06.pk3
+Checking and copying Co-op files · file 45 / 51
+pakuo06_lowres.pk3
+  installed  uo/pakuo06_lowres.pk3
+  installed  uo/pakuo07.pk3
+Checking and copying Co-op files · file 47 / 51
+pakz_coop.pk3
+  installed  uo/pakz_coop.pk3
+  installed  uo/zzzz_coop_triggers.pk3
+  installed  uo_cgamex86.dll
+Checking and copying Co-op files · file 50 / 51
+uo_gamex86.dll
+  installed  uo_gamex86.dll
+Checking and copying Co-op files · file 51 / 51
+uo_uix86.dll
+  installed  uo_uix86.dll
+Installing English language files
+  installed  Main/localized_english_codcoop_ui.pk3
+Verifying the installation
+CoDCoop: seal complete
+CoDCoop added to the application menu.
+INSTALLATION COMPLETE: required suite files verified. Gameplay acceptance is tracked separately.
+CoDCoop 0.6.4 setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpeflxt_le/game
+Overlay: /tmp/tmp5lkv2dvb
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 51
+CoDSP.exe
+  installed  Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 4 / 51
+pak0.pk3
+Checking and copying Co-op files · file 7 / 51
+pak3.pk3
+Checking and copying Co-op files · file 9 / 51
+pak5.pk3
+Checking and copying Co-op files · file 12 / 51
+pak9.pk3
+Checking and copying Co-op files · file 14 / 51
+pakz_coop.pk3
+Checking and copying Co-op files · file 17 / 51
+zzzzzzz_kar98k_firing_anim_fix.pk3
+Checking and copying Co-op files · file 19 / 51
+zzzz_codcoop.pk3
+Checking and copying Co-op files · file 22 / 51
+codcoop_core.dll
+Checking and copying Co-op files · file 24 / 51
+localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 27 / 51
+runtime-lock.json
+Checking and copying Co-op files · file 30 / 51
+gamex86.dll
+Checking and copying Co-op files · file 32 / 51
+sp_improved_1.5.pk3
+Checking and copying Co-op files · file 35 / 51
+zzzzzz_codcoop_mainline.pk3
+Checking and copying Co-op files · file 37 / 51
+uix86.dll
+Checking and copying Co-op files · file 40 / 51
+pakuo02.pk3
+Checking and copying Co-op files · file 42 / 51
+pakuo04.pk3
+Checking and copying Co-op files · file 45 / 51
+pakuo06_lowres.pk3
+Checking and copying Co-op files · file 47 / 51
+pakz_coop.pk3
+Checking and copying Co-op files · file 50 / 51
+uo_gamex86.dll
+Checking and copying Co-op files · file 51 / 51
+uo_uix86.dll
+Installing English language files
+  installed  Main/localized_english_codcoop_ui.pk3
+Verifying the installation
+CoDCoop: seal complete
+CoDCoop added to the application menu.
+INSTALLATION COMPLETE: required suite files verified. Gameplay acceptance is tracked separately.
+Installation restored from backup: 20261129-132033-382529
+ok
+test_bank_read_is_bounded_and_rejects_changes_during_read (test_coop_locale_install.CoopLocaleInstall.test_bank_read_is_bounded_and_rejects_changes_during_read) ... ok
+test_english_inventory_accepts_generated_bank_independent_of_archive (test_coop_locale_install.CoopLocaleInstall.test_english_inventory_accepts_generated_bank_independent_of_archive) ... ok
+test_even_rehashed_extra_resource_and_unsafe_active_symlink_are_refused (test_coop_locale_install.CoopLocaleInstall.test_even_rehashed_extra_resource_and_unsafe_active_symlink_are_refused) ... ok
+test_generated_banks_default_en_without_any_ready_zip (test_coop_locale_install.CoopLocaleInstall.test_generated_banks_default_en_without_any_ready_zip) ... ok
+test_language_swap_repair_update_rollback_preserves_personal_files (test_coop_locale_install.CoopLocaleInstall.test_language_swap_repair_update_rollback_preserves_personal_files) ... ok
+test_missing_mutated_or_added_resource_fails_before_installer_transaction (test_coop_locale_install.CoopLocaleInstall.test_missing_mutated_or_added_resource_fails_before_installer_transaction) ... ok
+test_runtime_lock_pins_both_banks_without_freezing_active_language (test_coop_locale_install.CoopLocaleInstall.test_runtime_lock_pins_both_banks_without_freezing_active_language) ... ok
+test_english_default_and_deterministic_stored_single_resource (test_coop_localization.NativeBannerLocaleAssets.test_english_default_and_deterministic_stored_single_resource) ... ok
+test_native_line_budget_with_real_one_digit_player_substitution (test_coop_localization.NativeBannerLocaleAssets.test_native_line_budget_with_real_one_digit_player_substitution) ... ok
+test_only_reviewed_generated_locale_hashes_share_gameplay_identity (test_coop_localization.NativeBannerLocaleAssets.test_only_reviewed_generated_locale_hashes_share_gameplay_identity) ... ok
+test_same_native_keys_and_template_arguments_in_english_channel (test_coop_localization.NativeBannerLocaleAssets.test_same_native_keys_and_template_arguments_in_english_channel) ... ok
+test_heartbeat_wait_retains_owner_slot_and_recovers_without_shrinking (test_coop_party.PartyTests.test_heartbeat_wait_retains_owner_slot_and_recovers_without_shrinking) ... ok
+test_identity_private_mode_and_native_capability_cannot_fake_application (test_coop_party.PartyTests.test_identity_private_mode_and_native_capability_cannot_fake_application) ... ok
+test_real_datagrams_replay_conflict_unknown_identity_and_bounded_decode (test_coop_party.PartyTests.test_real_datagrams_replay_conflict_unknown_identity_and_bounded_decode) ... ok
+test_real_four_processes_loss_reorder_owned_confirmation_restart_and_cancel (test_coop_party.PartyTests.test_real_four_processes_loss_reorder_owned_confirmation_restart_and_cancel) ... ok
+test_real_two_processes_stale_other_owner_host_world_and_content_negatives (test_coop_party.PartyTests.test_real_two_processes_stale_other_owner_host_world_and_content_negatives) ... ok
+test_supervisor_party_option_fails_before_spawning_native (test_coop_party.PartyTests.test_supervisor_party_option_fails_before_spawning_native) ... ok
+test_transient_send_failure_retains_request_and_real_udp_retry_recovers (test_coop_party.PartyTests.test_transient_send_failure_retains_request_and_real_udp_retry_recovers) ... ok
+test_missing_target_is_not_a_successful_preparation (test_coop_session.AsyncVerificationTests.test_missing_target_is_not_a_successful_preparation) ... ok
+test_only_explicit_native_wait_enables_retry_projection (test_coop_session.AsyncVerificationTests.test_only_explicit_native_wait_enables_retry_projection) ... ok
+test_pending_verification_keeps_heartbeat_and_stop_control_responsive (test_coop_session.AsyncVerificationTests.test_pending_verification_keeps_heartbeat_and_stop_control_responsive) ... ok
+test_read_failure_returns_negative_verification_without_killing_session (test_coop_session.AsyncVerificationTests.test_read_failure_returns_negative_verification_without_killing_session) ... ok
+test_slow_read_does_not_block_submit_and_cancelled_result_cannot_ack_replacement (test_coop_session.AsyncVerificationTests.test_slow_read_does_not_block_submit_and_cancelled_result_cannot_ack_replacement) ... ok
+test_known_ignored_pak_placeholder_does_not_hide_uo_mission (test_coop_session.SessionRecoveryRegressionTests.test_known_ignored_pak_placeholder_does_not_hide_uo_mission) ... ok
+test_non_object_bridge_requests_are_rejected_cleanly (test_coop_session.SessionRecoveryRegressionTests.test_non_object_bridge_requests_are_rejected_cleanly) ... ok
+test_owned_unresponsive_process_is_killed_after_graceful_attempts (test_coop_session.SessionRecoveryRegressionTests.test_owned_unresponsive_process_is_killed_after_graceful_attempts) ... ok
+test_recovery_preserves_target_map_difficulty_and_endpoint (test_coop_session.SessionRecoveryRegressionTests.test_recovery_preserves_target_map_difficulty_and_endpoint) ... ok
+test_resume_requires_requested_map_role_and_actual_render_readiness (test_coop_session.SessionRecoveryRegressionTests.test_resume_requires_requested_map_role_and_actual_render_readiness) ... ok
+test_retry_consumes_failed_switch_before_launching_target (test_coop_session.SessionRecoveryRegressionTests.test_retry_consumes_failed_switch_before_launching_target)
+Exercise the real supervisor loop with owned fake processes only. ... ok
+test_cancel_never_restarts (test_coop_session.SessionTests.test_cancel_never_restarts) ... ok
+test_commit_requires_matching_preparation (test_coop_session.SessionTests.test_commit_requires_matching_preparation) ... ok
+test_proton_process_from_another_installation_does_not_block_archiving (test_coop_session.SessionTests.test_proton_process_from_another_installation_does_not_block_archiving) ... ok
+test_proton_runner_archives_only_the_selected_engine_marker (test_coop_session.SessionTests.test_proton_runner_archives_only_the_selected_engine_marker) ... ok
+test_qa_scorer_rejects_frozen_reserved_and_singleplayer (test_coop_session.SessionTests.test_qa_scorer_rejects_frozen_reserved_and_singleplayer) ... ok
+test_stop_during_required_launch_check_prevents_game_spawn (test_coop_session.SessionTests.test_stop_during_required_launch_check_prevents_game_spawn) ... ok
+test_untrusted_requests_never_become_paths_or_commands (test_coop_session.SessionTests.test_untrusted_requests_never_become_paths_or_commands) ... ok
+test_windows_start_archives_only_a_stale_engine_marker (test_coop_session.SessionTests.test_windows_start_archives_only_a_stale_engine_marker) ... ok
+test_added_content_rejected_after_seal (test_coop_suite.SuiteTest.test_added_content_rejected_after_seal) ... ok
+test_case_equivalent_root_and_package_cannot_shadow_hashed_content (test_coop_suite.SuiteTest.test_case_equivalent_root_and_package_cannot_shadow_hashed_content) ... ok
+test_case_insensitive_main (test_coop_suite.SuiteTest.test_case_insensitive_main) ... ok
+test_complete_seal_and_prepare (test_coop_suite.SuiteTest.test_complete_seal_and_prepare) ... ok
+test_declared_save_area_cannot_point_at_another_variant (test_coop_suite.SuiteTest.test_declared_save_area_cannot_point_at_another_variant) ... ok
+test_english_backup_is_verified_without_affecting_gameplay_identity (test_coop_suite.SuiteTest.test_english_backup_is_verified_without_affecting_gameplay_identity) ... ok
+test_global_yap_weapon_layer_is_verified_and_compared_for_uo_profiles (test_coop_suite.SuiteTest.test_global_yap_weapon_layer_is_verified_and_compared_for_uo_profiles) ... ok
+test_incomplete_and_unsafe_lock_rejected (test_coop_suite.SuiteTest.test_incomplete_and_unsafe_lock_rejected) ... ok
+test_install_seals_once_but_later_launch_rechecks_content (test_coop_suite.SuiteTest.test_install_seals_once_but_later_launch_rechecks_content) ... ok
+test_languages_keep_gameplay_fingerprint_but_are_locally_verified (test_coop_suite.SuiteTest.test_languages_keep_gameplay_fingerprint_but_are_locally_verified) ... ok
+test_legacy_zero_features_requirement_does_not_claim_compiled_readiness (test_coop_suite.SuiteTest.test_legacy_zero_features_requirement_does_not_claim_compiled_readiness) ... ok
+test_localization_catalog_rejects_unsafe_or_malformed_exemptions (test_coop_suite.SuiteTest.test_localization_catalog_rejects_unsafe_or_malformed_exemptions) ... ok
+test_missing_partial_or_unsafe_compiled_features_cannot_be_sealed_or_prepared (test_coop_suite.SuiteTest.test_missing_partial_or_unsafe_compiled_features_cannot_be_sealed_or_prepared) ... ok
+test_missing_receipt_fails_closed (test_coop_suite.SuiteTest.test_missing_receipt_fails_closed) ... ok
+test_modified_pinned_content_and_runtime_cannot_be_sealed (test_coop_suite.SuiteTest.test_modified_pinned_content_and_runtime_cannot_be_sealed) ... ok
+test_multiplayer_filename_cannot_exempt_a_loaded_gameplay_override (test_coop_suite.SuiteTest.test_multiplayer_filename_cannot_exempt_a_loaded_gameplay_override) ... ok
+test_native_autosave_subfolders_count_with_safe_relative_latest_name (test_coop_suite.SuiteTest.test_native_autosave_subfolders_count_with_safe_relative_latest_name) ... ok
+test_quick_check_rebuilds_a_missing_or_invalid_cache (test_coop_suite.SuiteTest.test_quick_check_rebuilds_a_missing_or_invalid_cache) ... ok
+test_quick_check_rejects_same_size_change_with_restored_mtime (test_coop_suite.SuiteTest.test_quick_check_rejects_same_size_change_with_restored_mtime) ... ok
+test_quick_check_reuses_hashes_and_full_check_rehashes (test_coop_suite.SuiteTest.test_quick_check_reuses_hashes_and_full_check_rehashes) ... ok
+test_save_summary_is_variant_local_and_does_not_change_gameplay_identity (test_coop_suite.SuiteTest.test_save_summary_is_variant_local_and_does_not_change_gameplay_identity) ... ok
+test_save_summary_never_follows_symlink_files_or_directories (test_coop_suite.SuiteTest.test_save_summary_never_follows_symlink_files_or_directories) ... ok
+test_stale_or_malformed_core_cannot_be_sealed_even_with_matching_package_hashes (test_coop_suite.SuiteTest.test_stale_or_malformed_core_cannot_be_sealed_even_with_matching_package_hashes) ... ok
+test_steam_invite_addresses_are_normalized_at_launch (test_coop_suite.SuiteTest.test_steam_invite_addresses_are_normalized_at_launch) ... ok
+test_symlink_escape_rejected (test_coop_suite.SuiteTest.test_symlink_escape_rejected) ... ok
+test_unknown_or_modified_localized_content_changes_gameplay_fingerprint (test_coop_suite.SuiteTest.test_unknown_or_modified_localized_content_changes_gameplay_fingerprint) ... ok
+test_unrelated_settings_do_not_invalidate_receipt (test_coop_suite.SuiteTest.test_unrelated_settings_do_not_invalidate_receipt) ... ok
+test_failed_restoration_does_not_orphan_successfully_spawned_game (test_frozen_runtime.FrozenRuntimeTests.test_failed_restoration_does_not_orphan_successfully_spawned_game) ... ok
+test_frozen_restores_user_library_paths_and_preserves_wine_proton_settings (test_frozen_runtime.FrozenRuntimeTests.test_frozen_restores_user_library_paths_and_preserves_wine_proton_settings) ... ok
+test_no_original_library_path_removes_only_bundle_search_state (test_frozen_runtime.FrozenRuntimeTests.test_no_original_library_path_removes_only_bundle_search_state) ... ok
+test_source_runner_environment_is_preserved (test_frozen_runtime.FrozenRuntimeTests.test_source_runner_environment_is_preserved) ... ok
+test_windows_search_cannot_be_reset_prevents_spawn (test_frozen_runtime.FrozenRuntimeTests.test_windows_search_cannot_be_reset_prevents_spawn) ... ok
+test_windows_search_scope_restores_after_success_and_failed_spawn (test_frozen_runtime.FrozenRuntimeTests.test_windows_search_scope_restores_after_success_and_failed_spawn) ... ok
+test_real_profile_loader_and_prepared_qa_do_not_bypass_validation (test_identity_native.NativeIdentity.test_real_profile_loader_and_prepared_qa_do_not_bypass_validation) ... skipped 'requires isolated Wine prefix and MinGW compiler'
+test_corrupt_cache_is_repaired_and_bad_checksum_never_promoted (test_installer_http.NativeDownloadHTTP.test_corrupt_cache_is_repaired_and_bad_checksum_never_promoted) ... skipped 'requires native probe and isolated Wine prefix on Linux'
+test_ignored_range_replaces_partial_and_cache_hit_performs_no_http (test_installer_http.NativeDownloadHTTP.test_ignored_range_replaces_partial_and_cache_hit_performs_no_http) ... skipped 'requires native probe and isolated Wine prefix on Linux'
+test_invalid_range_or_length_never_modifies_existing_partial (test_installer_http.NativeDownloadHTTP.test_invalid_range_or_length_never_modifies_existing_partial) ... skipped 'requires native probe and isolated Wine prefix on Linux'
+test_real_disconnect_keeps_partial_then_resumes_exact_stored_offset (test_installer_http.NativeDownloadHTTP.test_real_disconnect_keeps_partial_then_resumes_exact_stored_offset) ... skipped 'requires native probe and isolated Wine prefix on Linux'
+test_valid_segment_can_resume_again_and_unknown_length_is_hash_checked (test_installer_http.NativeDownloadHTTP.test_valid_segment_can_resume_again_and_unknown_length_is_hash_checked) ... skipped 'requires native probe and isolated Wine prefix on Linux'
+test_corrupt_cache_is_repaired_and_bad_checksum_never_promoted (test_installer_http.PythonDownloadHTTP.test_corrupt_cache_is_repaired_and_bad_checksum_never_promoted) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+ok
+test_ignored_range_replaces_partial_and_cache_hit_performs_no_http (test_installer_http.PythonDownloadHTTP.test_ignored_range_replaces_partial_and_cache_hit_performs_no_http) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Verifying asset.zip
+ok
+test_invalid_range_or_length_never_modifies_existing_partial (test_installer_http.PythonDownloadHTTP.test_invalid_range_or_length_never_modifies_existing_partial) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+ok
+test_real_disconnect_keeps_partial_then_resumes_exact_stored_offset (test_installer_http.PythonDownloadHTTP.test_real_disconnect_keeps_partial_then_resumes_exact_stored_offset) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+ok
+test_valid_segment_can_resume_again_and_unknown_length_is_hash_checked (test_installer_http.PythonDownloadHTTP.test_valid_segment_can_resume_again_and_unknown_length_is_hash_checked) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (50%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+ok
+test_both_reviewed_visual_patches_are_mandatory_in_python_and_native (test_installer_native.NativeInterop.test_both_reviewed_visual_patches_are_mandatory_in_python_and_native) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_canonical_backup_is_receipted_and_mixed_languages_share_gameplay_digest (test_installer_native.NativeInterop.test_canonical_backup_is_receipted_and_mixed_languages_share_gameplay_digest) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_case_colliding_content_roots_and_package_names_are_rejected (test_installer_native.NativeInterop.test_case_colliding_content_roots_and_package_names_are_rejected) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_checker_reports_machine_readable_protocol_without_game_argument (test_installer_native.NativeInterop.test_checker_reports_machine_readable_protocol_without_game_argument) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_direct_launch_prepares_only_a_sealed_matching_installation (test_installer_native.NativeInterop.test_direct_launch_prepares_only_a_sealed_matching_installation) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_eweapon_json_changes_affect_gameplay_and_extra_json_is_rejected (test_installer_native.NativeInterop.test_eweapon_json_changes_affect_gameplay_and_extra_json_is_rejected) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_explicit_historical_api15_requirement_is_still_generic_compatibility (test_installer_native.NativeInterop.test_explicit_historical_api15_requirement_is_still_generic_compatibility) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_explicit_historical_api31_requirement_is_still_generic_compatibility (test_installer_native.NativeInterop.test_explicit_historical_api31_requirement_is_still_generic_compatibility) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_explicit_legacy_zero_mask_allows_protocol_only_fixture_without_readiness_claim (test_installer_native.NativeInterop.test_explicit_legacy_zero_mask_allows_protocol_only_fixture_without_readiness_claim) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_missing_essential_mission_package_cannot_be_sealed (test_installer_native.NativeInterop.test_missing_essential_mission_package_cannot_be_sealed) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_multiplayer_filename_does_not_exempt_loaded_gameplay_archive (test_installer_native.NativeInterop.test_multiplayer_filename_does_not_exempt_loaded_gameplay_archive) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_native_and_python_receipts_are_identical (test_installer_native.NativeInterop.test_native_and_python_receipts_are_identical) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_native_rollback_restores_only_journalled_files (test_installer_native.NativeInterop.test_native_rollback_restores_only_journalled_files) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_old_sealer_receipt_cannot_hide_a_stale_core_from_check_or_prepare (test_installer_native.NativeInterop.test_old_sealer_receipt_cannot_hide_a_stale_core_from_check_or_prepare) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_readonly_compiled_features_are_required_and_match_python (test_installer_native.NativeInterop.test_readonly_compiled_features_are_required_and_match_python) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_root_weapon_json_is_receipted_and_affects_only_yap_profiles (test_installer_native.NativeInterop.test_root_weapon_json_is_receipted_and_affects_only_yap_profiles) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_same_size_change_rejected_and_lowercase_main_compatible (test_installer_native.NativeInterop.test_same_size_change_rejected_and_lowercase_main_compatible) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_save_area_metadata_cannot_redirect_native_storage (test_installer_native.NativeInterop.test_save_area_metadata_cannot_redirect_native_storage) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_stale_or_malformed_core_cannot_be_sealed_even_when_hashes_match (test_installer_native.NativeInterop.test_stale_or_malformed_core_cannot_be_sealed_even_when_hashes_match) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_unknown_and_modified_localization_cannot_hide_gameplay_changes (test_installer_native.NativeInterop.test_unknown_and_modified_localization_cannot_hide_gameplay_changes) ... skipped 'requires explicit native checker; Linux additionally needs an isolated Wine prefix'
+test_legacy_array_and_unexpected_schema_refused (test_installer_public_rollback_native.PublicRollback.test_legacy_array_and_unexpected_schema_refused) ... skipped 'requires native rollback probe and private Wine prefix'
+test_mid_restore_failure_restores_prior_runtime_state (test_installer_public_rollback_native.PublicRollback.test_mid_restore_failure_restores_prior_runtime_state) ... skipped 'requires native rollback probe and private Wine prefix'
+test_modified_missing_and_unowned_backup_refused (test_installer_public_rollback_native.PublicRollback.test_modified_missing_and_unowned_backup_refused) ... skipped 'requires native rollback probe and private Wine prefix'
+test_modified_runtime_fails_before_any_mutation (test_installer_public_rollback_native.PublicRollback.test_modified_runtime_fails_before_any_mutation) ... skipped 'requires native rollback probe and private Wine prefix'
+test_old_checker_rejects_new_journal_before_mutation (test_installer_public_rollback_native.PublicRollback.test_old_checker_rejects_new_journal_before_mutation) ... skipped 'requires native rollback probe and private Wine prefix'
+test_outside_path_and_case_duplicate_refused (test_installer_public_rollback_native.PublicRollback.test_outside_path_and_case_duplicate_refused) ... skipped 'requires native rollback probe and private Wine prefix'
+test_personal_backup_changes_do_not_block_runtime_rollback (test_installer_public_rollback_native.PublicRollback.test_personal_backup_changes_do_not_block_runtime_rollback) ... skipped 'requires native rollback probe and private Wine prefix'
+test_personal_symlink_is_retained_without_blocking_runtime_rollback (test_installer_public_rollback_native.PublicRollback.test_personal_symlink_is_retained_without_blocking_runtime_rollback) ... skipped 'requires native rollback probe and private Wine prefix'
+test_restore_runtime_and_remove_new_file_preserves_current_config_save_edits (test_installer_public_rollback_native.PublicRollback.test_restore_runtime_and_remove_new_file_preserves_current_config_save_edits) ... skipped 'requires native rollback probe and private Wine prefix'
+test_runtime_and_backup_symlinks_refused_before_mutation (test_installer_public_rollback_native.PublicRollback.test_runtime_and_backup_symlinks_refused_before_mutation) ... skipped 'requires native rollback probe and private Wine prefix'
+test_native_rehashed_extra_resource_is_still_not_an_owned_ui_bank (test_installer_retirement_native.NativeCoopUi.test_native_rehashed_extra_resource_is_still_not_an_owned_ui_bank) ... skipped 'requires compiled locale/retirement probe and private prefix'
+test_native_ui_missing_mutated_and_additional_resource_banks_rejected (test_installer_retirement_native.NativeCoopUi.test_native_ui_missing_mutated_and_additional_resource_banks_rejected) ... skipped 'requires compiled locale/retirement probe and private prefix'
+test_native_ui_preflight_language_switch_and_transaction_rollback (test_installer_retirement_native.NativeCoopUi.test_native_ui_preflight_language_switch_and_transaction_rollback) ... skipped 'requires compiled locale/retirement probe and private prefix'
+test_native_ui_repairs_damaged_active_copy_from_immutable_bank (test_installer_retirement_native.NativeCoopUi.test_native_ui_repairs_damaged_active_copy_from_immutable_bank) ... skipped 'requires compiled locale/retirement probe and private prefix'
+test_case_colliding_ownership_is_rejected_before_any_backup (test_installer_retirement_native.NativeRetirement.test_case_colliding_ownership_is_rejected_before_any_backup) ... skipped 'requires compiled retirement probe and private Wine prefix on Linux'
+test_casefold_both_legacy_names_retire_and_rollback_preserves_saves (test_installer_retirement_native.NativeRetirement.test_casefold_both_legacy_names_retire_and_rollback_preserves_saves) ... skipped 'requires compiled retirement probe and private Wine prefix on Linux'
+test_modified_unowned_and_missing_ownership_abort_before_changes (test_installer_retirement_native.NativeRetirement.test_modified_unowned_and_missing_ownership_abort_before_changes) ... skipped 'requires compiled retirement probe and private Wine prefix on Linux'
+test_replacement_missing_changed_or_unpinned_rejected_before_changes (test_installer_retirement_native.NativeRetirement.test_replacement_missing_changed_or_unpinned_rejected_before_changes) ... skipped 'requires compiled retirement probe and private Wine prefix on Linux'
+test_unknown_personal_content_retained_and_german_error_is_actionable (test_installer_retirement_native.NativeRetirement.test_unknown_personal_content_retained_and_german_error_is_actionable) ... skipped 'requires compiled retirement probe and private Wine prefix on Linux'
+test_embedded_campaigns_cannot_skip_missing_required_suite_patches (test_installer_suite.BaseCompletenessTests.test_embedded_campaigns_cannot_skip_missing_required_suite_patches) ... CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpw2z09kfh/game
+Overlay: /tmp/tmpw2z09kfh/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Required suite patch missing or changed in payload: Main/zzz_patch.pk3. Rebuild or download the complete matching suite payload.
+CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpnnb622l5/game
+Overlay: /tmp/tmpnnb622l5/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Required suite patch missing or changed in payload: Main/zzz_patch.pk3. Rebuild or download the complete matching suite payload.
+ok
+test_missing_original_mission_data_aborts_before_any_mutation (test_installer_suite.BaseCompletenessTests.test_missing_original_mission_data_aborts_before_any_mutation) ... CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpyeyg3eq9/game
+Overlay: /tmp/tmpyeyg3eq9/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Original CoD campaign content is missing: Main/pak4.pk3. Restore your complete owned CoD 1.5 installation or use a verified full suite payload; the UO Ready ZIP does not contain this base game data.
+ok
+test_only_known_invalid_placeholder_is_removed_and_backed_up (test_installer_suite.BaseCompletenessTests.test_only_known_invalid_placeholder_is_removed_and_backed_up) ...   removed known invalid one-byte pakb placeholder (backed up)
+ok
+test_suite_patch_preflight_checks_actual_pin_even_when_file_exists (test_installer_suite.BaseCompletenessTests.test_suite_patch_preflight_checks_actual_pin_even_when_file_exists) ... ok
+test_configure_applies_resolution_to_all_uo_campaign_profiles (test_installer_suite.DiscoveryTests.test_configure_applies_resolution_to_all_uo_campaign_profiles) ...   Einstellungen: 3440x1440, Vollbild, FOV 112 (Hor+), hoch, Name "Player"
+  PCGamingWiki-Fixes: Intro aus, Multicore, maxfps 125, hunkmegs 256,
+                      kein Maus-Lag, korrekte Helligkeit nach Alt+Tab
+ok
+test_discovery_labels_valid_games_by_source (test_installer_suite.DiscoveryTests.test_discovery_labels_valid_games_by_source) ... ok
+test_manual_selection_requires_original_game_data (test_installer_suite.DiscoveryTests.test_manual_selection_requires_original_game_data) ... ok
+test_archive_cannot_escape_destination (test_installer_suite.InstallerTests.test_archive_cannot_escape_destination) ... Extracting bad.zip
+ok
+test_backup_directory_cannot_escape_game (test_installer_suite.InstallerTests.test_backup_directory_cannot_escape_game) ... ok
+test_completed_transaction_can_be_rolled_back_later (test_installer_suite.InstallerTests.test_completed_transaction_can_be_rolled_back_later) ...   installed  ddraw.dll
+Installation restored from backup: 20261129-132039-382529
+ok
+test_existing_personal_files_are_preserved (test_installer_suite.InstallerTests.test_existing_personal_files_are_preserved) ...   preserved  Main/config.cfg
+  preserved  uo/config_mp.cfg
+  preserved  sp_improved/uoconfig.cfg
+  preserved  uo/save/test.svg
+ok
+test_incomplete_install_rolls_back_and_reports_failure (test_installer_suite.InstallerTests.test_incomplete_install_rolls_back_and_reports_failure) ... CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpy25lprsu/game
+Overlay: /tmp/tmpy25lprsu/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 3
+CoD-Coop-Launcher
+  installed  coop/launcher/CoD-Coop-Launcher
+Checking and copying Co-op files · file 2 / 3
+variants.json
+  installed  coop/variants.json
+Checking and copying Co-op files · file 3 / 3
+ddraw.dll
+  installed  ddraw.dll
+Verifying the installation
+INSTALLATION FAILED: full-suite validation failed; no successful installation receipt was accepted
+Restoring files changed by this attempt.
+ok
+test_lowercase_main_reuses_existing_settings (test_installer_suite.InstallerTests.test_lowercase_main_reuses_existing_settings) ...   preserved  Main/config.cfg
+ok
+test_package_does_not_import_foreign_saves_or_configs (test_installer_suite.InstallerTests.test_package_does_not_import_foreign_saves_or_configs) ...   skipped package personal file  Main/config.cfg
+  skipped package personal file  uo/save/autosave.svg
+ok
+test_path_traversal_and_external_symlink_are_rejected (test_installer_suite.InstallerTests.test_path_traversal_and_external_symlink_are_rejected) ... ok
+test_public_rollback_preserves_later_personal_settings (test_installer_suite.InstallerTests.test_public_rollback_preserves_later_personal_settings) ... Installation restored from backup: 20261129-132039-382529
+ok
+test_resume_appends_only_at_verified_offset (test_installer_suite.InstallerTests.test_resume_appends_only_at_verified_offset) ... Downloading asset.zip  0.0 / 0.0 MiB (36%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+ok
+test_same_size_file_is_replaced_and_rollback_restores_original (test_installer_suite.InstallerTests.test_same_size_file_is_replaced_and_rollback_restores_original) ...   installed  ddraw.dll
+  installed  new.dll
+ok
+test_server_ignoring_range_replaces_partial (test_installer_suite.InstallerTests.test_server_ignoring_range_replaces_partial) ... Downloading asset.zip  0.0 / 0.0 MiB (31%)
+Downloading asset.zip  0.0 / 0.0 MiB (0%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+ok
+test_upgrade_retires_only_unchanged_publisher_owned_overlays (test_installer_suite.InstallerTests.test_upgrade_retires_only_unchanged_publisher_owned_overlays) ...   retired previous owned file  sp_improved/pakzz_codcoop.pk3
+ok
+test_wrong_hash_never_replaces_verified_file (test_installer_suite.InstallerTests.test_wrong_hash_never_replaces_verified_file) ... Verifying asset.zip
+Downloading asset.zip  0.0 / 0.0 MiB (0%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+ok
+test_canonical_english_inventory_rejects_changed_source (test_installer_suite.LocalizationTests.test_canonical_english_inventory_rejects_changed_source) ... ok
+test_language_cleanup_preserves_personal_files_and_rolls_back (test_installer_suite.LocalizationTests.test_language_cleanup_preserves_personal_files_and_rolls_back) ... ok
+test_default_menu_launch_matches_medium_native_values (test_launch_difficulty.DifficultyLaunchTests.test_default_menu_launch_matches_medium_native_values) ... ok
+test_linux_uo_does_not_use_other_campaigns_display_settings (test_launch_difficulty.DifficultyLaunchTests.test_linux_uo_does_not_use_other_campaigns_display_settings) ... ok
+test_linux_uo_keeps_fullscreen_and_automatic_display_preferences (test_launch_difficulty.DifficultyLaunchTests.test_linux_uo_keeps_fullscreen_and_automatic_display_preferences) ... ok
+test_linux_uo_passes_saved_window_size_to_early_renderer (test_launch_difficulty.DifficultyLaunchTests.test_linux_uo_passes_saved_window_size_to_early_renderer) ... ok
+test_no_extra_gimp_level_or_untrusted_difficulty_command (test_launch_difficulty.DifficultyLaunchTests.test_no_extra_gimp_level_or_untrusted_difficulty_command) ... ok
+test_original_presets_precede_map_for_every_engine_profile (test_launch_difficulty.DifficultyLaunchTests.test_original_presets_precede_map_for_every_engine_profile) ... ok
+test_software_gl_launch_uses_known_video_mode_before_map_load (test_launch_difficulty.DifficultyLaunchTests.test_software_gl_launch_uses_known_video_mode_before_map_load) ... ok
+test_software_gl_resolution_honors_config_and_fits_small_display (test_launch_difficulty.DifficultyLaunchTests.test_software_gl_resolution_honors_config_and_fits_small_display) ... ok
+test_software_gl_respects_legacy_mode_over_stale_custom_size (test_launch_difficulty.DifficultyLaunchTests.test_software_gl_respects_legacy_mode_over_stale_custom_size) ... ok
+test_software_gl_restores_requested_size_and_honors_later_changes (test_launch_difficulty.DifficultyLaunchTests.test_software_gl_restores_requested_size_and_honors_later_changes) ... ok
+test_windowed_join_sets_renderer_mode_before_join (test_launch_difficulty.DifficultyLaunchTests.test_windowed_join_sets_renderer_mode_before_join) ... ok
+test_windows_mesa_settings_require_both_local_driver_files (test_launch_difficulty.DifficultyLaunchTests.test_windows_mesa_settings_require_both_local_driver_files) ... ok
+test_cancel_changes_from_native_switch_abort_to_committed_session_leave (test_launch_gui.LauncherBehavior.test_cancel_changes_from_native_switch_abort_to_committed_session_leave) ... ok
+test_cancelled_equipment_changes_do_not_persist_and_automatic_keeps_manual_draft (test_launch_gui.LauncherBehavior.test_cancelled_equipment_changes_do_not_persist_and_automatic_keeps_manual_draft) ... ok
+test_corrupt_preferences_remain_untouched_until_explicit_save (test_launch_gui.LauncherBehavior.test_corrupt_preferences_remain_untouched_until_explicit_save) ... ok
+test_default_desktop_language_and_explicit_launcher_preferences (test_launch_gui.LauncherBehavior.test_default_desktop_language_and_explicit_launcher_preferences) ... ok
+test_delayed_join_confirmation_does_not_override_campaign_switch (test_launch_gui.LauncherBehavior.test_delayed_join_confirmation_does_not_override_campaign_switch) ... ok
+test_equipment_dialog_saves_only_local_preferences_and_excludes_hidden_families (test_launch_gui.LauncherBehavior.test_equipment_dialog_saves_only_local_preferences_and_excludes_hidden_families) ... ok
+test_future_roster_capability_displays_read_only_roles_and_world_change_clears_ready (test_launch_gui.LauncherBehavior.test_future_roster_capability_displays_read_only_roles_and_world_change_clears_ready) ... ok
+test_host_address_rows_copy_address_with_port_and_hide_for_joiners (test_launch_gui.LauncherBehavior.test_host_address_rows_copy_address_with_port_and_hide_for_joiners) ... ok
+test_host_can_confirm_switch_for_connected_players_only (test_launch_gui.LauncherBehavior.test_host_can_confirm_switch_for_connected_players_only) ... ok
+test_host_start_passes_numeric_difficulty_to_supervisor (test_launch_gui.LauncherBehavior.test_host_start_passes_numeric_difficulty_to_supervisor) ... ok
+test_host_switch_is_explicit_and_uses_registered_variant_id (test_launch_gui.LauncherBehavior.test_host_switch_is_explicit_and_uses_registered_variant_id) ... ok
+test_invalid_installation_cannot_launch_a_session (test_launch_gui.LauncherBehavior.test_invalid_installation_cannot_launch_a_session) ... ok
+test_join_requires_host_before_starting_worker (test_launch_gui.LauncherBehavior.test_join_requires_host_before_starting_worker) ... ok
+test_joiner_cannot_request_group_switch (test_launch_gui.LauncherBehavior.test_joiner_cannot_request_group_switch) ... ok
+test_joiner_waits_for_the_ready_event_before_showing_connected (test_launch_gui.LauncherBehavior.test_joiner_waits_for_the_ready_event_before_showing_connected) ... ok
+test_linux_tailscale_connect_runs_client_and_opens_complete_login_url (test_launch_gui.LauncherBehavior.test_linux_tailscale_connect_runs_client_and_opens_complete_login_url) ... ok
+test_manual_equipment_preferences_are_not_forwarded_to_unsupported_session (test_launch_gui.LauncherBehavior.test_manual_equipment_preferences_are_not_forwarded_to_unsupported_session) ... ok
+test_manual_verification_only_offers_cancel (test_launch_gui.LauncherBehavior.test_manual_verification_only_offers_cancel) ... ok
+test_missing_equipment_catalog_does_not_break_existing_launcher_flow (test_launch_gui.LauncherBehavior.test_missing_equipment_catalog_does_not_break_existing_launcher_flow) ... ok
+test_new_launcher_defaults_to_improved_main_campaign (test_launch_gui.LauncherBehavior.test_new_launcher_defaults_to_improved_main_campaign) ... ok
+test_protocol8_metadata_and_unspecified_stdout_events_do_not_enable_roster (test_launch_gui.LauncherBehavior.test_protocol8_metadata_and_unspecified_stdout_events_do_not_enable_roster) ... ok
+test_reconnecting_joiner_is_not_active_and_controls_remain_translated (test_launch_gui.LauncherBehavior.test_reconnecting_joiner_is_not_active_and_controls_remain_translated) ... ok
+test_saved_personal_kit_is_loaded_on_launcher_start (test_launch_gui.LauncherBehavior.test_saved_personal_kit_is_loaded_on_launcher_start) ... ok
+test_session_end_explains_windows_interruption_and_preserves_details (test_launch_gui.LauncherBehavior.test_session_end_explains_windows_interruption_and_preserves_details) ... ok
+test_skip_forwards_to_the_required_session_check (test_launch_gui.LauncherBehavior.test_skip_forwards_to_the_required_session_check) ... ok
+test_stale_roster_is_not_reenabled_by_replaying_it_after_a_rejection (test_launch_gui.LauncherBehavior.test_stale_roster_is_not_reenabled_by_replaying_it_after_a_rejection) ... ok
+test_steam_host_address_copies_without_port_and_hides_for_joiners (test_launch_gui.LauncherBehavior.test_steam_host_address_copies_without_port_and_hides_for_joiners) ... ok
+test_switch_includes_target_mission_and_numeric_difficulty (test_launch_gui.LauncherBehavior.test_switch_includes_target_mission_and_numeric_difficulty) ... ok
+test_tailscale_address_row_is_updated_and_copies_port (test_launch_gui.LauncherBehavior.test_tailscale_address_row_is_updated_and_copies_port) ... ok
+test_tailscale_detection_uses_adapter_name_and_address_range (test_launch_gui.LauncherBehavior.test_tailscale_detection_uses_adapter_name_and_address_range) ... ok
+test_tailscale_guest_opens_only_device_invite_links (test_launch_gui.LauncherBehavior.test_tailscale_guest_opens_only_device_invite_links) ... ok
+test_tailscale_uses_pending_login_from_status_and_allows_reopening (test_launch_gui.LauncherBehavior.test_tailscale_uses_pending_login_from_status_and_allows_reopening) ... ok
+test_verified_summary_follows_variant_and_is_cleared_for_another_folder (test_launch_gui.LauncherBehavior.test_verified_summary_follows_variant_and_is_cleared_for_another_folder) ... ok
+test_frozen_linux_public_address_lookup_uses_system_certificate_bundle (test_launch_gui.WorkerCommands.test_frozen_linux_public_address_lookup_uses_system_certificate_bundle) ... ok
+test_frozen_worker_reenters_bundle_dispatch (test_launch_gui.WorkerCommands.test_frozen_worker_reenters_bundle_dispatch) ... ok
+test_linux_steam_account_matches_only_selected_online_account (test_launch_gui.WorkerCommands.test_linux_steam_account_matches_only_selected_online_account) ... ok
+test_public_address_lookup_rejects_private_ipv4_and_ipv6 (test_launch_gui.WorkerCommands.test_public_address_lookup_rejects_private_ipv4_and_ipv6) ... ok
+test_source_worker_uses_registered_script_without_shell (test_launch_gui.WorkerCommands.test_source_worker_uses_registered_script_without_shell) ... ok
+test_dpkg_owner_suffix_cannot_reach_installer_payload_paths (test_launcher_packaging.LauncherPackagingTests.test_dpkg_owner_suffix_cannot_reach_installer_payload_paths) ... ok
+test_actual_frozen_receipt_and_embedded_graph_required (test_launcher_provenance.LauncherGraph.test_actual_frozen_receipt_and_embedded_graph_required) ... ok
+test_actual_old_workers_are_rejected_readonly_without_provenance (test_launcher_provenance.LauncherGraph.test_actual_old_workers_are_rejected_readonly_without_provenance) ... ok
+test_captured_graph_mutations_cannot_be_silently_blessed (test_launcher_provenance.LauncherGraph.test_captured_graph_mutations_cannot_be_silently_blessed) ... ok
+test_frozen_graph_comes_from_compiled_module_not_data_file (test_launcher_provenance.LauncherGraph.test_frozen_graph_comes_from_compiled_module_not_data_file) ... ok
+test_old_receipt_missing_and_unregistered_executable_never_execute (test_launcher_provenance.LauncherGraph.test_old_receipt_missing_and_unregistered_executable_never_execute) ... ok
+test_stager_rejects_stale_launcher_before_any_payload_output (test_launcher_provenance.LauncherGraph.test_stager_rejects_stale_launcher_before_any_payload_output) ... ok
+test_empty_or_non_elf_bundle_cannot_pass (test_linux_abi.LinuxAbiTests.test_empty_or_non_elf_bundle_cannot_pass) ... ok
+test_newer_bundled_dependency_fails_floor (test_linux_abi.LinuxAbiTests.test_newer_bundled_dependency_fails_floor) ... ok
+test_supported_floor_and_static_runtime_pass (test_linux_abi.LinuxAbiTests.test_supported_floor_and_static_runtime_pass) ... ok
+test_actual_native_reload_drop_is_required (test_partition_evidence.PartitionEvidence.test_actual_native_reload_drop_is_required) ... ok
+test_only_dropped_reload_ack_counts_for_reverse_partition (test_partition_evidence.PartitionEvidence.test_only_dropped_reload_ack_counts_for_reverse_partition) ... ok
+test_partition_duration_comes_from_relay_events (test_partition_evidence.PartitionEvidence.test_partition_duration_comes_from_relay_events) ... ok
+test_relay_start_and_partition_marker_do_not_prove_packet_loss (test_partition_evidence.PartitionEvidence.test_relay_start_and_partition_marker_do_not_prove_packet_loss) ... ok
+test_other_permission_error_is_not_retried (test_party_file_io.PartyFileIO.test_other_permission_error_is_not_retried) ... ok
+test_permanent_denial_preserves_original_cleans_temp_and_is_bounded (test_party_file_io.PartyFileIO.test_permanent_denial_preserves_original_cleans_temp_and_is_bounded) ... ok
+test_transient_windows_sharing_denial_retries_same_atomic_temporary (test_party_file_io.PartyFileIO.test_transient_windows_sharing_denial_retries_same_atomic_temporary) ... ok
+test_windows_short_read_snapshot_allows_bounded_atomic_replacement (test_party_file_io.PartyFileIO.test_windows_short_read_snapshot_allows_bounded_atomic_replacement) ... skipped 'actual Windows handle sharing test'
+test_actual_posix_file_and_directory_links_rejected_regular_record_readable (test_party_file_io_wine.WinePartyPathSafety.test_actual_posix_file_and_directory_links_rejected_regular_record_readable) ... skipped 'private Wine Python opt-in required'
+test_bilingual_actual_controls_fail_closed_without_native_binding (test_party_gui.PartyUI.test_bilingual_actual_controls_fail_closed_without_native_binding) ... ok
+test_network_confirmation_is_not_native_readiness (test_party_gui.PartyUI.test_network_confirmation_is_not_native_readiness) ... ok
+test_real_gui_workers_create_join_submit_and_confirm (test_party_gui.PartyUI.test_real_gui_workers_create_join_submit_and_confirm) ... ok
+test_actual_workers_300_consumed_requests_keep_party_identity_and_three_records (test_party_native_bridge.NativeBridgeWorkers.test_actual_workers_300_consumed_requests_keep_party_identity_and_three_records) ... ok
+test_actual_workers_expired_challenge_never_approves_then_fresh_nonce_recovers (test_party_native_bridge.NativeBridgeWorkers.test_actual_workers_expired_challenge_never_approves_then_fresh_nonce_recovers) ... ok
+test_actual_workers_reject_resource_and_plan_drift (test_party_native_bridge.NativeBridgeWorkers.test_actual_workers_reject_resource_and_plan_drift) ... ok
+test_actual_workers_reject_unknown_and_host_owner_then_valid_owner_recovers (test_party_native_bridge.NativeBridgeWorkers.test_actual_workers_reject_unknown_and_host_owner_then_valid_owner_recovers) ... ok
+test_actual_workers_require_received_socket_challenge_then_one_use_approval (test_party_native_bridge.NativeBridgeWorkers.test_actual_workers_require_received_socket_challenge_then_one_use_approval) ... ok
+test_both_real_workers_emit_exact_canonical_plan_with_owned_kits (test_party_native_bridge.NativeBridgeWorkers.test_both_real_workers_emit_exact_canonical_plan_with_owned_kits) ... ok
+test_fixed_paths_and_exact_native_resource_encoding (test_party_native_bridge.NativeBridgeWorkers.test_fixed_paths_and_exact_native_resource_encoding) ... ok
+test_parallel_peers_different_targets_share_one_host_ready_context (test_party_native_bridge.NativeBridgeWorkers.test_parallel_peers_different_targets_share_one_host_ready_context) ... ok
+test_per_index_serial_ledger_handles_1100_cycles_out_of_order_expiry_and_epoch (test_party_native_bridge.NativeBridgeWorkers.test_per_index_serial_ledger_handles_1100_cycles_out_of_order_expiry_and_epoch) ... ok
+test_python_resource_bytes_match_actual_cpp_encoder (test_party_native_bridge.NativeBridgeWorkers.test_python_resource_bytes_match_actual_cpp_encoder) ... ok
+test_actual_cpp_canonical_and_transactions (test_party_native_bridge_cpp.NativePartyBridgeTests.test_actual_cpp_canonical_and_transactions) ... ok
+test_actual_native_world_must_equal_declared_graph (test_party_native_bridge_cpp.NativePartyBridgeTests.test_actual_native_world_must_equal_declared_graph) ... ok
+test_all_four_actual_catalog_kits_and_support_union (test_party_native_bridge_cpp.NativePartyBridgeTests.test_all_four_actual_catalog_kits_and_support_union) ... ok
+test_confirmed_owner_mapping_is_required (test_party_native_bridge_cpp.NativePartyBridgeTests.test_confirmed_owner_mapping_is_required) ... ok
+test_modified_kit_without_rehash (test_party_native_bridge_cpp.NativePartyBridgeTests.test_modified_kit_without_rehash) ... ok
+test_rehashed_invalid_original_enum_and_inactive_family (test_party_native_bridge_cpp.NativePartyBridgeTests.test_rehashed_invalid_original_enum_and_inactive_family) ... ok
+test_rehashed_omitted_resource_or_support (test_party_native_bridge_cpp.NativePartyBridgeTests.test_rehashed_omitted_resource_or_support) ... ok
+test_runtime_claim_or_invalid_heartbeat_rejected (test_party_native_bridge_cpp.NativePartyBridgeTests.test_runtime_claim_or_invalid_heartbeat_rejected) ... ok
+test_unresolved_automatic_never_guessed (test_party_native_bridge_cpp.NativePartyBridgeTests.test_unresolved_automatic_never_guessed) ... ok
+test_localized_german_glyphs_and_literal_newline (test_qa_banner_localization.BannerNativeTextOracle.test_localized_german_glyphs_and_literal_newline) ... ok
+test_unresolved_keys_and_wrong_player_format_cannot_pass (test_qa_banner_localization.BannerNativeTextOracle.test_unresolved_keys_and_wrong_player_format_cannot_pass) ... ok
+test_malformed_and_nonfinite_pose_rejected (test_qa_campaign_pose.PoseOracleTests.test_malformed_and_nonfinite_pose_rejected) ... ok
+test_mapstart_respawn_cannot_pass_as_checkpoint_pose (test_qa_campaign_pose.PoseOracleTests.test_mapstart_respawn_cannot_pass_as_checkpoint_pose) ... ok
+test_wrap_and_bounded_standing_drift (test_qa_campaign_pose.PoseOracleTests.test_wrap_and_bounded_standing_drift) ... ok
+test_each_saved_owner_and_own_camera_required (test_qa_checkpoint_group.FourOwnerOracle.test_each_saved_owner_and_own_camera_required) ... ok
+test_equal_health_mixed_roles_cannot_swap (test_qa_checkpoint_group.MixedRoleMetadataOracle.test_equal_health_mixed_roles_cannot_swap) ... ok
+test_native_v2_role_slots_bind_svg_and_owner_leases (test_qa_checkpoint_group.MixedRoleMetadataOracle.test_native_v2_role_slots_bind_svg_and_owner_leases) ... ok
+test_requires_actual_open_and_close_downed_but_not_prone (test_qa_checkpoint_role.ActualSaveBoundaryTrace.test_requires_actual_open_and_close_downed_but_not_prone) ... ok
+test_same_health_does_not_imply_same_role (test_qa_checkpoint_role.ExplicitSavedRole.test_same_health_does_not_imply_same_role) ... ok
+test_wrong_eligibility_posture_and_reset_health_rejected (test_qa_checkpoint_role.ExplicitSavedRole.test_wrong_eligibility_posture_and_reset_health_rejected) ... ok
+test_acknowledged_explicit_departure_cannot_hide_a_second_disconnect (test_qa_evidence.EvidenceTests.test_acknowledged_explicit_departure_cannot_hide_a_second_disconnect) ... ok
+test_native_script_and_snapshot_errors_are_not_a_smoke_pass (test_qa_evidence.EvidenceTests.test_native_script_and_snapshot_errors_are_not_a_smoke_pass) ... ok
+test_retry_preserves_failed_result_runtime_and_engine_log (test_qa_evidence.EvidenceTests.test_retry_preserves_failed_result_runtime_and_engine_log) ... ok
+test_allowed_marker_covers_only_its_own_console_text (test_qa_scenario.ScenarioContractTests.test_allowed_marker_covers_only_its_own_console_text) ... ok
+test_evidence_must_be_finite_bounded_json_object (test_qa_scenario.ScenarioContractTests.test_evidence_must_be_finite_bounded_json_object) ... ok
+test_explicit_python_keyword_only_and_bounded_evidence (test_qa_scenario.ScenarioContractTests.test_explicit_python_keyword_only_and_bounded_evidence) ... ok
+test_native_departure_banner_needs_marker_exact_count_and_explicit_scope (test_qa_scenario.ScenarioContractTests.test_native_departure_banner_needs_marker_exact_count_and_explicit_scope) ... ok
+test_only_explicit_joiner_departure_indices_are_allowed (test_qa_scenario.ScenarioContractTests.test_only_explicit_joiner_departure_indices_are_allowed) ... ok
+test_result_cannot_return_status_only_or_omit_actual_checks (test_qa_scenario.ScenarioContractTests.test_result_cannot_return_status_only_or_omit_actual_checks) ... ok
+test_targeted_scenario_cannot_silently_skip_requested_checkpoints (test_qa_scenario.ScenarioContractTests.test_targeted_scenario_cannot_silently_skip_requested_checkpoints) ... ok
+test_reads_created_definition_and_ignores_empty_or_unrelated (test_qa_tree_watch.TreeWatchParser.test_reads_created_definition_and_ignores_empty_or_unrelated) ... ok
+test_all_four_plan_receipts_require_current_native_identity (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_all_four_plan_receipts_require_current_native_identity) ... ok
+test_cli_all_weapon_media_is_opt_in_and_changes_only_one_native_flag (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_cli_all_weapon_media_is_opt_in_and_changes_only_one_native_flag) ... ok
+test_cli_plan_union_media_is_opt_in_and_sets_one_flag (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_cli_plan_union_media_is_opt_in_and_sets_one_flag) ... ok
+test_known_content_errors_are_exact_and_map_scoped (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_known_content_errors_are_exact_and_map_scoped) ... ok
+test_map_choice_is_any_registered_united_fronts_map (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_map_choice_is_any_registered_united_fronts_map) ... ok
+test_map_script_union_extras_are_explicit_and_map_scoped (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_map_script_union_extras_are_explicit_and_map_scoped) ... ok
+test_missing_shadow_or_client_never_passes (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_missing_shadow_or_client_never_passes) ... ok
+test_movement_probe_keeps_the_strict_oracle_per_direction (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_movement_probe_keeps_the_strict_oracle_per_direction) ... ok
+test_native_model_and_negative_cs_must_both_match (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_native_model_and_negative_cs_must_both_match) ... ok
+test_plan_union_uses_native_weapon_names_not_catalog_enums (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_plan_union_uses_native_weapon_names_not_catalog_enums) ... ok
+test_restored_world_requires_fresh_snapshots_before_input (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_restored_world_requires_fresh_snapshots_before_input) ... ok
+test_scripted_host_fire_release_is_bounded_and_named_per_map_only (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_scripted_host_fire_release_is_bounded_and_named_per_map_only) ... ok
+test_scripted_host_loadout_rearm_is_named_per_map_only (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_scripted_host_loadout_rearm_is_named_per_map_only) ... ok
+test_wrong_native_cache_never_passes_even_when_model_and_both_cs_match (test_qa_uf_fresh_roles.FreshRoleBodyOracle.test_wrong_native_cache_never_passes_even_when_model_and_both_cs_match) ... ok
+test_actual_pre_and_completed_ids_both_accepted (test_qa_uf_world_observer.NativeWitnessOracle.test_actual_pre_and_completed_ids_both_accepted) ... ok
+test_cache_cleanup_is_map_scoped_and_symlink_refuses_before_mutation (test_qa_uf_world_observer.NativeWitnessOracle.test_cache_cleanup_is_map_scoped_and_symlink_refuses_before_mutation) ... ok
+test_stale_or_incomplete_world_never_accepted (test_qa_uf_world_observer.NativeWitnessOracle.test_stale_or_incomplete_world_never_accepted) ... ok
+test_exact_player_count_and_explicit_default_english (test_qa_ui_languages.QaUiLanguages.test_exact_player_count_and_explicit_default_english) ... ok
+test_no_live_or_symlink_escape (test_qa_ui_languages.QaUiLanguages.test_no_live_or_symlink_escape) ... ok
+test_prepare_only_generates_each_folder_before_launch_without_source_writes (test_qa_ui_languages.QaUiLanguages.test_prepare_only_generates_each_folder_before_launch_without_source_writes) ... ok
+test_reviewed_banks_kept_or_archived_before_explicit_change (test_qa_ui_languages.QaUiLanguages.test_reviewed_banks_kept_or_archived_before_explicit_change) ... ok
+test_capture_is_bounded_and_rejects_legacy_truncated_and_zero_tokens (test_qa_world_replay_relay.ReplayTests.test_capture_is_bounded_and_rejects_legacy_truncated_and_zero_tokens) ... ok
+test_requires_actual_new_world_ready_and_keeps_original_bytes (test_qa_world_replay_relay.ReplayTests.test_requires_actual_new_world_ready_and_keeps_original_bytes) ... ok
+test_both_old_names_retired_once_and_rollback_restores_exact_bytes_and_saves (test_retired_mission_overlay.RetiredOverlay.test_both_old_names_retired_once_and_rollback_restores_exact_bytes_and_saves) ...   retired previous owned file  Main/zzzzz_codcoop_triggers.pk3
+  installed  Main/zzzz_coop_triggers.pk3
+  retired previous owned file  Main/zzzzz_coop_triggers.pk3
+  installed  Main/zzzz_coop_triggers.pk3
+ok
+test_replacement_hash_is_verified_before_retiring_old_overlay (test_retired_mission_overlay.RetiredOverlay.test_replacement_hash_is_verified_before_retiring_old_overlay) ... ok
+test_retained_legacy_path_in_replacement_lock_is_not_removed (test_retired_mission_overlay.RetiredOverlay.test_retained_legacy_path_in_replacement_lock_is_not_removed) ... ok
+test_unowned_or_modified_old_overlay_blocks_before_any_mutation (test_retired_mission_overlay.RetiredOverlay.test_unowned_or_modified_old_overlay_blocks_before_any_mutation) ... ok
+test_compiled_feature_mask_requires_readonly_data_and_every_requested_bit (test_runtime_protocol.RuntimeProtocol.test_compiled_feature_mask_requires_readonly_data_and_every_requested_bit) ... ok
+test_dev5_mask31_rejects_same_protocol_api15_and_bootstrap_only (test_runtime_protocol.RuntimeProtocol.test_dev5_mask31_rejects_same_protocol_api15_and_bootstrap_only) ... ok
+test_dev6_mask63_rejects_same_protocol_bootstrap_only31 (test_runtime_protocol.RuntimeProtocol.test_dev6_mask63_rejects_same_protocol_bootstrap_only31) ... ok
+test_feature_requirement_zero_is_explicit_legacy_compatibility_not_readiness (test_runtime_protocol.RuntimeProtocol.test_feature_requirement_zero_is_explicit_legacy_compatibility_not_readiness) ... ok
+test_missing_forwarded_writable_executable_and_malformed_exports_are_rejected (test_runtime_protocol.RuntimeProtocol.test_missing_forwarded_writable_executable_and_malformed_exports_are_rejected) ... ok
+test_native_checker_never_uses_default_wine_prefix (test_runtime_protocol.RuntimeProtocol.test_native_checker_never_uses_default_wine_prefix) ... ok
+test_readonly_data_export_is_read_without_loading_dll (test_runtime_protocol.RuntimeProtocol.test_readonly_data_export_is_read_without_loading_dll) ... ok
+test_same_protocol_partial_api_core_is_rejected_before_any_staging_output (test_runtime_protocol.RuntimeProtocol.test_same_protocol_partial_api_core_is_rejected_before_any_staging_output) ... ok
+test_stager_rejects_protocol9_checker_without_feature_validation_support (test_runtime_protocol.RuntimeProtocol.test_stager_rejects_protocol9_checker_without_feature_validation_support) ... ok
+test_stager_requires_core_checker_and_manifest_protocol_to_match (test_runtime_protocol.RuntimeProtocol.test_stager_requires_core_checker_and_manifest_protocol_to_match) ... ok
+test_stale_core_is_rejected_before_stager_creates_output (test_runtime_protocol.RuntimeProtocol.test_stale_core_is_rejected_before_stager_creates_output) ... ok
+test_committed_cancel_leaves_only_owned_session_and_preserves_save (test_session_live_recovery.CommittedRecoveryTests.test_committed_cancel_leaves_only_owned_session_and_preserves_save) ... ok
+test_live_unconnected_host_retry_uses_only_bound_target (test_session_live_recovery.CommittedRecoveryTests.test_live_unconnected_host_retry_uses_only_bound_target) ... ok
+test_live_unconnected_joiner_retry_keeps_endpoint_role_and_party (test_session_live_recovery.CommittedRecoveryTests.test_live_unconnected_joiner_retry_keeps_endpoint_role_and_party) ... ok
+test_precommit_cancel_only_cancels_native_transaction_without_restarting (test_session_live_recovery.CommittedRecoveryTests.test_precommit_cancel_only_cancels_native_transaction_without_restarting) ... ok
+test_slow_native_reconnect_is_visible_without_automatic_restart_or_stop (test_session_live_recovery.CommittedRecoveryTests.test_slow_native_reconnect_is_visible_without_automatic_restart_or_stop) ... ok
+test_already_exited_real_child_keeps_its_status (test_session_stop_status.NativeStopStatus.test_already_exited_real_child_keeps_its_status) ... ok
+test_real_nonzero_child_is_not_reported_as_clean (test_session_stop_status.NativeStopStatus.test_real_nonzero_child_is_not_reported_as_clean) ... ok
+test_inventory_and_required_manifest_must_agree (test_stage_visual_patches.VisualPatchStagingTests.test_inventory_and_required_manifest_must_agree) ... ok
+test_missing_or_changed_patch_fails_without_cache_or_partial_output (test_stage_visual_patches.VisualPatchStagingTests.test_missing_or_changed_patch_fails_without_cache_or_partial_output) ... ok
+test_online_stage_copies_both_without_any_original_base_package (test_stage_visual_patches.VisualPatchStagingTests.test_online_stage_copies_both_without_any_original_base_package) ... ok
+test_production_requirements_pin_every_reviewed_visual_for_both_platforms (test_stage_visual_patches.VisualPatchStagingTests.test_production_requirements_pin_every_reviewed_visual_for_both_platforms) ... ok
+test_campaign_and_join_arguments_are_preserved (test_steam_launch_wrapper.LauncherWrapperTests.test_campaign_and_join_arguments_are_preserved) ... ok
+test_all_real_process_lifetimes_require_zero_nonforced_exit (test_switch_supervisor.NativeShutdownTests.test_all_real_process_lifetimes_require_zero_nonforced_exit) ... ok
+test_poisoned_library_path_cannot_pass_gate (test_switch_supervisor.RunnerEnvironmentTests.test_poisoned_library_path_cannot_pass_gate) ... ok
+test_pyinstaller_private_state_cannot_pass_gate (test_switch_supervisor.RunnerEnvironmentTests.test_pyinstaller_private_state_cannot_pass_gate) ... ok
+test_realistic_clean_runner_retains_owned_prefix (test_switch_supervisor.RunnerEnvironmentTests.test_realistic_clean_runner_retains_owned_prefix) ... ok
+test_auto_advance_requires_the_host_and_completed_uo_credits (test_switch_supervisor.SupervisorLifetimeTests.test_auto_advance_requires_the_host_and_completed_uo_credits) ... ok
+test_join_is_reported_once_after_the_engine_connects_and_renders (test_switch_supervisor.SupervisorLifetimeTests.test_join_is_reported_once_after_the_engine_connects_and_renders) ... ok
+test_supervisor_loop_clears_previous_quit_before_restart (test_switch_supervisor.SupervisorLifetimeTests.test_supervisor_loop_clears_previous_quit_before_restart) ... ok
+test_supervisor_queues_one_native_united_fronts_switch (test_switch_supervisor.SupervisorLifetimeTests.test_supervisor_queues_one_native_united_fronts_switch) ... ok
+test_difficulty_reads_actual_colored_engine_output (test_switch_supervisor.SwitchGateTests.test_difficulty_reads_actual_colored_engine_output) ... ok
+test_disconnected_joiner_is_not_success (test_switch_supervisor.SwitchGateTests.test_disconnected_joiner_is_not_success) ... ok
+test_health_requires_actual_named_engine_response (test_switch_supervisor.SwitchGateTests.test_health_requires_actual_named_engine_response) ... ok
+test_memory_reads_actual_engine_value (test_switch_supervisor.SwitchGateTests.test_memory_reads_actual_engine_value) ... ok
+test_missing_query_fails (test_switch_supervisor.SwitchGateTests.test_missing_query_fails) ... ok
+test_no_restart_is_not_success (test_switch_supervisor.SwitchGateTests.test_no_restart_is_not_success) ... ok
+test_not_initially_joined_is_not_success (test_switch_supervisor.SwitchGateTests.test_not_initially_joined_is_not_success) ... ok
+test_only_one_restart_is_not_success (test_switch_supervisor.SwitchGateTests.test_only_one_restart_is_not_success) ... ok
+test_real_transition_shape_accepted (test_switch_supervisor.SwitchGateTests.test_real_transition_shape_accepted) ... ok
+test_reserved_slot_without_live_peer_is_not_success (test_switch_supervisor.SwitchGateTests.test_reserved_slot_without_live_peer_is_not_success) ... ok
+test_uninitialized_renderer_is_not_success (test_switch_supervisor.SwitchGateTests.test_uninitialized_renderer_is_not_success) ... ok
+test_wrong_map_is_not_success (test_switch_supervisor.SwitchGateTests.test_wrong_map_is_not_success) ... ok
+test_runtime_resource_plan_does_not_import_campaign_builder (test_uf_equipment_catalog_runtime.CatalogRuntimeTests.test_runtime_resource_plan_does_not_import_campaign_builder) ... ok
+test_automatic_request_does_not_infer_or_send_manual_kit (test_uf_equipment_preferences.EquipmentPreferences.test_automatic_request_does_not_infer_or_send_manual_kit) ... ok
+test_bad_preferences_fail_without_overwriting_saved_file (test_uf_equipment_preferences.EquipmentPreferences.test_bad_preferences_fail_without_overwriting_saved_file) ... ok
+test_default_storage_is_user_configuration_not_game_or_save (test_uf_equipment_preferences.EquipmentPreferences.test_default_storage_is_user_configuration_not_game_or_save) ... ok
+test_four_personal_preference_files_are_independent_and_preserve_game (test_uf_equipment_preferences.EquipmentPreferences.test_four_personal_preference_files_are_independent_and_preserve_game) ... ok
+test_four_slots_remain_independent_without_invented_mg_support_exclusion (test_uf_equipment_preferences.EquipmentPreferences.test_four_slots_remain_independent_without_invented_mg_support_exclusion) ... ok
+test_missing_catalog_weapon_is_rejected_and_all_choices_have_bilingual_names (test_uf_equipment_preferences.EquipmentPreferences.test_missing_catalog_weapon_is_rejected_and_all_choices_have_bilingual_names) ... ok
+test_only_active_original_menu_choices_are_allowed (test_uf_equipment_preferences.EquipmentPreferences.test_only_active_original_menu_choices_are_allowed) ... ok
+test_protocol_number_or_a_manifest_claim_cannot_enable_future_ready_contract (test_uf_equipment_preferences.EquipmentPreferences.test_protocol_number_or_a_manifest_claim_cannot_enable_future_ready_contract) ... ok
+test_any_kit_world_or_membership_change_invalidates_all_ready_and_approval (test_uf_equipment_roster.EquipmentRosterTests.test_any_kit_world_or_membership_change_invalidates_all_ready_and_approval) ... ok
+test_automatic_is_unresolved_not_an_invented_authored_loadout (test_uf_equipment_roster.EquipmentRosterTests.test_automatic_is_unresolved_not_an_invented_authored_loadout) ... ok
+test_catalog_and_approved_union_must_match_exact_current_plan (test_uf_equipment_roster.EquipmentRosterTests.test_catalog_and_approved_union_must_match_exact_current_plan) ... ok
+test_deterministic_identity_and_independent_copy (test_uf_equipment_roster.EquipmentRosterTests.test_deterministic_identity_and_independent_copy) ... ok
+test_duplicate_bool_out_of_range_or_absent_host_slots_rejected (test_uf_equipment_roster.EquipmentRosterTests.test_duplicate_bool_out_of_range_or_absent_host_slots_rejected) ... ok
+test_four_actual_roles_keep_union_and_projection_ids_without_runtime_capability (test_uf_equipment_roster.EquipmentRosterTests.test_four_actual_roles_keep_union_and_projection_ids_without_runtime_capability) ... ok
+test_host_cannot_bypass_personal_ownership_through_initial_or_membership_payload (test_uf_equipment_roster.EquipmentRosterTests.test_host_cannot_bypass_personal_ownership_through_initial_or_membership_payload) ... ok
+test_host_world_and_other_kit_authority (test_uf_equipment_roster.EquipmentRosterTests.test_host_world_and_other_kit_authority) ... ok
+test_ready_needs_approval_and_never_claims_runtime_application (test_uf_equipment_roster.EquipmentRosterTests.test_ready_needs_approval_and_never_claims_runtime_application) ... ok
+test_automatic_participants_remain_unresolved_not_inferred_ready (test_uf_equipment_roster_view.RosterView.test_automatic_participants_remain_unresolved_not_inferred_ready) ... ok
+test_four_owner_confirmed_roles_are_read_only_and_never_runtime_permission (test_uf_equipment_roster_view.RosterView.test_four_owner_confirmed_roles_are_read_only_and_never_runtime_permission) ... ok
+test_owner_can_withdraw_confirmation_without_changing_the_plan (test_uf_equipment_roster_view.RosterView.test_owner_can_withdraw_confirmation_without_changing_the_plan) ... ok
+test_protocol_or_manifest_metadata_is_not_roster_capability (test_uf_equipment_roster_view.RosterView.test_protocol_or_manifest_metadata_is_not_roster_capability) ... ok
+test_summary_identity_and_original_slot_guards_reject_malformed_projection (test_uf_equipment_roster_view.RosterView.test_summary_identity_and_original_slot_guards_reject_malformed_projection) ... ok
+test_world_changes_invalidate_all_displayed_readiness_and_stale_plan_is_rejected (test_uf_equipment_roster_view.RosterView.test_world_changes_invalidate_all_displayed_readiness_and_stale_plan_is_rejected) ... ok
+test_build_option_requires_explicit_uf_kit_experiment (test_uf_gmi_loader.GMILoaderPrototype.test_build_option_requires_explicit_uf_kit_experiment) ... ok
+test_pinned_real_gmi_composition_is_opt_in_and_deterministic (test_uf_gmi_loader.GMILoaderPrototype.test_pinned_real_gmi_composition_is_opt_in_and_deterministic) ... ok
+test_prefix_only_keeps_original_gmi_order_and_world_rules (test_uf_gmi_loader.GMILoaderPrototype.test_prefix_only_keeps_original_gmi_order_and_world_rules) ... ok
+test_unknown_revision_and_missing_or_duplicate_binding_fail_closed (test_uf_gmi_loader.GMILoaderPrototype.test_unknown_revision_and_missing_or_duplicate_binding_fail_closed) ... ok
+test_actual_external_pinned_sources_and_unknown_revision_refusal (test_uf_world_observer_fixture.SourceOnlyWorldWitness.test_actual_external_pinned_sources_and_unknown_revision_refusal) ... ok
+test_campaign_keeps_one_actual_read_and_last_case_assignment (test_uf_world_observer_fixture.SourceOnlyWorldWitness.test_campaign_keeps_one_actual_read_and_last_case_assignment) ... ok
+test_climate_distinguishes_first_snow_from_later_map_override (test_uf_world_observer_fixture.SourceOnlyWorldWitness.test_climate_distinguishes_first_snow_from_later_map_override) ... ok
+test_observer_writes_only_fixed_private_fields_and_no_world_ready (test_uf_world_observer_fixture.SourceOnlyWorldWitness.test_observer_writes_only_fixed_private_fields_and_no_world_ready) ... ok
+test_year_commit_is_before_first_special_return_not_after_give (test_uf_world_observer_fixture.SourceOnlyWorldWitness.test_year_commit_is_before_first_special_return_not_after_give) ... ok
+test_climate_flags_are_not_mutually_exclusive (test_uf_world_rules.WorldRulesTests.test_climate_flags_are_not_mutually_exclusive) ... ok
+test_exact_source_years_not_declared_party_year (test_uf_world_rules.WorldRulesTests.test_exact_source_years_not_declared_party_year) ... ok
+test_extractor_discards_commented_or_unrelated_switch_cases (test_uf_world_rules.WorldRulesTests.test_extractor_discards_commented_or_unrelated_switch_cases) ... ok
+test_missing_is_not_observed_empty (test_uf_world_rules.WorldRulesTests.test_missing_is_not_observed_empty) ... ok
+test_order_is_progression_not_year_override (test_uf_world_rules.WorldRulesTests.test_order_is_progression_not_year_override) ... ok
+test_ordered_spawners_override_map_last_wins (test_uf_world_rules.WorldRulesTests.test_ordered_spawners_override_map_last_wins) ... ok
+test_pinned_extraction_facts (test_uf_world_rules.WorldRulesTests.test_pinned_extraction_facts) ... ok
+test_raw_faction_is_not_ui_selector (test_uf_world_rules.WorldRulesTests.test_raw_faction_is_not_ui_selector) ... ok
+test_saved_world_does_not_reconstruct_saved_nation_from_raw_menu (test_uf_world_rules.WorldRulesTests.test_saved_world_does_not_reconstruct_saved_nation_from_raw_menu) ... ok
+test_special_default_nations_and_explicit_override (test_uf_world_rules.WorldRulesTests.test_special_default_nations_and_explicit_override) ... ok
+test_unknown_original_revision_is_refused (test_uf_world_rules.WorldRulesTests.test_unknown_original_revision_is_refused) ... ok
+test_unreviewed_values_and_context_are_rejected_without_clamping (test_uf_world_rules.WorldRulesTests.test_unreviewed_values_and_context_are_rejected_without_clamping) ... ok
+
+----------------------------------------------------------------------
+Ran 435 tests in 51.545s
+
+OK (skipped=47)

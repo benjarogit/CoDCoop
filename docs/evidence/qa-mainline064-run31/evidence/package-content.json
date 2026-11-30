@@ -1,0 +1,20 @@
+{
+  "suite_version": "0.6.4",
+  "linux_locked_files": 552,
+  "windows_locked_files": 393,
+  "identical_shared_files": 136,
+  "exact_runtime_digests_verified": true,
+  "archive_runtime_inventories_exact": true,
+  "linux_approved_localizations_outside_lock": [
+    "Main/localized_english_codcoop_ui.pk3"
+  ],
+  "windows_approved_localizations_outside_lock": [
+    "Main/localized_english_codcoop_ui.pk3"
+  ],
+  "linux_setup_matches_scaling_test": false,
+  "notice_collector_cache_files_absent": true,
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "yap_dll_sha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d",
+  "yap_source_archive_sha256": "1b4e17af211842bb11290595177f9edb86f2c01030f973854a91d77c3280ac3c"
+}

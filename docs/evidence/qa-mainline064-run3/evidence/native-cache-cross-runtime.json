@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "python_results": [
+    {
+      "python": "3.11.9",
+      "file_count": 420,
+      "legacy_device_id": 3132659417,
+      "native_device_id": 8555353687423751897,
+      "stamps_sha256": "7efec8c1178416b0fed6738e0b55532695bbc96d660c834d55675216eeefc39a",
+      "same_size_write_with_restored_mtime_detected": true
+    },
+    {
+      "python": "3.12.10",
+      "file_count": 420,
+      "legacy_device_id": 8555353687423751897,
+      "native_device_id": 8555353687423751897,
+      "stamps_sha256": "7efec8c1178416b0fed6738e0b55532695bbc96d660c834d55675216eeefc39a",
+      "same_size_write_with_restored_mtime_detected": true
+    }
+  ]
+}

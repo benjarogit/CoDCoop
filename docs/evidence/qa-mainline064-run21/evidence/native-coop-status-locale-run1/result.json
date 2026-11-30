@@ -1,0 +1,59 @@
+{
+  "scope": "Play candidate-21 base fixture with locally rebuilt core, menu and locale content.",
+  "profiles": {
+    "de": {
+      "cod1": "12a2cc76324adea099f89ff249a08d8983f3fd1a97d73f52b877b4a42b2f3480",
+      "uo": "38810c84a8749b37c0755039a3d86d996e8355361ab6a6a9efb60342fa59e790",
+      "sp_improved": "70d354608cce3b712dc6cf31a369c79965911ec05f2ec4cc1e225aee96741f6d",
+      "united_fronts": "888dc158e2f5b19eac0bf1b212a517aa393b13d98ab216753dc5e48d04825d37"
+    },
+    "en": {
+      "cod1": "12a2cc76324adea099f89ff249a08d8983f3fd1a97d73f52b877b4a42b2f3480",
+      "uo": "38810c84a8749b37c0755039a3d86d996e8355361ab6a6a9efb60342fa59e790",
+      "sp_improved": "70d354608cce3b712dc6cf31a369c79965911ec05f2ec4cc1e225aee96741f6d",
+      "united_fronts": "888dc158e2f5b19eac0bf1b212a517aa393b13d98ab216753dc5e48d04825d37"
+    }
+  },
+  "success": true,
+  "core_sha256": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+  "same_profile_digests": true,
+  "observations": {
+    "de": {
+      "game_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1251004,
+          "code": 0,
+          "forced": false
+        }
+      ],
+      "verified_statuses": [
+        "Du hostest. Geh zur\u00fcck und starte oder lade eine Mission.",
+        "Internet-IPv4 ermitteln",
+        "Gib die Host-Adresse ein oder w\u00e4hle einen Steam-Freund.",
+        "Die Steam-Adresse braucht eine g\u00fcltige Steam-ID.",
+        "Warte auf eine UDP-Antwort vom Host ..."
+      ],
+      "localized_popup_seen": true
+    },
+    "en": {
+      "game_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1251479,
+          "code": 0,
+          "forced": false
+        }
+      ],
+      "verified_statuses": [
+        "Hosting. Go back and start or load a mission.",
+        "Internet IPv4: click to look up",
+        "Enter the host address or select a Steam friend.",
+        "The Steam address needs a valid Steam ID.",
+        "Waiting for the host to answer over UDP..."
+      ],
+      "localized_popup_seen": true
+    }
+  },
+  "fixture_removed": true
+}

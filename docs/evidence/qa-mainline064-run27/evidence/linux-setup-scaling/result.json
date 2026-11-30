@@ -1,0 +1,58 @@
+{
+  "candidate": 27,
+  "setup_executable_sha256": "0e7f23c52460484a79c4e4498f913bc13f43ca062fbb20a4ec443b29c52fd8c0",
+  "display": "private Xvfb, Qt forced to X11",
+  "runs": [
+    {
+      "screen": [
+        1366,
+        768
+      ],
+      "scale": 1,
+      "locale": "en",
+      "window_capture_exit": 0,
+      "client_pixels": [
+        720,
+        580
+      ],
+      "fits_screen": true,
+      "screenshot": "1366x768-1-en.png",
+      "screenshot_sha256": "74ada32e67fc01a22a0f70115a5fa35077f3baf8b52042a0c08a1465b6293e37"
+    },
+    {
+      "screen": [
+        1920,
+        1200
+      ],
+      "scale": 2,
+      "locale": "de",
+      "window_capture_exit": 0,
+      "client_pixels": [
+        1440,
+        1136
+      ],
+      "fits_screen": true,
+      "screenshot": "1920x1200-2-de.png",
+      "screenshot_sha256": "2a7e0d7ddb5a25e2ced178b3955aedfeb5c4e8a3baf9ff278db97d46b4dda20b"
+    },
+    {
+      "screen": [
+        1366,
+        768
+      ],
+      "scale": 2,
+      "locale": "de",
+      "window_capture_exit": 0,
+      "client_pixels": [
+        1318,
+        704
+      ],
+      "fits_screen": true,
+      "screenshot": "1366x768-2-de.png",
+      "screenshot_sha256": "997caeb750285d8301ff680c80dd7dc8f97dbd7e563fcd88ded857c8d93662b9"
+    }
+  ],
+  "all_captures_ok": true,
+  "all_windows_fit": true,
+  "temporary_removed": true
+}

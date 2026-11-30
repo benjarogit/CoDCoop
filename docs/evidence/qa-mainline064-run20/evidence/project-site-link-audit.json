@@ -1,0 +1,41 @@
+{
+  "scope": "locally generated Pages HTML; external links, browser behavior and screenshot freshness excluded",
+  "output_pages": 8,
+  "local_references_checked": 258,
+  "external_references_skipped": 90,
+  "unresolved": [],
+  "guide_screenshot_references": {
+    "en": {
+      "setup": [
+        "launcher-en.png",
+        "setup-linux-folder-en.png",
+        "setup-windows-folder-en.png",
+        "setup-windows-settings-en.png"
+      ],
+      "connect": [
+        "coop-training.jpg",
+        "launcher-en.png",
+        "launcher-join-en.png"
+      ],
+      "linux": [
+        "anker-changed-files-en.png"
+      ]
+    },
+    "de": {
+      "setup": [
+        "launcher-de.png",
+        "setup-linux-folder-de.png",
+        "setup-windows-folder-de.png",
+        "setup-windows-settings-de.png"
+      ],
+      "connect": [
+        "coop-training.jpg",
+        "launcher-de.png",
+        "launcher-join-de.png"
+      ],
+      "linux": [
+        "anker-changed-files-de.png"
+      ]
+    }
+  }
+}

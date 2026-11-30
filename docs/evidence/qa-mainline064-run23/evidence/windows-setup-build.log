@@ -1,0 +1,3 @@
+Native setup built: /mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run23/installers/Install-CoD-Coop.exe
+SHA256: 444c0edd89d21a148af89378ca1b30f6522dab42d943ab42d3960060ada0d87a
+Install validation and native Windows acceptance remain separate checks.

@@ -1,0 +1,8 @@
+{
+  "root": "build/launcher/CoD-Coop-Launcher",
+  "maximum_allowed": "2.35",
+  "elf_files": 200,
+  "maximum_required": "2.35",
+  "violations": [],
+  "ok": true
+}

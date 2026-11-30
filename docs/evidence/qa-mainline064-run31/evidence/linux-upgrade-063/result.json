@@ -1,0 +1,19 @@
+{
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "baseline_release": "v0.6.3",
+  "baseline_appimage_sha256": "6ffa3837e072b97c7641301084f1b55263d0dfb5765a746aa268a2b4ec6c3cfd",
+  "candidate_appimage_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "verified_variants": [
+    "cod1",
+    "uo",
+    "sp_improved",
+    "united_fronts"
+  ],
+  "personal_files_retained": 2,
+  "patched_launcher_and_menu_entry_verified": true,
+  "legacy_uninstall_preview_rejected_without_changes": true,
+  "rollback_to_063_verified": true,
+  "temporary_removed": true,
+  "passed": true
+}

@@ -1,0 +1,443 @@
+{
+  "candidate": 31,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players, same-machine UDP",
+  "arrangement": "QA directed facing and separation in the real training map; native renderer and launcher",
+  "phases": {
+    "initial": {
+      "host": {
+        "nameplate_drawn_mask": 2,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 22,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            320.01,
+            207.63
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 1,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "4672616ee76f6973",
+          "",
+          ""
+        ],
+        "slot": 1,
+        "nameplate_probe": {
+          "bodies": 1,
+          "projected": 1,
+          "scenes": 23,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.46,
+            195.71
+          ],
+          "fraction": 1.0
+        }
+      }
+    },
+    "local_toggle": {
+      "host": {
+        "nameplate_drawn_mask": 2,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 99,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.75,
+            207.46
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 0,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "4672616ee76f6973",
+          "",
+          ""
+        ],
+        "slot": 1,
+        "nameplate_probe": {
+          "bodies": 0,
+          "projected": 0,
+          "scenes": 92,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.2,
+            223.3
+          ],
+          "fraction": 1.0
+        }
+      }
+    },
+    "first_guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1750955,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "restart": {
+      "host": {
+        "nameplate_drawn_mask": 4,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 4,
+          "projected": 4,
+          "scenes": 484,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.89,
+            207.52
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 0,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "",
+          "4672616ee76f6973",
+          ""
+        ],
+        "slot": 2,
+        "nameplate_probe": {
+          "bodies": 0,
+          "projected": 0,
+          "scenes": 12,
+          "view": [
+            0,
+            0
+          ],
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "fraction": 0.0
+        }
+      }
+    },
+    "restored": {
+      "host": {
+        "nameplate_drawn_mask": 4,
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "slot": 0,
+        "nameplate_probe": {
+          "bodies": 4,
+          "projected": 4,
+          "scenes": 504,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.89,
+            207.52
+          ],
+          "fraction": 1.0
+        }
+      },
+      "guest": {
+        "nameplate_drawn_mask": 1,
+        "player_name_slots_hex": [
+          "4ae4676572",
+          "",
+          "4672616ee76f6973",
+          ""
+        ],
+        "slot": 2,
+        "nameplate_probe": {
+          "bodies": 1,
+          "projected": 1,
+          "scenes": 26,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            319.45,
+            223.26
+          ],
+          "fraction": 1.0
+        }
+      }
+    },
+    "restarted_guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1751372,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1750725,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "artifact_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "package_source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "plugins/yap/DDRAW.dll": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+  },
+  "screenshot_luminance": {
+    "host-name": 0.180945,
+    "guest-name": 0.23508,
+    "occluded-name-hidden": 0.153234,
+    "distant-name-hidden": 0.358074,
+    "guest-hidden": 0.470589,
+    "guest-after-restart": 0.475402,
+    "guest-restored": 0.471695
+  },
+  "geometry": {
+    "samples": [
+      {
+        "requested": 450,
+        "separation": 450.0008658480559,
+        "positions": [
+          [
+            4577.122,
+            -4616.381,
+            -87.875
+          ],
+          [
+            4127.122,
+            -4617.021,
+            -87.267
+          ]
+        ],
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 46,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            320.01,
+            231.01
+          ],
+          "fraction": 1.0
+        },
+        "teammate_drawn": true
+      },
+      {
+        "requested": 700,
+        "separation": 700.0009712057548,
+        "positions": [
+          [
+            4827.122,
+            -4616.026,
+            -87.875
+          ],
+          [
+            4127.122,
+            -4617.021,
+            -87.267
+          ]
+        ],
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 54,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            320.01,
+            234.22
+          ],
+          "fraction": 1.0
+        },
+        "teammate_drawn": true
+      },
+      {
+        "requested": 900,
+        "separation": 900.0354636579603,
+        "positions": [
+          [
+            5027.121,
+            -4615.742,
+            -79.267
+          ],
+          [
+            4127.122,
+            -4617.021,
+            -87.267
+          ]
+        ],
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 62,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            320.01,
+            239.15
+          ],
+          "fraction": 1.0
+        },
+        "teammate_drawn": true
+      },
+      {
+        "requested": 1150,
+        "separation": 1150.0003215743027,
+        "positions": [
+          [
+            5277.121,
+            -4615.387,
+            -87.875
+          ],
+          [
+            4127.122,
+            -4617.021,
+            -87.267
+          ]
+        ],
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 70,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            320.01,
+            236.48
+          ],
+          "fraction": 1.0
+        },
+        "teammate_drawn": true
+      },
+      {
+        "requested": 1400,
+        "separation": 1400.0232698501834,
+        "positions": [
+          [
+            5527.121,
+            -4615.032,
+            -79.267
+          ],
+          [
+            4127.122,
+            -4617.021,
+            -87.267
+          ]
+        ],
+        "probe": {
+          "bodies": 2,
+          "projected": 2,
+          "scenes": 77,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            320.01,
+            239.46
+          ],
+          "fraction": 0.1107
+        },
+        "teammate_drawn": false
+      },
+      {
+        "requested": 1640,
+        "separation": 1640.000767855003,
+        "positions": [
+          [
+            5767.121,
+            -4614.691,
+            -87.875
+          ],
+          [
+            4127.122,
+            -4617.021,
+            -87.267
+          ]
+        ],
+        "probe": {
+          "bodies": 2,
+          "projected": 0,
+          "scenes": 84,
+          "view": [
+            1280,
+            720
+          ],
+          "xy": [
+            320.01,
+            239.46
+          ],
+          "fraction": 0.1107
+        },
+        "teammate_drawn": false
+      }
+    ],
+    "range_observed": true,
+    "occlusion_observed": true,
+    "restored_near_label": true
+  },
+  "temporary_removed": true
+}

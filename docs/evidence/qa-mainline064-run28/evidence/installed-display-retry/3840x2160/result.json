@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "mode": "3840x2160",
+  "display_mode": "windowed",
+  "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+  "restarted_from_saved_profile": false,
+  "ready_seconds": 134.06,
+  "requested_mode_in_renderer": true,
+  "saved_config_retained": true,
+  "normal_exit": true
+}

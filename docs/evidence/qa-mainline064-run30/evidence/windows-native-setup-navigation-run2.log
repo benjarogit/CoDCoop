@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run30/run-native-setup-navigation-retry.py", line 38, in <module>
+        result=json.loads(remote(rf"""
+                          ~~~~~~^^^^^^
+    if ((Get-FileHash $file).Hash -ine '{digest}') {{throw 'Script digest mismatch'}}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    exit $LASTEXITCODE
+    ^^^^^^^^^^^^^^^^^^
+    """))
+    ^^^^
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run30/run-native-setup-navigation-retry.py", line 26, in remote
+    raise RuntimeError(out+err)
+RuntimeError: Folder page was never ready: No window or controls
+At C:\CoopQA\release064-run4\native-gui-setup-run30-retry.ps1:85 char:9
++         throw "Folder page was never ready: $lastProbe"
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Folder page was...dow or controls:String) [], RuntimeException
+    + FullyQualifiedErrorId : Folder page was never ready: No window or controls
+ 
+

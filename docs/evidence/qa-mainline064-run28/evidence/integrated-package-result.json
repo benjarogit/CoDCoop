@@ -1,0 +1,103 @@
+{
+  "appimage_repeat_packaging_byte_identical": true,
+  "artifacts": {
+    "CoDUO-YAP-633d5517-source.zip": {
+      "bytes": 943961,
+      "sha256": "1b4e17af211842bb11290595177f9edb86f2c01030f973854a91d77c3280ac3c"
+    },
+    "Install-CoD-Coop-Linux-x86_64.AppImage": {
+      "bytes": 1371879928,
+      "sha256": "1b523e630c910e0d636134d33a483ea204604a12c507a4c2b8e916750c0e4ba1"
+    },
+    "Install-CoD-Coop-Windows-x86_64.zip": {
+      "bytes": 1453299771,
+      "sha256": "4fdc2607a33fff79b5ceeb5c782cb6cc45351d29c6e5a4c6daed69265b07c13a"
+    },
+    "Install-CoD-Coop.exe": {
+      "bytes": 3749376,
+      "sha256": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41"
+    }
+  },
+  "base_package_commit": "5c4bfe4916126a8a81cc22b3ffe0de76973e35a4",
+  "candidate": 28,
+  "commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "distribution_review_pending": true,
+  "exact_commit_python_qa": {
+    "passed": true,
+    "skipped": 55,
+    "tests": 471
+  },
+  "linux_installer_lifecycle_passed": true,
+  "linux_setup_appdir_rebuild_exact": true,
+  "local_45_minute_training_passed": true,
+  "local_candidate_27_runtime_tests": {
+    "linux_clean_install_repair_uninstall": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "linux_host_and_guest": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "linux_installer_scaling": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "linux_isolated_network_interruption": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "linux_lobby_recovery": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "linux_update": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "local_python_pyside": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "mixed_udp": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "outer_package_reproducibility": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "windows_clean_install_repair_uninstall": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "windows_host_and_guest": {
+      "exit_code": 0,
+      "status": "passed"
+    },
+    "windows_update": {
+      "exit_code": 0,
+      "status": "passed"
+    }
+  },
+  "local_cod1_credits_to_bastogne_passed": true,
+  "local_four_player_runtime_passed": true,
+  "local_test_input_reconstruction_passed": true,
+  "natural_uo_to_uf_handoff_passed": true,
+  "package_version_consistency_verified": true,
+  "packaged_linux_wheel_test_passed": true,
+  "release_acceptance": "open",
+  "remaining_external_connection_acceptance": true,
+  "scope": "Byte identity for carried-forward archives and documented local runtime tests. Candidate 28 replaces the Linux setup program.",
+  "suite_runtime_identity": {
+    "linux": {
+      "retained_candidate_27_files": 552,
+      "runtime_lock_sha256": "88b854ab568aeade1a73e38c181821103a11971680cbf8858aa5e177694f361c"
+    },
+    "windows": {
+      "retained_candidate_27_files": 393,
+      "runtime_lock_sha256": "085ff6d42b8232e7798fa1a7d672b0f9cd0a79591e5810b6c6eadeb4b082bc52"
+    }
+  },
+  "windows_installer_lifecycle_identity_verified": true
+}

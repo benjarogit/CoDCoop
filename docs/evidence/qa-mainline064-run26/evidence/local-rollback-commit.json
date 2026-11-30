@@ -1,0 +1,19 @@
+{
+  "candidate": 26,
+  "branch": "release/0.6.4-candidate26",
+  "commit": "0cf409d003fef0058f85d752eb07235b5f137813",
+  "parent": "0c0a5efc0fe5fc5bd0f754abfc4c89f7777a0724",
+  "package_source_manifest_sha256": "429563b8e3baa2409afcca415399ff38bef147c367611df7e36c86b16dca8c59",
+  "package_manifest_paths_verified": 276,
+  "tested_delta": {
+    "installer/installer_rollback.h": "212eb65349c849cdfcf1f1218ffe276b4cf7597cfc3ae34b4225333c2f24865b",
+    "tests/native_public_rollback_probe.cpp": "08abdc018531d2137417d9e9e4919fa3488da5162988ee9b62396a4b6ce21006",
+    "tests/test_installer_public_rollback_native.py": "0d8f8a8de1f63f17a3fcd43ee27634f6e5e229d4cb00913c42dc98430d1268f9",
+    "docs/setup.md": "56f6ae94b81d493e0f8902e0a2713628c2dbc2bc81847f9158103f96aaa6d78d",
+    "docs/setup.de.md": "10b7b338ac7c86aeb60d138c59fcdc1b7a27cd6577718042f1d0183c95dea134",
+    "docs/release-0.6.4.md": "3dad0dfc94fe12e7be61a0d50047e30e33fb9a3e5bfe2289e547668f993b452e",
+    "CHANGELOG.md": "6d8828c0eebf89493c673566a33f94005a2d709d5d1d5d3a69413083db678395"
+  },
+  "primary_worktree_unchanged": true,
+  "changes_pushed": false
+}

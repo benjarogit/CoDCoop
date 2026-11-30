@@ -1,0 +1,38 @@
+{
+  "commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "source_archive_sha256": "6125d77409049e6d8380c0a77a466aa42a17a7e223d1061581bdf8623dfeaf06",
+  "selected_git_paths": [
+    ".github",
+    "AGENTS.md",
+    "README.md",
+    "README.de.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "build.bat",
+    "build.sh",
+    "campaign_patches",
+    "content",
+    "docs",
+    "installer",
+    "site",
+    "src",
+    "tests",
+    "third_party",
+    "tools",
+    "ui"
+  ],
+  "test_overlays": {
+    "tests/test_launch_difficulty.py": "16796713ea5845f304111070e091c0ab8152fbcb875c58f04bdbea1230b78bb9",
+    "tests/test_launch_gui.py": "ae278195b5fc21214e5de1c0242e91186ebf3c1f22af3b0f4856d8a10341f75c",
+    "tests/test_qa_ui_languages.py": "79ba3fbd9c351ceb5cbdf151844611a58368e5239abe8860bb3e5a85a6066577",
+    "tests/test_party_native_bridge.py": "a8497432a7069c8930ec31768b4a05afb712fdb736f8648e2f0bb6bb08283a46"
+  },
+  "scope": "Targeted 300-request Lobby Bridge test with the final shared reader and restored session check on Windows 11 QEMU with isolated embedded Python 3.11. Hosted CI and native probe binaries are separate.",
+  "Python": "3.11.9 6.12.0 50.0.2",
+  "ExitCode": 0,
+  "ExactArchive": true,
+  "temporary_removed": true,
+  "test_count": 1,
+  "skipped": 0,
+  "passed": true
+}

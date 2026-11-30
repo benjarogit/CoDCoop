@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "native_cmd_version_and_argument_quoting": true,
+  "native_compiler_executed": false,
+  "compiler_flags": [
+    "-DCOOP_RELEASE=\"0.6.4\"",
+    "-DCOOP_BUILD=\"local\""
+  ],
+  "temporary_removed": true
+}

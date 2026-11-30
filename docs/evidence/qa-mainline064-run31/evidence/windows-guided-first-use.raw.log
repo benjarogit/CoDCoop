@@ -1,0 +1,6 @@
+The detected game folder does not belong to the isolated test
+At C:\CoopQA\release064-run4\guided-first-use-run31-desktop.ps1:141 char:9
++         throw 'The detected game folder does not belong to the isolat ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (The detected ga...e isolated test:String) [], RuntimeException
+    + FullyQualifiedErrorId : The detected game folder does not belong to the isolated test

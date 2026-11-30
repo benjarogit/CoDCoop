@@ -1,0 +1,46 @@
+{
+  "candidate": 27,
+  "baseline_setup_program_sha256": "0e7f23c52460484a79c4e4498f913bc13f43ca062fbb20a4ec443b29c52fd8c0",
+  "patched_setup_source_sha256": "a00d282e5306f1ff7daf1dbfc531f9dda2d0da9e9ff5e639f50c54ffa3252340",
+  "screen": [
+    1366,
+    768
+  ],
+  "qt_scale": 2,
+  "scope": "Patched source Qt setup in private Xvfb, wheel over unexpanded resolution selector, no install operation",
+  "runs": {
+    "en": {
+      "client_pixels": [
+        1318,
+        704
+      ],
+      "verified_continue_and_back": true,
+      "resolution_unchanged_after_wheel": true,
+      "scroll_changed_capture": true,
+      "screenshots_sha256": {
+        "folder": "1ed0f968e0ccb59bd3fc76c36944452a336e68a094c21b4e39e4a8df5ee9b9d4",
+        "settings": "05c34d51e4daf9e9f1505ed855b7fba4c789c2016054a8be69c3336eec6d8467",
+        "settings-scrolled": "2fdc57f5291a901353d67e1a7e1ac8643333a54101772af09b82b148e5806588",
+        "settings-returned": "e73b58781275510792e38325caecc049d84146a629f6dacd4c4e5a4332024c68",
+        "back": "b2b906c540cb82d2ec573907fdd8bee48aa6148745537113746520f6ff5e3c18"
+      }
+    },
+    "de": {
+      "client_pixels": [
+        1318,
+        704
+      ],
+      "verified_continue_and_back": true,
+      "resolution_unchanged_after_wheel": true,
+      "scroll_changed_capture": true,
+      "screenshots_sha256": {
+        "folder": "717c263ba92bf1f932f61e00e3c20606bd54755bf8bb31c76d052291e4c47f2d",
+        "settings": "a0edacfdf61e1772ceb08aa3ff2da0f8fa7cb39f310ecb70274016f1c1813367",
+        "settings-scrolled": "f7fb5d2c219017fe8fc9aa7de5bad191cfa190e4d921e1fc1851975d9575a541",
+        "settings-returned": "4bb515a37a965fdaa262bebbef5f5c8f69c79b304871e800ae79aa07d7524e00",
+        "back": "4d7c5ed6ba3e172adcc2ad6f8428b28cc7880a3438b84d0091c6abffb7b1e712"
+      }
+    }
+  },
+  "temporary_removed": true
+}

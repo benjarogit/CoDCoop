@@ -1,0 +1,37 @@
+{
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "observed_utc": "2026-11-30T05:27:24.677802+00:00",
+  "linux_interfaces": [
+    {
+      "interface": "enp2s0",
+      "type": "ethernet",
+      "state": "connected"
+    },
+    {
+      "interface": "wlan0",
+      "type": "wifi",
+      "state": "disconnected"
+    }
+  ],
+  "linux_default_devices": [
+    "enp2s0"
+  ],
+  "windows_qa_vm": {
+    "defaultRoutes": [
+      {
+        "InterfaceIndex": 10,
+        "QemuNatGateway": true
+      }
+    ],
+    "adapters": [
+      {
+        "InterfaceIndex": 10,
+        "Status": "Up",
+        "MediaType": "802.3"
+      }
+    ]
+  },
+  "separate_internet_paths_verified": false,
+  "scope": "Read-only IPv4 default-route and interface preflight. Physical test needs separately verified internet egress."
+}

@@ -1,0 +1,57 @@
+logfile opened on Sun Nov 29 11:51:52 2026
+
+      cvar set arch winnt
+...detecting CPU, found       cvar set sys_cpustring Intel Pentium III
+      cvar set sys_cpuid 35
+Intel Pentium III
+Measured CPU speed is 2.90 GHz
+System memory is 1024 MB (capped at 1 GB)
+Video card memory is 1024 MB
+Streaming SIMD Extensions (SSE) supported
+
+      cvar set username benny
+----- Client Initialization -----
+----- Initializing Renderer ----
+-------------------------------
+      cvar set cl_paused 0
+      cvar set cl_running 1
+----- Client Initialization Complete -----
+      cvar set r_uiFullScreen 1
+----- R_Init -----
+      cvar set r_colorMipLevels 0
+      cvar set r_intensity 1
+      cvar set r_fastsky 0
+      cvar set r_minEntLightIntensity 0.02
+      cvar set r_clear 0
+      cvar set cg_shadows 0
+Initializing OpenGL subsystem
+...initializing QGL
+...calling LoadLibrary( 'C:\windows\system32\opengl32.dll' ): succeeded
+...setting mode 6: invalid mode
+...WARNING: could not set the given mode (6)
+...shutting down QGL
+...unloading OpenGL DLL
+Forcing 800x600 resolution to allow OpenGL to run in fullscreen
+      cvar set r_mode 4
+...initializing QGL
+...calling LoadLibrary( 'C:\windows\system32\opengl32.dll' ): succeeded
+...setting mode 4: invalid mode
+...WARNING: could not set the given mode (4)
+...shutting down QGL
+...unloading OpenGL DLL
+Forcing 640x480 resolution to allow OpenGL to run in fullscreen
+      cvar set r_mode 3
+...initializing QGL
+...calling LoadLibrary( 'C:\windows\system32\opengl32.dll' ): succeeded
+...setting mode 3: invalid mode
+...WARNING: could not set the given mode (3)
+...shutting down QGL
+...unloading OpenGL DLL
+      cvar set cl_languagesavailable 1
+      cvar set com_errorMessage Could not load OpenGL.  Make sure that you have the latest drivers for your video card from the manufacturer's web site.
+----- CL_Shutdown -----
+      cvar set r_uiFullScreen 1
+RE_Shutdown( 1 )
+      cvar set cl_running 0
+-----------------------
+Hunk_Clear: reset the hunk ok

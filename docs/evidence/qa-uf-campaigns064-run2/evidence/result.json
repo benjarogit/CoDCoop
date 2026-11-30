@@ -1,0 +1,51 @@
+{
+  "transport": "IPv4 UDP loopback",
+  "systems": [
+    "Linux/Wine",
+    "Linux/Wine"
+  ],
+  "core_sha256": "5549c2f80b02a6dc02bcd6f45baae6c621e53528facfb6410c5360fe63992e23",
+  "port": 28981,
+  "passed": false,
+  "missions": {
+    "grave": {
+      "before_join": {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 23786676,
+        "map": "grave",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    }
+  },
+  "coverage": "mission load, late join and clean exit; no campaign completion",
+  "fixture_file_count": 591,
+  "error": "TimeoutError('both players rendered grave')",
+  "grave-join1_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1000608,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "grave-host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 1000278,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "temporary_removed": true
+}

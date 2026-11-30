@@ -1,0 +1,14 @@
+{
+  "taskState": "Running",
+  "dll": "75a26220fe9770fffc67bbbd7bd6418ad7370079238e38543bd66fc8ed78c92f",
+  "lockedDll": "75a26220fe9770fffc67bbbd7bd6418ad7370079238e38543bd66fc8ed78c92f",
+  "receiptDll": "75a26220fe9770fffc67bbbd7bd6418ad7370079238e38543bd66fc8ed78c92f",
+  "pinnedDll": "75a26220fe9770fffc67bbbd7bd6418ad7370079238e38543bd66fc8ed78c92f",
+  "manifest": "ea8fe95018033a4bb7a0242ba7d5820692b6ce2cd92565911bea67fd519cdc5d",
+  "lockedManifest": "ea8fe95018033a4bb7a0242ba7d5820692b6ce2cd92565911bea67fd519cdc5d",
+  "lockHeaderManifest": "ea8fe95018033a4bb7a0242ba7d5820692b6ce2cd92565911bea67fd519cdc5d",
+  "receiptManifest": "ea8fe95018033a4bb7a0242ba7d5820692b6ce2cd92565911bea67fd519cdc5d",
+  "lock": "570afb9220ce9e1623a5efa952709fcd23a82435c48dfd71adf82924b053ac51",
+  "receiptLock": "570afb9220ce9e1623a5efa952709fcd23a82435c48dfd71adf82924b053ac51",
+  "baselineDll": "9111847c9ed2f1afbdb513d22f2f87f60e23766ba48df60f813d22e1dcaaf431"
+}

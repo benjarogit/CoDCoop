@@ -1,0 +1,11 @@
+{
+  "package_run": 13,
+  "host": "Linux/Wine",
+  "guest": "Windows 11 QEMU",
+  "transport": "QEMU user-mode NAT to host through 10.0.2.2:28978",
+  "ok": false,
+  "launcher_graph": "43ed1ef32bb72d566f575193ea87ca2f17ff8a7fb870981e19f919987ad8f8d5",
+  "installed_core_sha256": "5549c2f80b02a6dc02bcd6f45baae6c621e53528facfb6410c5360fe63992e23",
+  "error": "list index out of range",
+  "temporary_removed": true
+}

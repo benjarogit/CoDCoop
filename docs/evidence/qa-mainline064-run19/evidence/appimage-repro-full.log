@@ -1,0 +1,98 @@
+appimagetool, continuous build (git version 854e19e), build 313 built on 2026-10-04 14:58:08 UTC
+WARNING: appstreamcli command is missing, please install it if you want to use AppStream metadata
+WARNING: gpg2 or gpg command is missing, please install it if you want to create digital signatures
+Using architecture x86_64
+WARNING: AppStream upstream metadata is missing, please consider creating it
+         in usr/share/metainfo/codcoop-setup.appdata.xml
+         Please see https://www.freedesktop.org/software/appstream/docs/chap-Quickstart.html#sect-Quickstart-DesktopApps
+         for more information or use the generator at
+         https://docs.appimage.org/packaging-guide/optional/appstream.html#using-the-appstream-generator
+Generating squashfs...
+Parallel mksquashfs: Using 2 processors
+Creating 4.0 filesystem on 1.AppImage, block size 131072.
+[=-                                                          ]   300/14043   2%[============================================-               ] 10600/14043  75%[===========================================================\] 14043/14043 100%
+
+Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 1338330.96 Kbytes (1306.96 Mbytes)
+	78.31% of uncompressed filesystem size (1708916.57 Kbytes)
+Inode table size 22005 bytes (21.49 Kbytes)
+	24.36% of uncompressed inode table size (90341 bytes)
+Directory table size 12450 bytes (12.16 Kbytes)
+	42.98% of uncompressed directory table size (28966 bytes)
+Number of duplicate files found 450
+Number of inodes 1128
+Number of files 925
+Number of fragments 72
+Number of symbolic links 26
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 177
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)
+Embedding ELF...
+Marking the AppImage as executable...
+Embedding MD5 digest
+Success
+
+Please consider submitting your AppImage to AppImageHub, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+/work/appdir should be packaged as 1.AppImage
+34230c4fa299995aa8f07c9cb2ba576f27668f0a45800eb5a5ecccaa35ac69ab  1.AppImage
+appimagetool, continuous build (git version 854e19e), build 313 built on 2026-10-04 14:58:08 UTC
+WARNING: appstreamcli command is missing, please install it if you want to use AppStream metadata
+WARNING: gpg2 or gpg command is missing, please install it if you want to create digital signatures
+Using architecture x86_64
+WARNING: AppStream upstream metadata is missing, please consider creating it
+         in usr/share/metainfo/codcoop-setup.appdata.xml
+         Please see https://www.freedesktop.org/software/appstream/docs/chap-Quickstart.html#sect-Quickstart-DesktopApps
+         for more information or use the generator at
+         https://docs.appimage.org/packaging-guide/optional/appstream.html#using-the-appstream-generator
+Generating squashfs...
+Parallel mksquashfs: Using 2 processors
+Creating 4.0 filesystem on 2.AppImage, block size 131072.
+[=========================================================/  ] 13800/14043  98%[===========================================================\] 14043/14043 100%
+
+Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 1338330.96 Kbytes (1306.96 Mbytes)
+	78.31% of uncompressed filesystem size (1708916.57 Kbytes)
+Inode table size 22005 bytes (21.49 Kbytes)
+	24.36% of uncompressed inode table size (90341 bytes)
+Directory table size 12450 bytes (12.16 Kbytes)
+	42.98% of uncompressed directory table size (28966 bytes)
+Number of duplicate files found 450
+Number of inodes 1128
+Number of files 925
+Number of fragments 72
+Number of symbolic links 26
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 177
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)
+Embedding ELF...
+Marking the AppImage as executable...
+Embedding MD5 digest
+Success
+
+Please consider submitting your AppImage to AppImageHub, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+/work/appdir should be packaged as 2.AppImage
+34230c4fa299995aa8f07c9cb2ba576f27668f0a45800eb5a5ecccaa35ac69ab  2.AppImage

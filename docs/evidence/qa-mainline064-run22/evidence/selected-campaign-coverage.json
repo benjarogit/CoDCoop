@@ -1,0 +1,64 @@
+{
+  "candidate": 22,
+  "scope": "Three selected exact installed mixed-role reports mapped to the frozen static inventory",
+  "inventory_sha256": "89b1285748af45d264e31d785e8f4b7c07539b2cf64e6d7ac94c737af56fe743",
+  "cases": [
+    {
+      "profile": "united_fronts",
+      "map": "kuban1",
+      "phase": "late_join",
+      "report": "late-join-mixed/mixed-package-late-join.json",
+      "report_sha256": "3b9d079977409c4ec0ea714a074cd80eef2371bc56dae6180fcc008fe3e330b1",
+      "transport": "QEMU user-mode NAT to host through 10.0.2.2:28978"
+    },
+    {
+      "profile": "united_fronts",
+      "map": "grave",
+      "phase": "late_join",
+      "report": "windows-host-late-join/mixed-package-late-join.json",
+      "report_sha256": "2d2e175d059009044628b65348cfb76cd305b7e2f187b1a1e23729d065e62eb4",
+      "transport": "QEMU loopback UDP forward"
+    },
+    {
+      "profile": "sp_improved",
+      "map": "credits",
+      "phase": "credits",
+      "report": "windows-host-credits/mixed-credits-reconnect.json",
+      "report_sha256": "e26223f681a50eaaa413092fc6735c9c896772725fae4ffc750b987341da15c5",
+      "transport": "QEMU loopback UDP forward"
+    },
+    {
+      "profile": "united_fronts",
+      "map": "intro",
+      "phase": "automatic_handoff",
+      "report": "windows-host-credits/mixed-credits-reconnect.json",
+      "report_sha256": "e26223f681a50eaaa413092fc6735c9c896772725fae4ffc750b987341da15c5",
+      "transport": "QEMU loopback UDP forward"
+    }
+  ],
+  "full_campaign_playthrough_proved": false,
+  "profiles": {
+    "cod1": {
+      "static_map_entries": 33,
+      "paired_renderer_observations": []
+    },
+    "uo": {
+      "static_map_entries": 49,
+      "paired_renderer_observations": []
+    },
+    "sp_improved": {
+      "static_map_entries": 49,
+      "paired_renderer_observations": [
+        "credits"
+      ]
+    },
+    "united_fronts": {
+      "static_map_entries": 122,
+      "paired_renderer_observations": [
+        "grave",
+        "intro",
+        "kuban1"
+      ]
+    }
+  }
+}

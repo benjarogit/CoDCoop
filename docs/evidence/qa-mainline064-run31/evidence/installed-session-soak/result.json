@@ -1,0 +1,78 @@
+{
+  "candidate": 31,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players, 45-minute loopback UDP session in UO Training",
+  "phases": {
+    "soak": {
+      "scope": "two Xvfb/Wine players in a single local Training mission",
+      "seconds": 2700.0,
+      "sample_count": 270,
+      "input_pulses": 45,
+      "game_pids": {
+        "host": 1694645,
+        "guest": 1695030
+      },
+      "resource_summary_kib": {
+        "host": {
+          "VmRSS": {
+            "start": 475108,
+            "end": 83880,
+            "peak": 475108
+          },
+          "RssAnon": {
+            "start": 316060,
+            "end": 61476,
+            "peak": 316060
+          },
+          "VmSize": {
+            "start": 9621900,
+            "end": 9624436,
+            "peak": 9634604
+          }
+        },
+        "guest": {
+          "VmRSS": {
+            "start": 550060,
+            "end": 77448,
+            "peak": 552044
+          },
+          "RssAnon": {
+            "start": 389836,
+            "end": 55052,
+            "peak": 391820
+          },
+          "VmSize": {
+            "start": 9622976,
+            "end": 9625132,
+            "peak": 9625132
+          }
+        }
+      }
+    },
+    "guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1694941,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1694558,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "artifact_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "package_source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "verified_installed_launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "plugins/yap/DDRAW.dll": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+  },
+  "temporary_removed": true
+}

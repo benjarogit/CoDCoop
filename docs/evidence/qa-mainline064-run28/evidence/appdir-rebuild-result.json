@@ -1,0 +1,21 @@
+{
+  "candidate": 28,
+  "builder_image": "sha256:7753d0aff231b54e0ae31c0f512c958e97c47940171e855f21bb908c2d360b0b",
+  "first_entries": 946,
+  "repeat_entries": 946,
+  "changes": [],
+  "setup_executables": {
+    "previous": "0911e28b087648cb0f37b58f36af62a7bdc24cff59a2f9364ee2cf5404e89a10",
+    "rebuild": "0911e28b087648cb0f37b58f36af62a7bdc24cff59a2f9364ee2cf5404e89a10"
+  },
+  "appdir_bytes_match": true,
+  "abi": {
+    "root": "build/CoDCoop-Setup.AppDir",
+    "maximum_allowed": "2.35",
+    "elf_files": 389,
+    "maximum_required": "2.35",
+    "violations": [],
+    "ok": true
+  },
+  "scope": "Second build of frozen Linux setup from the pinned source and builder. Suite staging inputs reused. Outer AppImage is tracked by separate evidence."
+}

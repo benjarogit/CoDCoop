@@ -1,0 +1,37 @@
+{
+  "candidate": 22,
+  "scope": "Installed Linux launcher host and join views on private Xvfb in an isolated network namespace",
+  "launcher_sha256": "8663d457f7c6860419b699f5f9b8baa89bd45c210e98c23df87ff78995359c19",
+  "source_graph_sha256": "55e02476b2d2383c4fd6916847ac66433f08c10d5014072e173ab34ed0634718",
+  "captures": {
+    "coop-launcher-host-en.png": {
+      "sha256": "34cfa1a93919354d3e26224eb895dc45a49db72c4bd4285bda5dd37cbaf330ac",
+      "pixels": [
+        740,
+        650
+      ]
+    },
+    "coop-launcher-join-en.png": {
+      "sha256": "84153ac378edf5f1871a4683139fc85d515636c4db985fa917104a353eae4b97",
+      "pixels": [
+        740,
+        650
+      ]
+    },
+    "coop-launcher-host-de.png": {
+      "sha256": "251bd5c5839d45cc28413f14478da405438bf7e635aaf4ad259fe629c43de7a7",
+      "pixels": [
+        740,
+        650
+      ]
+    },
+    "coop-launcher-join-de.png": {
+      "sha256": "f6199e77adf46b802b0a367567fb1d35c5d094b6dd21b18776e8c0f30daa7cd2",
+      "pixels": [
+        740,
+        650
+      ]
+    }
+  },
+  "temporary_removed": true
+}

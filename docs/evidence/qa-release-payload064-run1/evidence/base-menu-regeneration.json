@@ -1,0 +1,44 @@
+{
+  "Main": {
+    "two_archive_builds_byte_equal": true,
+    "menu_payload_matches_candidate_18": true,
+    "candidate_18_zip_timestamp": [
+      2026,
+      11,
+      29,
+      16,
+      3,
+      46
+    ],
+    "new_zip_timestamp": [
+      2000,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "new_archive_sha256": "10528c31c6134a086ff73c2937ce0e30bb10ef1b9096db2b6490b3433965f6ae"
+  },
+  "uo": {
+    "two_archive_builds_byte_equal": true,
+    "menu_payload_matches_candidate_18": true,
+    "candidate_18_zip_timestamp": [
+      2026,
+      11,
+      29,
+      16,
+      3,
+      46
+    ],
+    "new_zip_timestamp": [
+      2000,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "new_archive_sha256": "8bae74da2cf932e636bf2de04a44b19a8d8620841d30cd5f3bd8b83a0003d5e9"
+  }
+}

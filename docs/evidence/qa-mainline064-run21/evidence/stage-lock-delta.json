@@ -1,0 +1,27 @@
+{
+  "candidate": 21,
+  "baseline": 20,
+  "platforms": {
+    "linux": {
+      "removed": [
+        "coop/launcher/licenses/python-distributions/packaging/packaging/licenses/__pycache__/__init__.cpython-310.pyc",
+        "coop/launcher/licenses/python-distributions/packaging/packaging/licenses/__pycache__/_spdx.cpython-310.pyc"
+      ],
+      "added": [],
+      "changed": [
+        "coop/launcher/CoD-Coop-Launcher",
+        "coop/launcher/_internal/base_library.zip",
+        "coop/launcher/launcher-build.json"
+      ]
+    },
+    "windows": {
+      "removed": [],
+      "added": [],
+      "changed": [
+        "coop/launcher/CoD-Coop-Launcher.exe",
+        "coop/launcher/_internal/base_library.zip",
+        "coop/launcher/launcher-build.json"
+      ]
+    }
+  }
+}

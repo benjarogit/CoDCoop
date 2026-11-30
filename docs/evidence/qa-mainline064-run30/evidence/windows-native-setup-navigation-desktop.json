@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "installerSha256": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+  "session": 1,
+  "nextLabel": "Next",
+  "installLabel": "Install",
+  "nextAndBackVerified": true,
+  "settingsControlsInsideDialog": true,
+  "workArea": [
+    1280,
+    752
+  ],
+  "dialog": [
+    704,
+    571
+  ],
+  "installationCreated": false,
+  "temporaryRemoved": true,
+  "scope": "Native setup Next and Back on the isolated Windows 11 QEMU interactive desktop using only direct messages to the QA dialog"
+}

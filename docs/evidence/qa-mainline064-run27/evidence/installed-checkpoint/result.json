@@ -1,0 +1,50 @@
+{
+  "candidate": 27,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players, same-machine UDP",
+  "arrangement": "QA directed facing and separation in the real training map; native renderer and launcher",
+  "phases": {
+    "play": {
+      "first": {
+        "host_time": 2138,
+        "guest_time": 2050,
+        "guest_slot": 1,
+        "host_mask": 2,
+        "guest_mask": 1
+      },
+      "last": {
+        "host_time": 6198,
+        "guest_time": 6400,
+        "guest_slot": 1,
+        "host_mask": 2,
+        "guest_mask": 1
+      }
+    },
+    "guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1446242,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1445872,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "artifact_sha256": "0f53a4129dab3e41bd4f0f3c38e2aab2a02a24b817fa46c1a0d64262ab703bd4",
+  "package_source_commit": "5c4bfe4916126a8a81cc22b3ffe0de76973e35a4",
+  "verified_installed_launcher_sha256": "3b94aa45218af461860d2b7072f5a8613ce16ef1c5c42bf28df1490cf919fce0",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "plugins/yap/DDRAW.dll": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+  },
+  "join_endpoint": "127.0.0.1:28984",
+  "temporary_removed": true
+}

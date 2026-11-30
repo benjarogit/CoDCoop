@@ -1,0 +1,11 @@
+{
+  "from_candidate": 20,
+  "to_candidate": 21,
+  "changed_inputs": [
+    "tools/build-launcher.py"
+  ],
+  "manifests": {
+    "baseline": "cd27dbd1eb6491db26097dd025666ba58b467d9c24a3b6f9e3c87f2d6e0b366e",
+    "current": "d86bdde8e6603c88d0a48c3f13ca015484b3cf49d175e2d78998a5d9a213d484"
+  }
+}

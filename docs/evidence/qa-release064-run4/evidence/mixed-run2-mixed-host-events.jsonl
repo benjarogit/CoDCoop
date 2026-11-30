@@ -1,0 +1,5 @@
+{"phase": "running", "variant": "sp_improved", "pid": 2964, "recovering": false}
+{"phase": "verifying", "variant": "united_fronts", "transaction": 193835864}
+{"phase": "waiting", "transaction": 193835864, "retry_round": 0, "error": "Campaign change is waiting for verification, a player or a save. Retry or cancel; nobody was skipped."}
+{"phase": "game_stopped", "pid": 2964, "code": 0, "forced": false}
+{"phase": "stopped"}

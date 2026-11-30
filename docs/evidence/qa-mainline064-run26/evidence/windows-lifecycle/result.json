@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "validatedVariants": [
+    "cod1",
+    "sp_improved",
+    "united_fronts",
+    "uo"
+  ],
+  "originalHashes": 36,
+  "personalHashes": 2,
+  "legacyJournalRejected": true,
+  "legacyJournalMessage": "CoDCoop: Rollback could not complete. Personal settings and saves are retained.\nNo verified setup backup is available. Legacy changes require manual recovery. Repairing with the current setup records a new backup. Keep any existing backup files.",
+  "legacyJournalPreserved": true,
+  "legacyReferencePreserved": true,
+  "unverifiedUninstallRefused": true,
+  "repairRolledBack": true,
+  "secondRepairBaselineUnverified": true,
+  "setupSha": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+  "originalShortcutRestored": true,
+  "candidate": 26,
+  "scope": "Native Windows 11 QEMU repeated repair after rollback with unverified original files",
+  "windows_archive_sha256": "c83c5bbdeb36df80e49c37926f8738dc5eebbc4287d5c51a380dffec2c46eaa7",
+  "temporaryRemoved": true
+}

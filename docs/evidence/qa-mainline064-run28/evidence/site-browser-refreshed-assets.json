@@ -1,0 +1,35 @@
+{
+  "commit": "c9951af9c6058939f9b970f262a74725a6b119f1 + 10 refreshed guide assets",
+  "scope": "Local Pages build from candidate 28 plus 10 verified guide captures, six of which differ from the commit. Chromium used a mocked GitHub release response.",
+  "static_references": 278,
+  "locales": {
+    "en": {
+      "pages": [
+        "home",
+        "guide/",
+        "guide/connect/",
+        "guide/linux/"
+      ],
+      "interactions": {
+        "release_assets_counts_and_missing_asset_fallback": true,
+        "copy_terminal_text": true,
+        "anchor_active_and_viewer_focus_restore": true
+      }
+    },
+    "de": {
+      "pages": [
+        "home",
+        "guide/",
+        "guide/connect/",
+        "guide/linux/"
+      ],
+      "interactions": {
+        "release_assets_counts_and_missing_asset_fallback": true,
+        "copy_terminal_text": true,
+        "anchor_active_and_viewer_focus_restore": true
+      }
+    }
+  },
+  "issues": [],
+  "ok": true
+}

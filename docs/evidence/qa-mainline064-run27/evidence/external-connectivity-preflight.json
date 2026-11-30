@@ -1,0 +1,24 @@
+{
+  "candidate": 27,
+  "does_not_verify": "Route independence, Steam sign-in, Steam account difference, port forwarding or game peer reachability.",
+  "external_host_gameplay_verified": false,
+  "linux_host": {
+    "ipv4_default_interfaces": [
+      "enp2s0"
+    ],
+    "steam_process_present": true,
+    "tailscale_backend": "Stopped",
+    "tailscale_online_peer_count": 0,
+    "wlan0_has_carrier": false
+  },
+  "observed_utc": "2026-11-30T02:17:44.000517+00:00",
+  "scope": "Read-only route, Tailscale and Steam process observations. No account identities, addresses or credentials are collected.",
+  "separate_internet_paths_verified": false,
+  "windows_qa_vm": {
+    "ipv4DefaultInterfaces": [
+      "Ethernet"
+    ],
+    "steamProcessPresent": true,
+    "tailscaleCliAtDefaultPath": true
+  }
+}

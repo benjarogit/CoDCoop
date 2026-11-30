@@ -1,0 +1,22 @@
+{
+  "candidate": 20,
+  "seconds": 900.0,
+  "samples": 91,
+  "maximum_sample_gap_seconds": 10.36,
+  "guest_slot": 1,
+  "host_server_ms_advanced": 892931,
+  "guest_snapshot_ms_advanced": 892800,
+  "sampled_rss_plus_swap_kib": {
+    "host": {
+      "first": 560852,
+      "last": 537324,
+      "max": 560852
+    },
+    "guest": {
+      "first": 572440,
+      "last": 536452,
+      "max": 572544
+    }
+  },
+  "scope": "Local Linux/Wine Training measurement. Scheduled samples are not frame-time measurements or a long-term leak test."
+}

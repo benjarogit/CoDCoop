@@ -1,0 +1,8 @@
+{
+  "root": "build/CoDCoop-Setup.AppDir",
+  "maximum_allowed": "2.35",
+  "elf_files": 389,
+  "maximum_required": "2.35",
+  "violations": [],
+  "ok": true
+}

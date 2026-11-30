@@ -1,0 +1,95 @@
+--- a/src/dllmain.cpp
++++ b/src/dllmain.cpp
+@@ -744,7 +744,7 @@
+ 
+     cg_hudelem_printnames = Cevar_Get("cg_hudelem_printnames", 0, CVAR_CHEAT,0,1);
+ 
+-    game::Cmd_AddCommand("qol_showallcvars", PrintRegisteredCvars);
++    game::Cmd_AddCommand("qol_showallcvars", reinterpret_cast<void*>(&PrintRegisteredCvars));
+ 
+     return result;
+ }
+@@ -2755,7 +2755,7 @@
+     LoadMenuConfigs();
+     LoadHudShaderConfigs();
+ 
+-    HHOOK windowsHook = SetWindowsHookExA(WH_CALLWNDPROC, [](int code, WPARAM w, LPARAM l) -> LRESULT {
++    HHOOK windowsHook = SetWindowsHookExA(WH_CALLWNDPROC, [](int code, WPARAM w, LPARAM l) __attribute__((stdcall)) -> LRESULT {
+     if (code < 0) return CallNextHookEx(NULL, code, w, l);
+ 
+     CWPSTRUCT* p = reinterpret_cast<CWPSTRUCT*>(l);
+--- a/src/weapon.cpp
++++ b/src/weapon.cpp
+@@ -549,7 +549,7 @@
+ 
+                 bg_allowJumpShot = Cevar_Get("bg_allowJumpShot", 0, CVAR_ARCHIVE, 0, 1);
+ 
+-                game::Cmd_AddCommand("reload_eweapons", loadEWeapons);
++                game::Cmd_AddCommand("reload_eweapons", reinterpret_cast<void*>(&loadEWeapons));
+ 
+             }
+ 
+--- a/src/SDLLP.cpp
++++ b/src/SDLLP.cpp
+@@ -4,6 +4,7 @@
+ // --------------------------------------+
+ 
+ #include "framework.h"
++#include <ddraw.h>
+ 
+ // Macro to declare an export
+ // --------------------------------------+
+@@ -85,5 +86,19 @@
+ // --------------------------------------+
+ 
+ 
+-EXPORT(DirectDrawEnumerateExA)
+-EXPORT(DirectDrawCreateEx)+
++extern "C" __declspec(dllexport) HRESULT WINAPI DirectDrawEnumerateExA(
++    LPDDENUMCALLBACKEXA callback, LPVOID context, DWORD flags)
++{
++    static const auto forward = reinterpret_cast<decltype(&DirectDrawEnumerateExA)>(
++        SDLLP::GetExport("DirectDrawEnumerateExA", LIBRARY));
++    return forward ? forward(callback, context, flags) : E_FAIL;
++}
++
++extern "C" __declspec(dllexport) HRESULT WINAPI DirectDrawCreateEx(
++    GUID* guid, LPVOID* result, REFIID iid, IUnknown* outer)
++{
++    static const auto forward = reinterpret_cast<decltype(&DirectDrawCreateEx)>(
++        SDLLP::GetExport("DirectDrawCreateEx", LIBRARY));
++    return forward ? forward(guid, result, iid, outer) : E_FAIL;
++}--- a/include/Hooking.Patterns.cpp
++++ b/include/Hooking.Patterns.cpp
+@@ -12,6 +12,8 @@
+ #include <windows.h>
+ #include <algorithm>
+ 
++extern "C" void guard_access(void (*work)(void*), void* context);
++
+ #if PATTERNS_USE_HINTS
+ #include <map>
+ #endif
+@@ -228,8 +230,7 @@
+ 		}
+ 	}
+ 
+-	__try
+-	{
++	auto scan = [&] {
+ 		for (uintptr_t i = executable.begin(), end = executable.end() - maskSize; i <= end;)
+ 		{
+ 			uint8_t* ptr = reinterpret_cast<uint8_t*>(i);
+@@ -249,10 +250,8 @@
+ 			}
+ 			else i += std::max(ptrdiff_t(1), j - Last[ptr[j]]);
+ 		}
+-	}
+-	__except ((GetExceptionCode() == EXCEPTION_ACCESS_VIOLATION) ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
+-	{
+-	}
++	};
++	guard_access([](void* context) { (*static_cast<decltype(scan)*>(context))(); }, &scan);
+ 
+ 	m_matched = true;
+ }

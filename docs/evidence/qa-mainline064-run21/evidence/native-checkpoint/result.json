@@ -1,0 +1,47 @@
+{
+  "candidate": 21,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players, same-machine UDP",
+  "arrangement": "UO Training; native savegame/loadgame and original guest worker",
+  "phases": {
+    "checkpoint_1": {
+      "save_bytes": 301384,
+      "server_time_before_load": 7246,
+      "server_time_restored": 1450,
+      "guest_slot": 1,
+      "guest_snapshot_time_after_reload": 6100,
+      "guest_movement_units": 152.04
+    },
+    "checkpoint_2": {
+      "save_bytes": 302547,
+      "server_time_before_load": 13291,
+      "server_time_restored": 7600,
+      "guest_slot": 1,
+      "guest_snapshot_time_after_reload": 12350,
+      "guest_movement_units": 15.49
+    },
+    "guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1229254,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "guest_engine_errors": [],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1228921,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_engine_errors": []
+  },
+  "runtime": {
+    "codcoop_core.dll": "c7144afcbbd2a4c5450d6900d8ad8d069f397077af173ef62060b85bc7172474",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c"
+  },
+  "temporary_removed": true
+}

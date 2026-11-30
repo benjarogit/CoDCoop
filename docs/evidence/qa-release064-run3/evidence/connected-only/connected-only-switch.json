@@ -1,0 +1,121 @@
+{
+  "build": "f400af5c",
+  "host": "Linux/Wine",
+  "guest": "Windows 11 QEMU",
+  "transport": "QEMU user-mode NAT to host through 10.0.2.2:28968",
+  "ok": true,
+  "before": {
+    "runtime": [
+      {
+        "variant": "sp_improved",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 10772663,
+        "map": "pathfinder",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "sp_improved",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 3727562,
+        "map": "pathfinder",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      247658,
+      8640
+    ]
+  },
+  "switch_roster": {
+    "players": 1,
+    "transaction": 28873996,
+    "old_guest_slot": 1,
+    "old_guest_lease": 1
+  },
+  "after": {
+    "runtime": [
+      {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 1,
+        "tick": 10878373,
+        "map": "training",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "sp_improved",
+        "role": "joiner",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 3834046,
+        "map": "pathfinder",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      250539,
+      8640
+    ]
+  },
+  "connected_only_completed": true,
+  "host_ready_after_seconds": 93.9,
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 247658,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 250539,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "guest_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 8640,
+      "code": 0,
+      "forced": false
+    }
+  ]
+}

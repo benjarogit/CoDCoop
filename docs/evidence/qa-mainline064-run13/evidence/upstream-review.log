@@ -1,0 +1,64 @@
+HEAD            629ea8f7 master
+upstream/master 5c88ff89
+Basis           21eae10bef94
+nur upstream    14
+nur hier        132
+
+5c88ff89 2026-11-28 Update README.md
+4567cb6c 2026-11-26 CoD2: fix player body animations (host body barely animated for joiners, joiner body stuttering for the host)
+185533df 2026-11-26 Co-op lobby for CoD1, UO and CoD2: join in the Co-op menu, see who is in, then the host starts or loads a mission and everyone comes in
+71462e2b 2026-11-26 Installer: recognize CoD2SP_s.exe by its build date instead of its size, so the Steam exe no longer gets a false warning; docs say patch 1.2 or 1.3 (Refs #8)
+1cfb017a 2026-11-25 Steam: read the sender's SteamID at the right offset so the host can answer Steam joins (Refs #8)
+5a04077c 2026-11-23 CoD2: ask for CoD2SP_s.exe 1.2, the latest single-player version
+52dd2bcf 2026-11-22 Load co-op saves without hosting: drop saved remote players right away when playing solo
+ab6cd25c 2026-11-22 CoD1/UO: joiners can load models the host's level brought in
+c1da93fc 2026-11-22 CoD1/UO: load a save in coop, level triggers only from the host
+3386c4f4 2026-11-22 Logs players can send: version, previous session, game errors, crashes
+fa87f10c 2026-11-21 CoD1/UO: teammates leave vehicles next to the host, short protection after a revive
+c827372f 2026-11-21 CoD1/UO: host weapon in vehicles, late model loads, smooth player bodies
+1ab63911 2026-11-21 CoD1/UO: smooth animations for joiners
+1435a93e 2026-11-21 CoD1/UO: copied animation trees out of script memory
+
+ README.md                 |  26 +-
+ build.bat                 |   5 +-
+ installer/README.txt      |  27 +-
+ installer/installer.cpp   |  17 +-
+ src/cod2.cpp              | 254 ++++++++++++++--
+ src/core.cpp              | 728 +++++++++++++++++++++++++++++++++++++++++-----
+ src/crashlog.h            |  58 ++++
+ src/game.h                |  27 +-
+ src/loader.cpp            | 100 +++++--
+ src/lobby.h               | 112 +++++++
+ src/steam.h               |  70 ++++-
+ tools/fakesteam.cpp       | 308 ++++++++++++++++++++
+ tools/lobbytest.cpp       |  80 +++++
+ tools/steamselftest.cpp   |  45 +++
+ ui/cod2_coop_popmenu.menu |  90 ++++++
+ ui/coop_popmenu.menu      |  90 ++++++
+ 16 files changed, 1863 insertions(+), 174 deletions(-)
+
+https://github.com/opencoduo/coduomp.git  adc3940a
+adc3940a 2026-11-23 Separate durable favorites from disposable browser metadata
+ca341c42 2026-11-23 Bring stock forward: five shipped engine behaviours
+0468cb01 2026-11-23 Restore five engine behaviours to their shipped forms
+1739b81c 2026-11-22 Bring stock forward: WIDE_FLOAT light distance
+b3404f37 2026-11-22 Use WIDE_FLOAT for the dynamic-light distance test
+7efac3f9 2026-11-22 Bring stock forward: three shipped lighting behaviours
+f64ed828 2026-11-21 Restore three renderer lighting behaviours to their shipped forms
+29fbc34e 2026-11-21 Preserve longer browser hostnames and import retail favorites
+111be6bf 2026-11-21 Restore seven renderer behaviours to their shipped forms
+cea74e7c 2026-11-21 Bring stock forward: seven shipped renderer behaviours
+2fc5cbda 2026-11-21 Bring stock forward: three shipped engine behaviours
+c744531e 2026-11-21 Restore three engine behaviours to their shipped forms
+
+https://github.com/Clippy95/CoDUO-YAP.git  ec5c73ae
+Commits since the currently pinned integration (cfb01070cea05ab7055684fa340070731026252b)
+ec5c73ae 2026-10-21 Refactor crosshair rendering code
+e10d8669 2026-10-21 Merge pull request #31 from VladWinner/sound_fix
+32ad2e3e 2026-10-21 Fix sound volume scaling
+d1666903 2026-08-24 Refactor crosshair rendering code
+3d52fb9d 2026-03-11 Merge pull request #22 from UCyborg/master
+ae3007bb 2026-02-22 Reduce spacing in Sound options menu to make space for Sound Blaster logo
+9fb1b1e5 2026-02-22 Disable sending WM_INPUT messages to unfocused window
+08fdd2a1 2026-02-22 Remove redundant call to GetCursorPos WIN32 API in rawInput_move function
+0b3f84d4 2026-02-21 Implement support for mouse buttons 4 and 5

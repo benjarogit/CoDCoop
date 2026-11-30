@@ -1,0 +1,76 @@
+{
+  "candidate": 22,
+  "archives": {
+    "windows": {
+      "text_files_checked": 170,
+      "over_size_limit": [],
+      "pattern_matches": [],
+      "executables": [
+        {
+          "file": "Install-CoD-Coop.exe",
+          "size": 3747840,
+          "matches": []
+        },
+        {
+          "file": "suite/codcoop_core.dll",
+          "size": 760320,
+          "matches": []
+        },
+        {
+          "file": "suite/coop/launcher/CoD-Coop-Launcher.exe",
+          "size": 4214936,
+          "matches": []
+        },
+        {
+          "file": "suite/coop/suite-check.exe",
+          "size": 541184,
+          "matches": []
+        }
+      ]
+    },
+    "linux": {
+      "text_files_checked": 301,
+      "over_size_limit": [],
+      "pattern_matches": [],
+      "executables": [
+        {
+          "file": "usr/bin/CoDCoop-Setup/CoDCoop-Setup",
+          "size": 1129488,
+          "matches": []
+        },
+        {
+          "file": "usr/bin/CoDCoop-Setup/suite/codcoop_core.dll",
+          "size": 760320,
+          "matches": []
+        },
+        {
+          "file": "usr/bin/CoDCoop-Setup/suite/coop/launcher/CoD-Coop-Launcher",
+          "size": 2955736,
+          "matches": []
+        },
+        {
+          "file": "usr/bin/CoDCoop-Setup/suite/coop/suite-check.exe",
+          "size": 541184,
+          "matches": []
+        }
+      ]
+    }
+  },
+  "known_text_patterns": {
+    "private_pem_header": "-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
+    "github_token": "\\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})\\b",
+    "aws_key_id": "\\b(?:AKIA|ASIA)[A-Z0-9]{16}\\b",
+    "literal_checkout_path": "/mnt/intern-1tb/\\.cod-work/CoDCoop|[A-Za-z]:\\\\CoopQA\\\\"
+  },
+  "additional_path_pattern_names": [
+    "private_linux_checkout",
+    "private_windows_test_root",
+    "private_build_root"
+  ],
+  "scope": "Selected texts, license notices and Python distribution metadata, selected executable plaintext paths and generated menu/locale archives. No binary disassembly or third-party nested data scan.",
+  "generated_menu_entries": {
+    "text_files_checked": 13,
+    "over_size_limit": [],
+    "pattern_matches": []
+  }
+}

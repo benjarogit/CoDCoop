@@ -1,0 +1,33 @@
+{
+  "candidate": 24,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players, same-machine UDP",
+  "arrangement": "QA directed facing and separation in the real training map; native renderer and launcher",
+  "phases": {
+    "guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1375788,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1375452,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "artifact_sha256": "14b860ac32eb4f92cd4082e5c34f3dea73ecf7c9843e9be54e505f3953e3fdfe",
+  "source_snapshot_sha256": "7e12a735b16b0ac28444c663570d1548faf420a881855d1d68f8baef9faf74c4",
+  "verified_installed_launcher_sha256": "8663d457f7c6860419b699f5f9b8baa89bd45c210e98c23df87ff78995359c19",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c"
+  },
+  "join_endpoint": "127.0.0.1:28984",
+  "temporary_removed": true
+}

@@ -1,0 +1,30 @@
+{
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "entry_map": "grave",
+  "package_run": 14,
+  "ok": false,
+  "launcher_graph": "43ed1ef32bb72d566f575193ea87ca2f17ff8a7fb870981e19f919987ad8f8d5",
+  "installed_core_sha256": "1809acaade162e8909245298af7c051704240127812ec6c90e2c55b86d6e66e2",
+  "host_launch_observed_after_seconds": 5.2,
+  "host_before_join": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 24644093,
+    "map": "grave",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "error": "both players in United Fronts grave",
+  "temporary_removed": true
+}

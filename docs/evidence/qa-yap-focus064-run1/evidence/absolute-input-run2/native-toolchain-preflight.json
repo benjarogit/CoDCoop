@@ -1,0 +1,6 @@
+{
+  "freeGiB": 2.7,
+  "vswhere": false,
+  "whereMSBuild": false,
+  "target": "Windows 11 QEMU QA guest"
+}

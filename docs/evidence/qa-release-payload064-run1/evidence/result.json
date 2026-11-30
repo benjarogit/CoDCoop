@@ -1,0 +1,190 @@
+{
+  "candidate": 18,
+  "qa_only": true,
+  "complete_base_archives_present": [],
+  "selected_third_party_files": {
+    "original_executables_and_engine_modules": {
+      "files": [
+        {
+          "path": "CoDSP.exe",
+          "bytes": 1716224,
+          "sha256": "c755c7da411c87039ade462a2299402c3c4ca5c4fc4f1ae5cea6e25b05c69f47"
+        },
+        {
+          "path": "CoDUOSP.exe",
+          "bytes": 1806336,
+          "sha256": "0a0c52e5aa3e15f4b7039bb22593b8b58f594db5061b4fd4e25a2b4ca3a10018"
+        },
+        {
+          "path": "gamex86.dll",
+          "bytes": 737280,
+          "sha256": "27930aa3f663d0af39a90e6956c980be1e599e0f0c98191a9fb7eaba61481577"
+        },
+        {
+          "path": "cgamex86.dll",
+          "bytes": 462848,
+          "sha256": "6e51c61f3780654cbaecdef149810ccf3ab665aaeafa5ae75a13f714abc0f29b"
+        },
+        {
+          "path": "uix86.dll",
+          "bytes": 253952,
+          "sha256": "dd0738043c287a923357afe53bf2084fda8dd121ece20fcd57828bf5d8c68a4e"
+        },
+        {
+          "path": "uo_gamex86.dll",
+          "bytes": 774144,
+          "sha256": "9fd3665ba2b67426bfd76df673d7e6575e237224bd5e86c4b979a4287bbeb32e"
+        },
+        {
+          "path": "uo_cgamex86.dll",
+          "bytes": 520192,
+          "sha256": "38f65a0dfb63b69b2029524c8a7445256bf6281bd338213c4cedff17b30e4e9b"
+        },
+        {
+          "path": "uo_uix86.dll",
+          "bytes": 258048,
+          "sha256": "dd1c36329c30a89baea4c119a8f19f0d58d52fdc81bc45df2b429d5530959513"
+        },
+        {
+          "path": "binkw32.dll",
+          "bytes": 338944,
+          "sha256": "e9d6d25157b435cf3216794a3ed1b4d8ec6b7c9815885f3bdff342db01d97715"
+        },
+        {
+          "path": "steam_api.dll",
+          "bytes": 268136,
+          "sha256": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003"
+        }
+      ],
+      "packaged_file_bytes": 7136104
+    },
+    "english_game_language_archives": {
+      "files": [
+        {
+          "path": "coop/languages/en/Main/localized_english_pak0.pk3",
+          "bytes": 167895169,
+          "sha256": "337e86f0b1341fa6316789c8dcf0014df9c631a458b3e981e53d99815ec50779"
+        },
+        {
+          "path": "coop/languages/en/Main/localized_english_pak1.pk3",
+          "bytes": 126070475,
+          "sha256": "35aae87aa440bbb1b9b7a9620bf811fdb3614f589a3af99b04f1479f3c800415"
+        },
+        {
+          "path": "coop/languages/en/Main/localized_english_pak3.pk3",
+          "bytes": 8501,
+          "sha256": "4b388466e6aa6a6bd14e354b0a8195cda897914f3d67cda0bec4adc3bf40d9a0"
+        },
+        {
+          "path": "coop/languages/en/Main/localized_english_pak5.pk3",
+          "bytes": 9544,
+          "sha256": "d55073400da20f8a10cfdcc0e18997e56ce5a498f2e14d0756cf0bbd794d56c2"
+        },
+        {
+          "path": "coop/languages/en/uo/localized_english_pakuo00.pk3",
+          "bytes": 123141455,
+          "sha256": "38fa7e0813fb3d82c51a2809ac85ec059ef0673478a31bd237d466521bc200b0"
+        },
+        {
+          "path": "coop/languages/en/uo/localized_english_pakuo01.pk3",
+          "bytes": 72866,
+          "sha256": "fe31114cfa1e7323c6d9788642d9cd831cb47a58458b016797df23308a63ed0c"
+        },
+        {
+          "path": "coop/languages/en/uo/localized_english_pakuo02.pk3",
+          "bytes": 3772796,
+          "sha256": "dc86f634c4123a98448c876331aff56ed5c9786760a743401f3bf543f2781ca5"
+        }
+      ],
+      "packaged_file_bytes": 420970806
+    },
+    "original_campaign_mod_archives": {
+      "files": [
+        {
+          "path": "sp_improved/sp_improved_1.5.pk3",
+          "bytes": 138685803,
+          "sha256": "25c1978fb48ec9324babed270be78d2f647e0d8a3e24c2415cd88aabb012e678"
+        },
+        {
+          "path": "UnitedFronts/ZUnitedFronts_1.1_beta.pk3",
+          "bytes": 743526995,
+          "sha256": "b4f6bb7d03477d7e77e5150af4ca88eeb3dee30e0f715edfa1e2338d3e9d1cbe"
+        }
+      ],
+      "packaged_file_bytes": 882212798
+    },
+    "additional_visual_mod_archives": {
+      "files": [
+        {
+          "path": "Main/zzz_patch.pk3",
+          "bytes": 544551,
+          "sha256": "4a4f76f0a58176e8e84739740f9487556a29170f6262b4f459294414b0548c04"
+        },
+        {
+          "path": "Main/zzzzzzz_kar98k_firing_anim_fix.pk3",
+          "bytes": 28177,
+          "sha256": "a0ff833f949b2cf8d7cc76570a5e85e73d1a02fea787a6f106bedc83dac8eff8"
+        }
+      ],
+      "packaged_file_bytes": 572728
+    }
+  },
+  "regenerated_from_existing_game": {
+    "sp_improved/zzzz_codcoop.pk3": {
+      "archive_matches_candidate": true,
+      "member_payloads_match_candidate": true,
+      "unexpected_members": [],
+      "missing_members": [],
+      "changed_members": []
+    },
+    "UnitedFronts/zzzz_codcoop.pk3": {
+      "archive_matches_candidate": true,
+      "member_payloads_match_candidate": true,
+      "unexpected_members": [],
+      "missing_members": [],
+      "changed_members": []
+    },
+    "Main/zzzz_coop_triggers.pk3": {
+      "archive_matches_candidate": true,
+      "member_payloads_match_candidate": true,
+      "unexpected_members": [],
+      "missing_members": [],
+      "changed_members": []
+    },
+    "uo/zzzz_coop_triggers.pk3": {
+      "archive_matches_candidate": true,
+      "member_payloads_match_candidate": true,
+      "unexpected_members": [],
+      "missing_members": [],
+      "changed_members": []
+    },
+    "sp_improved/zzzz_coop_triggers.pk3": {
+      "archive_matches_candidate": true,
+      "member_payloads_match_candidate": true,
+      "unexpected_members": [],
+      "missing_members": [],
+      "changed_members": []
+    },
+    "UnitedFronts/zzzz_coop_triggers.pk3": {
+      "archive_matches_candidate": true,
+      "member_payloads_match_candidate": true,
+      "unexpected_members": [],
+      "missing_members": [],
+      "changed_members": []
+    },
+    "sp_improved/zzzzzz_codcoop_mainline.pk3": {
+      "archive_matches_candidate": true,
+      "member_payloads_match_candidate": true,
+      "unexpected_members": [],
+      "missing_members": [],
+      "changed_members": []
+    }
+  },
+  "existing_uo_executable": {
+    "input_sha256": "0a0c52e5aa3e15f4b7039bb22593b8b58f594db5061b4fd4e25a2b4ca3a10018",
+    "output_sha256": "0a0c52e5aa3e15f4b7039bb22593b8b58f594db5061b4fd4e25a2b4ca3a10018",
+    "output_matches_candidate": true,
+    "input_already_laa": true
+  },
+  "temporary_generation_cleaned": true
+}

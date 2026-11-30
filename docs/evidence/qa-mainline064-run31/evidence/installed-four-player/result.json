@@ -1,0 +1,74 @@
+{
+  "candidate": 31,
+  "passed": true,
+  "scope": "four packaged Linux/Wine players, loopback UDP in UO Training",
+  "phases": {
+    "play": {
+      "first": {
+        "host_time": 70132,
+        "host_count": 4,
+        "guest_snapshots": {
+          "guest1": 70300,
+          "guest2": 70150,
+          "guest3": 70150
+        }
+      },
+      "last": {
+        "host_time": 75325,
+        "host_count": 4,
+        "guest_snapshots": {
+          "guest1": 75350,
+          "guest2": 75350,
+          "guest3": 75350
+        }
+      },
+      "slots": {
+        "guest1": 1,
+        "guest2": 2,
+        "guest3": 3
+      }
+    },
+    "guest3_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1642644,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "guest2_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1642442,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "guest1_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1642073,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1641613,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "fixture": "Archive-verified candidate 31 launcher files with original-game inputs from an immutable installed fixture and fresh receipts",
+  "artifact_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "package_source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "verified_installed_launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "plugins/yap/DDRAW.dll": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+  },
+  "temporary_removed": true
+}

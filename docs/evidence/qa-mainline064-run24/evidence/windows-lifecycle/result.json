@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "validatedVariants": [
+    "cod1",
+    "sp_improved",
+    "united_fronts",
+    "uo"
+  ],
+  "originalHashes": 36,
+  "personalHashes": 2,
+  "previewReadOnly": true,
+  "managedShortcutsRemoved": true,
+  "legacyJournalRejected": true,
+  "legacyJournalMessage": "Legacy backups require manual recovery; install or repair with the current setup first.",
+  "repairRolledBack": true,
+  "setupSha": "d84c2cd541362d9b545074fb7be916e479d69c2f1bf2aeec8777a0db984529f4",
+  "originalShortcutRestored": true,
+  "candidate": 24,
+  "scope": "Native Windows 11 QEMU install and uninstall with local CoD1 and UO inputs",
+  "windows_archive_sha256": "cd08e89df0f19694bf6abc1d2eea7a3d6b65309fd84c482f61d872b7cf3bc84c",
+  "temporaryRemoved": true
+}

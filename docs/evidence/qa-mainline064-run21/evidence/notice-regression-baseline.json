@@ -1,0 +1,6 @@
+{
+  "baseline": 20,
+  "expected_assertion_failure": true,
+  "tracked_regression": "tests/test_launcher_packaging.py",
+  "failure": "Traceback (most recent call last):\n  File \"/mnt/intern-1tb/.cod-work/CoDCoop/tests/test_launcher_packaging.py\", line 51, in test_distribution_notices_exclude_python_bytecode\n    self.assertEqual(collected, {\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n        'packaging/licenses/LICENSE.txt': b'license text',\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        'packaging.dist-info/licenses/COPYING': b'copying text',\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    })\n    ^^\nAssertionError: {'packaging/licenses/legacy.PYO': b'cache', 'packaging/license[150 chars]ext'} != {'packaging/licenses/LICENSE.txt': b'license text', 'packaging[41 chars]ext'}\n  {'packaging.dist-info/licenses/COPYING': b'copying text',\n-  'packaging/licenses/LICENSE.txt': b'license text',\n?                                                   ^\n\n+  'packaging/licenses/LICENSE.txt': b'license text'}\n?                                                   ^\n\n-  'packaging/licenses/__pycache__/_spdx.cpython-310.pyc': b'cache',\n-  'packaging/licenses/legacy.PYO': b'cache'}\n"
+}

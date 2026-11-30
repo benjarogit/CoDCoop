@@ -1,0 +1,69 @@
+{
+  "candidate": 24,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players across isolated simulated home networks",
+  "arrangement": "QA directed facing and separation in the real training map; native renderer and launcher",
+  "phases": {
+    "play": {
+      "first": {
+        "host_time": 2122,
+        "guest_time": 1950,
+        "guest_slot": 1,
+        "host_mask": 2,
+        "guest_mask": 1
+      },
+      "last": {
+        "host_time": 6237,
+        "guest_time": 6050,
+        "guest_slot": 1,
+        "host_mask": 2,
+        "guest_mask": 1
+      }
+    },
+    "guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1366031,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1365654,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "artifact_sha256": "14b860ac32eb4f92cd4082e5c34f3dea73ecf7c9843e9be54e505f3953e3fdfe",
+  "source_snapshot_sha256": "7e12a735b16b0ac28444c663570d1548faf420a881855d1d68f8baef9faf74c4",
+  "verified_installed_launcher_sha256": "8663d457f7c6860419b699f5f9b8baa89bd45c210e98c23df87ff78995359c19",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c"
+  },
+  "network_probe": {
+    "status": "PASS",
+    "topology": "two-home-networks",
+    "isolation": "Linux network namespaces",
+    "transport": "direct",
+    "checks": [
+      "game UDP blocked without a host port forward",
+      "forwarded UDP blocked by the host firewall",
+      "bidirectional UDP with source NAT and destination IP/port translation"
+    ],
+    "host_lan": "10.61.1.2",
+    "host_wan": "198.18.61.1",
+    "joiner_wan": "198.18.61.2",
+    "join_address": [
+      "198.18.61.1",
+      3202
+    ],
+    "game_port": 28984,
+    "forwarded_udp_port": 3202
+  },
+  "join_endpoint": "198.18.61.1:3202",
+  "temporary_removed": true
+}

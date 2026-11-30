@@ -1,0 +1,22 @@
+{
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "scope": "local direct UDP through QEMU",
+  "directions": {
+    "host": {
+      "windows_role": "host",
+      "passed": false,
+      "error": "At line:7 char:44\n+ if ((Get-FileHash -LiteralPath $path).Hash -ie '621a54937a02bd3d909ec ...\n+                                            ~~~\nUnexpected token '-ie' in expression or statement.\nAt line:7 char:48\n+ ... h).Hash -ie '621a54937a02bd3d909ecb58857514d999859c54584fc7e6e004475a ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nUnexpected token ''621a54937a02bd3d909ecb58857514d999859c54584fc7e6e004475a09255be1'' in expression or statement.\nAt line:7 char:48\n+ ... h).Hash -ie '621a54937a02bd3d909ecb58857514d999859c54584fc7e6e004475a ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nMissing closing ')' after expression in 'if' statement.\nAt line:7 char:114\n+ ... 4937a02bd3d909ecb58857514d999859c54584fc7e6e004475a09255be1') { Remov ...\n+                                                                 ~\nUnexpected token ')' in expression or statement.\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : UnexpectedToken",
+      "linux_fixture_removed": true,
+      "windows_fixture": "removed"
+    },
+    "guest": {
+      "windows_role": "guest",
+      "passed": false,
+      "error": "At line:7 char:44\n+ if ((Get-FileHash -LiteralPath $path).Hash -ie '05bb73cf9d68419bb8072 ...\n+                                            ~~~\nUnexpected token '-ie' in expression or statement.\nAt line:7 char:48\n+ ... h).Hash -ie '05bb73cf9d68419bb80725199e804a6a958a538eb9e82f8c8d6485dd ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nUnexpected token ''05bb73cf9d68419bb80725199e804a6a958a538eb9e82f8c8d6485dda32bbd50'' in expression or statement.\nAt line:7 char:48\n+ ... h).Hash -ie '05bb73cf9d68419bb80725199e804a6a958a538eb9e82f8c8d6485dd ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nMissing closing ')' after expression in 'if' statement.\nAt line:7 char:114\n+ ... 3cf9d68419bb80725199e804a6a958a538eb9e82f8c8d6485dda32bbd50') { Remov ...\n+                                                                 ~\nUnexpected token ')' in expression or statement.\n    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException\n    + FullyQualifiedErrorId : UnexpectedToken",
+      "linux_fixture_removed": true,
+      "windows_fixture": "removed"
+    }
+  },
+  "passed": false
+}

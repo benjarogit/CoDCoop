@@ -1,0 +1,54 @@
+{
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "entry_map": "credits",
+  "ok": false,
+  "launcher_graph": "be2cacd15124e0e25f632f73efbeb9ef333d11e535d05f44832d2209a5022bbf",
+  "host_launch_observed_after_seconds": 5.6,
+  "host_ready_after_launch_seconds": 136.6,
+  "before": {
+    "runtime": [
+      {
+        "variant": "sp_improved",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 13982359,
+        "map": "credits",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "sp_improved",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 14318683,
+        "map": "credits",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pid": [
+      6464,
+      777183
+    ]
+  },
+  "credits_finished_seconds": 843.5,
+  "error": "Bad HTTP response returned from server. Code 500"
+}

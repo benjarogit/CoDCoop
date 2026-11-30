@@ -1,0 +1,31 @@
+12:23:10.754 codcoop build v0.6.3-9-g629ea8f-dirty (Nov 29 2026 11:31:34)
+12:23:10.754 codcoop cargado en C:\CoopQA\release064-run4\game\CoDUOSP.exe +set fs_basepath C:\CoopQA\release064-run4\game +set fs_homepath C:\CoopQA\release064-run4\game +set fs_cdpath C:\CoopQA\release064-run4\game +set fs_game sp_improved +set com_introplayed 1 +set coop_mainline 1 +set coop_mainline_handoff 1 +set coop_mainline_finished 0 +set r_fullscreen 0 +set r_mode_auto 0 +set r_mode -1 +set r_customwidth 1280 +set r_customheight 720 +seta coop_mesa_resolution 1920x1080:1280x720 +set g_gameskill 1 +set g_player_maxhealth 600 +set coop_expected_players 1 +spmap pathfinder +coophost 28965, exe base 00400000
+12:23:14.835 YAP: loaded C:\CoopQA\release064-run4\game\plugins\yap\DDRAW.dll at 73980000 before coop hooks (process lifetime)
+12:23:14.835 ganchos (UO): send 05300000 getloop 05310000 sendmsgs 06f00000 svframe 06f10000
+12:23:16.246 Startup hardware change: continued with existing settings.
+12:23:23.621 memory: pre-init lifecycle=1 QA deferred=0
+12:23:23.621 nucleo listo (rol 0, estado nuevo)
+12:23:23.621 nucleo cargado: C:\CoopQA\release064-run4\game\codcoop_tmp\core_8312_1.dll (estado nuevo)
+12:23:23.621 reliable command transport enganchado
+12:23:23.644 memory: pre-init lifecycle=1 QA deferred=0
+12:23:23.644 inventory: fresh role ticket slot=0 ticket=1
+12:23:23.648 socket UDP en puerto 28965
+12:23:25.772 memory: native MT reset epoch=2 queued_old_trees=0
+12:23:26.579 modulo de juego cargado en 20af0000
+12:23:26.579 checkpoint: carga tambien a los remotos guardados
+12:23:26.585 QA native GAME_INIT engine=uo arg1=2159359 arg2=0 save_intent=0 level_time=528609864
+12:23:26.585 inventory: observed native init serial=1 intent=0 map=pathfinder native_world=2155450 hosting=1
+12:23:26.585 inventory: fresh role ticket slot=0 ticket=2
+12:23:35.866 getent: con varios jugadores devuelve el primero
+12:23:35.866 disparadores del nivel: los activa solo el host
+12:23:35.866 disparadores del nivel: el remoto no los pisa
+12:23:35.866 G_Damage enganchado en 20b0a940
+12:23:35.866 rules: host sequence 1 sprint=1.60000002 multiplier=0.666666687 jumpshot=0
+12:23:35.866 lobby: 1 players
+12:23:35.887 inventory: completed native init serial=1 native_world=2155450
+12:23:35.887 inventory: disposition slot=0 state=FRESH ticket=2 world=2
+12:23:35.965 lobby: 0 players
+12:23:46.681 Resource bootstrap: exported serial=1 models=220 weapons=90 bytes=7512 before slot allocation
+12:23:46.691 stats 5s: snaps=0 ents=0 recv=0 ctrl=27 cls.state=2 serverMsgSeq=1 cl.snap(time=300 num=1)
+12:23:46.691   cgame 21170000: cg.snap=213c9550 serverTime=300 nextSnap=213c9550
+

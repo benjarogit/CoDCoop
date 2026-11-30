@@ -1,0 +1,53 @@
+{
+  "windows": {
+    "variant": "sp_improved",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 2,
+    "tick": 12028546,
+    "map": "pathfinder",
+    "mainline_finished": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "linux": {
+    "variant": "sp_improved",
+    "role": "joiner",
+    "joined": true,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 17829333,
+    "map": "pathfinder",
+    "mainline_finished": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "windows_egress_matches_mobile": true,
+  "windows_egress_differs_from_wired_linux": true,
+  "tailscale_ping": [
+    "pong from cooptest (100.80.18.118) via DERP(fra) in 94ms",
+    "pong from cooptest (100.80.18.118) via DERP(fra) in 184ms"
+  ],
+  "join_address": "100.80.18.118:28960",
+  "method": "Windows interactive QA task, Linux session worker in windowed mode, preview runtime",
+  "pass": true,
+  "initial_private_display_attempt": "OpenGL initialization failed before game connection",
+  "final_test_display": "Normal Linux display, windowed game",
+  "windows_host_log": [
+    "11:43:30.174 host: jugador remoto 100.92.204.11:39513 -> slot 1 (qport 39513)"
+  ],
+  "linux_join_log": [
+    "11:43:11.504 suite: host compatibility verified, requesting player slot",
+    "11:43:31.984 suite: host compatibility verified, requesting player slot",
+    "11:43:32.171 joiner: conectado al host como slot 1 en pathfinder"
+  ]
+}

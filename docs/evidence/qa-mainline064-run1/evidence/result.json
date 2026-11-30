@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "scope": "packaged Linux/Wine host started directly at UO credits; no campaign playthrough",
+  "launcher_graph": "876a1c62b33a9218a698c579c59045da85621c63a289940076778be8be114590",
+  "credits_overlay_sha256": "60c6892be12d71faa0599a22914b75518335e7ad0132dd6f3dba3c0d142b7705",
+  "state": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 3466096,
+    "map": "training",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "elapsed_seconds": 613.97,
+  "events": [
+    {
+      "phase": "running",
+      "variant": "sp_improved",
+      "pid": 187940,
+      "recovering": false
+    },
+    {
+      "phase": "mainline_finished",
+      "variant": "sp_improved"
+    },
+    {
+      "phase": "verifying",
+      "variant": "united_fronts",
+      "transaction": 19423781
+    },
+    {
+      "phase": "prepared",
+      "variant": "united_fronts",
+      "transaction": 19423781
+    },
+    {
+      "phase": "restarting",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 187940,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "running",
+      "variant": "united_fronts",
+      "pid": 230218,
+      "recovering": true
+    },
+    {
+      "phase": "reconnecting",
+      "variant": "united_fronts",
+      "pid": 230218,
+      "committed": true
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 230218,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "stopped"
+    }
+  ]
+}

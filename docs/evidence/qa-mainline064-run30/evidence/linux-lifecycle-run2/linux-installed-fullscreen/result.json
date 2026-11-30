@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "mode": "1920x1080",
+  "display_mode": "fullscreen",
+  "graph": "9844d79f8de5ec34499aacb180701df881bf32c0cfe4d8151d6f0cb596836eab",
+  "restarted_from_saved_profile": false,
+  "ready_seconds": 17.16,
+  "requested_mode_in_renderer": true,
+  "saved_config_retained": true,
+  "normal_exit": true
+}

@@ -1,0 +1,13 @@
+{
+  "candidate": 21,
+  "passed": false,
+  "scope": "two packaged Linux/Wine players, same-machine UDP",
+  "arrangement": "UO menu lobby, owned guest game process exit, reconnect, and start Training",
+  "phases": {},
+  "runtime": {
+    "codcoop_core.dll": "c7144afcbbd2a4c5450d6900d8ad8d069f397077af173ef62060b85bc7172474",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c"
+  },
+  "error": "AssertionError()",
+  "temporary_removed": true
+}

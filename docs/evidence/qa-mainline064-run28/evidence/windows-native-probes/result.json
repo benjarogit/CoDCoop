@@ -1,0 +1,38 @@
+{
+  "commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "compiler": "i686-w64-mingw32-g++ (GCC) 16.2.0",
+  "scope": "Exact Git candidate sources; five local native Windows 11 QEMU fixture executables. No game binaries executed.",
+  "fixtures": {
+    "test-dobj-abi.exe": {
+      "sha256": "303e9bffdb01bd77c49c4bfaa8464172d47d38f50eb535048c06cfedd77a5709",
+      "exit_code": 0,
+      "output": []
+    },
+    "test-mt-epoch.exe": {
+      "sha256": "8863fa48c6179c8006ae778285613708609a6f4a33fe9a1da9a25ffcfa85ec5f",
+      "exit_code": 0,
+      "output": []
+    },
+    "test-asset-bootstrap.exe": {
+      "sha256": "7dc02af7a379b2750dce0e9b30bac35ddf301acfacfe2876d6121166267efecd",
+      "exit_code": 0,
+      "output": []
+    },
+    "test-lobby.exe": {
+      "sha256": "fe200f8f175792ed39f9874be110e7f3111152748dc9d8af58de9eda53fe67d6",
+      "exit_code": 0,
+      "output": [
+        "lobby OK"
+      ]
+    },
+    "native-setup-discovery.exe": {
+      "sha256": "6f8c2ef5e72feb420bae00d44def96a3ba07bee7eef4262eb4d021c118861e5d",
+      "exit_code": 0,
+      "output": [
+        "PASS Windows setup discovery: AnkerGames download/profile, Steam secondary, Unicode, cases and validation"
+      ]
+    }
+  },
+  "temporary_removed": true,
+  "passed": true
+}

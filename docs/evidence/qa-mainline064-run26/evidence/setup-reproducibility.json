@@ -1,0 +1,9 @@
+{
+  "candidate": 26,
+  "sha256_expected": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+  "sha256_rebuilt": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+  "byte_identical": true,
+  "source_manifest_paths": 276,
+  "temporary_removed": true,
+  "scope": "Independent Windows Setup executable rebuild using the same pinned inputs"
+}

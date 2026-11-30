@@ -1,0 +1,96 @@
+{
+  "transport": "IPv4 UDP loopback",
+  "systems": [
+    "Linux/Wine",
+    "Linux/Wine"
+  ],
+  "core_sha256": "571722128ea425c97408e69928e7a60eb034219ba0cc146a48d153baae6d53a9",
+  "port": 28978,
+  "passed": true,
+  "fixture_file_count": 591,
+  "host_before_join": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 20095556,
+    "map": "training",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "runtime": [
+    {
+      "variant": "united_fronts",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 20119676,
+      "map": "training",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    {
+      "variant": "united_fronts",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 20119744,
+      "map": "training",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  ],
+  "redirect": {
+    "phase": "matching_host_chapter",
+    "variant": "united_fronts"
+  },
+  "launch_variants": [
+    "sp_improved",
+    "united_fronts"
+  ],
+  "seconds_to_party_ready": 24.27,
+  "join1_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 941133,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 941261,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 940900,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "temporary_removed": true
+}

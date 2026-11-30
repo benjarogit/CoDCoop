@@ -1,0 +1,49 @@
+{
+  "fixture": "Wine with llvmpipe on Xvfb, no physical desktop",
+  "launcher_graph": "dcbd6030",
+  "results": {
+    "1920x1080": {
+      "mode_accepted": true,
+      "map_loaded": true,
+      "graceful_exit": true,
+      "result_ok": true
+    },
+    "1920x1200": {
+      "mode_accepted": true,
+      "map_loaded": true,
+      "graceful_exit": true,
+      "result_ok": true
+    },
+    "2560x1440": {
+      "mode_accepted": true,
+      "map_loaded": true,
+      "graceful_exit": true,
+      "result_ok": true
+    },
+    "3440x1440": {
+      "mode_accepted": true,
+      "map_loaded": true,
+      "graceful_exit": true,
+      "result_ok": true
+    },
+    "3840x2160": {
+      "mode_accepted": true,
+      "map_loaded": false,
+      "graceful_exit": false,
+      "result_ok": false,
+      "probe_error": "subprocess.TimeoutExpired:"
+    },
+    "5120x1440": {
+      "mode_accepted": true,
+      "map_loaded": true,
+      "graceful_exit": true,
+      "result_ok": true
+    }
+  },
+  "4k_retry": {
+    "mode": "3840x2160",
+    "pathfinder_loaded": true,
+    "graceful_exit": true,
+    "cgame_load_seconds": 95.85
+  }
+}

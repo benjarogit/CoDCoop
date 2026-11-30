@@ -1,0 +1,30 @@
+{
+  "candidate": 30,
+  "commit": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "platforms": {
+    "linux": {
+      "bundled_files": 416,
+      "pinned_files": 416,
+      "changed": [
+        "_internal/base_library.zip"
+      ],
+      "expected_executable_sha256": "aa99ecea70786626e4bd5c64122798b040ea15af9993ccc3b185bce9936430e3",
+      "actual_executable_sha256": "aa99ecea70786626e4bd5c64122798b040ea15af9993ccc3b185bce9936430e3",
+      "byte_identical": false
+    },
+    "windows": {
+      "bundled_files": 257,
+      "pinned_files": 257,
+      "changed": [
+        "CoD-Coop-Launcher.exe",
+        "_internal/base_library.zip",
+        "launcher-build.json"
+      ],
+      "expected_executable_sha256": "617f27ce58ddf22722618aee50e890e1f0a9405983433786b4aed1e7eb3df04b",
+      "actual_executable_sha256": "1995dadf5780e9f83d96bb7bf58883cfb779a44fd574af1845c6584e5fd557af",
+      "byte_identical": false
+    }
+  },
+  "temporary_removed": true,
+  "passed": false
+}

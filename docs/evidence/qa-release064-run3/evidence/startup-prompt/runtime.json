@@ -1,0 +1,27 @@
+{
+  "ok": false,
+  "method": "Two exact original engine executables, forced stale hardware values, source-built loader, system Wine on private Xvfb",
+  "cases": [
+    {
+      "case": "uo-control",
+      "prompt_title": "WIN_COMPUTER_CHANGE_TITLE"
+    },
+    {
+      "case": "uo",
+      "window_title": "CoD:United Offensive Console",
+      "before": {
+        "sys_cpuMHz": "1",
+        "sys_sysMB": "16",
+        "sys_vidMB": "16",
+        "s_volume": "0.37"
+      },
+      "after": {
+        "s_volume": "0.37",
+        "sys_cpuMHz": "2903.94",
+        "sys_sysMB": "1024",
+        "sys_vidMB": "1024"
+      },
+      "exit_code": 0
+    }
+  ]
+}

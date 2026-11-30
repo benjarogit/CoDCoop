@@ -1,0 +1,21 @@
+{
+  "first": true,
+  "second": true,
+  "first_seconds": 0.6665474999999788,
+  "second_seconds": 0.7076785000001564,
+  "root_matches": true,
+  "receipt_matches": true,
+  "cache_changed": false,
+  "cache_vs_before": {
+    "count": 0,
+    "examples": {}
+  },
+  "before_vs_after": {
+    "count": 0,
+    "examples": {}
+  },
+  "cache_after_vs_after": {
+    "count": 0,
+    "examples": {}
+  }
+}

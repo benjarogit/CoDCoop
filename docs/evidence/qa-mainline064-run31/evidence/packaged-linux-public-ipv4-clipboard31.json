@@ -1,0 +1,15 @@
+{
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "linux_appimage_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "lookup_action": "Find and copy",
+  "port": 28960,
+  "clipboard_matches_independent_client": true,
+  "uses_system_ca_default": true,
+  "address_retained": false,
+  "temporary_removed": true,
+  "scope": "Linux packaged launcher GUI with real HTTPS lookup on private Xvfb; no reachability or join test",
+  "passed": true,
+  "locale": "en"
+}

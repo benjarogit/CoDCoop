@@ -1,0 +1,92 @@
+{
+  "1366x768-1-de": {
+    "candidate15_launcher": {
+      "screen": [
+        1366,
+        768
+      ],
+      "window": [
+        0,
+        0,
+        740,
+        650
+      ],
+      "fits": true,
+      "screenshot_sha256": "b06695698d7551e7b926fcd4b390e3e565582786932a66cdd1ce97f2d35f90c5"
+    },
+    "fixed_source": {
+      "screen": [
+        1366,
+        768
+      ],
+      "window": [
+        0,
+        0,
+        740,
+        650
+      ],
+      "fits": true,
+      "screenshot_sha256": "b36821e8f5803ca4bbcfdc3e53eb208f5ffd76b18a9f78f2572f41353d73f2b3"
+    }
+  },
+  "1366x768-2-de": {
+    "candidate15_launcher": {
+      "screen": [
+        1366,
+        768
+      ],
+      "window": [
+        0,
+        0,
+        1480,
+        1300
+      ],
+      "fits": false,
+      "screenshot_sha256": "b8a1fcad76e14e54baab161b0761fd3ec20116c8d7d01bc35b245aef9de00321"
+    },
+    "fixed_source": {
+      "screen": [
+        1366,
+        768
+      ],
+      "window": [
+        0,
+        0,
+        1318,
+        704
+      ],
+      "fits": true,
+      "screenshot_sha256": "9536896fc401141a826bac0e0a5a48aa2586370242ac54110e6bc8a9c3c445f6"
+    }
+  },
+  "1920x1080-1-en": {
+    "candidate15_launcher": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "window": [
+        0,
+        0,
+        740,
+        650
+      ],
+      "fits": true,
+      "screenshot_sha256": "996947a152232f15ee93044c3fcdc7f73f7f86825ebb6ea4093894e243bef26b"
+    },
+    "fixed_source": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "window": [
+        0,
+        0,
+        740,
+        650
+      ],
+      "fits": true,
+      "screenshot_sha256": "28143aa30605a7581d1dab890407a38e0e30f60a6e5bb5812a8549be357ff851"
+    }
+  }
+}

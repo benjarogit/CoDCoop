@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "d88b36f75159b60cfa86b96d494338298a963d755f047fa60870cac35b2b5037",
+  "publisher_md5_verified": true,
+  "archive_files": [
+    "betterbangs.pk3",
+    "installation.txt"
+  ],
+  "pk3": {
+    "betterbangs.pk3": {
+      "extensions": {
+        ".wav": 26
+      },
+      "files": [
+        "sound/weapons/bar/BAR_01.wav",
+        "sound/weapons/kar98k/Kar98_sniper.wav",
+        "sound/weapons/kar98k/kar98_01.wav",
+        "sound/weapons/MP44/mp44_01.wav",
+        "sound/weapons/springfield/Springfield_01.wav",
+        "sound/weapons/thompson/Thompson_01.wav",
+        "sound/weapons/colt/colt45_01.wav",
+        "sound/weapons/mp40/MP40_01.wav",
+        "sound/weapons/AntiTank/rat_01.wav",
+        "sound/weapons/Bren/bren_01.wav",
+        "sound/weapons/luger/Luger_01.wav",
+        "sound/weapons/m1carbine/M1Carbine_01.wav",
+        "sound/weapons/nagant/nagant_sniper.wav",
+        "sound/weapons/nagant/sniper_rifle.wav",
+        "sound/weapons/nagant/Nagant_01.wav",
+        "sound/weapons/Enfield/Enfield_01.wav",
+        "sound/weapons/fg42/fg42_01_temp.wav",
+        "sound/weapons/m1garand/M1Garand_01.wav",
+        "sound/weapons/m1garand/M1Garand_ping01.wav",
+        "sound/weapons/ppsh/PPSH_01.wav",
+        "sound/weapons/Sten/sten_01.wav",
+        "sound/weapons/mg42/mg42_01.wav",
+        "sound/weapons/mg42/MG42_loop.wav",
+        "sound/weapons/mg42/mg42_loop02.wav",
+        "sound/weapons/mg42/MG42_Cooldown.wav",
+        "sound/weapons/Panzerfaust/panzerfaust_fire.wav"
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "build": "f400af5c",
+  "platform": "Windows 11 QEMU",
+  "scope": "solo Windows QMP input and Mesa",
+  "ok": true,
+  "initial_mouse": {
+    "index": 1,
+    "name": "vdagent mouse",
+    "current": true,
+    "absolute": true
+  },
+  "relative_mouse": {
+    "index": 3,
+    "name": "QEMU PS/2 Mouse",
+    "current": true,
+    "absolute": false
+  },
+  "desktop_mouse": {
+    "index": 4,
+    "name": "QEMU HID Tablet",
+    "current": true,
+    "absolute": true
+  },
+  "native_yaw_before": 29.998169,
+  "native_yaw_after": 27.36145,
+  "absolute_yaw_change": 2.6367189999999994,
+  "position_before": [
+    -973.762,
+    -155.2,
+    -191.971
+  ],
+  "position_after": [
+    -863.255,
+    -98.013,
+    -191.971
+  ],
+  "forward_distance": 124.42728807620934,
+  "map": "pathfinder",
+  "desktop_capture_taken": true
+}

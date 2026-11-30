@@ -1,0 +1,124 @@
+{
+  "package_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "sha256": {
+    "Install-CoD-Coop.exe": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+    "Install-CoD-Coop-Linux-x86_64.AppImage": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+    "Install-CoD-Coop-Windows-x86_64.zip": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413",
+    "CoDUO-YAP-633d5517-source.zip": "1b4e17af211842bb11290595177f9edb86f2c01030f973854a91d77c3280ac3c"
+  },
+  "scope": "Candidate 31 locked PK3 member names and selected small text configuration files, frozen package table names and selected configurations, and staged Linux AppDir paths/configuration. No secret value is retained. Excludes executable bytecode and lower-level embedded contents.",
+  "statistics": {
+    "locked_pk3_inventory": {
+      "linux": 22,
+      "windows": 22
+    },
+    "pk3s_inspected": {
+      "81757427ad2d2958d723402d5c5be009e776b282efd27d6734cca1d85b88297d": {
+        "path": "Main/pakz_coop.pk3",
+        "regular_members": 1
+      },
+      "4a4f76f0a58176e8e84739740f9487556a29170f6262b4f459294414b0548c04": {
+        "path": "Main/zzz_patch.pk3",
+        "regular_members": 34
+      },
+      "9441622b7d65e8a7f38578721d215fc9f8503b70276de6db4bcbd972a505b7c9": {
+        "path": "Main/zzzz_coop_triggers.pk3",
+        "regular_members": 11
+      },
+      "a0ff833f949b2cf8d7cc76570a5e85e73d1a02fea787a6f106bedc83dac8eff8": {
+        "path": "Main/zzzzzzz_kar98k_firing_anim_fix.pk3",
+        "regular_members": 11
+      },
+      "b4f6bb7d03477d7e77e5150af4ca88eeb3dee30e0f715edfa1e2338d3e9d1cbe": {
+        "path": "UnitedFronts/ZUnitedFronts_1.1_beta.pk3",
+        "regular_members": 4116
+      },
+      "0f0d0669808beed78ac2aedeed086ea77f7869bc15ceaadcc4e4d2b6916d7cc4": {
+        "path": "UnitedFronts/zzzz_codcoop.pk3",
+        "regular_members": 7
+      },
+      "a6fe392533fefff857814f5b44acb440839733063a9c5162440b15e9ac3f7cd0": {
+        "path": "UnitedFronts/zzzz_coop_triggers.pk3",
+        "regular_members": 11
+      },
+      "628ff3e5ceec9d35ced4c93f3e2c2957097b9d684df72ba413eb1aa68454c97c": {
+        "path": "coop/languages/de/Main/localized_english_codcoop_ui.pk3",
+        "regular_members": 1
+      },
+      "902aed41506e7b9fd22090d1372b6841cc747fe29af351218a874b5d19ccce19": {
+        "path": "coop/languages/en/Main/localized_english_codcoop_ui.pk3",
+        "regular_members": 1
+      },
+      "337e86f0b1341fa6316789c8dcf0014df9c631a458b3e981e53d99815ec50779": {
+        "path": "coop/languages/en/Main/localized_english_pak0.pk3",
+        "regular_members": 566
+      },
+      "35aae87aa440bbb1b9b7a9620bf811fdb3614f589a3af99b04f1479f3c800415": {
+        "path": "coop/languages/en/Main/localized_english_pak1.pk3",
+        "regular_members": 1784
+      },
+      "4b388466e6aa6a6bd14e354b0a8195cda897914f3d67cda0bec4adc3bf40d9a0": {
+        "path": "coop/languages/en/Main/localized_english_pak3.pk3",
+        "regular_members": 3
+      },
+      "d55073400da20f8a10cfdcc0e18997e56ce5a498f2e14d0756cf0bbd794d56c2": {
+        "path": "coop/languages/en/Main/localized_english_pak5.pk3",
+        "regular_members": 3
+      },
+      "38fa7e0813fb3d82c51a2809ac85ec059ef0673478a31bd237d466521bc200b0": {
+        "path": "coop/languages/en/uo/localized_english_pakuo00.pk3",
+        "regular_members": 1214
+      },
+      "fe31114cfa1e7323c6d9788642d9cd831cb47a58458b016797df23308a63ed0c": {
+        "path": "coop/languages/en/uo/localized_english_pakuo01.pk3",
+        "regular_members": 35
+      },
+      "dc86f634c4123a98448c876331aff56ed5c9786760a743401f3bf543f2781ca5": {
+        "path": "coop/languages/en/uo/localized_english_pakuo02.pk3",
+        "regular_members": 10
+      },
+      "25c1978fb48ec9324babed270be78d2f647e0d8a3e24c2415cd88aabb012e678": {
+        "path": "sp_improved/sp_improved_1.5.pk3",
+        "regular_members": 330
+      },
+      "d19e3a3c38fd7efa0e81e8927e1352425d8a0a410d5f1b571c02751e77e463c5": {
+        "path": "sp_improved/zzzz_codcoop.pk3",
+        "regular_members": 2
+      },
+      "06433e294b38d4c296baaa23963d4d449cb37906a52555a2c9021237e2c2e3e8": {
+        "path": "sp_improved/zzzz_coop_triggers.pk3",
+        "regular_members": 11
+      },
+      "60c6892be12d71faa0599a22914b75518335e7ad0132dd6f3dba3c0d142b7705": {
+        "path": "sp_improved/zzzzzz_codcoop_mainline.pk3",
+        "regular_members": 9
+      },
+      "65b511ff0d2eef1c9339bf99a9ea6343f97beba342fcd7fba5835599284976b9": {
+        "path": "uo/pakz_coop.pk3",
+        "regular_members": 1
+      },
+      "cc39606f11cceb79a85338c0c07e5e6193471e6fbd7f5e7280c3183d02f31990": {
+        "path": "uo/zzzz_coop_triggers.pk3",
+        "regular_members": 11
+      }
+    },
+    "frozen_member_records": {
+      "linux_setup": {
+        "outer_entries": 9,
+        "modules": 126
+      },
+      "linux_launcher": {
+        "outer_entries": 14,
+        "modules": 412
+      },
+      "windows_launcher": {
+        "outer_entries": 14,
+        "modules": 460
+      }
+    },
+    "appdir_regular_entries": 921,
+    "configuration_count": 94
+  },
+  "findings": [],
+  "redistribution_clearance": "unresolved"
+}

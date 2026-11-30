@@ -1,0 +1,219 @@
+{
+  "ok": true,
+  "scope": "two separate native Linux/Wine game processes over local UDP started at stock UO credits",
+  "launcher_graph": "9256bdc2964cc5611fe6607ef8d212980652bc05e74ab66e2e5f1ff571594cae",
+  "credits_overlay_sha256": "60c6892be12d71faa0599a22914b75518335e7ad0132dd6f3dba3c0d142b7705",
+  "before": [
+    {
+      "variant": "sp_improved",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 3533892,
+      "map": "credits",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    {
+      "variant": "sp_improved",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 3533825,
+      "map": "credits",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  ],
+  "credits_finished_seconds": 589.06,
+  "after": [
+    {
+      "variant": "united_fronts",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 4093588,
+      "map": "intro",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    {
+      "variant": "united_fronts",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 4093199,
+      "map": "intro",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  ],
+  "automatic_reconnect_seconds": 609.5,
+  "resumed": true,
+  "host_events": [
+    {
+      "phase": "running",
+      "variant": "sp_improved",
+      "pid": 231445,
+      "recovering": false
+    },
+    {
+      "phase": "mainline_finished",
+      "variant": "sp_improved"
+    },
+    {
+      "phase": "verifying",
+      "variant": "united_fronts",
+      "transaction": 22161234
+    },
+    {
+      "phase": "prepared",
+      "variant": "united_fronts",
+      "transaction": 22161234
+    },
+    {
+      "phase": "restarting",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 231445,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "running",
+      "variant": "united_fronts",
+      "pid": 254830,
+      "recovering": true
+    },
+    {
+      "phase": "reconnecting",
+      "variant": "united_fronts",
+      "pid": 254830,
+      "committed": true
+    },
+    {
+      "phase": "resumed",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 254830,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "stopped"
+    }
+  ],
+  "guest_events": [
+    {
+      "phase": "running",
+      "variant": "sp_improved",
+      "pid": 232156,
+      "recovering": false
+    },
+    {
+      "phase": "verifying",
+      "variant": "united_fronts",
+      "transaction": 22161234
+    },
+    {
+      "phase": "prepared",
+      "variant": "united_fronts",
+      "transaction": 22161234
+    },
+    {
+      "phase": "restarting",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 232156,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "running",
+      "variant": "united_fronts",
+      "pid": 254829,
+      "recovering": true
+    },
+    {
+      "phase": "reconnecting",
+      "variant": "united_fronts",
+      "pid": 254829,
+      "committed": true
+    },
+    {
+      "phase": "resumed",
+      "variant": "united_fronts"
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 254829,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "stopped"
+    }
+  ],
+  "host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 231445,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 254830,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "guest_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 232156,
+      "code": 0,
+      "forced": false
+    },
+    {
+      "phase": "game_stopped",
+      "pid": 254829,
+      "code": 0,
+      "forced": false
+    }
+  ]
+}

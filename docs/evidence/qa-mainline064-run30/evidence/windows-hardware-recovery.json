@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "hardwarePromptHandled": true,
+  "previousExitArchived": true,
+  "map": "pathfinder",
+  "launcherSha256": "617f27ce58ddf22722618aee50e890e1f0a9405983433786b4aed1e7eb3df04b",
+  "savedSettings": {
+    "s_volume": "0.37",
+    "r_fullscreen": "0",
+    "r_customwidth": "800",
+    "r_customheight": "600",
+    "sys_cpuMHz": "2903.97"
+  },
+  "originalConfigSum": "230694420",
+  "gameExit": {
+    "phase": "game_stopped",
+    "pid": 3412,
+    "code": 0,
+    "forced": false
+  },
+  "scope": "Candidate 30 UO launcher, Windows 11 QEMU desktop",
+  "temporaryRemoved": true
+}

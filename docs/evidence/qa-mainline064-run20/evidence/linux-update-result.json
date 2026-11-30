@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "launcher_graph": "428bbb6a67781b33ffb95d53833aae7c341c1aef68ff3fd7d6b7c2bb816f9765",
+  "retained_config_and_save_hashes": 13,
+  "variants": {
+    "cod1": "aeac3d848627271ef4a7a4dbcc93a5e5fde04e6c13b15fc2f3294b0b86d8ce47",
+    "sp_improved": "b3611b789c2738c666da5ba69409f5d7792b654acb9bc99c29040bd327a08bef",
+    "united_fronts": "f8227b8bff6df5712ca00e944873d62400574504c0be7ab940f3db79a552d1ef",
+    "uo": "f59973c962640b33e3d45884876bad008e42c16107f37e6d227afea877b93c59"
+  }
+}

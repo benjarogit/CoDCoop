@@ -1,0 +1,36 @@
+{
+  "setup_sha256": "0b724c12684b1e23637c45fd7c50c2ed8678032e5af11d836a2c01d7441ba81c",
+  "embedded_resources_match_staged_pins": true,
+  "resources": {
+    "1": {
+      "path": "ddraw.dll",
+      "sha256": "6b43450bc06859f52e9c49c094dc90bcab3b99bd3951406deb080d86082ac643",
+      "bytes": 60416
+    },
+    "2": {
+      "path": "codcoop_core.dll",
+      "sha256": "d22de680bf8150a15dd81430ca691ccdb3e5e4f01c04f800e4524c6c8a46ec42",
+      "bytes": 754688
+    },
+    "3": {
+      "path": "Main/pakz_coop.pk3",
+      "sha256": "10528c31c6134a086ff73c2937ce0e30bb10ef1b9096db2b6490b3433965f6ae",
+      "bytes": 6547
+    },
+    "5": {
+      "path": "steam_api.dll",
+      "sha256": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003",
+      "bytes": 268136
+    },
+    "6": {
+      "path": "uo/pakz_coop.pk3",
+      "sha256": "8bae74da2cf932e636bf2de04a44b19a8d8620841d30cd5f3bd8b83a0003d5e9",
+      "bytes": 5440
+    },
+    "9": {
+      "path": "CoDSP.exe",
+      "sha256": "c755c7da411c87039ade462a2299402c3c4ca5c4fc4f1ae5cea6e25b05c69f47",
+      "bytes": 1716224
+    }
+  }
+}

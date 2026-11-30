@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-28",
+  "method": "Steam Friends Join Game, guest game running",
+  "windows_host": {
+    "map": "pathfinder",
+    "live_players": 2,
+    "steam_session_accepted": true
+  },
+  "linux_guest": {
+    "map": "pathfinder",
+    "joined": true,
+    "slot": 1,
+    "rich_presence_callback": "16:57:04.670",
+    "joined_at": "16:57:21.850"
+  }
+}

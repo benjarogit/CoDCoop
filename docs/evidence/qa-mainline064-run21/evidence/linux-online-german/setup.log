@@ -1,0 +1,675 @@
+CoDCoop 0.6.4 setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /mnt/daten/.codcoop-online-german-run21.1le3rm99/game
+Overlay: /mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run21/linux-extract/squashfs-root/usr/bin/CoDCoop-Setup/suite
+Game language: de
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 554
+CoDSP.exe
+  installed  Main/localized_english_codcoop_ui.pk3
+  installed  Main/pakz_coop.pk3
+  installed  Main/zzz_patch.pk3
+  installed  Main/zzzz_coop_triggers.pk3
+  installed  Main/zzzzzzz_kar98k_firing_anim_fix.pk3
+  installed  UnitedFronts/Readme-UnitedFronts.txt
+Checking and copying Co-op files · file 9 / 554
+ZUnitedFronts_1.1_beta.pk3
+  installed  UnitedFronts/ZUnitedFronts_1.1_beta.pk3
+  installed  UnitedFronts/eWeapons/beretta.json
+  installed  UnitedFronts/eWeapons/breda.json
+  installed  UnitedFronts/eWeapons/bubbles.json
+  installed  UnitedFronts/eWeapons/carbinem1s.json
+  installed  UnitedFronts/eWeapons/carcano.json
+  installed  UnitedFronts/eWeapons/delisle.json
+  installed  UnitedFronts/eWeapons/enfieldscoped.json
+  installed  UnitedFronts/eWeapons/g41.json
+  installed  UnitedFronts/eWeapons/gewehr43_scoped.json
+  installed  UnitedFronts/eWeapons/greaser.json
+  installed  UnitedFronts/eWeapons/land_mine.json
+  installed  UnitedFronts/eWeapons/mab.json
+  installed  UnitedFronts/eWeapons/mauser_c96.json
+  installed  UnitedFronts/eWeapons/mg42_de.json
+  installed  UnitedFronts/eWeapons/mp38.json
+  installed  UnitedFronts/eWeapons/mp41.json
+  installed  UnitedFronts/eWeapons/p38.json
+  installed  UnitedFronts/eWeapons/piat.json
+  installed  UnitedFronts/eWeapons/ppsh43.json
+Checking and copying Co-op files · file 29 / 554
+ppshv2.json
+  installed  UnitedFronts/eWeapons/ppshv2.json
+  installed  UnitedFronts/eWeapons/springfielda1_un.json
+  installed  UnitedFronts/eWeapons/stenmk5.json
+  installed  UnitedFronts/eWeapons/thompson28.json
+  installed  UnitedFronts/eWeapons/thompsonm1.json
+  installed  UnitedFronts/eWeapons/welrod.json
+  installed  UnitedFronts/zzzz_codcoop.pk3
+  installed  UnitedFronts/zzzz_coop_triggers.pk3
+  installed  YAP_raw/gfx/reticle/side_skinny.tga
+  installed  binkw32.dll
+  installed  cgamex86.dll
+  installed  codcoop_core.dll
+  installed  coop/build_coop_localization.py
+  installed  coop/coop_localization.py
+  installed  coop/coop_party.py
+  installed  coop/coop_session.py
+  installed  coop/coop_suite.py
+  installed  coop/frozen_runtime.py
+  installed  coop/languages/de/Main/localized_english_codcoop_ui.pk3
+  installed  coop/languages/en/Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 49 / 554
+localized_english_pak0.pk3
+  installed  coop/languages/en/Main/localized_english_pak0.pk3
+Checking and copying Co-op files · file 50 / 554
+localized_english_pak1.pk3
+  installed  coop/languages/en/Main/localized_english_pak1.pk3
+  installed  coop/languages/en/Main/localized_english_pak3.pk3
+  installed  coop/languages/en/Main/localized_english_pak5.pk3
+  installed  coop/languages/en/manifest.json
+Checking and copying Co-op files · file 54 / 554
+localized_english_pakuo00.pk3
+  installed  coop/languages/en/uo/localized_english_pakuo00.pk3
+  installed  coop/languages/en/uo/localized_english_pakuo01.pk3
+  installed  coop/languages/en/uo/localized_english_pakuo02.pk3
+Checking and copying Co-op files · file 57 / 554
+launch-gui.py
+  installed  coop/launch-gui.py
+  installed  coop/launcher/CoD-Coop-Launcher
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6Core.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6DBus.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6EglFSDeviceIntegration.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6EglFsKmsSupport.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6Gui.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6Network.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6OpenGL.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6Pdf.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6Qml.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6QmlMeta.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6QmlModels.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6QmlWorkerScript.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6Quick.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6Svg.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6VirtualKeyboard.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6VirtualKeyboardQml.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6WaylandClient.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6Widgets.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6WlShellIntegration.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libQt6XcbQpa.so.6
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libicudata.so.73
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libicui18n.so.73
+  installed  coop/launcher/_internal/PySide6/Qt/lib/libicuuc.so.73
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/egldeviceintegrations/libqeglfs-emu-integration.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/egldeviceintegrations/libqeglfs-kms-egldevice-integration.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/egldeviceintegrations/libqeglfs-x11-integration.so
+Checking and copying Co-op files · file 85 / 554
+libqevdevkeyboardplugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/generic/libqevdevkeyboardplugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/generic/libqevdevmouseplugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/generic/libqevdevtabletplugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/generic/libqevdevtouchplugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/generic/libqtuiotouchplugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/iconengines/libqsvgicon.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqgif.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqicns.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqico.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqjpeg.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqpdf.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqsvg.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqtga.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqtiff.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqwbmp.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/imageformats/libqwebp.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/networkinformation/libqconnman.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/networkinformation/libqglib.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/networkinformation/libqnetworkmanager.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforminputcontexts/libcomposeplatforminputcontextplugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforminputcontexts/libibusplatforminputcontextplugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforminputcontexts/libqtvirtualkeyboardplugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforms/libqeglfs.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforms/libqlinuxfb.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforms/libqminimal.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforms/libqminimalegl.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforms/libqoffscreen.so
+Checking and copying Co-op files · file 112 / 554
+libqvkkhrdisplay.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforms/libqvkkhrdisplay.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforms/libqvnc.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforms/libqwayland.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platforms/libqxcb.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platformthemes/libqgtk3.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/platformthemes/libqxdgdesktopportal.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/tls/libqcertonlybackend.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/tls/libqopensslbackend.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-decoration-client/libadwaita.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-decoration-client/libbradient.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-graphics-integration-client/libdmabuf-server.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-graphics-integration-client/libdrm-egl-server.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-graphics-integration-client/libqt-plugin-wayland-egl.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-graphics-integration-client/libshm-emulation-server.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-graphics-integration-client/libvulkan-server.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-shell-integration/libfullscreen-shell-v1.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-shell-integration/libivi-shell.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-shell-integration/libqt-shell.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-shell-integration/libwl-shell-plugin.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/wayland-shell-integration/libxdg-shell.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/xcbglintegrations/libqxcb-egl-integration.so
+  installed  coop/launcher/_internal/PySide6/Qt/plugins/xcbglintegrations/libqxcb-glx-integration.so
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_ar.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_bg.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_ca.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_cs.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_da.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_de.qm
+Checking and copying Co-op files · file 140 / 554
+qt_en.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_en.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_es.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_fa.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_fi.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_fr.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_gd.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_gl.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_he.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_ar.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_bg.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_ca.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_cs.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_da.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_de.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_en.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_es.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_fr.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_gl.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_hr.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_hu.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_it.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_ja.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_ka.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_kk.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_ko.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_nl.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_nn.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_pl.qm
+Checking and copying Co-op files · file 168 / 554
+qt_help_pt_BR.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_pt_BR.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_ru.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_sk.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_sl.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_sv.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_tr.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_uk.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_zh_CN.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_help_zh_TW.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_hr.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_hu.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_it.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_ja.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_ka.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_kk.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_ko.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_lg.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_lt.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_lv.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_nl.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_nn.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_pl.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_pt_BR.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_pt_PT.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_ru.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_sk.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_sl.qm
+Checking and copying Co-op files · file 195 / 554
+qt_sv.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_sv.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_tr.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_uk.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_zh_CN.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qt_zh_TW.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_ar.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_bg.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_ca.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_cs.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_da.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_de.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_en.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_es.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_fa.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_fi.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_fr.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_gd.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_he.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_hr.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_hu.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_it.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_ja.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_ka.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_kk.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_ko.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_lg.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_lv.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_nl.qm
+Checking and copying Co-op files · file 223 / 554
+qtbase_nn.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_nn.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_pl.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_pt_BR.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_ru.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_sk.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_sv.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_tr.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_uk.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_zh_CN.qm
+  installed  coop/launcher/_internal/PySide6/Qt/translations/qtbase_zh_TW.qm
+  installed  coop/launcher/_internal/PySide6/QtCore.abi3.so
+  installed  coop/launcher/_internal/PySide6/QtDBus.abi3.so
+  installed  coop/launcher/_internal/PySide6/QtGui.abi3.so
+  installed  coop/launcher/_internal/PySide6/QtNetwork.abi3.so
+  installed  coop/launcher/_internal/PySide6/QtWidgets.abi3.so
+  installed  coop/launcher/_internal/PySide6/libpyside6.abi3.so.6.12
+  installed  coop/launcher/_internal/_cffi_backend.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/base_library.zip
+  installed  coop/launcher/_internal/codcoop-icon.png
+  installed  coop/launcher/_internal/cryptography/hazmat/bindings/_rust.abi3.so
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/INSTALLER
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/METADATA
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/RECORD
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/REQUESTED
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/WHEEL
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/licenses/LICENSE
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/licenses/LICENSE.BSD
+Checking and copying Co-op files · file 251 / 554
+cryptography-rust.cyclonedx.json
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/sboms/cryptography-rust.cyclonedx.json
+  installed  coop/launcher/_internal/cryptography-50.0.2.dist-info/sboms/sbom.json
+  installed  coop/launcher/_internal/libQt6Core.so.6
+  installed  coop/launcher/_internal/libQt6DBus.so.6
+  installed  coop/launcher/_internal/libQt6EglFSDeviceIntegration.so.6
+  installed  coop/launcher/_internal/libQt6EglFsKmsSupport.so.6
+  installed  coop/launcher/_internal/libQt6Gui.so.6
+  installed  coop/launcher/_internal/libQt6Network.so.6
+  installed  coop/launcher/_internal/libQt6OpenGL.so.6
+  installed  coop/launcher/_internal/libQt6Pdf.so.6
+  installed  coop/launcher/_internal/libQt6Qml.so.6
+  installed  coop/launcher/_internal/libQt6QmlMeta.so.6
+  installed  coop/launcher/_internal/libQt6QmlModels.so.6
+  installed  coop/launcher/_internal/libQt6QmlWorkerScript.so.6
+  installed  coop/launcher/_internal/libQt6Quick.so.6
+  installed  coop/launcher/_internal/libQt6Svg.so.6
+  installed  coop/launcher/_internal/libQt6VirtualKeyboard.so.6
+  installed  coop/launcher/_internal/libQt6VirtualKeyboardQml.so.6
+  installed  coop/launcher/_internal/libQt6WaylandClient.so.6
+  installed  coop/launcher/_internal/libQt6Widgets.so.6
+  installed  coop/launcher/_internal/libQt6WlShellIntegration.so.6
+  installed  coop/launcher/_internal/libQt6XcbQpa.so.6
+  installed  coop/launcher/_internal/libX11-xcb.so.1
+  installed  coop/launcher/_internal/libX11.so.6
+  installed  coop/launcher/_internal/libXau.so.6
+  installed  coop/launcher/_internal/libXdmcp.so.6
+  installed  coop/launcher/_internal/libblkid.so.1
+Checking and copying Co-op files · file 278 / 554
+libbrotlicommon.so.1
+  installed  coop/launcher/_internal/libbrotlicommon.so.1
+  installed  coop/launcher/_internal/libbrotlidec.so.1
+  installed  coop/launcher/_internal/libbsd.so.0
+  installed  coop/launcher/_internal/libbz2.so.1.0
+  installed  coop/launcher/_internal/libcap.so.2
+  installed  coop/launcher/_internal/libcom_err.so.2
+  installed  coop/launcher/_internal/libcrypto.so.3
+  installed  coop/launcher/_internal/libdbus-1.so.3
+  installed  coop/launcher/_internal/libexpat.so.1
+  installed  coop/launcher/_internal/libffi.so.8
+  installed  coop/launcher/_internal/libfontconfig.so.1
+  installed  coop/launcher/_internal/libfreetype.so.6
+  installed  coop/launcher/_internal/libgcc_s.so.1
+  installed  coop/launcher/_internal/libgcrypt.so.20
+  installed  coop/launcher/_internal/libgio-2.0.so.0
+  installed  coop/launcher/_internal/libglib-2.0.so.0
+  installed  coop/launcher/_internal/libgmodule-2.0.so.0
+  installed  coop/launcher/_internal/libgobject-2.0.so.0
+  installed  coop/launcher/_internal/libgpg-error.so.0
+  installed  coop/launcher/_internal/libgssapi_krb5.so.2
+  installed  coop/launcher/_internal/libgthread-2.0.so.0
+  installed  coop/launcher/_internal/libicudata.so.73
+  installed  coop/launcher/_internal/libicui18n.so.73
+  installed  coop/launcher/_internal/libicuuc.so.73
+  installed  coop/launcher/_internal/libk5crypto.so.3
+  installed  coop/launcher/_internal/libkeyutils.so.1
+  installed  coop/launcher/_internal/libkrb5.so.3
+  installed  coop/launcher/_internal/libkrb5support.so.0
+Checking and copying Co-op files · file 306 / 554
+liblz4.so.1
+  installed  coop/launcher/_internal/liblz4.so.1
+  installed  coop/launcher/_internal/liblzma.so.5
+  installed  coop/launcher/_internal/libmd.so.0
+  installed  coop/launcher/_internal/libmount.so.1
+  installed  coop/launcher/_internal/libmpdec.so.3
+  installed  coop/launcher/_internal/libpcre.so.3
+  installed  coop/launcher/_internal/libpcre2-8.so.0
+  installed  coop/launcher/_internal/libpng16.so.16
+  installed  coop/launcher/_internal/libpyside6.abi3.so.6.12
+  installed  coop/launcher/_internal/libpython3.10.so.1.0
+  installed  coop/launcher/_internal/libreadline.so.8
+  installed  coop/launcher/_internal/libselinux.so.1
+  installed  coop/launcher/_internal/libshiboken6.abi3.so.6.12
+  installed  coop/launcher/_internal/libssl.so.3
+  installed  coop/launcher/_internal/libstdc++.so.6
+  installed  coop/launcher/_internal/libsystemd.so.0
+  installed  coop/launcher/_internal/libtinfo.so.6
+  installed  coop/launcher/_internal/libuuid.so.1
+  installed  coop/launcher/_internal/libxcb-cursor.so.0
+  installed  coop/launcher/_internal/libxcb-glx.so.0
+  installed  coop/launcher/_internal/libxcb-icccm.so.4
+  installed  coop/launcher/_internal/libxcb-image.so.0
+  installed  coop/launcher/_internal/libxcb-keysyms.so.1
+  installed  coop/launcher/_internal/libxcb-randr.so.0
+  installed  coop/launcher/_internal/libxcb-render-util.so.0
+  installed  coop/launcher/_internal/libxcb-render.so.0
+  installed  coop/launcher/_internal/libxcb-shape.so.0
+  installed  coop/launcher/_internal/libxcb-shm.so.0
+Checking and copying Co-op files · file 334 / 554
+libxcb-sync.so.1
+  installed  coop/launcher/_internal/libxcb-sync.so.1
+  installed  coop/launcher/_internal/libxcb-util.so.1
+  installed  coop/launcher/_internal/libxcb-xfixes.so.0
+  installed  coop/launcher/_internal/libxcb-xkb.so.1
+  installed  coop/launcher/_internal/libxkbcommon-x11.so.0
+  installed  coop/launcher/_internal/libxkbcommon.so.0
+  installed  coop/launcher/_internal/libz.so.1
+  installed  coop/launcher/_internal/libzstd.so.1
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_asyncio.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_bz2.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_codecs_cn.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_codecs_hk.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_codecs_iso2022.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_codecs_jp.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_codecs_kr.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_codecs_tw.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_contextvars.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_ctypes.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_decimal.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_hashlib.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_json.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_lzma.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_multibytecodec.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_multiprocessing.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_opcode.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_posixshmem.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_queue.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_ssl.cpython-310-x86_64-linux-gnu.so
+Checking and copying Co-op files · file 362 / 554
+_uuid.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/_uuid.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/mmap.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/readline.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/resource.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/python3.10/lib-dynload/termios.cpython-310-x86_64-linux-gnu.so
+  installed  coop/launcher/_internal/setuptools-59.6.0.dist-info/INSTALLER
+  installed  coop/launcher/_internal/setuptools-59.6.0.dist-info/LICENSE
+  installed  coop/launcher/_internal/setuptools-59.6.0.dist-info/METADATA
+  installed  coop/launcher/_internal/setuptools-59.6.0.dist-info/RECORD
+  installed  coop/launcher/_internal/setuptools-59.6.0.dist-info/REQUESTED
+  installed  coop/launcher/_internal/setuptools-59.6.0.dist-info/WHEEL
+  installed  coop/launcher/_internal/setuptools-59.6.0.dist-info/entry_points.txt
+  installed  coop/launcher/_internal/setuptools-59.6.0.dist-info/top_level.txt
+  installed  coop/launcher/_internal/shiboken6/Shiboken.abi3.so
+  installed  coop/launcher/_internal/shiboken6/libshiboken6.abi3.so.6.12
+  installed  coop/launcher/_internal/uf_equipment_catalog.json
+  installed  coop/launcher/launcher-build.json
+  installed  coop/launcher/licenses/common-licenses/Apache-2.0
+  installed  coop/launcher/licenses/common-licenses/Artistic
+  installed  coop/launcher/licenses/common-licenses/BSD
+  installed  coop/launcher/licenses/common-licenses/CC0-1.0
+  installed  coop/launcher/licenses/common-licenses/GFDL
+  installed  coop/launcher/licenses/common-licenses/GFDL-1.2
+  installed  coop/launcher/licenses/common-licenses/GFDL-1.3
+  installed  coop/launcher/licenses/common-licenses/GPL
+  installed  coop/launcher/licenses/common-licenses/GPL-1
+  installed  coop/launcher/licenses/common-licenses/GPL-2
+Checking and copying Co-op files · file 389 / 554
+GPL-3
+  installed  coop/launcher/licenses/common-licenses/GPL-3
+  installed  coop/launcher/licenses/common-licenses/LGPL
+  installed  coop/launcher/licenses/common-licenses/LGPL-2
+  installed  coop/launcher/licenses/common-licenses/LGPL-2.1
+  installed  coop/launcher/licenses/common-licenses/LGPL-3
+  installed  coop/launcher/licenses/common-licenses/MPL-1.1
+  installed  coop/launcher/licenses/common-licenses/MPL-2.0
+  installed  coop/launcher/licenses/linux-packages/libbz2-1.0_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libcap2_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libcom-err2_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libdbus-1-3_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libexpat1_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libgcc-s1_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libgpg-error0_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libkeyutils1_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/liblzma5_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libpcre3_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libpython3.10-minimal_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libpython3.10-stdlib_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libreadline8_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libselinux1_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/libtinfo6_amd64/copyright
+  installed  coop/launcher/licenses/linux-packages/python3-distutils/copyright
+  installed  coop/launcher/licenses/linux-packages/zlib1g_amd64/copyright
+  installed  coop/launcher/licenses/python-distributions/PyInstaller/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt
+  installed  coop/launcher/licenses/python-distributions/altgraph/altgraph-0.17.5.dist-info/LICENSE
+  installed  coop/launcher/licenses/python-distributions/cffi/cffi-2.1.1.dist-info/licenses/LICENSE
+  installed  coop/launcher/licenses/python-distributions/cryptography/cryptography-50.0.2.dist-info/licenses/LICENSE
+Checking and copying Co-op files · file 417 / 554
+LICENSE.APACHE
+  installed  coop/launcher/licenses/python-distributions/cryptography/cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE
+  installed  coop/launcher/licenses/python-distributions/cryptography/cryptography-50.0.2.dist-info/licenses/LICENSE.BSD
+  installed  coop/launcher/licenses/python-distributions/packaging/packaging/licenses/__init__.py
+  installed  coop/launcher/licenses/python-distributions/packaging/packaging/licenses/_spdx.py
+  installed  coop/launcher/licenses/python-distributions/packaging/packaging-26.3.dist-info/licenses/LICENSE
+  installed  coop/launcher/licenses/python-distributions/packaging/packaging-26.3.dist-info/licenses/LICENSE.APACHE
+  installed  coop/launcher/licenses/python-distributions/packaging/packaging-26.3.dist-info/licenses/LICENSE.BSD
+  installed  coop/launcher/licenses/python-distributions/pycparser/pycparser-3.11.dist-info/licenses/LICENSE
+  installed  coop/launcher/licenses/python-distributions/pyinstaller-hooks-contrib/pyinstaller_hooks_contrib-2026.10.dist-info/licenses/LICENSE
+  installed  coop/launcher/licenses/python-distributions/typing_extensions/typing_extensions-4.16.0.dist-info/licenses/LICENSE
+  installed  coop/launcher/licenses/runtime-notices.json
+  installed  coop/launcher/licenses/upstream/CPython-3.10-LICENSE.txt
+  installed  coop/launcher/licenses/upstream/CPython-3.12-LICENSE.txt
+  installed  coop/launcher/licenses/upstream/CPython-3.14-LICENSE.txt
+  installed  coop/launcher/licenses/upstream/PyInstaller-COPYING.txt
+  installed  coop/launcher/licenses/upstream/PySide6-pyside.h
+  installed  coop/launcher/licenses/upstream/README.md
+  installed  coop/launcher/licenses/upstream/Shiboken6-basewrapper.h
+  installed  coop/launcher/licenses/upstream/altgraph-LICENSE.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/AFL-2.1.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/Apache-2.0.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/BSD-2-Clause.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/BSD-3-Clause.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/BSD-4-Clause.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/BSL-1.0.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/Bitstream-Vera.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/CC0-1.0.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/FTL.txt
+Checking and copying Co-op files · file 445 / 554
+GFDL-1.3-no-invariants-only.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/GFDL-1.3-no-invariants-only.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/GPL-2.0-only.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/GPL-2.0-or-later.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/GPL-3.0-only.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/HPND.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/IJG.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/IPL-1.0.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/Imlib2.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/LGPL-2.1-or-later.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/LGPL-3.0-only.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/Libpng.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/LicenseRef-ICC-License.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/LicenseRef-Lcs-Telegraphics.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/LicenseRef-Qt-Commercial.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/LicenseRef-SHA1-Public-Domain.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/Linux-syscall-note.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/MIT-Khronos-old.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/MIT-open-group.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/MIT.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/MPL-2.0.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/Qt-GPL-exception-1.0.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/SPL-1.0.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/Unicode-3.0.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/X11.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/Xerox.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/Zlib.txt
+Checking and copying Co-op files · file 472 / 554
+blessing.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/blessing.txt
+  installed  coop/launcher/licenses/upstream/qt-license-texts/libpng-2.0.txt
+  installed  coop/launcher_provenance.py
+  installed  coop/licenses/CoDCoop-MIT.txt
+  installed  coop/licenses/nlohmann-json-MIT.txt
+  installed  coop/licenses/yap/LICENSE
+  installed  coop/licenses/yap/NOTICE.md
+  installed  coop/party_binding.py
+  installed  coop/party_gui.py
+  installed  coop/party_native_bridge.py
+  installed  coop/runtime-lock.json
+  installed  coop/runtime_protocol.py
+  installed  coop/suite-check.exe
+  installed  coop/uf_equipment_catalog.json
+  installed  coop/uf_equipment_catalog.py
+  installed  coop/uf_equipment_preferences.py
+  installed  coop/uf_equipment_roster.py
+  installed  coop/uf_equipment_roster_view.py
+  installed  coop/variants.json
+  installed  ddraw.dll
+  installed  eWeapons/README.txt
+  installed  gamex86.dll
+  installed  menuwide/_hudelem_shaders.json
+  installed  menuwide/blackscreens.json
+  installed  menuwide/hud.json
+  installed  plugins/yap/DDRAW.dll
+  installed  sp_improved/description.txt
+  installed  sp_improved/eWeapons/README.txt
+Checking and copying Co-op files · file 500 / 554
+readme.txt
+  installed  sp_improved/readme.txt
+Checking and copying Co-op files · file 501 / 554
+sp_improved_1.5.pk3
+  installed  sp_improved/sp_improved_1.5.pk3
+  installed  sp_improved/zzzz_codcoop.pk3
+  installed  sp_improved/zzzz_coop_triggers.pk3
+  installed  sp_improved/zzzzzz_codcoop_mainline.pk3
+  installed  steam_api.dll
+  installed  uix86.dll
+  installed  uo/eWeapons/30cal.json
+  installed  uo/eWeapons/MK1britishfrag.json
+  installed  uo/eWeapons/bar.json
+  installed  uo/eWeapons/bar_slow.json
+  installed  uo/eWeapons/bazooka.json
+  installed  uo/eWeapons/binoculars.json
+  installed  uo/eWeapons/bren.json
+  installed  uo/eWeapons/colt.json
+  installed  uo/eWeapons/dp28.json
+  installed  uo/eWeapons/enfield.json
+  installed  uo/eWeapons/fg42.json
+  installed  uo/eWeapons/fg42_auto.json
+  installed  uo/eWeapons/flamethrower.json
+  installed  uo/eWeapons/fraggrenade.json
+  installed  uo/eWeapons/gewehr43.json
+  installed  uo/eWeapons/kar98k.json
+  installed  uo/eWeapons/kar98k_pavlovsniper.json
+  installed  uo/eWeapons/kar98k_sniper.json
+  installed  uo/eWeapons/luger.json
+  installed  uo/eWeapons/m1carbine.json
+  installed  uo/eWeapons/m1garand.json
+Checking and copying Co-op files · file 528 / 554
+mg30cal.json
+  installed  uo/eWeapons/mg30cal.json
+  installed  uo/eWeapons/mg34.json
+  installed  uo/eWeapons/mosin_nagant.json
+  installed  uo/eWeapons/mosin_nagant_sniper.json
+  installed  uo/eWeapons/mp40.json
+  installed  uo/eWeapons/mp44.json
+  installed  uo/eWeapons/mp44_semi.json
+  installed  uo/eWeapons/panzerfaust.json
+  installed  uo/eWeapons/panzerschreck.json
+  installed  uo/eWeapons/ppsh.json
+  installed  uo/eWeapons/ppsh_semi.json
+  installed  uo/eWeapons/smokegrenade.json
+  installed  uo/eWeapons/springfield.json
+  installed  uo/eWeapons/stalingrad_ammo.json
+  installed  uo/eWeapons/sten.json
+  installed  uo/eWeapons/sten_silenced.json
+  installed  uo/eWeapons/svt40.json
+  installed  uo/eWeapons/thompson.json
+  installed  uo/eWeapons/thompson_semi.json
+  installed  uo/eWeapons/tt33.json
+  installed  uo/eWeapons/webley.json
+  installed  uo/pakz_coop.pk3
+  installed  uo/ui/options_sound.menu
+  installed  uo/zzzz_coop_triggers.pk3
+  installed  uo_cgamex86.dll
+  installed  uo_gamex86.dll
+Checking and copying Co-op files · file 554 / 554
+uo_uix86.dll
+  installed  uo_uix86.dll
+Downloading CoD-UO-German-Language.zip  0.0 / 627.0 MiB (0%)
+Downloading CoD-UO-German-Language.zip  32.0 / 627.0 MiB (5%)
+Downloading CoD-UO-German-Language.zip  63.0 / 627.0 MiB (10%)
+Downloading CoD-UO-German-Language.zip  95.0 / 627.0 MiB (15%)
+Downloading CoD-UO-German-Language.zip  126.0 / 627.0 MiB (20%)
+Downloading CoD-UO-German-Language.zip  157.0 / 627.0 MiB (25%)
+Downloading CoD-UO-German-Language.zip  189.0 / 627.0 MiB (30%)
+Downloading CoD-UO-German-Language.zip  220.0 / 627.0 MiB (35%)
+Downloading CoD-UO-German-Language.zip  251.0 / 627.0 MiB (40%)
+Downloading CoD-UO-German-Language.zip  283.0 / 627.0 MiB (45%)
+Downloading CoD-UO-German-Language.zip  314.0 / 627.0 MiB (50%)
+Downloading CoD-UO-German-Language.zip  345.0 / 627.0 MiB (55%)
+Downloading CoD-UO-German-Language.zip  377.0 / 627.0 MiB (60%)
+Downloading CoD-UO-German-Language.zip  408.0 / 627.0 MiB (65%)
+Downloading CoD-UO-German-Language.zip  439.0 / 627.0 MiB (70%)
+Downloading CoD-UO-German-Language.zip  471.0 / 627.0 MiB (75%)
+Downloading CoD-UO-German-Language.zip  502.0 / 627.0 MiB (80%)
+Downloading CoD-UO-German-Language.zip  533.0 / 627.0 MiB (85%)
+Downloading CoD-UO-German-Language.zip  565.0 / 627.0 MiB (90%)
+Downloading CoD-UO-German-Language.zip  596.0 / 627.0 MiB (95%)
+Downloading CoD-UO-German-Language.zip  627.0 / 627.0 MiB (100%)
+Verifying CoD-UO-German-Language.zip
+Extracting CoD-UO-German-Language.zip
+Extracting CoD-UO-German-Language.zip · file 1 / 12
+README.txt
+Extracting CoD-UO-German-Language.zip · file 2 / 12
+localized_english_pakuo00.pk3
+Extracting CoD-UO-German-Language.zip · file 3 / 12
+localized_english_pakuo01.pk3
+Extracting CoD-UO-German-Language.zip · file 4 / 12
+localized_english_pakuo02.pk3
+Extracting CoD-UO-German-Language.zip · file 5 / 12
+localized_english_pakuo03.pk3
+Extracting CoD-UO-German-Language.zip · file 6 / 12
+localized_english_pakuo09.pk3
+Extracting CoD-UO-German-Language.zip · file 7 / 12
+localized_english_pak0.pk3
+Extracting CoD-UO-German-Language.zip · file 8 / 12
+localized_english_pak1.pk3
+Extracting CoD-UO-German-Language.zip · file 9 / 12
+localized_english_pak2.pk3
+Extracting CoD-UO-German-Language.zip · file 10 / 12
+localized_english_pak3.pk3
+Extracting CoD-UO-German-Language.zip · file 11 / 12
+localized_english_pak5.pk3
+Extracting CoD-UO-German-Language.zip · file 12 / 12
+localized_english_pak6.pk3
+Installing the German language pack
+  installed  Main/localized_english_pak0.pk3
+  installed  Main/localized_english_pak1.pk3
+  installed  Main/localized_english_pak2.pk3
+  installed  Main/localized_english_pak3.pk3
+  installed  Main/localized_english_pak5.pk3
+  installed  Main/localized_english_pak6.pk3
+  installed  uo/localized_english_pakuo00.pk3
+  installed  uo/localized_english_pakuo01.pk3
+  installed  uo/localized_english_pakuo02.pk3
+  installed  uo/localized_english_pakuo03.pk3
+  installed  uo/localized_english_pakuo09.pk3
+  Einstellungen: 1920x1080, Vollbild, FOV 96 (Hor+), hoch, Name "QA Player"
+  PCGamingWiki-Fixes: Intro aus, Multicore, maxfps 125, hunkmegs 256,
+                      kein Maus-Lag, korrekte Helligkeit nach Alt+Tab
+Verifying the installation
+CoDCoop: seal complete
+CoDCoop added to the application menu.
+INSTALLATION COMPLETE: required suite files verified. Gameplay acceptance is tracked separately.

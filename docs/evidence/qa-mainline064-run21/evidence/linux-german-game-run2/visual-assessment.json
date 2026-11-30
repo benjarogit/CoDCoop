@@ -1,0 +1,36 @@
+{
+  "candidate": 21,
+  "artifact_sha256": "9d7e590d3b9beff8a43bd1c1197474329ce8dd1834d19a44daa9e5a149c3917f",
+  "environment": "Linux/Wine, private Xvfb 1280x720",
+  "setup_language": "German",
+  "verified_profiles": [
+    "cod1",
+    "sp_improved",
+    "united_fronts",
+    "uo"
+  ],
+  "scope": "Native United Offensive main menu at startup",
+  "menu_language_verified": true,
+  "visible_german_labels": [
+    "Neues Spiel",
+    "Spiel laden",
+    "Mehrspieler",
+    "Optionen",
+    "Ende"
+  ],
+  "screenshot": "live-display.png",
+  "game_exit": {
+    "phase": "game_stopped",
+    "pid": 1242909,
+    "code": 0,
+    "forced": false
+  },
+  "fixture_removed": true,
+  "observer_issue": "Automation expected 1280x720 client geometry on a 1280x720 screen. Wine reported 1280x700. The independent capture of the actual renderer was inspected, and the game exited cleanly.",
+  "other_checks_pending": [
+    "Co-op submenu and status strings",
+    "German spoken audio",
+    "other campaign variants",
+    "native Windows"
+  ]
+}

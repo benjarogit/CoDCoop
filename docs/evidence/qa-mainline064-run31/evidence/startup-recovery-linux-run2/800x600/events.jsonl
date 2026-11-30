@@ -1,0 +1,6 @@
+{"phase": "launch_check"}
+{"phase": "launching"}
+{"phase": "previous_unclean_exit"}
+{"phase": "running", "variant": "sp_improved", "pid": 1681248, "recovering": false}
+{"phase": "exited", "code": 0}
+{"phase": "game_stopped", "pid": 1681248, "code": 0, "forced": false}

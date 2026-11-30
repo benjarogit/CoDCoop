@@ -1,0 +1,1623 @@
+{
+  "status": "PASS",
+  "coverage": "two-player process/campaign transition; not a campaign playthrough",
+  "identity": "QA isolation flag with verified profile.ini gameplay fingerprint; mandatory full receipt checks",
+  "source": "/mnt/daten/.codcoop-release064-linux-run2",
+  "payload": "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-release064-run2/suite-linux",
+  "port": 45438,
+  "checks": [
+    "both isolated complete installations sealed and verified",
+    "initial two-player session advances actual user commands",
+    "host writes a nonempty fresh coop_switch.svg before restart",
+    "target campaign starts automatically without a QA UI click; both renderers become ready",
+    "both new game processes reconnect and advance live user commands",
+    "both engines report requested target difficulty",
+    "both engines report the original maximum-health value for the requested difficulty",
+    "both engines report the declared hunk memory setting",
+    "actual external Wine process environments isolate bundled GUI libraries and preserve owned prefix",
+    "both actual target engines write fresh native screenshots; older reused images are excluded",
+    "both supervisors and game processes close cleanly"
+  ],
+  "harness_sha256": "daf94caf2d918a3faa6b6a4d8bb488b64a2ce58ac1ac9fe073ca8360ec3bb076",
+  "core_sha256": "9b25f6d0eab2bfd63201f8584bdb657e305f83c95a4b6fbc6f97880a22da551c",
+  "supervisor_mode": "bundled",
+  "languages": {
+    "host": null,
+    "joiner": null
+  },
+  "hunkmegs": 256,
+  "quality": "installer production high preset",
+  "verification_delay_seconds": 0,
+  "frozen_tools": {
+    "qa_coop.py": "a1231ccc0e03164dea8cd6b78067a29446f3ba543de463475fd435c98d46586b",
+    "qa_delayed_verification.py": "55031683f3f308f10c575e2a9ffe73902b5eea4753ee82ff568abfa9c257725d",
+    "coop_session.py": "200a5fe4517586439bfb71ba620ac4929d55fbf82fbb43f0fc49519d9614af29",
+    "runtime_protocol.py": "acbc9525ce9123217654622df0d6040c3018b354752fd05183ef86322eb76596",
+    "qa_switch.py": "daf94caf2d918a3faa6b6a4d8bb488b64a2ce58ac1ac9fe073ca8360ec3bb076",
+    "install-linux.py": "9bbf751b0569fd1cf19b13dfa32cc48f743d0878fabe9653d415716015a6483a",
+    "coop_suite.py": "2f82961155931d929d8b2a9947b1e40233dd3e93fcef559a71deefe995539d68",
+    "frozen_runtime.py": "9d2e50f128ea8bd7532d73d4cd531efac841b62b0457118ab572739a05957583"
+  },
+  "before": {
+    "runtime": [
+      {
+        "variant": "sp_improved",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 46624029,
+        "map": "pathfinder",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "sp_improved",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 46624027,
+        "map": "pathfinder",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pids": [
+      1135040,
+      1135297
+    ],
+    "qa": [
+      {
+        "tick": 46624117,
+        "role": 1,
+        "joined": false,
+        "compatible": false,
+        "slot": 0,
+        "server_time": 26460,
+        "snapshot_time": 26500,
+        "snapshot_num": 520,
+        "trees": 0,
+        "recovering_connection": false,
+        "map": "pathfinder",
+        "players": [
+          {
+            "slot": 0,
+            "active": false,
+            "state": 1,
+            "command_time": 26412,
+            "health": 600,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              -973.762,
+              -155.2,
+              -191.971
+            ]
+          },
+          {
+            "slot": 1,
+            "active": true,
+            "state": 1,
+            "command_time": 26415,
+            "health": 600,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              -1052.0,
+              -68.0,
+              -191.872
+            ]
+          },
+          {
+            "slot": 2,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "slot": 3,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "nameplate_drawn_mask": 0,
+        "rules": {
+          "serial": 1,
+          "required": 0,
+          "ack_mask": 2,
+          "saved_local": false,
+          "valid": true,
+          "sprint_scale": 1.60000002,
+          "sprint_multiplier": 0.666666687,
+          "jump_shot": 0
+        },
+        "nameplate_probe": {
+          "bodies": 2,
+          "projected": 0,
+          "scenes": 1806,
+          "view": [
+            640,
+            480
+          ],
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "fraction": 0.0
+        },
+        "deferred_models": {
+          "enabled": false,
+          "init_count": 0,
+          "approved": 0,
+          "deferred": 0,
+          "bound_cumulative": 0,
+          "late_bindings": 0,
+          "cs_count": 0
+        },
+        "native_tree_borrow": {
+          "enabled": false,
+          "active": 0,
+          "acquisitions": 0
+        },
+        "native_tree_adopt": {
+          "enabled": true,
+          "active": 0,
+          "acquisitions": 0,
+          "own_trees": 0
+        },
+        "mt_epoch": {
+          "enabled": true,
+          "value": 2,
+          "queued_old_trees": 0
+        },
+        "world_wire": {
+          "generation": 2,
+          "stale_discarded": 0,
+          "untagged_discarded": 0,
+          "engine_sent": 11,
+          "engine_received": 27,
+          "stale_by_type": {}
+        },
+        "host_body_gc": {
+          "required": true,
+          "ready": true,
+          "enabled": true,
+          "tracked": 2,
+          "freed": 1,
+          "forgotten": 0,
+          "mt_used_units8": 20664,
+          "mt_allocations": 7279
+        },
+        "peer_inventory": [
+          {
+            "slot": 1,
+            "lease": 1,
+            "reserved": true,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 44292,
+            "weapon": 28,
+            "viewmodel": 168,
+            "numeric_sha256": "519a9d17faa6eab625001bfeed1f7531d3c4ba2f56884c7cee2378b92d446865",
+            "spawn_ticket": 3
+          },
+          {
+            "slot": 2,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          },
+          {
+            "slot": 3,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          }
+        ],
+        "weapon_selection": {
+          "accepted_ticket": 0,
+          "peer_serial": 0,
+          "peer_weapon": 0,
+          "peer_queued": false,
+          "peer_completed": false,
+          "host": [
+            {
+              "slot": 1,
+              "serial": 1,
+              "ticket": 3,
+              "weapon": 28,
+              "active": false,
+              "ack": true,
+              "command_seen": true
+            },
+            {
+              "slot": 2,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            },
+            {
+              "slot": 3,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            }
+          ]
+        },
+        "qa_render_fixture": {
+          "entity": 0,
+          "dobj_model": false
+        },
+        "local_fov": 80,
+        "local_rawinput": 0,
+        "movieplaying": 0,
+        "cl_movieplaying": 0,
+        "cls_state": 2,
+        "movie_serial": 0,
+        "movie_ack_mask": 0,
+        "movie_receive_status": 0,
+        "expected_players": 2
+      },
+      {
+        "tick": 46624046,
+        "role": 2,
+        "joined": true,
+        "compatible": true,
+        "slot": 1,
+        "server_time": 26347,
+        "snapshot_time": 26350,
+        "snapshot_num": 18,
+        "trees": 0,
+        "recovering_connection": false,
+        "map": "pathfinder",
+        "players": [
+          {
+            "slot": 0,
+            "active": false,
+            "state": 0,
+            "command_time": 300,
+            "health": 600,
+            "pm_type": 1,
+            "linked": true,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              -981.589,
+              -162.496,
+              -191.971
+            ]
+          },
+          {
+            "slot": 1,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "slot": 2,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "slot": 3,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "nameplate_drawn_mask": 0,
+        "rules": {
+          "serial": 1,
+          "required": 1,
+          "ack_mask": 0,
+          "saved_local": true,
+          "valid": true,
+          "sprint_scale": 1.60000002,
+          "sprint_multiplier": 0.666666687,
+          "jump_shot": 0
+        },
+        "nameplate_probe": {
+          "bodies": 0,
+          "projected": 0,
+          "scenes": 22,
+          "view": [
+            640,
+            480
+          ],
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "fraction": 0.0
+        },
+        "deferred_models": {
+          "enabled": false,
+          "init_count": 0,
+          "approved": 0,
+          "deferred": 0,
+          "bound_cumulative": 0,
+          "late_bindings": 0,
+          "cs_count": 0
+        },
+        "native_tree_borrow": {
+          "enabled": false,
+          "active": 0,
+          "acquisitions": 0
+        },
+        "native_tree_adopt": {
+          "enabled": true,
+          "active": 0,
+          "acquisitions": 0,
+          "own_trees": 0
+        },
+        "mt_epoch": {
+          "enabled": true,
+          "value": 2,
+          "queued_old_trees": 0
+        },
+        "world_wire": {
+          "generation": 2,
+          "stale_discarded": 0,
+          "untagged_discarded": 0,
+          "engine_sent": 22,
+          "engine_received": 7,
+          "stale_by_type": {}
+        },
+        "host_body_gc": {
+          "required": true,
+          "ready": true,
+          "enabled": true,
+          "tracked": 0,
+          "freed": 0,
+          "forgotten": 0,
+          "mt_used_units8": 20472,
+          "mt_allocations": 7253
+        },
+        "peer_inventory": [
+          {
+            "slot": 1,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          },
+          {
+            "slot": 2,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          },
+          {
+            "slot": 3,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          }
+        ],
+        "weapon_selection": {
+          "accepted_ticket": 3,
+          "peer_serial": 1,
+          "peer_weapon": 28,
+          "peer_queued": true,
+          "peer_completed": true,
+          "host": [
+            {
+              "slot": 1,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            },
+            {
+              "slot": 2,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            },
+            {
+              "slot": 3,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            }
+          ]
+        },
+        "qa_render_fixture": {
+          "entity": 0,
+          "dobj_model": false
+        },
+        "local_fov": 80,
+        "local_rawinput": 0,
+        "movieplaying": 0,
+        "cl_movieplaying": 0,
+        "cls_state": 2,
+        "movie_serial": 0,
+        "movie_ack_mask": 0,
+        "movie_receive_status": 0,
+        "expected_players": 1
+      }
+    ]
+  },
+  "profiles_before": [
+    {
+      "protocol": "9",
+      "variant": "sp_improved",
+      "engine": "uo",
+      "digest": "5416b739118774129a45ee7ed6a4402ba1805e72de9ff56741322d32a96c4e3d",
+      "core_sha256": "9b25f6d0eab2bfd63201f8584bdb657e305f83c95a4b6fbc6f97880a22da551c",
+      "loader_sha256": "27e6993531cdc224aa775f535ff8b3de0c48c6e1b762d37d3f1f54a94b6c42ae"
+    },
+    {
+      "protocol": "9",
+      "variant": "sp_improved",
+      "engine": "uo",
+      "digest": "5416b739118774129a45ee7ed6a4402ba1805e72de9ff56741322d32a96c4e3d",
+      "core_sha256": "9b25f6d0eab2bfd63201f8584bdb657e305f83c95a4b6fbc6f97880a22da551c",
+      "loader_sha256": "27e6993531cdc224aa775f535ff8b3de0c48c6e1b762d37d3f1f54a94b6c42ae"
+    }
+  ],
+  "initial_liveness_after": {
+    "tick": 46625940,
+    "role": 1,
+    "joined": false,
+    "compatible": false,
+    "slot": 0,
+    "server_time": 28265,
+    "snapshot_time": 28300,
+    "snapshot_num": 556,
+    "trees": 0,
+    "recovering_connection": false,
+    "map": "pathfinder",
+    "players": [
+      {
+        "slot": 0,
+        "active": false,
+        "state": 1,
+        "command_time": 28230,
+        "health": 600,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          -973.762,
+          -155.2,
+          -191.971
+        ]
+      },
+      {
+        "slot": 1,
+        "active": true,
+        "state": 1,
+        "command_time": 28231,
+        "health": 600,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          -1052.0,
+          -68.0,
+          -191.872
+        ]
+      },
+      {
+        "slot": 2,
+        "active": false,
+        "state": 0,
+        "command_time": 0,
+        "health": 0,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "slot": 3,
+        "active": false,
+        "state": 0,
+        "command_time": 0,
+        "health": 0,
+        "pm_type": 0,
+        "linked": false,
+        "forward": 0,
+        "downed": false,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "player_name_slots_hex": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "nameplate_drawn_mask": 0,
+    "rules": {
+      "serial": 1,
+      "required": 0,
+      "ack_mask": 2,
+      "saved_local": false,
+      "valid": true,
+      "sprint_scale": 1.60000002,
+      "sprint_multiplier": 0.666666687,
+      "jump_shot": 0
+    },
+    "nameplate_probe": {
+      "bodies": 2,
+      "projected": 0,
+      "scenes": 1897,
+      "view": [
+        640,
+        480
+      ],
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "fraction": 0.0
+    },
+    "deferred_models": {
+      "enabled": false,
+      "init_count": 0,
+      "approved": 0,
+      "deferred": 0,
+      "bound_cumulative": 0,
+      "late_bindings": 0,
+      "cs_count": 0
+    },
+    "native_tree_borrow": {
+      "enabled": false,
+      "active": 0,
+      "acquisitions": 0
+    },
+    "native_tree_adopt": {
+      "enabled": true,
+      "active": 0,
+      "acquisitions": 0,
+      "own_trees": 0
+    },
+    "mt_epoch": {
+      "enabled": true,
+      "value": 2,
+      "queued_old_trees": 0
+    },
+    "world_wire": {
+      "generation": 2,
+      "stale_discarded": 0,
+      "untagged_discarded": 0,
+      "engine_sent": 47,
+      "engine_received": 123,
+      "stale_by_type": {}
+    },
+    "host_body_gc": {
+      "required": true,
+      "ready": true,
+      "enabled": true,
+      "tracked": 2,
+      "freed": 1,
+      "forgotten": 0,
+      "mt_used_units8": 20664,
+      "mt_allocations": 7279
+    },
+    "peer_inventory": [
+      {
+        "slot": 1,
+        "lease": 1,
+        "reserved": true,
+        "captured": false,
+        "installed": false,
+        "loaded_lease": 0,
+        "endpoint_port": 44292,
+        "weapon": 28,
+        "viewmodel": 168,
+        "numeric_sha256": "519a9d17faa6eab625001bfeed1f7531d3c4ba2f56884c7cee2378b92d446865",
+        "spawn_ticket": 3
+      },
+      {
+        "slot": 2,
+        "lease": 0,
+        "reserved": false,
+        "captured": false,
+        "installed": false,
+        "loaded_lease": 0,
+        "endpoint_port": 0,
+        "weapon": 0,
+        "viewmodel": 0,
+        "numeric_sha256": "",
+        "spawn_ticket": 0
+      },
+      {
+        "slot": 3,
+        "lease": 0,
+        "reserved": false,
+        "captured": false,
+        "installed": false,
+        "loaded_lease": 0,
+        "endpoint_port": 0,
+        "weapon": 0,
+        "viewmodel": 0,
+        "numeric_sha256": "",
+        "spawn_ticket": 0
+      }
+    ],
+    "weapon_selection": {
+      "accepted_ticket": 0,
+      "peer_serial": 0,
+      "peer_weapon": 0,
+      "peer_queued": false,
+      "peer_completed": false,
+      "host": [
+        {
+          "slot": 1,
+          "serial": 1,
+          "ticket": 3,
+          "weapon": 28,
+          "active": false,
+          "ack": true,
+          "command_seen": true
+        },
+        {
+          "slot": 2,
+          "serial": 0,
+          "ticket": 0,
+          "weapon": 0,
+          "active": false,
+          "ack": false,
+          "command_seen": false
+        },
+        {
+          "slot": 3,
+          "serial": 0,
+          "ticket": 0,
+          "weapon": 0,
+          "active": false,
+          "ack": false,
+          "command_seen": false
+        }
+      ]
+    },
+    "qa_render_fixture": {
+      "entity": 0,
+      "dobj_model": false
+    },
+    "local_fov": 80,
+    "local_rawinput": 0,
+    "movieplaying": 0,
+    "cl_movieplaying": 0,
+    "cls_state": 2,
+    "movie_serial": 0,
+    "movie_ack_mask": 0,
+    "movie_receive_status": 0,
+    "expected_players": 2
+  },
+  "runner_environment_before": [
+    {
+      "pid": 1135040,
+      "environment": {
+        "LD_LIBRARY_PATH": null,
+        "LD_LIBRARY_PATH_ORIG": null,
+        "PATH": "/home/benny/.local/bin:/usr/bin:/home/benny/.npm-global/bin:/home/benny/.codex/tmp/arg0-linux/codex-arg0wHSzex:/home/benny/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/benny/.local/bin:/home/benny/.npm-global/bin:/home/benny/.local/bin:/home/benny/.grok/bin:/home/benny/android-tools/android-sdk-linux/cmdline-tools/latest/bin:/home/benny/android-tools/android-sdk-linux/platform-tools:/home/benny/.cargo/bin:/opt/rocm/bin:/home/benny/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/opt/cuda/bin:/home/benny/.local/share/flatpak/exports/bin:/var/lib/flatpak/exports/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/home/benny/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources",
+        "QT_PLUGIN_PATH": null,
+        "QT_QPA_PLATFORM_PLUGIN_PATH": null,
+        "QML2_IMPORT_PATH": null,
+        "WINEPREFIX": "/mnt/daten/.codcoop-release064-switch-run2/prefix",
+        "CODCOOP_QA_PROFILE": "1"
+      }
+    },
+    {
+      "pid": 1135297,
+      "environment": {
+        "LD_LIBRARY_PATH": null,
+        "LD_LIBRARY_PATH_ORIG": null,
+        "PATH": "/home/benny/.local/bin:/usr/bin:/home/benny/.npm-global/bin:/home/benny/.codex/tmp/arg0-linux/codex-arg0wHSzex:/home/benny/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/benny/.local/bin:/home/benny/.npm-global/bin:/home/benny/.local/bin:/home/benny/.grok/bin:/home/benny/android-tools/android-sdk-linux/cmdline-tools/latest/bin:/home/benny/android-tools/android-sdk-linux/platform-tools:/home/benny/.cargo/bin:/opt/rocm/bin:/home/benny/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/opt/cuda/bin:/home/benny/.local/share/flatpak/exports/bin:/var/lib/flatpak/exports/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/home/benny/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources",
+        "QT_PLUGIN_PATH": null,
+        "QT_QPA_PLATFORM_PLUGIN_PATH": null,
+        "QML2_IMPORT_PATH": null,
+        "WINEPREFIX": "/mnt/daten/.codcoop-release064-switch-run2/prefix",
+        "CODCOOP_QA_PROFILE": "1"
+      }
+    }
+  ],
+  "save": [
+    {
+      "path": "/mnt/daten/.codcoop-release064-switch-run2/host/sp_improved/save/coop_switch.svg",
+      "size": 412281,
+      "sha256": "f24539740c681f9c32f204244cb18504b99506b367e76bf06ef063d76a219162"
+    }
+  ],
+  "difficulty_queries": [
+    {
+      "value": 2,
+      "path": "/mnt/daten/.codcoop-release064-switch-run2/host/UnitedFronts/qa-switch-difficulty.txt"
+    },
+    {
+      "value": 2,
+      "path": "/mnt/daten/.codcoop-release064-switch-run2/join1/UnitedFronts/qa-switch-difficulty.txt"
+    }
+  ],
+  "maxhealth_queries": [
+    {
+      "value": 300,
+      "path": "/mnt/daten/.codcoop-release064-switch-run2/host/UnitedFronts/qa-switch-maxhealth.txt"
+    },
+    {
+      "value": 300,
+      "path": "/mnt/daten/.codcoop-release064-switch-run2/join1/UnitedFronts/qa-switch-maxhealth.txt"
+    }
+  ],
+  "hunkmegs_queries": [
+    {
+      "value": 256,
+      "path": "/mnt/daten/.codcoop-release064-switch-run2/host/UnitedFronts/qa-switch-hunkmegs.txt"
+    },
+    {
+      "value": 256,
+      "path": "/mnt/daten/.codcoop-release064-switch-run2/join1/UnitedFronts/qa-switch-hunkmegs.txt"
+    }
+  ],
+  "after": {
+    "runtime": [
+      {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 2,
+        "tick": 46677192,
+        "map": "training",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      {
+        "variant": "united_fronts",
+        "role": "joiner",
+        "joined": true,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 46677302,
+        "map": "training",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    ],
+    "pids": [
+      1136121,
+      1136122
+    ],
+    "qa": [
+      {
+        "tick": 46680838,
+        "role": 1,
+        "joined": false,
+        "compatible": false,
+        "slot": 0,
+        "server_time": 4047,
+        "snapshot_time": 4050,
+        "snapshot_num": 75,
+        "trees": 0,
+        "recovering_connection": false,
+        "map": "training",
+        "players": [
+          {
+            "slot": 0,
+            "active": false,
+            "state": 1,
+            "command_time": 3993,
+            "health": 300,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              4281.802,
+              -4616.801,
+              -90.495
+            ]
+          },
+          {
+            "slot": 1,
+            "active": true,
+            "state": 1,
+            "command_time": 3945,
+            "health": 300,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              4281.802,
+              -4616.801,
+              -90.495
+            ]
+          },
+          {
+            "slot": 2,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "slot": 3,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "player_name_slots_hex": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "nameplate_drawn_mask": 0,
+        "rules": {
+          "serial": 1,
+          "required": 0,
+          "ack_mask": 2,
+          "saved_local": false,
+          "valid": true,
+          "sprint_scale": 1.60000002,
+          "sprint_multiplier": 0.666666687,
+          "jump_shot": 0
+        },
+        "nameplate_probe": {
+          "bodies": 2,
+          "projected": 0,
+          "scenes": 126,
+          "view": [
+            640,
+            480
+          ],
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "fraction": 0.0
+        },
+        "deferred_models": {
+          "enabled": false,
+          "init_count": 0,
+          "approved": 0,
+          "deferred": 0,
+          "bound_cumulative": 0,
+          "late_bindings": 0,
+          "cs_count": 0
+        },
+        "native_tree_borrow": {
+          "enabled": false,
+          "active": 0,
+          "acquisitions": 0
+        },
+        "native_tree_adopt": {
+          "enabled": true,
+          "active": 0,
+          "acquisitions": 0,
+          "own_trees": 0
+        },
+        "mt_epoch": {
+          "enabled": true,
+          "value": 2,
+          "queued_old_trees": 0
+        },
+        "world_wire": {
+          "generation": 2,
+          "stale_discarded": 0,
+          "untagged_discarded": 0,
+          "engine_sent": 74,
+          "engine_received": 167,
+          "stale_by_type": {}
+        },
+        "host_body_gc": {
+          "required": true,
+          "ready": true,
+          "enabled": true,
+          "tracked": 2,
+          "freed": 0,
+          "forgotten": 0,
+          "mt_used_units8": 26821,
+          "mt_allocations": 7536
+        },
+        "peer_inventory": [
+          {
+            "slot": 1,
+            "lease": 1,
+            "reserved": true,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 40562,
+            "weapon": 0,
+            "viewmodel": 61,
+            "numeric_sha256": "de2ca1d3d1c0862b06e5e5e33aefe44a2d0290e4ef6228128a1e797e35d3457c",
+            "spawn_ticket": 3
+          },
+          {
+            "slot": 2,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          },
+          {
+            "slot": 3,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          }
+        ],
+        "weapon_selection": {
+          "accepted_ticket": 0,
+          "peer_serial": 0,
+          "peer_weapon": 0,
+          "peer_queued": false,
+          "peer_completed": false,
+          "host": [
+            {
+              "slot": 1,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            },
+            {
+              "slot": 2,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            },
+            {
+              "slot": 3,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            }
+          ]
+        },
+        "qa_render_fixture": {
+          "entity": 0,
+          "dobj_model": false
+        },
+        "local_fov": 80,
+        "local_rawinput": 0,
+        "movieplaying": 0,
+        "cl_movieplaying": 0,
+        "cls_state": 2,
+        "movie_serial": 0,
+        "movie_ack_mask": 0,
+        "movie_receive_status": 0,
+        "expected_players": 2
+      },
+      {
+        "tick": 46680729,
+        "role": 2,
+        "joined": true,
+        "compatible": true,
+        "slot": 1,
+        "server_time": 3862,
+        "snapshot_time": 3950,
+        "snapshot_num": 82,
+        "trees": 2,
+        "recovering_connection": false,
+        "map": "training",
+        "players": [
+          {
+            "slot": 0,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 300,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              4282.0,
+              -4617.0,
+              -85.455
+            ]
+          },
+          {
+            "slot": 1,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "slot": 2,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "slot": 3,
+            "active": false,
+            "state": 0,
+            "command_time": 0,
+            "health": 0,
+            "pm_type": 0,
+            "linked": false,
+            "forward": 0,
+            "downed": false,
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "player_name_slots_hex": [
+          "486f7374",
+          "506c617965722032",
+          "",
+          ""
+        ],
+        "nameplate_drawn_mask": 0,
+        "rules": {
+          "serial": 1,
+          "required": 1,
+          "ack_mask": 0,
+          "saved_local": true,
+          "valid": true,
+          "sprint_scale": 1.60000002,
+          "sprint_multiplier": 0.666666687,
+          "jump_shot": 0
+        },
+        "nameplate_probe": {
+          "bodies": 1,
+          "projected": 0,
+          "scenes": 163,
+          "view": [
+            640,
+            480
+          ],
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "fraction": 0.0
+        },
+        "deferred_models": {
+          "enabled": false,
+          "init_count": 0,
+          "approved": 0,
+          "deferred": 0,
+          "bound_cumulative": 0,
+          "late_bindings": 0,
+          "cs_count": 0
+        },
+        "native_tree_borrow": {
+          "enabled": false,
+          "active": 13,
+          "acquisitions": 0
+        },
+        "native_tree_adopt": {
+          "enabled": true,
+          "active": 13,
+          "acquisitions": 25,
+          "own_trees": 2
+        },
+        "mt_epoch": {
+          "enabled": true,
+          "value": 2,
+          "queued_old_trees": 0
+        },
+        "world_wire": {
+          "generation": 2,
+          "stale_discarded": 0,
+          "untagged_discarded": 0,
+          "engine_sent": 163,
+          "engine_received": 72,
+          "stale_by_type": {}
+        },
+        "host_body_gc": {
+          "required": true,
+          "ready": true,
+          "enabled": true,
+          "tracked": 0,
+          "freed": 0,
+          "forgotten": 0,
+          "mt_used_units8": 26529,
+          "mt_allocations": 7494
+        },
+        "peer_inventory": [
+          {
+            "slot": 1,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          },
+          {
+            "slot": 2,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          },
+          {
+            "slot": 3,
+            "lease": 0,
+            "reserved": false,
+            "captured": false,
+            "installed": false,
+            "loaded_lease": 0,
+            "endpoint_port": 0,
+            "weapon": 0,
+            "viewmodel": 0,
+            "numeric_sha256": "",
+            "spawn_ticket": 0
+          }
+        ],
+        "weapon_selection": {
+          "accepted_ticket": 3,
+          "peer_serial": 0,
+          "peer_weapon": 0,
+          "peer_queued": false,
+          "peer_completed": false,
+          "host": [
+            {
+              "slot": 1,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            },
+            {
+              "slot": 2,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            },
+            {
+              "slot": 3,
+              "serial": 0,
+              "ticket": 0,
+              "weapon": 0,
+              "active": false,
+              "ack": false,
+              "command_seen": false
+            }
+          ]
+        },
+        "qa_render_fixture": {
+          "entity": 0,
+          "dobj_model": false
+        },
+        "local_fov": 80,
+        "local_rawinput": 0,
+        "movieplaying": 0,
+        "cl_movieplaying": 0,
+        "cls_state": 2,
+        "movie_serial": 0,
+        "movie_ack_mask": 0,
+        "movie_receive_status": 0,
+        "expected_players": 2
+      }
+    ]
+  },
+  "profiles_after": [
+    {
+      "protocol": "9",
+      "variant": "united_fronts",
+      "engine": "uo",
+      "digest": "f30c557f91ba678b469207b61a305e6bf04837f0e7222c1a1dc73db17e9f6379",
+      "core_sha256": "9b25f6d0eab2bfd63201f8584bdb657e305f83c95a4b6fbc6f97880a22da551c",
+      "loader_sha256": "27e6993531cdc224aa775f535ff8b3de0c48c6e1b762d37d3f1f54a94b6c42ae"
+    },
+    {
+      "protocol": "9",
+      "variant": "united_fronts",
+      "engine": "uo",
+      "digest": "f30c557f91ba678b469207b61a305e6bf04837f0e7222c1a1dc73db17e9f6379",
+      "core_sha256": "9b25f6d0eab2bfd63201f8584bdb657e305f83c95a4b6fbc6f97880a22da551c",
+      "loader_sha256": "27e6993531cdc224aa775f535ff8b3de0c48c6e1b762d37d3f1f54a94b6c42ae"
+    }
+  ],
+  "runner_environment_after": [
+    {
+      "pid": 1136121,
+      "environment": {
+        "LD_LIBRARY_PATH": null,
+        "LD_LIBRARY_PATH_ORIG": null,
+        "PATH": "/home/benny/.local/bin:/usr/bin:/home/benny/.npm-global/bin:/home/benny/.codex/tmp/arg0-linux/codex-arg0wHSzex:/home/benny/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/benny/.local/bin:/home/benny/.npm-global/bin:/home/benny/.local/bin:/home/benny/.grok/bin:/home/benny/android-tools/android-sdk-linux/cmdline-tools/latest/bin:/home/benny/android-tools/android-sdk-linux/platform-tools:/home/benny/.cargo/bin:/opt/rocm/bin:/home/benny/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/opt/cuda/bin:/home/benny/.local/share/flatpak/exports/bin:/var/lib/flatpak/exports/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/home/benny/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources",
+        "QT_PLUGIN_PATH": null,
+        "QT_QPA_PLATFORM_PLUGIN_PATH": null,
+        "QML2_IMPORT_PATH": null,
+        "WINEPREFIX": "/mnt/daten/.codcoop-release064-switch-run2/prefix",
+        "CODCOOP_QA_PROFILE": "1"
+      }
+    },
+    {
+      "pid": 1136122,
+      "environment": {
+        "LD_LIBRARY_PATH": null,
+        "LD_LIBRARY_PATH_ORIG": null,
+        "PATH": "/home/benny/.local/bin:/usr/bin:/home/benny/.npm-global/bin:/home/benny/.codex/tmp/arg0-linux/codex-arg0wHSzex:/home/benny/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/benny/.local/bin:/home/benny/.npm-global/bin:/home/benny/.local/bin:/home/benny/.grok/bin:/home/benny/android-tools/android-sdk-linux/cmdline-tools/latest/bin:/home/benny/android-tools/android-sdk-linux/platform-tools:/home/benny/.cargo/bin:/opt/rocm/bin:/home/benny/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/opt/cuda/bin:/home/benny/.local/share/flatpak/exports/bin:/var/lib/flatpak/exports/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/home/benny/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources",
+        "QT_PLUGIN_PATH": null,
+        "QT_QPA_PLATFORM_PLUGIN_PATH": null,
+        "QML2_IMPORT_PATH": null,
+        "WINEPREFIX": "/mnt/daten/.codcoop-release064-switch-run2/prefix",
+        "CODCOOP_QA_PROFILE": "1"
+      }
+    }
+  ],
+  "native_screenshots": [
+    {
+      "path": "/mnt/daten/.codcoop-release064-switch-run2/host/UnitedFronts/screenshots/shot0000.tga",
+      "bytes": 921618,
+      "sha256": "8c84f9fd435b62ef2b68c955138fde9fa65d7a88046d2a9296afe22aea689511"
+    },
+    {
+      "path": "/mnt/daten/.codcoop-release064-switch-run2/join1/UnitedFronts/screenshots/shot0000.tga",
+      "bytes": 921618,
+      "sha256": "ef1789378bd2a8c412957fd1f9fd3a7da7ba0c399b7652061296ce9880f71781"
+    }
+  ],
+  "native_game_stops": [
+    [
+      {
+        "phase": "game_stopped",
+        "pid": 1135040,
+        "code": 0,
+        "forced": false
+      },
+      {
+        "phase": "game_stopped",
+        "pid": 1136121,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    [
+      {
+        "phase": "game_stopped",
+        "pid": 1135297,
+        "code": 0,
+        "forced": false
+      },
+      {
+        "phase": "game_stopped",
+        "pid": 1136122,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  ],
+  "events": [
+    [
+      {
+        "phase": "running",
+        "variant": "sp_improved",
+        "pid": 1135040,
+        "recovering": false
+      },
+      {
+        "phase": "verifying",
+        "variant": "united_fronts",
+        "transaction": 61044209
+      },
+      {
+        "phase": "prepared",
+        "variant": "united_fronts",
+        "transaction": 61044209
+      },
+      {
+        "phase": "restarting",
+        "variant": "united_fronts"
+      },
+      {
+        "phase": "game_stopped",
+        "pid": 1135040,
+        "code": 0,
+        "forced": false
+      },
+      {
+        "phase": "running",
+        "variant": "united_fronts",
+        "pid": 1136121,
+        "recovering": true
+      },
+      {
+        "phase": "reconnecting",
+        "variant": "united_fronts",
+        "pid": 1136121,
+        "committed": true
+      },
+      {
+        "phase": "resumed",
+        "variant": "united_fronts"
+      },
+      {
+        "phase": "game_stopped",
+        "pid": 1136121,
+        "code": 0,
+        "forced": false
+      },
+      {
+        "phase": "stopped"
+      }
+    ],
+    [
+      {
+        "phase": "running",
+        "variant": "sp_improved",
+        "pid": 1135297,
+        "recovering": false
+      },
+      {
+        "phase": "verifying",
+        "variant": "united_fronts",
+        "transaction": 61044209
+      },
+      {
+        "phase": "prepared",
+        "variant": "united_fronts",
+        "transaction": 61044209
+      },
+      {
+        "phase": "restarting",
+        "variant": "united_fronts"
+      },
+      {
+        "phase": "game_stopped",
+        "pid": 1135297,
+        "code": 0,
+        "forced": false
+      },
+      {
+        "phase": "running",
+        "variant": "united_fronts",
+        "pid": 1136122,
+        "recovering": true
+      },
+      {
+        "phase": "reconnecting",
+        "variant": "united_fronts",
+        "pid": 1136122,
+        "committed": true
+      },
+      {
+        "phase": "resumed",
+        "variant": "united_fronts"
+      },
+      {
+        "phase": "game_stopped",
+        "pid": 1136122,
+        "code": 0,
+        "forced": false
+      },
+      {
+        "phase": "stopped"
+      }
+    ]
+  ]
+}

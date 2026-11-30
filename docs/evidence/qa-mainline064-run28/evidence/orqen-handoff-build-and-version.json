@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "kind": "project-handoff-observation",
+  "project": {
+    "schema_version": 1,
+    "root": "/mnt/intern-1tb/.cod-work/CoDCoop",
+    "candidates": [],
+    "read_only": true,
+    "execution_authorized": false,
+    "commands_started": false,
+    "project_state_opened": false,
+    "status": "not-analyzed",
+    "adapter": null
+  },
+  "status": "not-analyzed",
+  "execution_authorized": false,
+  "merge_authorized": false,
+  "state_opened": false,
+  "commands_started": false,
+  "network_used": false,
+  "qa_executed": false,
+  "host_readiness_verified": false,
+  "qa": {
+    "evidence_authenticated": false,
+    "acceptance_authorized": false,
+    "status": "not-observed",
+    "next_step": "Read the native QA records for the selected revision"
+  },
+  "task": "Review candidate 28 reproducible frozen Linux setup and package-version acceptance evidence",
+  "references": [
+    {
+      "path": ".github/workflows/",
+      "kind": "directory-unexpanded",
+      "sha256": null,
+      "bytes": 0
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "file",
+      "sha256": "1c18e3fe46a749318bc293cfa7450d882d5630fb416addb1292e183775c26b65",
+      "bytes": 4558
+    },
+    {
+      "path": "README.md",
+      "kind": "file",
+      "sha256": "6c17428b6bf2329c79006e05a2ffb6850f29d3084364fdccf058e1b9fc83134a",
+      "bytes": 1708
+    },
+    {
+      "path": "build.bat",
+      "kind": "file",
+      "sha256": "ac1efeff2dd397bd226b742432783299afe3e1255d789eb93ceb6be969783f61",
+      "bytes": 3266
+    },
+    {
+      "path": "build.sh",
+      "kind": "file",
+      "sha256": "ed23fea41e365c5c93477a7fc525fb3780b0774aefd8a8802c53b6fd76e58546",
+      "bytes": 4597
+    },
+    {
+      "path": "src/",
+      "kind": "directory-unexpanded",
+      "sha256": null,
+      "bytes": 0
+    },
+    {
+      "path": "tests/",
+      "kind": "directory-unexpanded",
+      "sha256": null,
+      "bytes": 0
+    }
+  ],
+  "documentation": {
+    "canonical_language": "en",
+    "translation_language": "de",
+    "documents": {
+      "AGENTS.md": {
+        "kind": "agent-instructions",
+        "sha256": "1c18e3fe46a749318bc293cfa7450d882d5630fb416addb1292e183775c26b65",
+        "technical_claim_candidate_lines": [
+          6,
+          12,
+          15,
+          16,
+          17,
+          25,
+          37,
+          38,
+          39,
+          45,
+          50,
+          57,
+          60,
+          61,
+          62,
+          65,
+          68,
+          70,
+          84,
+          86,
+          91,
+          92,
+          93,
+          97,
+          99,
+          104
+        ]
+      },
+      "CHANGELOG.md": {
+        "kind": "changelog",
+        "sha256": "72d8711ee310ec2f9d0f17f446ff8b2100af68b3704063479e1ac8460d17f9bc",
+        "technical_claim_candidate_lines": [
+          27,
+          32,
+          59,
+          115,
+          117,
+          134,
+          138,
+          149,
+          151,
+          170,
+          174,
+          177,
+          192,
+          194,
+          198,
+          212,
+          216,
+          274,
+          296,
+          321,
+          333,
+          347,
+          417,
+          418,
+          426,
+          428,
+          432,
+          440,
+          443,
+          454,
+          457,
+          469,
+          480,
+          483,
+          493,
+          507,
+          536,
+          538,
+          565,
+          580,
+          658,
+          659,
+          667,
+          673,
+          681,
+          685,
+          697,
+          700,
+          741,
+          789,
+          791,
+          814
+        ]
+      },
+      "README.de.md": {
+        "kind": "readme",
+        "sha256": "d67d6f19334d902fef5de0e4ddaaa9ea6ff00ad2cb17f9f6260fc454b7f0e3fc",
+        "technical_claim_candidate_lines": [
+          5,
+          7,
+          11,
+          13,
+          18,
+          26
+        ]
+      },
+      "README.md": {
+        "kind": "readme",
+        "sha256": "6c17428b6bf2329c79006e05a2ffb6850f29d3084364fdccf058e1b9fc83134a",
+        "technical_claim_candidate_lines": [
+          5,
+          7,
+          11,
+          13,
+          16,
+          18,
+          26
+        ]
+      },
+      "docs/build-readiness-dev5.md": {
+        "kind": "project-documentation",
+        "sha256": "cc96e99eb22a0d27403e30e6f2af9d5a3cfb4afb21e7878028c2192d69d386df",
+        "technical_claim_candidate_lines": [
+          1,
+          10,
+          16,
+          22,
+          23,
+          45,
+          84,
+          85,
+          86,
+          87,
+          115,
+          116,
+          118,
+          119,
+          124,
+          128,
+          133,
+          134,
+          135,
+          142,
+          150,
+          157
+        ]
+      },
+      "docs/connect.de.md": {
+        "kind": "project-documentation",
+        "sha256": "1960a4b9279da30121a78de492cd61c4df98c0870865eacf71cf3ce0b473aaed",
+        "technical_claim_candidate_lines": [
+          3,
+          54,
+          61,
+          63,
+          69,
+          73,
+          80,
+          93,
+          98,
+          111,
+          118,
+          133
+        ]
+      },
+      "docs/connect.md": {
+        "kind": "project-documentation",
+        "sha256": "5c3ab476dfdbb68eaf19e23023a19526bc9bb7a892d9623b9a68e6a09922db0c",
+        "technical_claim_candidate_lines": [
+          3,
+          54,
+          61,
+          63,
+          69,
+          73,
+          80,
+          92,
+          93,
+          98,
+          111,
+          118,
+          133
+        ]
+      },
+      "docs/development-0.6.md": {
+        "kind": "project-documentation",
+        "sha256": "f8483a725a1ce17152ecb960457b03d2c661ec364518ba0138e537e5e963b6f1",
+        "technical_claim_candidate_lines": [
+          8,
+          88,
+          143,
+          150,
+          151,
+          234,
+          251,
+          260,
+          261,
+          268,
+          272,
+          276,
+          331,
+          337,
+          341,
+          349,
+          356,
+          369,
+          395,
+          461,
+          466,
+          483,
+          484,
+          487,
+          499
+        ]
+      },
+      "docs/equipment-ready-integration.md": {
+        "kind": "project-documentation",
+        "sha256": "5ed2e0664343eb5e6962239ffe1d02557096179f6077664e5ae8878b3d458b27",
+        "technical_claim_candidate_lines": [
+          116
+        ]
+      },
+      "docs/first-use-resources.md": {
+        "kind": "project-documentation",
+        "sha256": "8b5b38ed030682ab9c3794fa6849630539712890528620667a8c28f663c92bd5",
+        "technical_claim_candidate_lines": [
+          6,
+          8,
+          77,
+          110,
+          113
+        ]
+      },
+      "docs/installation-content-contract.md": {
+        "kind": "project-documentation",
+        "sha256": "ace8e82c64a685417c94e34ada991386bd90913f45f81ab361aef8c5a9f5cbbf",
+        "technical_claim_candidate_lines": [
+          49,
+          55,
+          57,
+          61
+        ]
+      },
+      "docs/launcher-party-transport.md": {
+        "kind": "project-documentation",
+        "sha256": "3e24688018c07f5bf39e3ddf89ec61adf1806b08f00c4bd0d0b413871bb2f425",
+        "technical_claim_candidate_lines": [
+          9,
+          12,
+          64,
+          67
+        ]
+      },
+      "docs/launcher.md": {
+        "kind": "project-documentation",
+        "sha256": "a18043f5df16a3d5aaff29232ab10598cbc5f04a49a3f6a0ed0e0ca87d103142",
+        "technical_claim_candidate_lines": [
+          4,
+          18,
+          24,
+          44,
+          45,
+          52,
+          66,
+          68,
+          69,
+          76,
+          77,
+          82,
+          90,
+          106,
+          110,
+          114,
+          115,
+          116,
+          123,
+          124,
+          134,
+          139,
+          146
+        ]
+      },
+      "docs/linux.de.md": {
+        "kind": "project-documentation",
+        "sha256": "dc529ebb1b97462d334077e3f7a6722859d1653bc88c0646bf002b96f091fc17",
+        "technical_claim_candidate_lines": [
+          3,
+          10,
+          19,
+          21,
+          31,
+          43,
+          53,
+          55,
+          62,
+          65,
+          80,
+          81,
+          85,
+          86,
+          88,
+          95,
+          127,
+          139,
+          146,
+          148,
+          152,
+          156,
+          196,
+          231,
+          258,
+          267,
+          272,
+          297,
+          299,
+          304,
+          306,
+          307,
+          336
+        ]
+      },
+      "docs/linux.md": {
+        "kind": "project-documentation",
+        "sha256": "00f661cffa5e4b30cfc042ea99281c0dfac9eae2dc855eba4ce5adae6217f59a",
+        "technical_claim_candidate_lines": [
+          3,
+          6,
+          10,
+          20,
+          22,
+          24,
+          28,
+          31,
+          33,
+          43,
+          53,
+          80,
+          83,
+          84,
+          86,
+          93,
+          127,
+          128,
+          144,
+          151,
+          154,
+          160,
+          169,
+          199,
+          213,
+          247,
+          259,
+          279,
+          288,
+          292,
+          313,
+          339,
+          341,
+          360,
+          365,
+          374
+        ]
+      },
+      "docs/menu-hosting-fix.md": {
+        "kind": "project-documentation",
+        "sha256": "4f21faf7dd7d28093561345c99666199ceb8ecd9d18ec8e991e7aee7aa41b3ce",
+        "technical_claim_candidate_lines": [
+          51,
+          68,
+          70
+        ]
+      },
+      "docs/native-party-counterpart.md": {
+        "kind": "project-documentation",
+        "sha256": "a647e82dcb5801753bf7515c3f6512e316c8edd5bf74c819f1690e8a6744e53b",
+        "technical_claim_candidate_lines": [
+          17,
+          18,
+          57,
+          63,
+          77,
+          78,
+          91,
+          99,
+          111,
+          117,
+          118
+        ]
+      },
+      "docs/party-native-bridge-draft.md": {
+        "kind": "project-documentation",
+        "sha256": "3a278f1e59dad831329ed6dfdd37faebdb946c5687b4fae9a2a3ba76548f6ffe",
+        "technical_claim_candidate_lines": [
+          3,
+          10,
+          74,
+          75,
+          94,
+          104,
+          110,
+          124,
+          125,
+          138
+        ]
+      },
+      "docs/qa-write-watchpoint.md": {
+        "kind": "project-documentation",
+        "sha256": "4b4b44935f07ca0c71fdd2e0204e8546927c359932dabe5ba70917a348e089fe",
+        "technical_claim_candidate_lines": [
+          3
+        ]
+      },
+      "docs/release-0.6.4.md": {
+        "kind": "project-documentation",
+        "sha256": "5557349e0a35a22e8ad9b7f2a9fd34cb3bf0e4eb74ee77e55e8f6ee3c4643c2f",
+        "technical_claim_candidate_lines": [
+          30,
+          33,
+          34,
+          38,
+          50,
+          51,
+          52,
+          54,
+          62,
+          63,
+          64,
+          65,
+          88,
+          91,
+          96,
+          116,
+          117,
+          119,
+          121,
+          129,
+          130,
+          131,
+          132
+        ]
+      },
+      "docs/resource-approval-save.md": {
+        "kind": "project-documentation",
+        "sha256": "8ded05b933606aebf1244dc4c1db14e8258f79564f5b2d5b7f521eb68c7afe5c",
+        "technical_claim_candidate_lines": [
+          3,
+          34,
+          54
+        ]
+      },
+      "docs/runtime-protocol.md": {
+        "kind": "project-documentation",
+        "sha256": "32c231b9765018cace52d23525e8d8c9e8b0f45551259c65b3d57ea15710a665",
+        "technical_claim_candidate_lines": [
+          5,
+          9,
+          30,
+          42,
+          61,
+          96,
+          100,
+          105
+        ]
+      },
+      "docs/session-recovery.md": {
+        "kind": "project-documentation",
+        "sha256": "ec29d4b5dc53b8b5c1a2252fd502ddfee5c4dbeec3ef11e21a3159bb4e102b6a",
+        "technical_claim_candidate_lines": [
+          19,
+          29,
+          34,
+          42,
+          71,
+          79
+        ]
+      },
+      "docs/setup.de.md": {
+        "kind": "installation",
+        "sha256": "10b7b338ac7c86aeb60d138c59fcdc1b7a27cd6577718042f1d0183c95dea134",
+        "technical_claim_candidate_lines": [
+          3,
+          5,
+          9,
+          10,
+          11,
+          28,
+          29,
+          36,
+          42,
+          57,
+          65,
+          97,
+          98,
+          99,
+          105,
+          107,
+          108,
+          110,
+          111,
+          119
+        ]
+      },
+      "docs/setup.md": {
+        "kind": "installation",
+        "sha256": "56f6ae94b81d493e0f8902e0a2713628c2dbc2bc81847f9158103f96aaa6d78d",
+        "technical_claim_candidate_lines": [
+          3,
+          5,
+          9,
+          10,
+          11,
+          28,
+          29,
+          36,
+          42,
+          47,
+          63,
+          65,
+          67,
+          97,
+          98,
+          99,
+          105,
+          107,
+          108,
+          109,
+          111,
+          113,
+          119
+        ]
+      },
+      "docs/uf-world-rules.md": {
+        "kind": "project-documentation",
+        "sha256": "9996dbec225d470f48af2a38464c7c178832c58c9cea54c37f7c178a661b321b",
+        "technical_claim_candidate_lines": [
+          5,
+          127
+        ]
+      }
+    },
+    "language_pairs": [
+      [
+        "README.md",
+        "README.de.md"
+      ],
+      [
+        "docs/build-readiness-dev5.md",
+        "docs/build-readiness-dev5.de.md"
+      ],
+      [
+        "docs/connect.md",
+        "docs/connect.de.md"
+      ],
+      [
+        "docs/development-0.6.md",
+        "docs/development-0.6.de.md"
+      ],
+      [
+        "docs/equipment-ready-integration.md",
+        "docs/equipment-ready-integration.de.md"
+      ],
+      [
+        "docs/first-use-resources.md",
+        "docs/first-use-resources.de.md"
+      ],
+      [
+        "docs/installation-content-contract.md",
+        "docs/installation-content-contract.de.md"
+      ],
+      [
+        "docs/launcher-party-transport.md",
+        "docs/launcher-party-transport.de.md"
+      ],
+      [
+        "docs/launcher.md",
+        "docs/launcher.de.md"
+      ],
+      [
+        "docs/linux.md",
+        "docs/linux.de.md"
+      ],
+      [
+        "docs/menu-hosting-fix.md",
+        "docs/menu-hosting-fix.de.md"
+      ],
+      [
+        "docs/native-party-counterpart.md",
+        "docs/native-party-counterpart.de.md"
+      ],
+      [
+        "docs/party-native-bridge-draft.md",
+        "docs/party-native-bridge-draft.de.md"
+      ],
+      [
+        "docs/qa-write-watchpoint.md",
+        "docs/qa-write-watchpoint.de.md"
+      ],
+      [
+        "docs/release-0.6.4.md",
+        "docs/release-0.6.4.de.md"
+      ],
+      [
+        "docs/resource-approval-save.md",
+        "docs/resource-approval-save.de.md"
+      ],
+      [
+        "docs/runtime-protocol.md",
+        "docs/runtime-protocol.de.md"
+      ],
+      [
+        "docs/session-recovery.md",
+        "docs/session-recovery.de.md"
+      ],
+      [
+        "docs/setup.md",
+        "docs/setup.de.md"
+      ],
+      [
+        "docs/uf-world-rules.md",
+        "docs/uf-world-rules.de.md"
+      ]
+    ],
+    "findings": [
+      {
+        "code": "document-not-checked",
+        "path": "docs/HANDOFF-0.6.md",
+        "line": null
+      },
+      {
+        "code": "document-not-checked",
+        "path": "docs/campaign-compatibility.md",
+        "line": null
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.de.md",
+        "line": 69
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.de.md",
+        "line": 72
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.de.md",
+        "line": 73
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.de.md",
+        "line": 76
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.de.md",
+        "line": 77
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.md",
+        "line": 68
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.md",
+        "line": 71
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.md",
+        "line": 72
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.md",
+        "line": 75
+      },
+      {
+        "code": "example-script-path-not-observed",
+        "path": "docs/linux.md",
+        "line": 76
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/build-readiness-dev5.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/development-0.6.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/equipment-ready-integration.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/first-use-resources.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/installation-content-contract.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/launcher-party-transport.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/launcher.de.md",
+        "line": null
+      },
+      {
+        "code": "examples-differ-review",
+        "path": "docs/linux.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/menu-hosting-fix.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/native-party-counterpart.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/party-native-bridge-draft.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/qa-write-watchpoint.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/release-0.6.4.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/resource-approval-save.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/runtime-protocol.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/session-recovery.de.md",
+        "line": null
+      },
+      {
+        "code": "language-navigation-not-observed",
+        "path": "docs/setup.md",
+        "line": null
+      },
+      {
+        "code": "language-navigation-not-observed",
+        "path": "docs/setup.de.md",
+        "line": null
+      },
+      {
+        "code": "language-counterpart-not-checked",
+        "path": "docs/uf-world-rules.de.md",
+        "line": null
+      }
+    ],
+    "coverage_limited": true,
+    "changed_paths_supplied": true,
+    "review_required": true,
+    "command_execution_verified": false,
+    "semantic_parity_verified": false,
+    "qualification": "Partial Markdown observations only. Confirm claims and commands against source, review clarity and translation with a separate reviewer, and record actual native QA."
+  },
+  "skills": {
+    "schema_version": 1,
+    "policy": "existing-references-v1",
+    "project": {
+      "schema_version": 1,
+      "root": "/mnt/intern-1tb/.cod-work/CoDCoop",
+      "candidates": [],
+      "read_only": true,
+      "execution_authorized": false,
+      "commands_started": false,
+      "project_state_opened": false,
+      "status": "not-analyzed",
+      "adapter": null
+    },
+    "task_digest": "7f0616ee3974801cde2ebb63e34e3016e21022b24fdaf12b39df8904ad8b469d",
+    "area": "review",
+    "classification": {
+      "area": "review",
+      "matched_areas": [
+        "review"
+      ],
+      "basis": "bounded keyword heuristic; not semantic or execution evidence"
+    },
+    "explicit_area": false,
+    "ui_surface": null,
+    "pr_number": null,
+    "pr_existence_verified": false,
+    "security_review_required": false,
+    "risk_assessment_complete": false,
+    "native_security_gates_retained": true,
+    "selected_references": [],
+    "unavailable": [
+      {
+        "name": "review-bugbot",
+        "fingerprint_scope": "entrypoint only",
+        "purpose": "context-reference-only",
+        "invocation_ready": false,
+        "path": "/home/benny/.agents/skills/review-bugbot/SKILL.md",
+        "reasons": [
+          "explicit-skill-request-required",
+          "host-capability-not-verified:bugbot"
+        ]
+      }
+    ],
+    "host_checks": {
+      "bugbot": {
+        "available": false,
+        "basis": "not-probed"
+      }
+    },
+    "execution_authorized": false,
+    "activation_performed": false,
+    "helper_execution_authorized": false,
+    "project_state_opened": false,
+    "native_flow_required": true,
+    "package_integrity_verified": false,
+    "permission_basis": "caller planning constraints, never action grants",
+    "status": "planned",
+    "native_fallback": "Existing native independent reviewer; do not impersonate Bugbot/Security backend"
+  },
+  "github": {
+    "status": "not-observed",
+    "merge_authorized": false
+  },
+  "upstreams": {
+    "status": "not-observed",
+    "adoption_authorized": false
+  },
+  "repository": null,
+  "native_project_id": null,
+  "execution_owner": "existing-host-session",
+  "git_head_verified": false,
+  "native_rules_executed": false,
+  "next_step": "Inspect project rules and scoped source, identify the existing build and test entry points, and bind a reviewed task to the current host and existing Engine",
+  "infrastructure": {
+    "instructions": [
+      "AGENTS.md",
+      "README.md"
+    ],
+    "agent_configuration": [],
+    "build": [
+      "build.sh",
+      "build.bat"
+    ],
+    "dependencies": [],
+    "source": [
+      "src/"
+    ],
+    "tests": [
+      "tests/"
+    ],
+    "ci": [
+      ".github/workflows/"
+    ]
+  },
+  "test_candidates": [],
+  "language_hints": {},
+  "handoff_binding": "adc6c24769835561bf104b7dd7cef358156de1c54a34b89f7242606cf341716a"
+}

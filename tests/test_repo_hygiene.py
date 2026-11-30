@@ -116,5 +116,25 @@ class RepositoryState(unittest.TestCase):
         self.assertEqual(report["warnings"], [], report["warnings"])
 
 
+class EvidenceArchive(unittest.TestCase):
+    """The documentation cites archived evidence, never the disposable QA trees."""
+
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[1]
+        spec = importlib.util.spec_from_file_location(
+            "archive_run_evidence", self.root / "tools/archive-run-evidence.py"
+        )
+        self.archive = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.archive)
+
+    def test_no_tracked_document_cites_the_qa_trees(self):
+        references, missing = self.archive.collect(self.root)
+        self.assertEqual(references, {}, sorted(references)[:5])
+        self.assertEqual(missing, [])
+
+    def test_manifest_matches_the_archived_files(self):
+        self.assertEqual(self.archive.check(self.root), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

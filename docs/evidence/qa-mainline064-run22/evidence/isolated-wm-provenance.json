@@ -1,0 +1,16 @@
+[
+  {
+    "name": "startup-notification",
+    "version": "0.12-9.1",
+    "repository": "cachyos-extra-v3",
+    "url": "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/startup-notification-0.12-9.1-x86_64_v3.pkg.tar.zst",
+    "sha256": "fb638081011e59aca89f0ba88ec7e485ea43048f1b2c447ca8e1aec637656bae"
+  },
+  {
+    "name": "openbox",
+    "version": "3.6.1-14.1",
+    "repository": "cachyos-extra-v3",
+    "url": "https://cdn77.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/openbox-3.6.1-14.1-x86_64_v3.pkg.tar.zst",
+    "sha256": "aae75f15620763491aff811e049862e5adeab7f9a342ed89dda1fa4b294f9705"
+  }
+]

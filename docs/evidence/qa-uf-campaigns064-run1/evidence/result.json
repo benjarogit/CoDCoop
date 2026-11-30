@@ -1,0 +1,51 @@
+{
+  "transport": "IPv4 UDP loopback",
+  "systems": [
+    "Linux/Wine",
+    "Linux/Wine"
+  ],
+  "core_sha256": "5549c2f80b02a6dc02bcd6f45baae6c621e53528facfb6410c5360fe63992e23",
+  "port": 28981,
+  "passed": false,
+  "missions": {
+    "kuban1": {
+      "before_join": {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 22825151,
+        "map": "kuban1",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      }
+    }
+  },
+  "coverage": "mission load, late join and clean exit; no campaign completion",
+  "fixture_file_count": 591,
+  "error": "TimeoutError('both players rendered kuban1')",
+  "kuban1-join1_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 986022,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "kuban1-host_exit": [
+    {
+      "phase": "game_stopped",
+      "pid": 985633,
+      "code": 0,
+      "forced": false
+    }
+  ],
+  "temporary_removed": true
+}

@@ -61,10 +61,10 @@ am Release-Quellstand, externe Verbindungen über einen nachgewiesenen
 unabhängigen Internetzugang und Nachweise zur Weitergabe stehen aus. Der
 Verbindungstest setzt einen nachgewiesenen zweiten Internetweg voraus.
 
-[Candidate 31 artifacts / Artefakte von Kandidat 31](../../run/qa-mainline064-run31/evidence/candidate-artifact-inventory31.json) ·
-[Installer rebuild / Installer-Neubau](../../run/qa-mainline064-run31/evidence/installer-rebuild.json) ·
-[Local platform matrix / Lokale Plattformmatrix](../../run/qa-mainline064-run31/evidence/local-platform-matrix31.json) ·
-[Release documentation check / Release-Dokumentationsprüfung](../../run/qa-mainline064-run31/evidence/site-browser-release-notes-exact.json) ·
+[Candidate 31 artifacts / Artefakte von Kandidat 31](../evidence/qa-mainline064-run31/evidence/candidate-artifact-inventory31.json) ·
+[Installer rebuild / Installer-Neubau](../evidence/qa-mainline064-run31/evidence/installer-rebuild.json) ·
+[Local platform matrix / Lokale Plattformmatrix](../evidence/qa-mainline064-run31/evidence/local-platform-matrix31.json) ·
+[Release documentation check / Release-Dokumentationsprüfung](../evidence/qa-mainline064-run31/evidence/site-browser-release-notes-exact.json) ·
 [Release readiness / Release-Reife](../release-readiness-0.6.4.md)
 
 ### Earlier candidate baseline / Frühere Referenzkandidaten
@@ -143,16 +143,16 @@ nachgewiesenen zweiten Internetweg voraus. Die Pakete bleiben bis zur
 Release-Freigabe intern.
 
 [Release readiness and open criteria / Release-Reife und offene Kriterien](../release-readiness-0.6.4.md) ·
-[Candidate 28 package evidence / Paketnachweis von Kandidat 28](../../run/qa-mainline064-run28/evidence/integrated-package-result.json) ·
-[Repeated Linux setup build / Wiederholter Linux-Setup-Build](../../run/qa-mainline064-run28/evidence/appdir-rebuild-result.json) ·
-[Version audit / Versionsabgleich](../../run/qa-mainline064-run28/evidence/version-consistency.json) ·
-[Local runtime acceptance / Lokale Laufzeitabnahme](../../run/qa-mainline064-run27/evidence/native-acceptance.json) ·
-[External test preflight / Vorprüfung für externe Verbindungen](../../run/qa-mainline064-run27/evidence/external-connectivity-preflight.json) ·
-[First four-player observer / Erster Vier-Spieler-Beobachter](../../run/qa-mainline064-run28/evidence/installed-four-player/result.json) ·
-[Four-player retest / Vier-Spieler-Nachtest](../../run/qa-mainline064-run28/evidence/installed-four-player-run2/result.json) ·
-[Candidate 28 UO credits handoff / Übergang nach dem UO-Abspann](../../run/qa-mainline064-run28/evidence/windows-host-credits/mixed-credits-reconnect.json) ·
-[45-minute Training session / 45 Minuten in Training](../../run/qa-mainline064-run28/evidence/installed-session-soak/result.json) ·
-[Local input reconstruction / Rekonstruktion aus lokalen Testdateien](../../run/qa-mainline064-run28/evidence/local-reconstruction-result.json)
+[Candidate 28 package evidence / Paketnachweis von Kandidat 28](../evidence/qa-mainline064-run28/evidence/integrated-package-result.json) ·
+[Repeated Linux setup build / Wiederholter Linux-Setup-Build](../evidence/qa-mainline064-run28/evidence/appdir-rebuild-result.json) ·
+[Version audit / Versionsabgleich](../evidence/qa-mainline064-run28/evidence/version-consistency.json) ·
+[Local runtime acceptance / Lokale Laufzeitabnahme](../evidence/qa-mainline064-run27/evidence/native-acceptance.json) ·
+[External test preflight / Vorprüfung für externe Verbindungen](../evidence/qa-mainline064-run27/evidence/external-connectivity-preflight.json) ·
+[First four-player observer / Erster Vier-Spieler-Beobachter](../evidence/qa-mainline064-run28/evidence/installed-four-player/result.json) ·
+[Four-player retest / Vier-Spieler-Nachtest](../evidence/qa-mainline064-run28/evidence/installed-four-player-run2/result.json) ·
+[Candidate 28 UO credits handoff / Übergang nach dem UO-Abspann](../evidence/qa-mainline064-run28/evidence/windows-host-credits/mixed-credits-reconnect.json) ·
+[45-minute Training session / 45 Minuten in Training](../evidence/qa-mainline064-run28/evidence/installed-session-soak/result.json) ·
+[Local input reconstruction / Rekonstruktion aus lokalen Testdateien](../evidence/qa-mainline064-run28/evidence/local-reconstruction-result.json)
 
 **Candidate 28 bilingual website check / Zweisprachige Website-Prüfung.**
 The exact candidate commit built eight Pages screens locally. Chromium
@@ -170,7 +170,7 @@ Dateiprüfung zeigen auf separate Dateien je Sprache.
 Downloadlinks und Zähler nutzten eine simulierte Antwort, einschließlich
 des Ersatzlinks bei einer fehlenden Datei. Die Website wurde nicht
 bereitgestellt.
-[Website browser test / Browserprüfung der Website](../../run/qa-mainline064-run28/evidence/site-browser-audit.json)
+[Website browser test / Browserprüfung der Website](../evidence/qa-mainline064-run28/evidence/site-browser-audit.json)
 
 The guide images now use four host/join captures from the packaged Linux
 launcher, two from the staged Linux setup verified against the packaged
@@ -188,8 +188,8 @@ zur Dateiwarnung bleiben in ihrer originalen englischen und deutschen
 Fassung erhalten. Der erneute Chromium-Test der Kandidatenwebsite mit
 sechs geänderten Bildern bestätigte wieder alle 278 internen Verweise.
 Die vier neu aufgenommenen Windows-Bilder sind bytegleich zu den bisherigen.
-[Image inventory / Bildinventar](../../run/qa-mainline064-run28/evidence/guide-screenshot-refresh.json) ·
-[Browser retest / Browser-Nachtest](../../run/qa-mainline064-run28/evidence/site-browser-refreshed-assets.json)
+[Image inventory / Bildinventar](../evidence/qa-mainline064-run28/evidence/guide-screenshot-refresh.json) ·
+[Browser retest / Browser-Nachtest](../evidence/qa-mainline064-run28/evidence/site-browser-refreshed-assets.json)
 
 The six changed assets and two startup guides are recorded in local
 commit `c78c8991` on `release/0.6.4-candidate28-guides`. A Chromium run
@@ -201,8 +201,8 @@ lokalen Commit `c78c8991` auf `release/0.6.4-candidate28-guides`.
 Der Chromium-Test mit einem Build aus diesem Commit bestätigte alle
 278 internen Verweise. Release-Daten kamen aus einer simulierten Antwort.
 Die Paketquellen sind unverändert.
-[Guide Git commit / Git-Commit der Anleitungen](../../run/qa-mainline064-run28/evidence/guide-source-commit.json) ·
-[Guide commit browser test / Browserprüfung des Anleitungscommits](../../run/qa-mainline064-run28/evidence/site-browser-guide-commit.json)
+[Guide Git commit / Git-Commit der Anleitungen](../evidence/qa-mainline064-run28/evidence/guide-source-commit.json) ·
+[Guide commit browser test / Browserprüfung des Anleitungscommits](../evidence/qa-mainline064-run28/evidence/site-browser-guide-commit.json)
 
 
 
@@ -224,8 +224,8 @@ Gastbereitschaft. Beide Spielprozesse blieben während des Übergangs
 erhalten. Nach dem Intro bewegten Befehle Slot 0 um 16,835
 und Slot 1 um 16,436 Einheiten. Beide Spiele endeten regulär. Der
 Kampagnengesamtdurchlauf steht aus.
-[Packaged route / Kampagnenfolge im Paket](../../run/qa-mainline064-run28/evidence/packaged-campaign-route.json) ·
-[Bastogne runtime proof / Bastogne-Laufzeitnachweis](../../run/qa-mainline064-run28/evidence/installed-cod1-credits/result.json)
+[Packaged route / Kampagnenfolge im Paket](../evidence/qa-mainline064-run28/evidence/packaged-campaign-route.json) ·
+[Bastogne runtime proof / Bastogne-Laufzeitnachweis](../evidence/qa-mainline064-run28/evidence/installed-cod1-credits/result.json)
 
 **Candidate 28 upstream reconciliation / Upstream-Abgleich für Kandidat 28.**
 The project's upstream check fetched the direct fork, Open CoD:UO, YAP
@@ -253,8 +253,8 @@ haben sich in den geprüften Pfaden zwei QA-Playbooks geändert. Relay und
 die geprüften Skilldateien sind inhaltlich gleich. Die Empfehlung, die
 Bewegung beider Spieler nach einem Intro zu prüfen, greift der geplante
 Bastogne-Lauf auf. Dieser Abgleich hat keinen Anwendungscode übernommen.
-[Upstream review / Upstream-Abgleich](../../run/qa-mainline064-run28/evidence/upstream-candidate28-reconciliation.json) ·
-[Fetch and history / Abruf und Historie](../../run/qa-mainline064-run28/evidence/upstream-current.log)
+[Upstream review / Upstream-Abgleich](../evidence/qa-mainline064-run28/evidence/upstream-candidate28-reconciliation.json) ·
+[Fetch and history / Abruf und Historie](../evidence/qa-mainline064-run28/evidence/upstream-current.log)
 
 **Candidate 28 startup prompts / Startmeldungen in Kandidat 28.**
 The locked CoD1 and UO executables from both packages match both guarded
@@ -274,9 +274,9 @@ Launcher nach einer Unterbrechung und zeigt den genauen Hinweis.
 Für den direkten Spielstart erklärt sie die drei Dialogoptionen. Drei
 gezielte Quelltests für alte Markierungsdateien und die lokale
 Chromium-Prüfung der neuen Texte bestanden.
-[Exact executable checks / Prüfung der Programmdateien](../../run/qa-mainline064-run28/evidence/hardware-dialog-site-audit.json) ·
-[Marker checks / Markierungsprüfung](../../run/qa-mainline064-run28/evidence/startup-guidance-check.json) ·
-[Website retest / Website-Nachtest](../../run/qa-mainline064-run28/evidence/site-browser-startup-guidance.json)
+[Exact executable checks / Prüfung der Programmdateien](../evidence/qa-mainline064-run28/evidence/hardware-dialog-site-audit.json) ·
+[Marker checks / Markierungsprüfung](../evidence/qa-mainline064-run28/evidence/startup-guidance-check.json) ·
+[Website retest / Website-Nachtest](../evidence/qa-mainline064-run28/evidence/site-browser-startup-guidance.json)
 
 **Native Windows source test / Nativer Windows-Quelltest.**
 The candidate 28 Python suite ran natively in Windows 11 QEMU with
@@ -302,7 +302,7 @@ Testdateien begrenzen ihre Plattformannahmen jetzt auf den jeweiligen
 Test. Der Nachtest lief mit isoliertem eingebettetem Python, den
 Kandidatenwerkzeugen und den drei Teständerungen. Die Release-Pakete
 bleiben bytegleich. Die gehostete CI mit Python 3.12 steht weiter aus.
-[Windows first run / Erster Windows-Lauf](../../run/qa-mainline064-run28/evidence/windows-source-qa/unittest.log)
+[Windows first run / Erster Windows-Lauf](../evidence/qa-mainline064-run28/evidence/windows-source-qa/unittest.log)
 
 The isolated retest removed all first-run failures. Its 459 tests
 reported 64 skips and one new intermittent error in the 300-request
@@ -328,10 +328,10 @@ gemeinsamen Leseweg. Diese Fassung bestand den gezielten Test mit 300
 Anfragen separat unter Linux und Windows. Die vier Testdateien stehen
 im lokalen Commit `7be358c1` auf Basis des Anleitungscommits. Laufzeit
 und Paketquellen sind unverändert.
-[Windows isolated retest / Isolierter Windows-Nachtest](../../run/qa-mainline064-run28/evidence/windows-source-qa-run2/unittest.log) ·
-[Full Windows result / Vollständiger Windows-Nachtest](../../run/qa-mainline064-run28/evidence/windows-source-qa-run3/result.json) ·
-[Final bridge check / Abschließender Bridge-Test](../../run/qa-mainline064-run28/evidence/windows-bridge-targeted-run6/result.json) ·
-[Test Git commit / Git-Commit der Tests](../../run/qa-mainline064-run28/evidence/test-source-commit.json)
+[Windows isolated retest / Isolierter Windows-Nachtest](../evidence/qa-mainline064-run28/evidence/windows-source-qa-run2/unittest.log) ·
+[Full Windows result / Vollständiger Windows-Nachtest](../evidence/qa-mainline064-run28/evidence/windows-source-qa-run3/result.json) ·
+[Final bridge check / Abschließender Bridge-Test](../evidence/qa-mainline064-run28/evidence/windows-bridge-targeted-run6/result.json) ·
+[Test Git commit / Git-Commit der Tests](../evidence/qa-mainline064-run28/evidence/test-source-commit.json)
 
 The complete Python/Qt suite from the exact local follow-up commit
 `7be358c1` finished on Linux with Python 3.12.16, PySide6 6.12.0 and
@@ -346,8 +346,8 @@ cryptography 50.0.2. Das Protokoll meldet OK mit 471 Tests und 55
 Python 3.12.10 und den festgelegten Abhängigkeiten (459 Tests, 64
 übersprungen). Beide Testordner wurden entfernt. Die gehostete CI steht
 noch aus.
-[Exact follow-up Linux suite / Linux-Suite aus dem Folgecommit](../../run/qa-mainline064-run28/evidence/exact-qa-followup-linux/result.json) ·
-[Exact follow-up Windows suite / Windows-Suite aus dem Folgecommit](../../run/qa-mainline064-run28/evidence/windows-source-qa312/result.json)
+[Exact follow-up Linux suite / Linux-Suite aus dem Folgecommit](../evidence/qa-mainline064-run28/evidence/exact-qa-followup-linux/result.json) ·
+[Exact follow-up Windows suite / Windows-Suite aus dem Folgecommit](../evidence/qa-mainline064-run28/evidence/windows-source-qa312/result.json)
 
 
 
@@ -362,7 +362,7 @@ den Skriptpool-Hook, das Laden von Spielressourcen, Lobby-Namen und
 die Spielordnersuche des Installers ab. Die Ordnersuche umfasst
 AnkerGames und einen Steam-Bibliothekspfad mit Unicode. Das temporäre
 Prüfverzeichnis wurde entfernt.
-[Native Windows probes / Native Windows-Prüfprogramme](../../run/qa-mainline064-run28/evidence/windows-native-probes/result.json)
+[Native Windows probes / Native Windows-Prüfprogramme](../evidence/qa-mainline064-run28/evidence/windows-native-probes/result.json)
 
 The separate Windows installer run used the packaged suite checker and
 four probes built from the exact candidate source. It reported OK with
@@ -379,7 +379,7 @@ und Unterbrechung sowie Fortsetzung eines WinINet-Downloads über
 Loopback. Die übersprungenen Fälle setzen ein Wine-Dateisystem mit
 Groß-/Kleinschreibung oder explizit konfigurierte alte Prüfer voraus.
 Das temporäre Verzeichnis wurde entfernt.
-[Native installer fixtures / Native Installer-Prüfungen](../../run/qa-mainline064-run28/evidence/windows-native-installer-probes/result.json)
+[Native installer fixtures / Native Installer-Prüfungen](../evidence/qa-mainline064-run28/evidence/windows-native-installer-probes/result.json)
 
 
 
@@ -400,7 +400,7 @@ geprüften Umfang gab es keine auffälligen Dateinamen oder Hinweise auf
 Zugangsdaten, auch in 94 kleinen Konfigurationseinträgen. Ausführbarer
 Code und tiefer eingebettete Inhalte sind separat zu betrachten. Die
 Weitergaberechte bleiben offen.
-[Nested content audit / Prüfung verschachtelter Inhalte](../../run/qa-mainline064-run28/evidence/nested-package-content-audit.json)
+[Nested content audit / Prüfung verschachtelter Inhalte](../evidence/qa-mainline064-run28/evidence/nested-package-content-audit.json)
 
 **Candidate 28 compact launcher finding and candidate 29 source fix /
 Launcher bei hoher Skalierung und Quellkorrektur für Kandidat 29.**
@@ -441,10 +441,10 @@ und scrollt bei wenig Platz direkt zur Schaltfläche. Alle 40 Launcher-Tests
 bestanden unter Linux. Unter Windows 11 QEMU bestanden ebenfalls alle 40 Tests mit nativem Qt bei 200 %.
 Die Nachtests mit neu gebauten Launchern und Paketen stehen aus.
 Die Paketprüfsummen von Kandidat 28 bleiben erhalten.
-[Windows capture / Windows-Aufnahme](../../run/qa-mainline064-run28/evidence/windows-launcher-scaling/de-2.png) ·
-[Source / Quellstand](../../run/qa-mainline064-run29/evidence/source-commit.json) ·
-[Linux launcher tests / Linux-Launcher-Tests](../../run/qa-mainline064-run28/evidence/linux-launcher-tailscale-layout.log) ·
-[Windows source tests / Windows-Quelltests](../../run/qa-mainline064-run28/evidence/windows-launcher-layout-native-run2/result.json)
+[Windows capture / Windows-Aufnahme](../evidence/qa-mainline064-run28/evidence/windows-launcher-scaling/de-2.png) ·
+[Source / Quellstand](../evidence/qa-mainline064-run29/evidence/source-commit.json) ·
+[Linux launcher tests / Linux-Launcher-Tests](../evidence/qa-mainline064-run28/evidence/linux-launcher-tailscale-layout.log) ·
+[Windows source tests / Windows-Quelltests](../evidence/qa-mainline064-run28/evidence/windows-launcher-layout-native-run2/result.json)
 
 **Candidate 28 Linux game display / Linux-Spielanzeige in Kandidat 28.**
 Eight of ten installed Pathfinder display cases passed on Wine with private
@@ -462,7 +462,7 @@ Bereitschaftsprüfung der Mission erreichte ihr Zeitlimit. Bei 1920×1080
 im Vollbild lud Wine OpenGL, worauf das Spiel die gewählten alten
 Grafikmodi verwarf. Im 4K-Gegentest war Pathfinder nach 134,06 Sekunden
 bereit. Das Spiel behielt die Anzeigeeinstellungen und endete regulär.
-[Display matrix / Anzeigematrix](../../run/qa-mainline064-run28/evidence/installed-display/result.json)
+[Display matrix / Anzeigematrix](../evidence/qa-mainline064-run28/evidence/installed-display/result.json)
 
 With the candidate 28 binaries, passing the saved 1920×1080 custom
 fullscreen mode on the command line brought Pathfinder up in 27.16
@@ -476,9 +476,9 @@ regulär. Quellcommit `1d2db0ec` für Kandidat 30 übergibt ausdrücklich
 gespeicherte benutzerdefinierte Vollbildmaße unter Linux/Wine an den
 UO-Renderer. Der Regressionstest prüft auch Automatikmodi und das
 Erzwingen des Fenstermodus über den Launcher. Der Vollbildstart aus dem installierten Linux-Paket für Kandidat 30 ist geprüft.
-[Fullscreen retest / Vollbild-Gegentest](../../run/qa-mainline064-run28/evidence/installed-display-retry/1920x1080-fullscreen/result.json) ·
-[Candidate 30 source / Quellstand](../../run/qa-mainline064-run30/evidence/source-commit.json) ·
-[4K retest / 4K-Gegentest](../../run/qa-mainline064-run28/evidence/installed-display-retry/3840x2160/result.json)
+[Fullscreen retest / Vollbild-Gegentest](../evidence/qa-mainline064-run28/evidence/installed-display-retry/1920x1080-fullscreen/result.json) ·
+[Candidate 30 source / Quellstand](../evidence/qa-mainline064-run30/evidence/source-commit.json) ·
+[4K retest / 4K-Gegentest](../evidence/qa-mainline064-run28/evidence/installed-display-retry/3840x2160/result.json)
 
 The exact candidate 30 source passed the Linux Python 3.12 suite
 with 472 cases and 55 skips. Windows 11 QEMU passed the 53 launcher GUI
@@ -486,8 +486,8 @@ and argument tests with native Qt at 200%. /
 Der genaue Quellstand für Kandidat 30 bestand den Linux-Testlauf mit
 Python 3.12 mit 472 Fällen und 55 übersprungenen Fällen. Windows 11
 QEMU bestand die 53 Launcher- und Argumenttests mit nativem Qt bei 200 %.
-[Linux suite / Linux-Testlauf](../../run/qa-mainline064-run30/evidence/exact-qa-followup-linux/result.json) ·
-[Windows launcher / Windows-Launcher](../../run/qa-mainline064-run30/evidence/windows-launcher-display-native/result.json)
+[Linux suite / Linux-Testlauf](../evidence/qa-mainline064-run30/evidence/exact-qa-followup-linux/result.json) ·
+[Windows launcher / Windows-Launcher](../evidence/qa-mainline064-run30/evidence/windows-launcher-display-native/result.json)
 
 All 36 C++ fixtures listed for AddressSanitizer and
 UndefinedBehaviorSanitizer in the workflow passed locally at candidate
@@ -497,7 +497,7 @@ Alle 36 C++-Prüffälle, für die der Workflow AddressSanitizer und
 UndefinedBehaviorSanitizer vorsieht, bestanden lokal am Commit
 `1d2db0ec`. Darunter sind die Regeln für Namensanzeigen. Die praktische
 Abnahme auf den Zielplattformen bleibt ein eigener Schritt.
-[C++ fixtures / C++-Prüffälle](../../run/qa-mainline064-run30/evidence/exact-native-sanitizers/result.json)
+[C++ fixtures / C++-Prüffälle](../evidence/qa-mainline064-run30/evidence/exact-native-sanitizers/result.json)
 
 The full Python 3.12 source suite at the same commit ran in Windows 11
 QEMU with 395 passes and 65 skips. This is separate from the native Qt
@@ -505,7 +505,7 @@ QEMU with 395 passes and 65 skips. This is separate from the native Qt
 Der vollständige Python-3.12-Quelltestlauf am selben Commit lief unter
 Windows 11 QEMU mit 395 bestandenen und 65 übersprungenen Fällen.
 Die 53 gezielten Launcher-Tests mit nativem Qt bei 200 % liefen separat.
-[Windows source suite / Windows-Quelltestlauf](../../run/qa-mainline064-run30/evidence/windows-source-qa312/result.json)
+[Windows source suite / Windows-Quelltestlauf](../evidence/qa-mainline064-run30/evidence/windows-source-qa312/result.json)
 
 
 Candidate 30 passed the archive and embedded-file digest checks. The
@@ -532,13 +532,13 @@ wurden 45 Originaleinträge wiederhergestellt und zwei persönliche Dateien
 blieben erhalten. Im vorbereiteten deutschen
 Linux-Launcher waren nach Auswahl von Tailscale bei 1366×768 und 200 %
 die Tailscale-Schaltfläche und der Kampagnenstart gleichzeitig sichtbar.
-[Candidate archives / Kandidatenarchive](../../run/qa-mainline064-run30/evidence/integrated-package-result.json) ·
-[Frozen Tailscale screenshot / Tailscale-Aufnahme](../../run/qa-mainline064-run30/evidence/frozen-tailscale-panel-run2/after-selection.png) ·
-[Linux launcher scaling / Launcher-Skalierung unter Linux](../../run/qa-mainline064-run30/evidence/linux-launcher-scaling/result.json) ·
-[First installed fullscreen test / Erster Vollbildtest aus dem installierten Paket](../../run/qa-mainline064-run30/evidence/linux-installed-fullscreen/result.json) ·
-[Installed fullscreen repeat / Vollbild-Nachtest aus dem installierten Paket](../../run/qa-mainline064-run30/evidence/linux-lifecycle-run2/linux-installed-fullscreen/result.json) ·
-[Initial Linux lifecycle / Erster Linux-Installationszyklus](../../run/qa-mainline064-run30/evidence/linux-uninstall-package-result.json) ·
-[Repeat Linux lifecycle / Wiederholter Linux-Installationszyklus](../../run/qa-mainline064-run30/evidence/linux-lifecycle-run2/linux-uninstall-package-result.json)
+[Candidate archives / Kandidatenarchive](../evidence/qa-mainline064-run30/evidence/integrated-package-result.json) ·
+[Frozen Tailscale screenshot / Tailscale-Aufnahme](../evidence/qa-mainline064-run30/evidence/frozen-tailscale-panel-run2/after-selection.png) ·
+[Linux launcher scaling / Launcher-Skalierung unter Linux](../evidence/qa-mainline064-run30/evidence/linux-launcher-scaling/result.json) ·
+[First installed fullscreen test / Erster Vollbildtest aus dem installierten Paket](../evidence/qa-mainline064-run30/evidence/linux-installed-fullscreen/result.json) ·
+[Installed fullscreen repeat / Vollbild-Nachtest aus dem installierten Paket](../evidence/qa-mainline064-run30/evidence/linux-lifecycle-run2/linux-installed-fullscreen/result.json) ·
+[Initial Linux lifecycle / Erster Linux-Installationszyklus](../evidence/qa-mainline064-run30/evidence/linux-uninstall-package-result.json) ·
+[Repeat Linux lifecycle / Wiederholter Linux-Installationszyklus](../evidence/qa-mainline064-run30/evidence/linux-lifecycle-run2/linux-uninstall-package-result.json)
 
 The candidate 30 content audit checked both staged suite inventories,
 22 PK3 archives, 94 small configuration records, the outer PyInstaller
@@ -551,7 +551,7 @@ die äußeren PyInstaller-Einträge des Linux-Setups und beider Launcher
 sowie Pfade im vorbereiteten AppDir. Unter diesen Einträgen fanden sich keine
 auffälligen Dateinamen oder Zugangsdatenmuster. Die Nachweise zur
 Weitergabe der Drittinhalte stehen aus.
-[Content audit / Inhaltsprüfung](../../run/qa-mainline064-run30/evidence/nested-package-content-audit.json)
+[Content audit / Inhaltsprüfung](../evidence/qa-mainline064-run30/evidence/nested-package-content-audit.json)
 
 The Windows 11 QEMU command-line installation, repair and uninstall
 run passed on candidate 30. The installed launcher verified all four
@@ -568,8 +568,8 @@ von 976×704 auf einer Arbeitsfläche mit 1024×768. Die drei geprüften
 Dateien blieben nach der Deinstallationsvorschau unverändert. Beide persönlichen
 Dateien blieben erhalten und die vorhandene QA-Startmenüverknüpfung
 wurde wiederhergestellt. Die temporäre Testinstallation wurde entfernt.
-[Windows lifecycle / Windows-Installationszyklus](../../run/qa-mainline064-run30/evidence/windows-installed-lifecycle.json) ·
-[Installed Windows launcher / Installierter Windows-Launcher](../../run/qa-mainline064-run30/evidence/windows-installed-launcher-compact.png)
+[Windows lifecycle / Windows-Installationszyklus](../evidence/qa-mainline064-run30/evidence/windows-installed-lifecycle.json) ·
+[Installed Windows launcher / Installierter Windows-Launcher](../evidence/qa-mainline064-run30/evidence/windows-installed-launcher-compact.png)
 
 Six English and German host, join and Tailscale screenshots now use
 launcher build `9844d79f`, with example paths and addresses. The local
@@ -582,8 +582,8 @@ Beispielpfade und -adressen. Der lokale Pages-Build bei
 `ffe596f4` prüfte 282 interne Verweise und öffnete die neuen
 Tailscale-Aufnahmen in beiden Sprachen in der Bildansicht. Die Anleitung
 zum Steam-Eintrag verweist auf die zusammenhängende CoDCoop-Kampagne.
-[Launcher captures / Launcher-Aufnahmen](../../run/qa-mainline064-run30/evidence/launcher-guide-run2/result.json) ·
-[Browser check / Browserprüfung](../../run/qa-mainline064-run30/evidence/site-browser-guide-commit.json)
+[Launcher captures / Launcher-Aufnahmen](../evidence/qa-mainline064-run30/evidence/launcher-guide-run2/result.json) ·
+[Browser check / Browserprüfung](../evidence/qa-mainline064-run30/evidence/site-browser-guide-commit.json)
 
 Candidate 30 also passed four-player Linux/Wine play over loopback UDP
 in UO Training. The test used archive-verified launcher files, original
@@ -597,7 +597,7 @@ Launcher-Dateien, Originalspielinhalte aus einer gekennzeichneten
 Installation und neu erstellte Installationsbelege. Der Host meldete
 vier Spieler, alle Gäste behielten eigene Plätze und alle vier Spiele
 endeten regulär. Die isolierten Testordner wurden entfernt.
-[Four-player retest / Vier-Spieler-Nachtest](../../run/qa-mainline064-run30/evidence/installed-four-player/result.json)
+[Four-player retest / Vier-Spieler-Nachtest](../evidence/qa-mainline064-run30/evidence/installed-four-player/result.json)
 
 Repackaging the already built installer and suite for each platform
 produced byte-identical candidate 30 AppImage and Windows ZIP archives.
@@ -614,10 +614,10 @@ geschlossene Auflösungsauswahl blieb der eingestellte Wert erhalten.
 Eine Prüfung der äußeren Archive ergab in den geprüften Dateien keine
 auffälligen Namen oder Zugangsdatenmuster. Die 21 geprüften Drittdateien
 sind weiterhin enthalten.
-[Linux repack / Erneutes Linux-Paketieren](../../run/qa-mainline064-run30/evidence/linux-outer-repack-result.json) ·
-[Windows repack / Erneutes Windows-Paketieren](../../run/qa-mainline064-run30/evidence/windows-outer-repack-result.json) ·
-[Linux setup navigation / Linux-Setup-Navigation](../../run/qa-mainline064-run30/evidence/linux-setup-wheel/result.json) ·
-[Outer archives / Äußere Archive](../../run/qa-mainline064-run30/evidence/release-content-audit.json)
+[Linux repack / Erneutes Linux-Paketieren](../evidence/qa-mainline064-run30/evidence/linux-outer-repack-result.json) ·
+[Windows repack / Erneutes Windows-Paketieren](../evidence/qa-mainline064-run30/evidence/windows-outer-repack-result.json) ·
+[Linux setup navigation / Linux-Setup-Navigation](../evidence/qa-mainline064-run30/evidence/linux-setup-wheel/result.json) ·
+[Outer archives / Äußere Archive](../evidence/qa-mainline064-run30/evidence/release-content-audit.json)
 
 The first candidate 30 Windows loopback run stopped while preparing the
 host test fixture. The same frozen launcher created its receipt when
@@ -634,9 +634,9 @@ Auch die erste nichtinteraktive Prüfung der Windows-Setup-Navigation
 konnte die Schaltfläche auf der Ordnerseite nicht lesen. Der Nachtest
 wartet auf die Seite und protokolliert Win32-Fehler. Die beiden ersten
 Versuche belegen keinen erfolgreichen Spiel- oder Setup-Navigationstest.
-[First Windows pair run / Erster Windows-Paartest](../../run/qa-mainline064-run30/evidence/windows-local-pair/result.json) ·
-[Seal diagnostic / Prüfung des Installationsbelegs](../../run/qa-mainline064-run30/evidence/windows-local-pair/seal-diagnostic.log) ·
-[First setup probe / Erste Setup-Prüfung](../../run/qa-mainline064-run30/evidence/windows-native-setup-navigation.log)
+[First Windows pair run / Erster Windows-Paartest](../evidence/qa-mainline064-run30/evidence/windows-local-pair/result.json) ·
+[Seal diagnostic / Prüfung des Installationsbelegs](../evidence/qa-mainline064-run30/evidence/windows-local-pair/seal-diagnostic.log) ·
+[First setup probe / Erste Setup-Prüfung](../evidence/qa-mainline064-run30/evidence/windows-native-setup-navigation.log)
 
 The Windows pair retry passed on candidate 30. Both isolated Windows
 players in the same Windows 11 QEMU VM reached United Fronts `grave`
@@ -651,7 +651,7 @@ Beide Spiele blieben bereit, während ihre Zeiten fortschritten. Beide
 endeten mit Code 0 und die Testkopien wurden entfernt. Der Nachweis
 gilt für Windows in derselben VM. Der plattformübergreifende Nachtest wird separat
 erfasst.
-[Windows pair retry / Windows-Paar-Nachtest](../../run/qa-mainline064-run30/evidence/windows-local-pair-run2/result.json)
+[Windows pair retry / Windows-Paar-Nachtest](../evidence/qa-mainline064-run30/evidence/windows-local-pair-run2/result.json)
 
 The candidate 30 Windows 11 QEMU host and Linux/Wine guest completed
 the late join via a local QEMU UDP forward. The guest started in SP
@@ -664,8 +664,8 @@ SP Improved, wechselte automatisch zu United Fronts und trat der
 laufenden Mission `grave` nach 56 Sekunden bei. Der Host behielt seinen
 Spielprozess. Alle Spiele endeten regulär, und beide Testkopien wurden
 entfernt.
-[Mixed late join / Plattformübergreifender Beitritt](../../run/qa-mainline064-run30/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Fixture cleanup / Bereinigung](../../run/qa-mainline064-run30/evidence/mixed-fixtures/cleanup.json)
+[Mixed late join / Plattformübergreifender Beitritt](../evidence/qa-mainline064-run30/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Fixture cleanup / Bereinigung](../evidence/qa-mainline064-run30/evidence/mixed-fixtures/cleanup.json)
 
 The reverse candidate 30 pairing passed too. The Linux/Wine host
 was already playing United Fronts `kuban1`. The Windows 11 QEMU guest
@@ -680,8 +680,8 @@ in SP Improved, wechselte zu United Fronts und trat nach 56,9 Sekunden
 über das lokale QEMU-NAT demselben Host-Spiel bei. Alle Prozesse endeten
 regulär und beide temporären Spielkopien wurden entfernt. Damit sind die
 vier lokalen Host/Gast-Kombinationen für diesen Kandidaten geprüft.
-[Linux-host late join / Beitritt zum Linux-Host](../../run/qa-mainline064-run30/evidence/late-join-mixed/mixed-package-late-join.json) ·
-[Fixture cleanup / Bereinigung](../../run/qa-mainline064-run30/evidence/mixed-fixtures-reverse/cleanup.json)
+[Linux-host late join / Beitritt zum Linux-Host](../evidence/qa-mainline064-run30/evidence/late-join-mixed/mixed-package-late-join.json) ·
+[Fixture cleanup / Bereinigung](../evidence/qa-mainline064-run30/evidence/mixed-fixtures-reverse/cleanup.json)
 
 The first candidate 30 Linux/Wine recovery test archived the synthetic
 previous-exit marker and reached Pathfinder at 800×600. It refreshed the
@@ -700,8 +700,8 @@ bevor die Hardwarewerte verändert werden. Auch die zweite nichtinteraktive
 Windows-Setup-Prüfung konnte die Bedienelemente nicht bestätigen. Die
 nächste Prüfung adressiert ausschließlich das QA-Setup-Fenster aus der
 Desktop-Sitzung der Windows-VM.
-[Linux startup recovery / Linux-Wiederanlauf](../../run/qa-mainline064-run30/evidence/startup-recovery-linux/result.json) ·
-[Second Windows setup probe / Zweite Windows-Setup-Prüfung](../../run/qa-mainline064-run30/evidence/windows-native-setup-navigation-run2.log)
+[Linux startup recovery / Linux-Wiederanlauf](../evidence/qa-mainline064-run30/evidence/startup-recovery-linux/result.json) ·
+[Second Windows setup probe / Zweite Windows-Setup-Prüfung](../evidence/qa-mainline064-run30/evidence/windows-native-setup-navigation-run2.log)
 
 The follow-up Windows setup test passed in the Windows 11 VM's
 desktop session. Next and Back worked via direct Windows messages.
@@ -723,8 +723,8 @@ archivierte Kandidat 30 die nachgestellte Markierung des letzten
 Spielendes und löste den UO-Hardware-Dialogpfad aus. Das Spiel startete
 mit den vorhandenen Einstellungen in Pathfinder bei 800×600 und
 endete regulär. Beide Testkopien wurden entfernt.
-[Windows desktop setup / Windows-Setup am Desktop](../../run/qa-mainline064-run30/evidence/windows-native-setup-navigation-desktop.json) ·
-[Linux recovery retry / Linux-Wiederanlauf-Nachtest](../../run/qa-mainline064-run30/evidence/startup-recovery-linux-run2/result.json)
+[Windows desktop setup / Windows-Setup am Desktop](../evidence/qa-mainline064-run30/evidence/windows-native-setup-navigation-desktop.json) ·
+[Linux recovery retry / Linux-Wiederanlauf-Nachtest](../evidence/qa-mainline064-run30/evidence/startup-recovery-linux-run2/result.json)
 
 The native Windows 11 QEMU UO startup repeat also passed with the
 candidate 30 frozen launcher. The engine took the hardware-change
@@ -738,7 +738,7 @@ der Hardware-Abfrage und behielt die gespeicherte Fenstergröße 800×600
 und Lautstärke 0,37. Der Launcher archivierte die nachgestellte Markierung eines
 unsauberen Spielendes, Pathfinder wurde bereit und das Spiel endete
 regulär. Die temporäre Testkopie wurde entfernt.
-[Native Windows recovery / Nativer Windows-Wiederanlauf](../../run/qa-mainline064-run30/evidence/windows-hardware-recovery.json)
+[Native Windows recovery / Nativer Windows-Wiederanlauf](../evidence/qa-mainline064-run30/evidence/windows-hardware-recovery.json)
 
 The installed candidate 31 Linux/Wine launcher also passed the UO recovery
 probe under Xvfb. It archived a synthetic previous-exit marker and
@@ -756,8 +756,8 @@ vorhandenen Einstellungen fort. Pathfinder öffnete sich im Fenster bei 800×600
 Die Testlautstärke blieb erhalten, die Hardwarewerte wurden aktualisiert
 und das Spiel endete regulär. Die temporäre Testinstallation wurde entfernt.
 Der Lauf belegt den Start von SP Improved mit der UO-Engine aus dem Paket unter Wine.
-[Candidate 31 Linux recovery / Linux-Wiederanlauf in Kandidat 31](../../run/qa-mainline064-run31/evidence/startup-recovery-linux-run2/result.json) ·
-[Managed startup events / Startprotokoll des Launchers](../../run/qa-mainline064-run31/evidence/startup-recovery-linux-run2/800x600/events.jsonl)
+[Candidate 31 Linux recovery / Linux-Wiederanlauf in Kandidat 31](../evidence/qa-mainline064-run31/evidence/startup-recovery-linux-run2/result.json) ·
+[Managed startup events / Startprotokoll des Launchers](../evidence/qa-mainline064-run31/evidence/startup-recovery-linux-run2/800x600/events.jsonl)
 
 The native candidate 31 Windows launcher independently passed the
 same SP Improved recovery case in the Windows 11 QEMU desktop session.
@@ -773,7 +773,7 @@ die Lautstärke 0,37 blieben erhalten. Die Engine verarbeitete die
 geänderte Hardware. Nach dem regulären
 Spielende wurde die Testinstallation entfernt. Geprüft wurde die
 UO-Engine. Der entsprechende CoD1-Laufzeittest steht aus.
-[Candidate 31 Windows recovery / Windows-Wiederanlauf in Kandidat 31](../../run/qa-mainline064-run31/evidence/windows-hardware-recovery.json)
+[Candidate 31 Windows recovery / Windows-Wiederanlauf in Kandidat 31](../evidence/qa-mainline064-run31/evidence/windows-hardware-recovery.json)
 
 An independent launcher rebuild found a reproducibility gap in candidate
 30. The Linux startup-library ZIP and the Windows startup-library ZIP,
@@ -799,10 +799,10 @@ der ausführbaren Launcher-Datei. Die temporären Build-Verzeichnisse wurden
 entfernt. Die Linux-Tests mit Python 3.12 für den exakten Kandidaten liefen
 ohne Fehler. Von 472 Tests wurden 55 übersprungen. Installation und Reparatur
 der finalen Pakete werden separat geprüft.
-[Candidate 30 rebuild / Neubau von Kandidat 30](../../run/qa-mainline064-run30/evidence/launcher-rebuild/result.json) ·
-[Candidate 31 source / Quellstand von Kandidat 31](../../run/qa-mainline064-run31/evidence/source-commit.json) ·
-[Candidate 31 rebuild / Neubau von Kandidat 31](../../run/qa-mainline064-run31/evidence/launcher-rebuild/result.json) ·
-[Candidate 31 Linux source tests / Linux-Quelltests von Kandidat 31](../../run/qa-mainline064-run31/evidence/exact-qa-followup-linux/result.json)
+[Candidate 30 rebuild / Neubau von Kandidat 30](../evidence/qa-mainline064-run30/evidence/launcher-rebuild/result.json) ·
+[Candidate 31 source / Quellstand von Kandidat 31](../evidence/qa-mainline064-run31/evidence/source-commit.json) ·
+[Candidate 31 rebuild / Neubau von Kandidat 31](../evidence/qa-mainline064-run31/evidence/launcher-rebuild/result.json) ·
+[Candidate 31 Linux source tests / Linux-Quelltests von Kandidat 31](../evidence/qa-mainline064-run31/evidence/exact-qa-followup-linux/result.json)
 
 The Windows ZIP and Linux AppImage from candidate 31 (`aaca7ff9`) passed
 the archive inventory and SHA-256 checks. The embedded runtime locks verify
@@ -822,10 +822,10 @@ Das Linux-Setup-Programm unterscheidet sich vom Programm aus dem älteren
 Skalierungstest. Die Installationsabnahme beider Pakete und der
 Neubau beider Installer werden separat geprüft. Für die ausgewählten
 Drittdateien sind weiterhin Nachweise zur Weitergabe erforderlich.
-[Archive verification / Archivprüfung](../../run/qa-mainline064-run31/evidence/package-content.json) ·
-[Artifact SHA-256 / Artefaktprüfsummen](../../run/qa-mainline064-run31/installers/SHA256SUMS) ·
-[Linux setup ABI / Linux-Setup-ABI](../../run/qa-mainline064-run31/evidence/linux-setup-abi.json) ·
-[Checksum results / Ergebnis der Prüfsummenprüfung](../../run/qa-mainline064-run31/evidence/package-checksums.log)
+[Archive verification / Archivprüfung](../evidence/qa-mainline064-run31/evidence/package-content.json) ·
+[Artifact SHA-256 / Artefaktprüfsummen](../evidence/qa-mainline064-run31/installers/SHA256SUMS) ·
+[Linux setup ABI / Linux-Setup-ABI](../evidence/qa-mainline064-run31/evidence/linux-setup-abi.json) ·
+[Checksum results / Ergebnis der Prüfsummenprüfung](../evidence/qa-mainline064-run31/evidence/package-checksums.log)
 
 The internal artifact inventory verifies the two player packages, the
 corresponding YAP source archive and the Windows setup executable against
@@ -845,7 +845,7 @@ den Kandidatenquellstand und den lokal geprüften Dokumentationscommit
 mit den Dateien. Sie kennzeichnet die Herkunfts-JSON des Installers und
 das Reparaturdelta als interne Arbeitsdateien außerhalb der vier
 Kandidatenartefakte.
-[Candidate artifact inventory / Artefaktliste des Kandidaten](../../run/qa-mainline064-run31/evidence/candidate-artifact-inventory31.json)
+[Candidate artifact inventory / Artefaktliste des Kandidaten](../evidence/qa-mainline064-run31/evidence/candidate-artifact-inventory31.json)
 
 Both archived launchers embed version `0.6.4` and build `6822d3fc`.
 Their executable digests match the package runtime locks. The archived
@@ -869,9 +869,9 @@ Konfigurationseinträge.
 Die temporäre Extraktion wurde entfernt. Die 21 bereits erfassten
 Drittdateien sind mit den geprüften Dateiprüfsummen enthalten. Für ihre
 Weitergabe sind separate Nachweise erforderlich.
-[Version consistency / Versionsabgleich](../../run/qa-mainline064-run31/evidence/version-consistency.json) ·
-[Archive content / Archivinhalte](../../run/qa-mainline064-run31/evidence/release-content-audit.json) ·
-[Nested content / Verschachtelte Inhalte](../../run/qa-mainline064-run31/evidence/nested-package-content-audit.json)
+[Version consistency / Versionsabgleich](../evidence/qa-mainline064-run31/evidence/version-consistency.json) ·
+[Archive content / Archivinhalte](../evidence/qa-mainline064-run31/evidence/release-content-audit.json) ·
+[Nested content / Verschachtelte Inhalte](../evidence/qa-mainline064-run31/evidence/nested-package-content-audit.json)
 
 The 21 selected files include two campaign mod archives, two visual mod
 archives, seven English game language archives, and ten executables or
@@ -892,7 +892,7 @@ mit der mitgelieferten PK3 steht aus. Der United-Fronts-Download, die
 Steamworks-SDK-Anleitung und die Lizenzseite von RAD sind bei den
 geprüften Pfaden verzeichnet. Der Nachweis zur Weitergabe der konkreten
 mitgelieferten Dateien steht aus.
-[Candidate file groups / Dateigruppen des Kandidaten](../../run/qa-mainline064-run31/evidence/candidate31-distribution-input-groups.json) ·
+[Candidate file groups / Dateigruppen des Kandidaten](../evidence/qa-mainline064-run31/evidence/candidate31-distribution-input-groups.json) ·
 [SP Improved](https://www.moddb.com/mods/singleplayer-improved/downloads/singleplayer-improved-15-full) ·
 [United Fronts](https://www.moddb.com/mods/call-of-duty-united-fronts/downloads/united-fronts-11) ·
 [Steamworks SDK](https://partner.steamgames.com/doc/sdk/api) ·
@@ -907,7 +907,7 @@ Bei der Verbindungsprüfung für Kandidat 31 lag die einzige IPv4-Standardroute
 auf der kabelgebundenen Linux-Schnittstelle. Die Windows-Test-VM nutzt das
 QEMU-NAT-Gateway. Das WLAN des Hosts war getrennt. Ein zweiter Internetzugang
 wurde damit noch nicht nachgewiesen.
-[Connection preflight / Vorprüfung der Verbindungen](../../run/qa-mainline064-run31/evidence/external-connectivity-preflight.json)
+[Connection preflight / Vorprüfung der Verbindungen](../evidence/qa-mainline064-run31/evidence/external-connectivity-preflight.json)
 
 The candidate 31 Linux launcher selected Public IPv4 and ran **Find and
 copy** in English on private Xvfb. The live HTTPS result matched a separate curl
@@ -928,7 +928,7 @@ aufbewahrt.
 Damit sind Abruf und Kopieren belegt. Öffentliche Erreichbarkeit,
 Spielbeitritt über zwei getrennte Internetwege und die Aktion im
 gepackten Windows-Launcher sind eigene Prüffälle.
-[Live lookup and clipboard / Live-Abruf und Zwischenablage](../../run/qa-mainline064-run31/evidence/packaged-linux-public-ipv4-clipboard31.json)
+[Live lookup and clipboard / Live-Abruf und Zwischenablage](../evidence/qa-mainline064-run31/evidence/packaged-linux-public-ipv4-clipboard31.json)
 
 On Windows 11 QEMU, the exact candidate 31 packaged launcher worker
 returned a live public IPv4 over its inherited output pipe. A separate
@@ -941,7 +941,7 @@ Kandidat 31 die öffentliche IPv4 über die geerbte Standardausgabe.
 Eine separate Anfrage mit `curl.exe` beim selben Dienst lieferte
 dieselbe Adresse. Der Test bewahrte keine Adresse auf. Der separate
 Windows-GUI-Test für Klick und Zwischenablage steht noch aus.
-[Windows IPv4 worker / Windows-IPv4-Worker](../../run/qa-mainline064-run31/evidence/packaged-windows-public-ipv4-worker31.json)
+[Windows IPv4 worker / Windows-IPv4-Worker](../evidence/qa-mainline064-run31/evidence/packaged-windows-public-ipv4-worker31.json)
 
 The first exact Windows source run reached its 330-second runner deadline
 while processing the 300-request native bridge worker test. The partial log
@@ -958,9 +958,9 @@ vollständige Suite unter Windows 11 in QEMU innerhalb des erweiterten
 Zeitlimits von 720 Sekunden aus. Der Bericht weist 460 Tests aus. 65 wurden
 übersprungen, die übrigen bestanden. Der Test mit 300 Anfragen bestand.
 Die temporäre Umgebung des Wiederholungslaufs wurde entfernt.
-[Partial Windows source run / Unvollständiger Windows-Quelltest](../../run/qa-mainline064-run31/evidence/windows-source-qa312/remote-invocation.log) ·
-[Fixture cleanup / Bereinigung der Testumgebung](../../run/qa-mainline064-run31/evidence/windows-source-qa312/timeout-fixture-cleanup.log) ·
-[Windows source retry / Windows-Quelltest im Wiederholungslauf](../../run/qa-mainline064-run31/evidence/windows-source-qa312-run2/result.json)
+[Partial Windows source run / Unvollständiger Windows-Quelltest](../evidence/qa-mainline064-run31/evidence/windows-source-qa312/remote-invocation.log) ·
+[Fixture cleanup / Bereinigung der Testumgebung](../evidence/qa-mainline064-run31/evidence/windows-source-qa312/timeout-fixture-cleanup.log) ·
+[Windows source retry / Windows-Quelltest im Wiederholungslauf](../evidence/qa-mainline064-run31/evidence/windows-source-qa312-run2/result.json)
 
 The 36 native C++ ASan and UBSan results from candidate 30 use the same
 test commands, input trees and compilation files as candidate 31. The
@@ -976,7 +976,7 @@ Plattformen auch bei allen 136 Prüfsummen außerhalb des Launchers dem
 vorherigen Kandidaten, einschließlich Core und YAP. Damit ist der frühere
 Sanitizer-Lauf denselben Eingaben zugeordnet. Laufzeitabnahme und
 gehostete CI werden separat geprüft.
-[Native input equivalence / Abgleich der nativen Testeingaben](../../run/qa-mainline064-run31/evidence/native-sanitizer-input-equivalence.json)
+[Native input equivalence / Abgleich der nativen Testeingaben](../evidence/qa-mainline064-run31/evidence/native-sanitizer-input-equivalence.json)
 
 The candidate 31 Linux/Wine four-player retest passed United Offensive
 Training over local loopback UDP. The three guests occupied separate
@@ -991,7 +991,7 @@ getrennte Plätze und erhielten fortlaufend neuere Spielzustände.
 Der Host zählte vier Spieler. Alle vier Spiele endeten regulär und die
 temporären Testumgebungen wurden entfernt. Der gemessene Abschnitt
 umfasste 5,2 Sekunden Spielzeit.
-[Four-player runtime / Vier-Spieler-Laufzeit](../../run/qa-mainline064-run31/evidence/installed-four-player/result.json)
+[Four-player runtime / Vier-Spieler-Laufzeit](../evidence/qa-mainline064-run31/evidence/installed-four-player/result.json)
 
 The same-platform Windows retest passed with two candidate 31 games
 inside one Windows 11 QEMU guest over local loopback UDP. Both instances
@@ -1004,7 +1004,7 @@ derselben Windows-11-VM unter QEMU über lokales Loopback-UDP. Beide
 Instanzen meldeten United Fronts `grave` als bereit zur Darstellung. Der Host zählte zwei Spieler,
 der Gast trat bei und beide Instanzen liefen weiter. Beide Spielprozesse
 endeten mit Exitcode null. Die temporäre Testumgebung wurde entfernt.
-[Windows-to-Windows runtime / Laufzeit Windows zu Windows](../../run/qa-mainline064-run31/evidence/windows-local-pair-run2/result.json)
+[Windows-to-Windows runtime / Laufzeit Windows zu Windows](../evidence/qa-mainline064-run31/evidence/windows-local-pair-run2/result.json)
 
 A native Win32 probe compiled the exact candidate Steam display
 conversion and lobby serialization helpers. It preserved `Jäger`,
@@ -1027,7 +1027,7 @@ gleichem Anzeigenamen behielten getrennte Lobby-Einträge. Die Namen
 blieben beim Kodieren und Dekodieren erhalten. Die Probe verwendete
 synthetische Eingaben. Echte Steam-Profile und Spielglyphen werden
 separat geprüft.
-[Native name and lobby probe / Native Namens- und Lobby-Probe](../../run/qa-mainline064-run31/evidence/native-name-check/result.json)
+[Native name and lobby probe / Native Namens- und Lobby-Probe](../evidence/qa-mainline064-run31/evidence/native-name-check/result.json)
 
 Guide commit `e2f16d9a` explains the Steam character and fallback behavior
 in both languages. The exact local site build passed the same 282-reference
@@ -1046,8 +1046,8 @@ der Testvorbereitung falsch geschrieben war. Beide Testinstallationen
 wurden entfernt. Die verbliebenen Vorbereitungsskripte wurden nach
 Prüfsummenabgleich entfernt. Der korrigierte Testtreiber wurde für den
 Wiederholungslauf eingeplant.
-[Name guide browser check / Browserprüfung der Namensanleitung](../../run/qa-mainline064-run31/evidence/site-browser-name-guide-exact.json) ·
-[Initial mixed fixture preparation / Erste gemischte Testvorbereitung](../../run/qa-mainline064-run31/evidence/mixed-matrix-attempt1/mixed-matrix-result.json)
+[Name guide browser check / Browserprüfung der Namensanleitung](../evidence/qa-mainline064-run31/evidence/site-browser-name-guide-exact.json) ·
+[Initial mixed fixture preparation / Erste gemischte Testvorbereitung](../evidence/qa-mainline064-run31/evidence/mixed-matrix-attempt1/mixed-matrix-result.json)
 
 On candidate 31, the Windows 11 QEMU host was already playing United
 Fronts on `grave`. The installed Linux guest started in SP Improved,
@@ -1066,8 +1066,8 @@ Gast-Launchers waren beide bereit. Der Host meldete zwei
 Spieler und bei beiden lief dieselbe Mission. Alle drei Spielprozesse
 endeten regulär und beide Testinstallationen wurden entfernt. Die
 Verbindung lief über lokale QEMU-Loopback-UDP-Weiterleitung.
-[Candidate 31 Windows host / Windows-Host in Kandidat 31](../../run/qa-mainline064-run31/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Fixture cleanup / Bereinigung](../../run/qa-mainline064-run31/evidence/mixed-fixtures/cleanup.json)
+[Candidate 31 Windows host / Windows-Host in Kandidat 31](../evidence/qa-mainline064-run31/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Fixture cleanup / Bereinigung](../evidence/qa-mainline064-run31/evidence/mixed-fixtures/cleanup.json)
 
 With roles reversed, the Linux/Wine host was already playing United
 Fronts on `kuban1`. The Windows 11 QEMU guest started in SP Improved,
@@ -1085,8 +1085,8 @@ waren beide Spieler bereit. Der Host meldete zwei Spieler. Alle drei
 Spielprozesse endeten regulär und beide Testinstallationen wurden
 entfernt. Für Kandidat 31 sind damit alle vier Windows-/Linux-Paarungen
 über direktes UDP in der lokalen Testumgebung belegt.
-[Candidate 31 Linux host / Linux-Host in Kandidat 31](../../run/qa-mainline064-run31/evidence/late-join-mixed/mixed-package-late-join.json) ·
-[Candidate 31 mixed matrix / Gemischte Matrix für Kandidat 31](../../run/qa-mainline064-run31/evidence/mixed-matrix-result.json)
+[Candidate 31 Linux host / Linux-Host in Kandidat 31](../evidence/qa-mainline064-run31/evidence/late-join-mixed/mixed-package-late-join.json) ·
+[Candidate 31 mixed matrix / Gemischte Matrix für Kandidat 31](../evidence/qa-mainline064-run31/evidence/mixed-matrix-result.json)
 
 Candidate 31 displayed Jäger and François in United Offensive Training
 with two packaged Linux/Wine instances over loopback UDP. Turning labels
@@ -1112,9 +1112,9 @@ die neue Aufnahme in beiden Sprachen, prüfte ihre Größe und stellte
 nach dem Schließen den Tastaturfokus wieder her. Die Darstellung im
 Windows-Spiel, echte Steam-Namen, entfernte oder verdeckte Mitspieler
 und die übrigen Missionsübergänge sind eigene Abnahmefälle.
-[Runtime evidence / Laufzeitnachweis](../../run/qa-mainline064-run31/evidence/nameplate-visual/result.json) ·
+[Runtime evidence / Laufzeitnachweis](../evidence/qa-mainline064-run31/evidence/nameplate-visual/result.json) ·
 [Guest view / Sicht des Gasts](../screenshots/coop-training.jpg) ·
-[Browser check / Browserprüfung](../../run/qa-mainline064-run31/evidence/site-browser-nameplate-guide-exact.json)
+[Browser check / Browserprüfung](../evidence/qa-mainline064-run31/evidence/site-browser-nameplate-guide-exact.json)
 
 A separate native unit check at the candidate 31 source revision passed
 with AddressSanitizer and UndefinedBehaviorSanitizer. Assertions cover
@@ -1128,7 +1128,7 @@ die Distanzgrenze bei 1536 Einheiten, die Änderung der Schriftgröße mit
 der Entfernung, ungültige Koordinaten, Breitbild und kleinere
 Bildbereiche ab. Ein Lauf im installierten Spiel für Entfernung und
 Sichtblockaden ist separat eingeplant.
-[Native projection assertions / Native Projektionsprüfung](../../run/qa-mainline064-run31/evidence/nameplate-projection-native.json)
+[Native projection assertions / Native Projektionsprüfung](../evidence/qa-mainline064-run31/evidence/nameplate-projection-native.json)
 
 The candidate 31 packaged Linux/Wine geometry run observed a projected
 human teammate at about 1,400 game units. The world trace hit an obstacle
@@ -1152,9 +1152,9 @@ als die Namensfelder beim Gast noch leer waren. Alle drei Spielprozesse
 endeten regulär und die Testinstallationen wurden entfernt. Der
 Wiederholungslauf wartet vor der Anzeigeprüfung auf beide Namen.
 Entsprechende Laufzeitnachweise für Windows stehen aus.
-[Geometry measurements / Messwerte zur Sichtbarkeit](../../run/qa-mainline064-run31/evidence/nameplate-geometry/result.json) ·
-[Occlusion capture / Aufnahme mit Sichtblockade](../../run/qa-mainline064-run31/evidence/nameplate-geometry/occluded-name-hidden.jpg) ·
-[Distance capture / Aufnahme aus der Entfernung](../../run/qa-mainline064-run31/evidence/nameplate-geometry/distant-name-hidden.jpg)
+[Geometry measurements / Messwerte zur Sichtbarkeit](../evidence/qa-mainline064-run31/evidence/nameplate-geometry/result.json) ·
+[Occlusion capture / Aufnahme mit Sichtblockade](../evidence/qa-mainline064-run31/evidence/nameplate-geometry/occluded-name-hidden.jpg) ·
+[Distance capture / Aufnahme aus der Entfernung](../evidence/qa-mainline064-run31/evidence/nameplate-geometry/distant-name-hidden.jpg)
 
 With the candidate 31 AppImage installed and repaired, the bundled Linux
 launcher started Pathfinder under Wine on a private Xvfb display. The
@@ -1169,7 +1169,7 @@ Xvfb-Anzeige. Die Engine nutzte die im Testprofil voreingestellte
 benutzerdefinierte Vollbildauflösung 1920×1080. Die Mission war nach 22,69 Sekunden bereit,
 das Spiel endete regulär und die gespeicherten Einstellungen blieben
 erhalten. Der Lauf erfasst einen Anzeigemodus und eine Testumgebung.
-[Installed fullscreen run / Vollbildtest nach der Installation](../../run/qa-mainline064-run31/evidence/linux-lifecycle-run2/linux-installed-fullscreen/result.json)
+[Installed fullscreen run / Vollbildtest nach der Installation](../evidence/qa-mainline064-run31/evidence/linux-lifecycle-run2/linux-installed-fullscreen/result.json)
 
 An exact candidate 31 Linux/Wine run started Pathfinder in a 1920×1080
 window on private Xvfb with Openbox. Relative mouse movement changed the
@@ -1193,8 +1193,8 @@ Die Fokusprobe schrieb im Rohprotokoll noch eine alte Kandidatennummer.
 Der installierte Build und der äußere Testtreiber belegen Kandidat 31
 unabhängig davon. Die Prüfung der Desktop-Kürzel auf einem physischen
 KDE-Wayland-System mit Proton steht aus.
-[Focus verification / Fokusprüfung](../../run/qa-mainline064-run31/evidence/isolated-focus-verified.json) ·
-[Original capture / Originalaufnahme](../../run/qa-mainline064-run31/evidence/installed-focus/1920x1080/after-click.jpg)
+[Focus verification / Fokusprüfung](../evidence/qa-mainline064-run31/evidence/isolated-focus-verified.json) ·
+[Original capture / Originalaufnahme](../evidence/qa-mainline064-run31/evidence/installed-focus/1920x1080/after-click.jpg)
 
 The command-line installation, repair and uninstall cycle completed
 using the exact AppImage. After uninstall the test verified 45 original
@@ -1207,7 +1207,7 @@ wurden per Kommandozeile abgeschlossen. Nach der Deinstallation prüfte
 der Test 45 Originaleinträge und beide persönlichen Testdateien.
 Der CoDCoop-Anwendungsmenüeintrag und das Symbol wurden entfernt. Die temporäre Extraktion
 und die Testinstallation wurden entfernt.
-[Linux installer lifecycle / Linux-Installationszyklus](../../run/qa-mainline064-run31/evidence/linux-lifecycle-run2/linux-uninstall-package-result.json)
+[Linux installer lifecycle / Linux-Installationszyklus](../evidence/qa-mainline064-run31/evidence/linux-lifecycle-run2/linux-uninstall-package-result.json)
 
 The Windows command-line installation, repair and uninstall cycle also
 passed in the Windows 11 QEMU fixture. The exact candidate 31 launcher
@@ -1229,8 +1229,8 @@ Testverknüpfungen und stellte die vor dem Test vorhandene
 Startmenü-Verknüpfung wieder her. Die nichtinteraktive Aufnahme des
 deutschen Launchers passte bei 200 % Skalierung in den 1024×768 großen
 Arbeitsbereich. Die Testinstallation wurde entfernt.
-[Windows installer lifecycle / Windows-Installationszyklus](../../run/qa-mainline064-run31/evidence/windows-installed-lifecycle.json) ·
-[Integrated package evidence / Paketnachweise](../../run/qa-mainline064-run31/evidence/integrated-package-result.json)
+[Windows installer lifecycle / Windows-Installationszyklus](../evidence/qa-mainline064-run31/evidence/windows-installed-lifecycle.json) ·
+[Integrated package evidence / Paketnachweise](../evidence/qa-mainline064-run31/evidence/integrated-package-result.json)
 
 A fresh rebuild of both installers using the pinned, staged game inputs
 produced a byte-identical Windows setup EXE and ZIP and a byte-identical
@@ -1242,7 +1242,7 @@ Spieldateien waren die Windows-Setup-EXE, das Windows-ZIP und das
 Linux-AppImage jeweils bytegleich mit dem ersten Build. Der temporäre
 Build-Ordner wurde entfernt. Die Launcher wurden separat in unabhängigen
 Build-Läufen geprüft.
-[Installer reproducibility / Reproduzierbarkeit der Installer](../../run/qa-mainline064-run31/evidence/installer-rebuild.json)
+[Installer reproducibility / Reproduzierbarkeit der Installer](../evidence/qa-mainline064-run31/evidence/installer-rebuild.json)
 
 The first upgrade harnesses installed the published v0.6.3 packages on
 Linux and native Windows 11 QEMU. Both stopped at the baseline check
@@ -1284,11 +1284,11 @@ veröffentlichte Windows-Installer führt ein Journal im Schema 2, das das
 aktuelle Setup als verifizierte Ausgangsinstallation übernehmen kann.
 Der Testtreiber endete vor der Rücknahme und entfernte die Testinstallation.
 Der nachfolgende Lauf prüfte Journal, Vorschau und Rücknahme auf 0.6.3.
-[Windows upgrade attempt / Windows-Upgrade-Lauf](../../run/qa-mainline064-run31/evidence/windows-upgrade-attempt2/windows-upgrade-063/fixture-logs.log) ·
-[Linux upgrade and rollback / Linux-Upgrade und Rücknahme](../../run/qa-mainline064-run31/evidence/linux-upgrade-063/result.json) ·
-[Published v0.6.3 checksums / Veröffentlichte Prüfsummen von v0.6.3](../../run/qa-mainline064-run31/evidence/published-v0.6.3-SHA256SUMS) ·
-[Linux baseline check / Linux-Prüfung der Ausgangsversion](../../run/qa-mainline064-run31/evidence/legacy-first-linux-check.log) ·
-[Windows baseline check / Windows-Prüfung der Ausgangsversion](../../run/qa-mainline064-run31/evidence/legacy-first-windows-check.log)
+[Windows upgrade attempt / Windows-Upgrade-Lauf](../evidence/qa-mainline064-run31/evidence/windows-upgrade-attempt2/windows-upgrade-063/fixture-logs.log) ·
+[Linux upgrade and rollback / Linux-Upgrade und Rücknahme](../evidence/qa-mainline064-run31/evidence/linux-upgrade-063/result.json) ·
+[Published v0.6.3 checksums / Veröffentlichte Prüfsummen von v0.6.3](../evidence/qa-mainline064-run31/evidence/published-v0.6.3-SHA256SUMS) ·
+[Linux baseline check / Linux-Prüfung der Ausgangsversion](../evidence/qa-mainline064-run31/evidence/legacy-first-linux-check.log) ·
+[Windows baseline check / Windows-Prüfung der Ausgangsversion](../evidence/qa-mainline064-run31/evidence/legacy-first-windows-check.log)
 
 The corrected candidate 31 Windows run passed the upgrade from the
 published 0.6.3 ZIP and rollback to 0.6.3. It verified the candidate's
@@ -1306,7 +1306,7 @@ persönlichen Testdateien blieben erhalten. Die Deinstallationsvorschau war
 erfolgreich und alle vier geprüften Prüfsummen blieben unverändert.
 Der Test stellte die zuvor vorhandene Startmenü-Verknüpfung wieder her
 und entfernte die Testinstallation und die temporären Upgrade-Dateien.
-[Windows upgrade and rollback / Windows-Upgrade und Rücknahme](../../run/qa-mainline064-run31/evidence/windows-upgrade-063/result.json)
+[Windows upgrade and rollback / Windows-Upgrade und Rücknahme](../evidence/qa-mainline064-run31/evidence/windows-upgrade-063/result.json)
 
 The installation guide now has a bilingual update and repair section,
 including the current graphical rollback controls. The local build
@@ -1319,7 +1319,7 @@ zu Update und Reparatur mit den aktuellen Schaltflächen zur Rücknahme.
 Der lokale Build aus Anleitungscommit `88e157c3` bestand die
 Chromium-Prüfung mit 284 Verweisen. Der Test öffnete den neuen Abschnitt
 in beiden Sprachen über die Navigation und prüfte dessen Aktivstatus.
-[Guide browser check / Browserprüfung der Anleitung](../../run/qa-mainline064-run31/evidence/site-browser-upgrade-guide-exact-run2.json)
+[Guide browser check / Browserprüfung der Anleitung](../evidence/qa-mainline064-run31/evidence/site-browser-upgrade-guide-exact-run2.json)
 
 The bilingual release notes and changelog at local commit `d45b237d`
 describe updating in place, rolling back and restarting an interrupted
@@ -1340,8 +1340,8 @@ Links aus den Versionshinweisen passen zu den Überschriften in diesem
 Stand. Vor der Veröffentlichung müssen die aktualisierten
 Installationsanleitungen auf `master` verfügbar sein, da die Links auf
 diesen Branch zeigen.
-[Release-notes source / Quellstand der Versionshinweise](../../run/qa-mainline064-run31/evidence/release-notes-source-commit.json) ·
-[Site regression / Website-Prüfung](../../run/qa-mainline064-run31/evidence/site-browser-release-notes-exact.json)
+[Release-notes source / Quellstand der Versionshinweise](../evidence/qa-mainline064-run31/evidence/release-notes-source-commit.json) ·
+[Site regression / Website-Prüfung](../evidence/qa-mainline064-run31/evidence/site-browser-release-notes-exact.json)
 
 
 The candidate 31 Linux setup window fit a private 1366×768 display at 200%
@@ -1355,7 +1355,7 @@ auf eine private Anzeige mit 1366×768. Der Test prüfte auf Englisch und
 Deutsch den Wechsel von der Ordnerauswahl zu den Einstellungen und
 zurück. Scrollen über dem geschlossenen Auflösungsfeld änderte die
 Auswahl nicht. AppImage-Extraktion und Testfenster wurden entfernt.
-[Linux setup at 200% / Linux-Setup bei 200 %](../../run/qa-mainline064-run31/evidence/linux-setup-wheel/result.json)
+[Linux setup at 200% / Linux-Setup bei 200 %](../evidence/qa-mainline064-run31/evidence/linux-setup-wheel/result.json)
 
 The setup extracted from the exact candidate 31 AppImage passed its German graphical
 first-use sequence at 1366×768 with 200% Qt scaling on private Xvfb.
@@ -1375,9 +1375,9 @@ Einstellungen, klickte auf Installieren und erreichte den Abschluss.
 Der Eintrag im Anwendungsmenü wurde angelegt und die Prüfsummen beider
 persönlicher Testdateien blieben erhalten. Der Test verwendete eine vollständige lokale Spielbasis.
 Testinstallation und Extraktion wurden entfernt.
-[First-use result / Erstinstallationsnachweis](../../run/qa-mainline064-run31/evidence/linux-appimage-gui-first-use/result.json) ·
-[Setup completion / Setup-Abschluss](../../run/qa-mainline064-run31/evidence/linux-appimage-gui-first-use/install-complete-de.png) ·
-[Opened launcher / Geöffneter Launcher](../../run/qa-mainline064-run31/evidence/linux-appimage-gui-first-use/installed-launcher-de.png)
+[First-use result / Erstinstallationsnachweis](../evidence/qa-mainline064-run31/evidence/linux-appimage-gui-first-use/result.json) ·
+[Setup completion / Setup-Abschluss](../evidence/qa-mainline064-run31/evidence/linux-appimage-gui-first-use/install-complete-de.png) ·
+[Opened launcher / Geöffneter Launcher](../evidence/qa-mainline064-run31/evidence/linux-appimage-gui-first-use/installed-launcher-de.png)
 
 The candidate 31 Windows GUI run reached the detected-installations
 page. Setup selected another detected game by default. The test
@@ -1393,7 +1393,7 @@ Installation. Der Wiederholungslauf legt das Setup in den
 Testspielordner, damit die normale Erkennung den Ordner und die
 danebenliegende Suite findet. Der Test wählt den passenden Eintrag aus
 und prüft den Pfad erneut, bevor er die Installation startet.
-[Initial Windows GUI result / Erster Windows-GUI-Lauf](../../run/qa-mainline064-run31/evidence/windows-guided-first-use.raw.log)
+[Initial Windows GUI result / Erster Windows-GUI-Lauf](../evidence/qa-mainline064-run31/evidence/windows-guided-first-use.raw.log)
 
 The exact candidate 31 Linux launcher fit all eight virtual display
 and scale combinations from 1024×768 through 5120×1440. At 1366×768 and
@@ -1407,9 +1407,9 @@ Kombinationen aus virtueller Anzeige und Skalierung von 1024×768 bis
 Tailscale-Aktion und „Kampagne starten“ nach dem Wechsel des
 Verbindungswegs sichtbar. Die Tests nutzten private Xvfb-Anzeigen und
 einen isolierten Netzwerk-Namensraum.
-[Linux launcher scaling / Linux-Launcher-Skalierung](../../run/qa-mainline064-run31/evidence/linux-launcher-scaling/result.json) ·
-[Compact Tailscale view / Kompakte Tailscale-Ansicht](../../run/qa-mainline064-run31/evidence/frozen-tailscale-panel-run2/result.json) ·
-[Isolated launch log / Protokoll der isolierten Testläufe](../../run/qa-mainline064-run31/evidence/launcher-scaling-run.log)
+[Linux launcher scaling / Linux-Launcher-Skalierung](../evidence/qa-mainline064-run31/evidence/linux-launcher-scaling/result.json) ·
+[Compact Tailscale view / Kompakte Tailscale-Ansicht](../evidence/qa-mainline064-run31/evidence/frozen-tailscale-panel-run2/result.json) ·
+[Isolated launch log / Protokoll der isolierten Testläufe](../evidence/qa-mainline064-run31/evidence/launcher-scaling-run.log)
 
 Guide commit `c7c9e947` updates the six English and German host, join and
 Tailscale images with captures from the exact candidate 31 launcher.
@@ -1423,8 +1423,8 @@ von Kandidat 31. Chromium prüfte 282 lokale Verweise, den Bildbetrachter,
 die Navigation, die Kopierfunktion und die Download-Anzeige in beiden
 Sprachen mit einer simulierten GitHub-Release-Antwort. Die Website wurde
 lokal getestet.
-[Launcher captures / Launcher-Aufnahmen](../../run/qa-mainline064-run31/evidence/launcher-guide-run2/result.json) ·
-[Guide commit browser check / Browserprüfung des Anleitungscommits](../../run/qa-mainline064-run31/evidence/site-browser-guide-exact.json)
+[Launcher captures / Launcher-Aufnahmen](../evidence/qa-mainline064-run31/evidence/launcher-guide-run2/result.json) ·
+[Guide commit browser check / Browserprüfung des Anleitungscommits](../evidence/qa-mainline064-run31/evidence/site-browser-guide-exact.json)
 
 ### Earlier candidate milestones / Frühere Kandidatenstände
 
@@ -1440,7 +1440,7 @@ dem lokalen Commit `d650bfb2` auf `release/0.6.4-candidate23`. Der
 Commit enthält außerdem die zugehörigen Tests, das Windows-Buildskript
 und den Entwicklungsworkflow. Der Hauptarbeitsbaum und `master` blieben
 auf ihrem Stand. Der Branch liegt lokal. Der gehostete CI-Lauf steht aus.
-[Git reconciliation / Git-Abgleich](../../run/qa-mainline064-run23/evidence/local-source-commit.json)
+[Git reconciliation / Git-Abgleich](../evidence/qa-mainline064-run23/evidence/local-source-commit.json)
 
 The bilingual guides, release notes and site are in local follow-up
 commit `ff871d2f`. The eight-page site built from that commit. All 276
@@ -1450,14 +1450,14 @@ Die zweisprachigen Anleitungen, Versionshinweise und die Website liegen
 im lokalen Folgecommit `ff871d2f`. Aus diesem Commit ließ sich die Website
 mit acht Seiten bauen. Alle 276 Paketeingaben stimmen weiterhin überein.
 Die Bereitstellung der Website wurde nicht ausgelöst.
-[Local guide commit / Lokaler Commit der Anleitungen](../../run/qa-mainline064-run23/evidence/local-guide-commit.json)
+[Local guide commit / Lokaler Commit der Anleitungen](../evidence/qa-mainline064-run23/evidence/local-guide-commit.json)
 
 The local Python 3.12 suite ran from commit `ff871d2f` with Python 3.12.16
 and PySide6 6.12.0. It finished with 416 passes and 51 skips. The hosted
 workflow remains open. / Die lokale Testsuite lief aus Commit `ff871d2f`
 mit Python 3.12.16 und PySide6 6.12.0. 416 Tests bestanden und 51 wurden
 übersprungen. Der gehostete Workflow steht weiter aus.
-[Local test log / Lokales Testprotokoll](../../run/qa-mainline064-run23/evidence/exact-commit-python312/unittest.log)
+[Local test log / Lokales Testprotokoll](../evidence/qa-mainline064-run23/evidence/exact-commit-python312/unittest.log)
 
 Local source checks from candidate 26 commit `0cf409d0` completed
 with 416 Python/Qt passes and 55 skips under Python 3.12.16 and
@@ -1468,8 +1468,8 @@ ergaben 416 bestandene und 55 übersprungene Python-/Qt-Tests mit
 Python 3.12.16 und PySide6 6.12.0. Alle 36 C++-Prüfungen aus dem
 Workflow bestanden mit AddressSanitizer und UndefinedBehaviorSanitizer.
 Der gehostete Windows- und Linux-Workflow steht aus.
-[Python and Qt](../../run/qa-mainline064-run26/evidence/exact-commit-python312/unittest.log) ·
-[C++ sanitizer checks / C++-Sanitizer-Prüfungen](../../run/qa-mainline064-run26/evidence/local-engine-checks/result.json)
+[Python and Qt](../evidence/qa-mainline064-run26/evidence/exact-commit-python312/unittest.log) ·
+[C++ sanitizer checks / C++-Sanitizer-Prüfungen](../evidence/qa-mainline064-run26/evidence/local-engine-checks/result.json)
 
 **Candidate 26 acceptance.** Candidate 26 was the integrated package
 at this checkpoint. Its Windows ZIP differs from candidate 25 only in the
@@ -1516,7 +1516,7 @@ steht im Abschnitt zu Kandidat 22 weiter unten. Für Kandidat 21 liegen
 eigene Nachweise zum plattformübergreifenden späten Beitritt vor.
 Kandidat 22 bestand auch den natürlichen Übergang nach dem UO-Abspann
 zu United Fronts mit Windows-11-QEMU-Host und Linux/Wine-Gast.
-[Native Windows lifecycle / Nativer Windows-Installationstest](../../run/qa-mainline064-run23/evidence/windows-lifecycle/result.json)
+[Native Windows lifecycle / Nativer Windows-Installationstest](../evidence/qa-mainline064-run23/evidence/windows-lifecycle/result.json)
 
 **Windows rollback follow-up / Windows-Rücknahme.** The opt-in native
 rollback regression probe no longer compiled against the current setup.
@@ -1552,10 +1552,10 @@ altes Journal den erwarteten Wiederherstellungshinweis aus. Die
 Prüfsummen von 36 Originaldateien und zwei persönlichen Dateien blieben
 erhalten. Der Test stellte den vorherigen Startmenüeintrag wieder her
 und entfernte seinen temporären Testordner.
-[Initial runtime evidence / Erster Laufzeitnachweis](../../run/qa-mainline064-run23/evidence/native-recovery-run2/unittest.log) ·
-[Retest / Nachprüfung](../../run/qa-mainline064-run23/evidence/native-recovery-run3/unittest.log) ·
-[Candidate 24 package verification / Paketprüfung zu Kandidat 24](../../run/qa-mainline064-run24/evidence/integrated-package-result.json) ·
-[Native Windows lifecycle / Nativer Windows-Installationstest](../../run/qa-mainline064-run24/evidence/windows-lifecycle/result.json)
+[Initial runtime evidence / Erster Laufzeitnachweis](../evidence/qa-mainline064-run23/evidence/native-recovery-run2/unittest.log) ·
+[Retest / Nachprüfung](../evidence/qa-mainline064-run23/evidence/native-recovery-run3/unittest.log) ·
+[Candidate 24 package verification / Paketprüfung zu Kandidat 24](../evidence/qa-mainline064-run24/evidence/integrated-package-result.json) ·
+[Native Windows lifecycle / Nativer Windows-Installationstest](../evidence/qa-mainline064-run24/evidence/windows-lifecycle/result.json)
 
 The same review found a separate failure when running the advised repair.
 The previous setup tried to read an object field from the legacy array
@@ -1592,11 +1592,11 @@ Pfaden. Alle vier Spielvarianten bestanden die Prüfung. Die Prüfsummen
 von 36 Originaldateien und zwei persönlichen Dateien blieben gleich.
 Der vorherige QA-Startmenüeintrag wurde wiederhergestellt und der
 temporäre Testordner entfernt.
-[Migration test / Migrationstest](../../run/qa-mainline064-run24/evidence/legacy-journal-migration/unittest.log) ·
-[Bilingual guide build / Zweisprachiger Anleitungsbau](../../run/qa-mainline064-run24/evidence/legacy-recovery-guide-check.json) ·
-[Package verification / Paketprüfung](../../run/qa-mainline064-run25/evidence/integrated-package-result.json) ·
-[Local source reconciliation / Lokaler Quellabgleich](../../run/qa-mainline064-run25/evidence/local-rollback-commit.json) ·
-[Native Windows repair and rollback / Native Windows-Reparatur und -Rücknahme](../../run/qa-mainline064-run25/evidence/windows-lifecycle/result.json)
+[Migration test / Migrationstest](../evidence/qa-mainline064-run24/evidence/legacy-journal-migration/unittest.log) ·
+[Bilingual guide build / Zweisprachiger Anleitungsbau](../evidence/qa-mainline064-run24/evidence/legacy-recovery-guide-check.json) ·
+[Package verification / Paketprüfung](../evidence/qa-mainline064-run25/evidence/integrated-package-result.json) ·
+[Local source reconciliation / Lokaler Quellabgleich](../evidence/qa-mainline064-run25/evidence/local-rollback-commit.json) ·
+[Native Windows repair and rollback / Native Windows-Reparatur und -Rücknahme](../evidence/qa-mainline064-run25/evidence/windows-lifecycle/result.json)
 
 Independent review identified two follow-up cases in candidate 25. Setup
 must keep unknown backup records. It must also remember an unverified
@@ -1633,18 +1633,18 @@ geprüften Dateien. Alle vier Varianten bestanden die Prüfung. Die
 Prüfsummen der 36 geprüften Originaldateien und zwei persönlichen
 Dateien blieben gleich. Der Test stellte den QA-Startmenüeintrag wieder
 her und entfernte seinen temporären Ordner.
-[Journal history tests / Tests des Sicherungsverlaufs](../../run/qa-mainline064-run25/evidence/journal-history-regression/unittest.log) ·
-[Guide verification / Prüfung der Anleitungen](../../run/qa-mainline064-run26/evidence/committed-guide-verification.json) ·
-[Package verification / Paketprüfung](../../run/qa-mainline064-run26/evidence/integrated-package-result.json) ·
-[Local source reconciliation / Lokaler Quellabgleich](../../run/qa-mainline064-run26/evidence/local-rollback-commit.json) ·
-[Native repeated repair / Native Prüfung der zweiten Reparatur](../../run/qa-mainline064-run26/evidence/windows-lifecycle/result.json)
+[Journal history tests / Tests des Sicherungsverlaufs](../evidence/qa-mainline064-run25/evidence/journal-history-regression/unittest.log) ·
+[Guide verification / Prüfung der Anleitungen](../evidence/qa-mainline064-run26/evidence/committed-guide-verification.json) ·
+[Package verification / Paketprüfung](../evidence/qa-mainline064-run26/evidence/integrated-package-result.json) ·
+[Local source reconciliation / Lokaler Quellabgleich](../evidence/qa-mainline064-run26/evidence/local-rollback-commit.json) ·
+[Native repeated repair / Native Prüfung der zweiten Reparatur](../evidence/qa-mainline064-run26/evidence/windows-lifecycle/result.json)
 
 An independent rebuild checked all 276 frozen source files and the
 embedded input hashes, then produced the identical candidate 26 Windows
 setup EXE. / Ein separater Neuaufbau prüfte erneut alle 276 festgeschriebenen
 Quelldateien und die Prüfsummen der eingebetteten Daten. Die Windows-Setup-EXE
 war bytegleich mit Kandidat 26.
-[Setup reproducibility / Reproduzierbarkeit des Setups](../../run/qa-mainline064-run26/evidence/setup-reproducibility.json)
+[Setup reproducibility / Reproduzierbarkeit des Setups](../evidence/qa-mainline064-run26/evidence/setup-reproducibility.json)
 
 Headless Chromium verified the release section from that exact commit in
 both languages. With simulated GitHub responses it displayed the stable
@@ -1659,14 +1659,14 @@ sowie die passenden Links für Windows, Linux und Prüfsummen. Bei fehlenden
 oder unpassenden Datei-URLs führte der Link zum Release. Offline und bei
 einer Vorabversion blieben die statischen Links erhalten. Die Website
 liegt weiterhin lokal.
-[Release browser test / Browserprüfung des Release-Bereichs](../../run/qa-mainline064-run26/evidence/release-page-browser.json)
+[Release browser test / Browserprüfung des Release-Bereichs](../evidence/qa-mainline064-run26/evidence/release-page-browser.json)
 
 Candidate 24 matches all 276 package source files in commit `54082b9a`
 on the local branch `release/0.6.4-candidate24`. The commit also contains
 the corrected tests. / Kandidat 24 stimmt in allen 276 Paketquelldateien
 mit Commit `54082b9a` auf dem lokalen Branch `release/0.6.4-candidate24`
 überein. Der Commit enthält auch die korrigierten Tests.
-[Local source reconciliation / Lokaler Quellabgleich](../../run/qa-mainline064-run24/evidence/local-rollback-commit.json)
+[Local source reconciliation / Lokaler Quellabgleich](../evidence/qa-mainline064-run24/evidence/local-rollback-commit.json)
 
 Local follow-up commit `6a66f261` adds the native setup recovery and
 locale probes to the Windows development job. The compile and test
@@ -1677,7 +1677,7 @@ Windows-Entwicklungsworkflow um die nativen Tests zu Rücknahme,
 Altdateien und Sprache. Die Build- und Testbefehle aus dem Workflow liefen
 lokal unter Wine mit 18 bestandenen Tests und einem übersprungenen
 Test für den historischen Prüfer. Der gehostete Windows-Lauf steht aus.
-[Local workflow verification / Lokale Workflow-Prüfung](../../run/qa-mainline064-run24/evidence/recovery-workflow-local/unittest.log)
+[Local workflow verification / Lokale Workflow-Prüfung](../evidence/qa-mainline064-run24/evidence/recovery-workflow-local/unittest.log)
 
 The installed two-player UO Training checkpoint series uses the
 AppImage shared by candidates 22–26. The test requires a native save and
@@ -1695,7 +1695,7 @@ Spieler samt anschließender Bewegung. Der erste Versuch lief vor dem
 Speichern ins Zeitlimit, weil der erwartete Schaden am Gast ausblieb.
 Die Folgeläufe warteten die dreisekündige Beitrittsschutzzeit ab und
 sicherten die Spielprotokolle.
-[First checkpoint attempt / Erster Checkpoint-Versuch](../../run/qa-mainline064-run24/evidence/installed-checkpoint/result.json)
+[First checkpoint attempt / Erster Checkpoint-Versuch](../evidence/qa-mainline064-run24/evidence/installed-checkpoint/result.json)
 
 The second checkpoint run wrote the native save and owner sidecar,
 changed both positions and reduced the guest's health from 550 to 540.
@@ -1712,7 +1712,7 @@ Werten auf die erfasste Genauigkeit. Der Testtreiber erwartete die
 frühere Host-Spielzeit und den bereits wieder verbundenen Gast in
 derselben Stichprobe und lief ins Zeitlimit. Der nächste Lauf prüft
 beide Schritte nacheinander.
-[Second checkpoint observation / Zweite Checkpoint-Beobachtung](../../run/qa-mainline064-run24/evidence/installed-checkpoint-run2/checkpoint.json)
+[Second checkpoint observation / Zweite Checkpoint-Beobachtung](../evidence/qa-mainline064-run24/evidence/installed-checkpoint-run2/checkpoint.json)
 
 The third run passed with the installed AppImage shared by candidates
 24 and 26. In UO Training, loading the native save rewound the host
@@ -1728,8 +1728,8 @@ in Slot 1 bei, beide Spielerpositionen entsprachen den gespeicherten
 Werten auf die erfasste Genauigkeit und die Gesundheit des Gasts stieg
 von 540 auf 550. Anschließend konnten sich beide Spieler wieder bewegen.
 Beide Prozesse endeten regulär.
-[Checkpoint measurements / Checkpoint-Messwerte](../../run/qa-mainline064-run24/evidence/installed-checkpoint-run3/checkpoint.json) ·
-[Packaged run / Paketlauf](../../run/qa-mainline064-run24/evidence/installed-checkpoint-run3/result.json)
+[Checkpoint measurements / Checkpoint-Messwerte](../evidence/qa-mainline064-run24/evidence/installed-checkpoint-run3/checkpoint.json) ·
+[Packaged run / Paketlauf](../evidence/qa-mainline064-run24/evidence/installed-checkpoint-run3/result.json)
 
 The installed Linux AppImage was also exercised across two isolated
 home routers, once by direct UDP via port forwarding and once over
@@ -1745,7 +1745,7 @@ bestätigte auch die erwartete UDP-Sperre vor der Portweiterleitung und
 Firewall-Freigabe und den anschließenden UDP-Verkehr mit übersetzten
 Adressen in beide Richtungen. Echte Anschlüsse und der Tailscale-Dienst
 brauchen eigene Prüfungen.
-[Isolated network preflight / Vorprüfung der isolierten Netze](../../run/qa-mainline064-run24/evidence/installed-network-preflight.json)
+[Isolated network preflight / Vorprüfung der isolierten Netze](../evidence/qa-mainline064-run24/evidence/installed-network-preflight.json)
 
 The direct installed-game test passed. Two packaged Linux/Wine instances
 entered UO Training through separate simulated home routers and a
@@ -1760,8 +1760,8 @@ des Mitspielers an, während die Spielzeiten weiterliefen. Beide endeten
 regulär. Dasselbe Szenario bestand über WireGuard, während der öffentliche
 Spielport gesperrt blieb. Geprüft wurden zwei simulierte Topologien mit
 dem gemeinsamen Linux-AppImage der Kandidaten 24 und 26.
-[Direct connection game test / Spieltest mit direkter Verbindung](../../run/qa-mainline064-run24/evidence/installed-network-direct/result.json) ·
-[WireGuard game test / Spieltest über WireGuard](../../run/qa-mainline064-run24/evidence/installed-network-wireguard/result.json)
+[Direct connection game test / Spieltest mit direkter Verbindung](../evidence/qa-mainline064-run24/evidence/installed-network-direct/result.json) ·
+[WireGuard game test / Spieltest über WireGuard](../evidence/qa-mainline064-run24/evidence/installed-network-wireguard/result.json)
 
 An additional run blocked game UDP for 15.3 seconds on the simulated
 direct route after both Linux/Wine players had joined UO Training. The
@@ -1777,8 +1777,8 @@ die Verbindung wiederherzustellen, während die Host-Spielzeit weiterlief.
 Nach der Freigabe trat derselbe Gastprozess wieder in Slot 1 bei und
 empfing neue Spielzustände. Beide Prozesse endeten regulär. Damit ist
 die automatische Wiederverbindung auf diesem simulierten Weg geprüft.
-[Recovery measurements / Messwerte zur Wiederverbindung](../../run/qa-mainline064-run24/evidence/installed-network-direct-interruption/interruption.json) ·
-[Packaged run / Paketlauf](../../run/qa-mainline064-run24/evidence/installed-network-direct-interruption/result.json)
+[Recovery measurements / Messwerte zur Wiederverbindung](../evidence/qa-mainline064-run24/evidence/installed-network-direct-interruption/interruption.json) ·
+[Packaged run / Paketlauf](../evidence/qa-mainline064-run24/evidence/installed-network-direct-interruption/result.json)
 
 Offen sind unter anderem Fokus und Eingabe auf echter Hardware,
 Verbindungstests über getrennte Internetanschlüsse, vollständige
@@ -1801,8 +1801,8 @@ Nach der Messung startete der Gast neu und trat wieder bei. Alle Spielprozesse
 endeten regulär. Die temporäre Testumgebung wurde entfernt. Gemessen wurden
 Prozessspeicher und Spielzeiten unter Xvfb. Bildzeiten, Speicherlecks bei
 längeren Sitzungen und das Verhalten auf getrennten Rechnern bleiben offen.
-[Session result / Sitzungsergebnis](../../run/qa-mainline064-run20/evidence/session-soak/result.json) ·
-[Measurement summary / Messwerte](../../run/qa-mainline064-run20/evidence/session-soak/measurement-summary.json)
+[Session result / Sitzungsergebnis](../evidence/qa-mainline064-run20/evidence/session-soak/result.json) ·
+[Measurement summary / Messwerte](../evidence/qa-mainline064-run20/evidence/session-soak/measurement-summary.json)
 
 The Linux AppImage shared by candidates 22 and 26 completed 45 minutes
 of local UO Training under Linux/Wine on two private Xvfb displays.
@@ -1827,8 +1827,8 @@ Die Aufnahmen zeigen, dass die Spieler zu diesem Zeitpunkt in
 verschiedene Richtungen blickten. Die eingeplante Nachprüfung verlangt
 vor dem Umschalten und Gastneustart wieder zwei sichtbare Namensanzeigen.
 Gemessen wurden Sitzungsstabilität und Prozessspeicher auf einem Rechner.
-[45-minute measurement / 45-Minuten-Messung](../../run/qa-mainline064-run22/evidence/session-soak/measurement-summary.json) ·
-[Combined test result / Ergebnis des kombinierten Tests](../../run/qa-mainline064-run22/evidence/session-soak/result.json)
+[45-minute measurement / 45-Minuten-Messung](../evidence/qa-mainline064-run22/evidence/session-soak/measurement-summary.json) ·
+[Combined test result / Ergebnis des kombinierten Tests](../evidence/qa-mainline064-run22/evidence/session-soak/result.json)
 
 The separate preference retest passed with the same installed Linux
 runtime. Turning removed both labels from view. Facing the teammates
@@ -1842,8 +1842,8 @@ waren beide wieder sichtbar. Das Ausblenden beim Gast ließ die Anzeige
 beim Host eingeschaltet. Die Gasteinstellung blieb nach Spielneustart
 und erneutem Beitritt erhalten. Beim Wiedereinschalten erschienen die
 Namen erneut. Alle drei Spielprozesse endeten regulär.
-[Retest / Nachtest](../../run/qa-mainline064-run22/evidence/nameplate-post-soak-retest/result.json) ·
-[Restored guest label / Wieder sichtbarer Name beim Gast](../../run/qa-mainline064-run22/evidence/nameplate-post-soak-retest/guest-restored.jpg)
+[Retest / Nachtest](../evidence/qa-mainline064-run22/evidence/nameplate-post-soak-retest/result.json) ·
+[Restored guest label / Wieder sichtbarer Name beim Gast](../evidence/qa-mainline064-run22/evidence/nameplate-post-soak-retest/guest-restored.jpg)
 
 The follow-up focus probe reached the rendered mission and dismissed the
 briefing. In private Xvfb without a window manager, the Wine companion
@@ -1856,8 +1856,8 @@ konnte das Wine-Testprogramm das Spiel nicht in den Vordergrund holen.
 Die Fokusmessung fand daher nicht statt. Für die Nachprüfung ist
 Openbox aus dem mit CachyOS-Paketprüfsummen abgeglichenen Archiv
 separat vorbereitet.
-[Focus attempt / Fokusprüfung](../../run/qa-mainline064-run22/evidence/installed-focus/1920x1080/focus-result.json) ·
-[Private window manager / Separater Fenstermanager](../../run/qa-mainline064-run22/evidence/isolated-wm-provenance.json)
+[Focus attempt / Fokusprüfung](../evidence/qa-mainline064-run22/evidence/installed-focus/1920x1080/focus-result.json) ·
+[Private window manager / Separater Fenstermanager](../evidence/qa-mainline064-run22/evidence/isolated-wm-provenance.json)
 
 The Openbox retest passed on the installed Linux/Wine game in windowed
 Pathfinder at 1920×1080. Synthetic relative motion changed the view by
@@ -1871,8 +1871,8 @@ bei aktivem Spiel um 9,9°. Im Hintergrund und beim Zurückwechseln blieb
 die Blickrichtung unverändert. Neue Mausbewegung änderte sie anschließend
 um 13,2°. Das Spiel endete regulär. Tests mit der physischen Maus und
 Desktop-Tastenkürzeln stehen separat aus.
-[Window focus measurement / Messung des Fensterfokus](../../run/qa-mainline064-run22/evidence/installed-focus-run2/1920x1080/focus-result.json) ·
-[Rendered mission / Gerenderte Mission](../../run/qa-mainline064-run22/evidence/installed-focus-run2/1920x1080/after-click.jpg)
+[Window focus measurement / Messung des Fensterfokus](../evidence/qa-mainline064-run22/evidence/installed-focus-run2/1920x1080/focus-result.json) ·
+[Rendered mission / Gerenderte Mission](../evidence/qa-mainline064-run22/evidence/installed-focus-run2/1920x1080/after-click.jpg)
 
 The repeated Windows-to-Windows test passed for the installed game files
 that are unchanged in candidate 26. Five installed binaries matched the
@@ -1885,7 +1885,7 @@ Programme und Bibliotheken stimmten mit den Paketprüfsummen überein,
 darunter Launcher und Spielkern. Zwei native Windows-11-Spielprozesse
 in einer QEMU-VM erreichten United Fronts `grave` über lokales UDP.
 Beide Laufzeituhren liefen weiter und beide Spiele endeten regulär.
-[Current Windows pair / Aktueller Windows-Zweiertest](../../run/qa-mainline064-run26/evidence/windows-local-pair/result.json)
+[Current Windows pair / Aktueller Windows-Zweiertest](../evidence/qa-mainline064-run26/evidence/windows-local-pair/result.json)
 
 For the Windows input retest, the running QEMU guest reports the
 absolute vdagent mouse as active. QEMU also offers a relative PS/2 mouse
@@ -1898,8 +1898,8 @@ außerdem eine relative PS/2-Maus und ein absolutes HID-Tablet an. Die
 Prüfsummen von Launcher und Spielkern in der Testinstallation stimmen
 mit dem aktuellen Paket überein. Der nächste Eingabetest soll zuerst
 den aktiven vdagent-Pfad prüfen und dann die Geräte vergleichen.
-[QEMU device inventory / QEMU-Geräteliste](../../run/qa-mainline064-run26/evidence/windows-input-preflight.json) ·
-[Windows fixture / Windows-Testinstallation](../../run/qa-mainline064-run26/evidence/windows-input-fixture-preflight.json)
+[QEMU device inventory / QEMU-Geräteliste](../evidence/qa-mainline064-run26/evidence/windows-input-preflight.json) ·
+[Windows fixture / Windows-Testinstallation](../evidence/qa-mainline064-run26/evidence/windows-input-fixture-preflight.json)
 
 The native Windows input probe reproduced the reported camera jump
 with the bundled candidate 26 runtime in windowed Pathfinder. One
@@ -1930,8 +1930,8 @@ lief mit `-display none`. Die sichtbare GTK-Ansicht, der Mausfang mit
 physischer Maus und Desktop-Tastenkürzel sind separat zu prüfen.
 Die erste W-Messung fiel in die Fallschirmsequenz und erfasst deshalb
 auch geskriptete Bewegung.
-[Windows input measurements / Windows-Eingabemesswerte](../../run/qa-mainline064-run26/evidence/windows-input-run2/measurements.json) ·
-[Native trace / Natives Protokoll](../../run/qa-mainline064-run26/evidence/windows-input-run2/native-input-trace.log)
+[Windows input measurements / Windows-Eingabemesswerte](../evidence/qa-mainline064-run26/evidence/windows-input-run2/measurements.json) ·
+[Native trace / Natives Protokoll](../evidence/qa-mainline064-run26/evidence/windows-input-run2/native-input-trace.log)
 
 A repeat waited until the player had landed and come to rest. W, S,
 D and A moved the player in the expected directions by 186, 115, 137
@@ -1945,7 +1945,7 @@ Richtung um 186, 115, 137 und 133 Spieleinheiten. Die Höhe blieb bei
 allen vier Tasten gleich. Der Lauf reproduzierte auch den Blicksprung
 mit dem Tablet und die kontrollierte PS/2-Bewegung. Das Spiel endete
 regulär.
-[Grounded movement and pointer retest / Nachtest von Bewegung und Maus](../../run/qa-mainline064-run26/evidence/windows-input-run3/measurements.json)
+[Grounded movement and pointer retest / Nachtest von Bewegung und Maus](../evidence/qa-mainline064-run26/evidence/windows-input-run3/measurements.json)
 
 In the YAP source bundled with candidate 26, `WM_INPUT_process` adds
 the mouse values to its relative accumulator without checking
@@ -1963,8 +1963,8 @@ Dasselbe Tablet-Ereignis änderte den Blick horizontal um 1,65°
 und vertikal um 0,33°. Die drei relativen PS/2-Impulse
 änderten die horizontale Blickrichtung weiterhin um 2,64°.
 Das vdagent-Ereignis änderte den Blick weiterhin nicht.
-[YAP source archive / YAP-Quellarchiv](../../run/qa-mainline064-run26/installers/CoDUO-YAP-cfb01070-source.zip) ·
-[Legacy pointer path / Älterer Eingabepfad](../../run/qa-mainline064-run26/evidence/windows-input-run4/measurements.json) ·
+[YAP source archive / YAP-Quellarchiv](../evidence/qa-mainline064-run26/installers/CoDUO-YAP-cfb01070-source.zip) ·
+[Legacy pointer path / Älterer Eingabepfad](../evidence/qa-mainline064-run26/evidence/windows-input-run4/measurements.json) ·
 [Windows RAWMOUSE](https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawmouse)
 
 The YAP correction is committed locally as `f96ddcc9` on
@@ -1999,10 +1999,10 @@ Fenstermittenkoordinaten ab. Clang erzeugte für die vollständige
 Eingabedatei ein Win32-Objekt. Offen sind der vollständige YAP-DLL-Build
 und die Spieltests aus dem Paket unter Windows und Linux. Kandidat 26
 enthält weiterhin die ursprünglich festgelegte DLL.
-[Source patch / Quellpatch](../../run/qa-yap-focus064-run1/evidence/absolute-input-run2/yap-absolute-input.patch) ·
-[Windows dispatch probe / Eingabepfad-Test unter Windows](../../run/qa-yap-focus064-run1/evidence/absolute-input-run2/windows-dispatch-result.json) ·
-[Wine dispatch probe / Eingabepfad-Test unter Wine](../../run/qa-yap-focus064-run1/evidence/absolute-input-run2/wine-extract.log) ·
-[Win32 object build / Win32-Objektbau](../../run/qa-yap-focus064-run1/evidence/absolute-input-run2/clang-full-input-object.log)
+[Source patch / Quellpatch](../evidence/qa-yap-focus064-run1/evidence/absolute-input-run2/yap-absolute-input.patch) ·
+[Windows dispatch probe / Eingabepfad-Test unter Windows](../evidence/qa-yap-focus064-run1/evidence/absolute-input-run2/windows-dispatch-result.json) ·
+[Wine dispatch probe / Eingabepfad-Test unter Wine](../evidence/qa-yap-focus064-run1/evidence/absolute-input-run2/wine-extract.log) ·
+[Win32 object build / Win32-Objektbau](../evidence/qa-yap-focus064-run1/evidence/absolute-input-run2/clang-full-input-object.log)
 
 The test VM has 2.7 GiB free on C: and the preflight found no installed
 MSBuild toolchain. A Clang/MinGW probe of the full plugin stopped in
@@ -2016,8 +2016,8 @@ gesamte Plugin scheiterte in der Upstream-Datei `dllmain.cpp` an
 Kompatibilitätsfehlern im Quellcode und mit dem Windows SDK. Für die
 vollständige x86-DLL zuerst die v143-Toolchain des Upstreams verwenden,
 dann die festgelegte DLL samt Quellarchiv ersetzen.
-[Native toolchain preflight / Vorprüfung der nativen Toolchain](../../run/qa-yap-focus064-run1/evidence/absolute-input-run2/native-toolchain-preflight.json) ·
-[Clang compatibility check / Clang-Kompatibilitätsprüfung](../../run/qa-yap-focus064-run1/evidence/absolute-input-run2/clang-main-compatibility.log)
+[Native toolchain preflight / Vorprüfung der nativen Toolchain](../evidence/qa-yap-focus064-run1/evidence/absolute-input-run2/native-toolchain-preflight.json) ·
+[Clang compatibility check / Clang-Kompatibilitätsprüfung](../evidence/qa-yap-focus064-run1/evidence/absolute-input-run2/clang-main-compatibility.log)
 
 The exact `1dc413db` GPL source archive was exported twice with
 identical bytes. All 62 files matched the Git tree. The three-patch
@@ -2028,7 +2028,7 @@ Das GPL-Quellarchiv zu `1dc413db` wurde zweimal bytegleich erzeugt.
 Alle 62 Dateien entsprachen dem Git-Baum. Die drei Patches wurden
 getrennt auf `cfb01070` angewendet und ergaben denselben Baum.
 Die Dateien sind lokale Build-Eingaben für das korrigierte YAP.
-[Source archive and patch provenance / Herkunft von Quellarchiv und Patches](../../run/qa-yap-focus064-run1/evidence/build-input-run1/provenance.json)
+[Source archive and patch provenance / Herkunft von Quellarchiv und Patches](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/provenance.json)
 
 A separate x86 test DLL linked locally with Clang, MinGW and LLD.
 This build uses temporary compatibility edits outside the YAP Git
@@ -2054,11 +2054,11 @@ Spieltests steht aus. Das unveränderte
 Quellarchiv zu `1dc413db` oben bleibt die Eingabe für den nativen
 v143-Build. Für die Test-DLL liegen ein eigenes Build-Protokoll und
 die temporären Quelländerungen vor.
-[x86 link and exports / x86-Link und Exporte](../../run/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run7/pe-inspection.log) ·
-[Test build provenance / Herkunft des Test-Builds](../../run/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run7/build-provenance.json) ·
-[Temporary compatibility changes / Temporäre Kompatibilitätsänderungen](../../run/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run7/temporary-compatibility.patch) ·
-[C bridge source / Quellcode der C-Funktion](../../run/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run7/seh-guard.c) ·
-[Wine C bridge check / Prüfung der C-Funktion unter Wine](../../run/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run3/seh-bridge-wine.log)
+[x86 link and exports / x86-Link und Exporte](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run7/pe-inspection.log) ·
+[Test build provenance / Herkunft des Test-Builds](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run7/build-provenance.json) ·
+[Temporary compatibility changes / Temporäre Kompatibilitätsänderungen](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run7/temporary-compatibility.patch) ·
+[C bridge source / Quellcode der C-Funktion](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run7/seh-guard.c) ·
+[Wine C bridge check / Prüfung der C-Funktion unter Wine](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run3/seh-bridge-wine.log)
 
 The first Windows fixture reseal timed out while its frozen launcher
 was handling the setup step. The native suite checker then rejected
@@ -2080,9 +2080,9 @@ Testinstallationen. Die anschließende Prüfung bestätigte, dass die
 Prüfsumme des Manifests auch als Eintrag für diese Datei hinterlegt
 ist. Beide Einträge werden jetzt aus demselben Manifest abgeleitet,
 bevor der vollständige Installationsbeleg geprüft wird.
-[Windows launcher timeout / Windows-Launcher-Zeitlimit](../../run/qa-mainline064-run26/evidence/windows-input-run5/stage-failure-recovery.json) ·
-[Windows checker rejection / Windows-Prüffehler](../../run/qa-mainline064-run26/evidence/windows-input-run6/native-result.json) ·
-[Linux checker rejection / Linux-Prüffehler](../../run/qa-mainline064-run22/evidence/experimental-yap-focus-run1/driver.log)
+[Windows launcher timeout / Windows-Launcher-Zeitlimit](../evidence/qa-mainline064-run26/evidence/windows-input-run5/stage-failure-recovery.json) ·
+[Windows checker rejection / Windows-Prüffehler](../evidence/qa-mainline064-run26/evidence/windows-input-run6/native-result.json) ·
+[Linux checker rejection / Linux-Prüffehler](../evidence/qa-mainline064-run22/evidence/experimental-yap-focus-run1/driver.log)
 
 Two independent experimental DLL builds used a fixed link order and
 normalized temporary build paths. They produced byte-identical x86
@@ -2101,10 +2101,10 @@ Eine Rückleseprüfung bestätigte DLL, Manifest, Laufzeit-Prüfsummen und
 Installationsbeleg in der Windows-Testinstallation sowie die unveränderte
 DLL in der Basisinstallation. Der Linux-Testtreiber wartet auf das Ende
 des Windows-Laufs und prüft dann dieselbe reproduzierbare DLL.
-[DLL reproducibility / Reproduzierbarkeit der DLL](../../run/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-reproducibility.json) ·
-[Verified Windows fixture / Geprüfte Windows-Testinstallation](../../run/qa-mainline064-run26/evidence/windows-input-run8/verified-reseal.json) ·
-[Windows manifest-lock check / Windows-Prüfung des Manifest-Eintrags](../../run/qa-mainline064-run26/evidence/windows-input-run7/native-result.json) ·
-[Linux manifest-lock check / Linux-Prüfung des Manifest-Eintrags](../../run/qa-mainline064-run22/evidence/experimental-yap-focus-run2/driver.log)
+[DLL reproducibility / Reproduzierbarkeit der DLL](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-reproducibility.json) ·
+[Verified Windows fixture / Geprüfte Windows-Testinstallation](../evidence/qa-mainline064-run26/evidence/windows-input-run8/verified-reseal.json) ·
+[Windows manifest-lock check / Windows-Prüfung des Manifest-Eintrags](../evidence/qa-mainline064-run26/evidence/windows-input-run7/native-result.json) ·
+[Linux manifest-lock check / Linux-Prüfung des Manifest-Eintrags](../evidence/qa-mainline064-run22/evidence/experimental-yap-focus-run2/driver.log)
 
 The resealed Windows fixture launched and rendered Pathfinder with the
 reproducible DLL and `m_rawinput 1`. WASD moved the grounded player in
@@ -2128,8 +2128,8 @@ Richtung blieb gleich. Das Spiel endete regulär. Das ursprüngliche
 QEMU-Eingabegerät wurde wieder aktiviert und die Testinstallation
 entfernt. Nach dem Linux-Fokustest werden mehrere unterschiedliche
 Tablet-Positionen gemessen.
-[Windows input and clean exit / Windows-Eingaben und reguläres Ende](../../run/qa-mainline064-run26/evidence/windows-input-run8/measurements.json) ·
-[Native checker and artifact / Nativer Prüfer und DLL](../../run/qa-mainline064-run26/evidence/windows-input-run8/native-result.json)
+[Windows input and clean exit / Windows-Eingaben und reguläres Ende](../evidence/qa-mainline064-run26/evidence/windows-input-run8/measurements.json) ·
+[Native checker and artifact / Nativer Prüfer und DLL](../evidence/qa-mainline064-run26/evidence/windows-input-run8/native-result.json)
 
 The same DLL passed the relative mouse and focus probe under Linux/Wine
 with Openbox on private Xvfb. Pathfinder rendered in a 1920×1080
@@ -2148,9 +2148,9 @@ Nach der Rückkehr änderte die nächste Bewegung die Blickrichtung um
 13,20°. Das Spiel endete regulär. Die temporäre Testinstallation und
 die Dateien des Fenstermanagers wurden entfernt. Physischer Mausfang
 und Mehrspielerbetrieb sind separat zu prüfen.
-[Linux focus measurements / Linux-Fokusmessung](../../run/qa-mainline064-run22/evidence/experimental-yap-focus-run3/1920x1080/focus-result.json) ·
-[Artifact verification / Prüfung der DLL](../../run/qa-mainline064-run22/evidence/experimental-yap-focus-run3/experimental-yap-stage.json) ·
-[Rendered mission / Gerenderte Mission](../../run/qa-mainline064-run22/evidence/experimental-yap-focus-run3/1920x1080/after-click.jpg)
+[Linux focus measurements / Linux-Fokusmessung](../evidence/qa-mainline064-run22/evidence/experimental-yap-focus-run3/1920x1080/focus-result.json) ·
+[Artifact verification / Prüfung der DLL](../evidence/qa-mainline064-run22/evidence/experimental-yap-focus-run3/experimental-yap-stage.json) ·
+[Rendered mission / Gerenderte Mission](../evidence/qa-mainline064-run22/evidence/experimental-yap-focus-run3/1920x1080/after-click.jpg)
 
 The Windows repeat used four different absolute tablet positions
 after the first impulse with `m_rawinput 1`. All four subsequent
@@ -2170,8 +2170,8 @@ WASD, 3,52° mit der relativen PS/2-Maus, Fokuswechsel, reguläres Spielende
 und Aufräumen. Geprüft wurden eingespeiste Eingaben im Windows-Spiel
 unter QEMU. Die sichtbare GTK-Ansicht und der Mausfang am physischen
 Desktop brauchen eigene Prüfungen.
-[Windows tablet series / Windows-Tablet-Messreihe](../../run/qa-mainline064-run26/evidence/windows-input-run9/measurements.json) ·
-[Native DLL receipt / Nativer Installationsbeleg](../../run/qa-mainline064-run26/evidence/windows-input-run9/native-result.json)
+[Windows tablet series / Windows-Tablet-Messreihe](../evidence/qa-mainline064-run26/evidence/windows-input-run9/measurements.json) ·
+[Native DLL receipt / Nativer Installationsbeleg](../evidence/qa-mainline064-run26/evidence/windows-input-run9/native-result.json)
 
 The same reproducible DLL passed a two-player UO Training run over
 local UDP under Linux/Wine. Both scratch installations were resealed
@@ -2189,8 +2189,8 @@ stimmten beide Positionen und die Gesundheit des Gasts wieder mit dem
 Spielstand überein. Der Gast kehrte auf Platz 1 zurück und beide
 Figuren konnten sich erneut bewegen. Beide Spiele endeten regulär
 und die Testinstallationen wurden entfernt.
-[Two-player artifact and run / DLL und Zweispielertest](../../run/qa-mainline064-run24/evidence/installed-checkpoint-yap-run1/result.json) ·
-[Checkpoint evidence / Checkpoint-Nachweis](../../run/qa-mainline064-run24/evidence/installed-checkpoint-yap-run1/checkpoint.json)
+[Two-player artifact and run / DLL und Zweispielertest](../evidence/qa-mainline064-run24/evidence/installed-checkpoint-yap-run1/result.json) ·
+[Checkpoint evidence / Checkpoint-Nachweis](../evidence/qa-mainline064-run24/evidence/installed-checkpoint-yap-run1/checkpoint.json)
 
 An additional Wine probe found that a C++ exception did not propagate
 through the initial open-toolchain SEH bridge. A follow-up captured
@@ -2214,9 +2214,9 @@ Zwei Builds aus diesem Commit ergaben bytegleiche DLLs. Das zugehörige
 Quellarchiv enthält 63 mit Git abgeglichene Dateien. Die Tablet-
 Nachprüfung unter Windows und der Koop-Test unter Linux verwenden
 diese DLL und werden getrennt von den früheren Spieltests erfasst.
-[Initial exception probe / Erster Ausnahmetest](../../run/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run8/seh-cpp-unwind-wine-run2.exit) ·
-[Corrected exception probe / Korrigierter Ausnahmetest](../../run/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run8/seh-preserve-wine.log) ·
-[Reproducible build and source archive / Reproduzierbarer Build und Quellarchiv](../../run/qa-yap-focus064-run1/evidence/build-input-run1/tracked-build-reproducibility.json)
+[Initial exception probe / Erster Ausnahmetest](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run8/seh-cpp-unwind-wine-run2.exit) ·
+[Corrected exception probe / Korrigierter Ausnahmetest](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/open-toolchain-run8/seh-preserve-wine.log) ·
+[Reproducible build and source archive / Reproduzierbarer Build und Quellarchiv](../evidence/qa-yap-focus064-run1/evidence/build-input-run1/tracked-build-reproducibility.json)
 
 The DLL built from `633d5517` passed the Windows tablet series and the
 two-player Linux/Wine checkpoint retest. Windows again recorded
@@ -2281,17 +2281,17 @@ Deinstallationsvorschau und Deinstallation. Anschließend bestätigte der
 Test 45 ursprüngliche Einträge und zwei persönliche Dateien. Er entfernte
 die von CoDCoop erzeugten Verknüpfungen und die Testinstallation. Die
 lokalen plattformübergreifenden Koop-Ergebnisse stehen unten.
-[Windows with tracked YAP / Windows mit eingechecktem YAP](../../run/qa-mainline064-run26/evidence/windows-input-run10/measurements.json) ·
-[Linux co-op with tracked YAP / Linux-Koop mit eingechecktem YAP](../../run/qa-mainline064-run24/evidence/installed-checkpoint-yap-run2/result.json) ·
-[Candidate 27 source / Quellstand von Kandidat 27](../../run/qa-mainline064-run27/evidence/package-source-commit.json) ·
-[Linux and Windows staging / Paketvorbereitung für Linux und Windows](../../run/qa-mainline064-run27/evidence/stage-verification.json) ·
-[YAP rebuild from the extracted source archive / YAP-Build aus dem entpackten Quellarchiv](../../run/qa-mainline064-run27/evidence/yap-source-package.json) ·
-[Verified archive contents / Geprüfte Archivinhalte](../../run/qa-mainline064-run27/evidence/package-content.json) ·
-[Linux setup scaling / Skalierung des Linux-Setups](../../run/qa-mainline064-run27/evidence/linux-setup-scaling/result.json) ·
-[Windows repair and update / Windows-Reparatur und -Aktualisierung](../../run/qa-mainline064-run27/evidence/windows-update-result.json) ·
-[Linux repair and update / Linux-Reparatur und -Aktualisierung](../../run/qa-mainline064-run27/evidence/linux-update-result.json) ·
-[Windows clean installation and uninstall / Windows-Neuinstallation und -Deinstallation](../../run/qa-mainline064-run27/evidence/windows-installed-lifecycle.json) ·
-[Linux clean installation and uninstall / Linux-Neuinstallation und -Deinstallation](../../run/qa-mainline064-run27/evidence/linux-uninstall-package-result.json)
+[Windows with tracked YAP / Windows mit eingechecktem YAP](../evidence/qa-mainline064-run26/evidence/windows-input-run10/measurements.json) ·
+[Linux co-op with tracked YAP / Linux-Koop mit eingechecktem YAP](../evidence/qa-mainline064-run24/evidence/installed-checkpoint-yap-run2/result.json) ·
+[Candidate 27 source / Quellstand von Kandidat 27](../evidence/qa-mainline064-run27/evidence/package-source-commit.json) ·
+[Linux and Windows staging / Paketvorbereitung für Linux und Windows](../evidence/qa-mainline064-run27/evidence/stage-verification.json) ·
+[YAP rebuild from the extracted source archive / YAP-Build aus dem entpackten Quellarchiv](../evidence/qa-mainline064-run27/evidence/yap-source-package.json) ·
+[Verified archive contents / Geprüfte Archivinhalte](../evidence/qa-mainline064-run27/evidence/package-content.json) ·
+[Linux setup scaling / Skalierung des Linux-Setups](../evidence/qa-mainline064-run27/evidence/linux-setup-scaling/result.json) ·
+[Windows repair and update / Windows-Reparatur und -Aktualisierung](../evidence/qa-mainline064-run27/evidence/windows-update-result.json) ·
+[Linux repair and update / Linux-Reparatur und -Aktualisierung](../evidence/qa-mainline064-run27/evidence/linux-update-result.json) ·
+[Windows clean installation and uninstall / Windows-Neuinstallation und -Deinstallation](../evidence/qa-mainline064-run27/evidence/windows-installed-lifecycle.json) ·
+[Linux clean installation and uninstall / Linux-Neuinstallation und -Deinstallation](../evidence/qa-mainline064-run27/evidence/linux-uninstall-package-result.json)
 
 The bilingual release notes, changelog and YAP integration guide now record
 the Windows virtual tablet fix. The release notes and YAP guide name the
@@ -2305,7 +2305,7 @@ unter Windows. Die Versionshinweise und die YAP-Integrationsdokumentation
 nennen das passende Quellarchiv.
 Der lokale Dokumentationscommit `3d5bcb8f` basiert auf dem paketierten
 Kandidaten. Die Build-Eingaben der Pakete bleiben identisch.
-[Documentation commit / Dokumentationscommit](../../run/qa-mainline064-run27/evidence/release-notes-commit.json)
+[Documentation commit / Dokumentationscommit](../evidence/qa-mainline064-run27/evidence/release-notes-commit.json)
 
 The local Python 3.12 and PySide test run at documentation commit
 `3d5bcb8f` ran 471 tests with 416 passes and 55 skips. The test environment
@@ -2328,8 +2328,8 @@ Archive waren außerhalb des Prüfumfangs. Die im Manifest aufgeführten
 vollständigen Grundspielarchive fehlen in beiden Paketen. Beide enthalten
 dieselben 21 bereits überprüften Drittdateien. Ihr Vorhandensein und ihre
 Prüfsummen sind bestätigt. Die Freigabe zur Weitergabe ist offen.
-[Local Python/PySide results / Lokale Python-/PySide-Ergebnisse](../../run/qa-mainline064-run27/evidence/exact-commit-python312/unittest.log) ·
-[Package content audit / Prüfung der Paketinhalte](../../run/qa-mainline064-run27/evidence/release-content-audit.json)
+[Local Python/PySide results / Lokale Python-/PySide-Ergebnisse](../evidence/qa-mainline064-run27/evidence/exact-commit-python312/unittest.log) ·
+[Package content audit / Prüfung der Paketinhalte](../evidence/qa-mainline064-run27/evidence/release-content-audit.json)
 
 In the candidate 27 Windows-host case, the Linux guest started in SP
 Improved, followed the host into United Fronts, and joined `grave` over
@@ -2351,8 +2351,8 @@ der Windows-Gast ebenfalls automatisch den Kampagnenabschnitt und trat
 Spielprozesse endeten regulär und die temporäre Testumgebung wurde
 entfernt. Beide Läufe nutzten lokales UDP. Die externen Verbindungswege
 sind mit Kandidat 27 noch zu prüfen.
-[Windows host and Linux guest / Windows-Host und Linux-Gast](../../run/qa-mainline064-run27/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Linux host and Windows guest / Linux-Host und Windows-Gast](../../run/qa-mainline064-run27/evidence/late-join-mixed/mixed-package-late-join.json)
+[Windows host and Linux guest / Windows-Host und Linux-Gast](../evidence/qa-mainline064-run27/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Linux host and Windows guest / Linux-Host und Windows-Gast](../evidence/qa-mainline064-run27/evidence/late-join-mixed/mixed-package-late-join.json)
 
 The candidate 27 same-platform runs also passed. Two Windows games in the
 same Windows 11 QEMU guest rendered United Fronts `grave` over loopback
@@ -2373,11 +2373,11 @@ Verbindungsunterbrechung und Wiederbeitritt auf Platz 1. Die simulierten
 Heimnetze bestätigten die Wirkung von Portweiterleitung und Firewall.
 Der Test über zwei echte Internetanschlüsse ist offen. Die
 temporären Testinstallationen wurden entfernt.
-[Windows pair / Windows-Spielpaar](../../run/qa-mainline064-run27/evidence/windows-local-pair/result.json) ·
-[Linux checkpoint / Linux-Checkpoint](../../run/qa-mainline064-run27/evidence/installed-checkpoint/checkpoint.json) ·
-[Linux pair / Linux-Spielpaar](../../run/qa-mainline064-run27/evidence/installed-checkpoint/result.json) ·
-[Simulated UDP interruption / Simulierter UDP-Abbruch](../../run/qa-mainline064-run27/evidence/installed-network-direct-interruption/interruption.json) ·
-[Isolated UDP topology / Isolierter UDP-Netzaufbau](../../run/qa-mainline064-run27/evidence/installed-network-direct-interruption/result.json)
+[Windows pair / Windows-Spielpaar](../evidence/qa-mainline064-run27/evidence/windows-local-pair/result.json) ·
+[Linux checkpoint / Linux-Checkpoint](../evidence/qa-mainline064-run27/evidence/installed-checkpoint/checkpoint.json) ·
+[Linux pair / Linux-Spielpaar](../evidence/qa-mainline064-run27/evidence/installed-checkpoint/result.json) ·
+[Simulated UDP interruption / Simulierter UDP-Abbruch](../evidence/qa-mainline064-run27/evidence/installed-network-direct-interruption/interruption.json) ·
+[Isolated UDP topology / Isolierter UDP-Netzaufbau](../evidence/qa-mainline064-run27/evidence/installed-network-direct-interruption/result.json)
 
 With the same candidate, the Linux/Wine UO lobby recorded one player,
 two players, one after a simulated unexpected guest exit and two after rejoin.
@@ -2395,8 +2395,8 @@ Spielprozesse endeten regulär und die Testinstallation wurde entfernt.
 Beim erneuten Verpacken des Windows-Installers mit seiner vorbereiteten
 Suite und des Linux-AppDir von Kandidat 27 entstanden beide
 Archivdateien bytegleich.
-[Lobby reconnect / Wiederbeitritt zur Lobby](../../run/qa-mainline064-run27/evidence/native-lobby-reconnect-run2/result.json) ·
-[Outer archive repeat / Wiederholte Archivpaketierung](../../run/qa-mainline064-run27/evidence/outer-repack-result.json)
+[Lobby reconnect / Wiederbeitritt zur Lobby](../evidence/qa-mainline064-run27/evidence/native-lobby-reconnect-run2/result.json) ·
+[Outer archive repeat / Wiederholte Archivpaketierung](../evidence/qa-mainline064-run27/evidence/outer-repack-result.json)
 
 The read-only external test preflight found IPv4 default routes on Ethernet on both
 sides, no WLAN carrier on Linux, and a stopped Linux Tailscale backend.
@@ -2411,7 +2411,7 @@ ein gestopptes Tailscale-Backend unter Linux. Steam-Prozesse liefen auf beiden S
 Getrennte Internetwege, Steam-Anmeldung und aktuelle Erreichbarkeit müssen
 noch verifiziert werden. Die früheren Erfolge der Vorschau im Abschnitt
 zur Verbindungsabnahme behalten ihren damaligen Prüfumfang.
-[External connection preflight / Vorprüfung für externe Verbindungen](../../run/qa-mainline064-run27/evidence/external-connectivity-preflight.json)
+[External connection preflight / Vorprüfung für externe Verbindungen](../evidence/qa-mainline064-run27/evidence/external-connectivity-preflight.json)
 
 A private Xvfb interaction test of the candidate 27 Linux setup showed
 that the folder and settings pages were usable at 1366×768 and 200%.
@@ -2454,17 +2454,17 @@ Verknüpfungen und die Testinstallation wurden entfernt. Die erneute
 Paketierung aus dem gleichen vorbereiteten Setup und der gleichen Suite
 ergab die gleiche AppImage-Prüfsumme. Dabei wurden die vorhandenen
 Programmdateien wiederverwendet.
-[Wizard interaction / Bedienung des Setup-Assistenten](../../run/qa-mainline064-run27/evidence/linux-setup-review-page-run4/result.json) ·
-[Wheel reproduction / Nachweis der unbeabsichtigten Auflösungsänderung](../../run/qa-mainline064-run27/evidence/linux-setup-review-page-run2/settings-scrolled-en.txt) ·
-[Wheel fix source retest / Quellnachtest der Mausradkorrektur](../../run/qa-mainline064-run27/evidence/linux-setup-wheel-source-run3/result.json) ·
-[Candidate 28 source / Quellstand von Kandidat 28](../../run/qa-mainline064-run28/evidence/package-source-commit.json) ·
-[Closed fields and deliberate keyboard input / Geschlossene Felder und gezielte Tastatureingabe](../../run/qa-mainline064-run28/evidence/setup-selection-input.json) ·
-[Packaged wheel retest / Mausradnachtest aus dem Paket](../../run/qa-mainline064-run28/evidence/linux-setup-wheel/result.json) ·
-[Linux setup ABI / ABI des Linux-Setups](../../run/qa-mainline064-run28/evidence/linux-setup-abi.json) ·
-[Candidate 28 artifacts / Artefakte von Kandidat 28](../../run/qa-mainline064-run28/evidence/integrated-package-result.json) ·
-[Candidate 28 Linux lifecycle / Linux-Installationszyklus von Kandidat 28](../../run/qa-mainline064-run28/evidence/linux-uninstall-package-result.json) ·
-[Candidate 28 AppImage repack / Erneute AppImage-Paketierung von Kandidat 28](../../run/qa-mainline064-run28/evidence/linux-outer-repack-result.json) ·
-[Exact-commit Python tests / Python-Tests am exakten Commit](../../run/qa-mainline064-run28/evidence/exact-commit-python312/unittest.log)
+[Wizard interaction / Bedienung des Setup-Assistenten](../evidence/qa-mainline064-run27/evidence/linux-setup-review-page-run4/result.json) ·
+[Wheel reproduction / Nachweis der unbeabsichtigten Auflösungsänderung](../evidence/qa-mainline064-run27/evidence/linux-setup-review-page-run2/settings-scrolled-en.txt) ·
+[Wheel fix source retest / Quellnachtest der Mausradkorrektur](../evidence/qa-mainline064-run27/evidence/linux-setup-wheel-source-run3/result.json) ·
+[Candidate 28 source / Quellstand von Kandidat 28](../evidence/qa-mainline064-run28/evidence/package-source-commit.json) ·
+[Closed fields and deliberate keyboard input / Geschlossene Felder und gezielte Tastatureingabe](../evidence/qa-mainline064-run28/evidence/setup-selection-input.json) ·
+[Packaged wheel retest / Mausradnachtest aus dem Paket](../evidence/qa-mainline064-run28/evidence/linux-setup-wheel/result.json) ·
+[Linux setup ABI / ABI des Linux-Setups](../evidence/qa-mainline064-run28/evidence/linux-setup-abi.json) ·
+[Candidate 28 artifacts / Artefakte von Kandidat 28](../evidence/qa-mainline064-run28/evidence/integrated-package-result.json) ·
+[Candidate 28 Linux lifecycle / Linux-Installationszyklus von Kandidat 28](../evidence/qa-mainline064-run28/evidence/linux-uninstall-package-result.json) ·
+[Candidate 28 AppImage repack / Erneute AppImage-Paketierung von Kandidat 28](../evidence/qa-mainline064-run28/evidence/linux-outer-repack-result.json) ·
+[Exact-commit Python tests / Python-Tests am exakten Commit](../evidence/qa-mainline064-run28/evidence/exact-commit-python312/unittest.log)
 
 A separately marked QA source matched 20 of the 21 reviewed package
 inputs byte for byte.
@@ -2486,8 +2486,8 @@ README-Dateien fand die Stichwortprüfung keinen Lizenz- oder
 Weitergabehinweis. Die Veröffentlichungsseiten identifizieren Mod-Releases.
 Die veröffentlichten Dateiinhalte wurden noch nicht unseren Prüfsummen
 zugeordnet. Eine Freigabe zur Weitergabe der überprüften Eingaben ist offen.
-[QA source comparison / Vergleich der QA-Quelle](../../run/qa-mainline064-run28/evidence/user-supplied-input-source-check.json) ·
-[SteamVR origin check / Prüfung des SteamVR-Herkunftshinweises](../../run/qa-mainline064-run28/evidence/steamvr-dll-origin-check.json) ·
+[QA source comparison / Vergleich der QA-Quelle](../evidence/qa-mainline064-run28/evidence/user-supplied-input-source-check.json) ·
+[SteamVR origin check / Prüfung des SteamVR-Herkunftshinweises](../evidence/qa-mainline064-run28/evidence/steamvr-dll-origin-check.json) ·
 [SP Improved](https://www.moddb.com/mods/singleplayer-improved/downloads/singleplayer-improved-15-full) ·
 [United Fronts](https://www.moddb.com/mods/call-of-duty-united-fronts/downloads/united-fronts-11) ·
 [Steamworks SDK API](https://partner.steamgames.com/doc/sdk/api)
@@ -2512,7 +2512,7 @@ temporären Suites wurden entfernt. Der Test belegt die lokale
 Zusammenstellung und die erzwungene Prüfsummenprüfung. Der produktive
 Installer verwendet weiterhin die derzeitigen Paketinhalte. Die
 unabhängige Quelle und die Freigabe zur Weitergabe der Steam-DLL sind offen.
-[Split-source package test / Paketprüfung mit getrennten Quellen](../../run/qa-mainline064-run28/evidence/local-reconstruction-result.json)
+[Split-source package test / Paketprüfung mit getrennten Quellen](../evidence/qa-mainline064-run28/evidence/local-reconstruction-result.json)
 
 Candidate 20 passed the Windows-to-Windows join in United Fronts `grave`.
 Two packaged Windows games in one Windows 11 QEMU guest used loopback UDP.
@@ -2530,8 +2530,8 @@ scheiterte beim Einlesen des fertigen Ergebnisses. Nativer Bericht,
 Aufgaben-Rückgabecode und Ereignisprotokolle beider Spieler bestätigten
 den bestandenen Test. Der Treiber liest die Ergebnisdatei jetzt direkt.
 Die temporäre Testumgebung wurde entfernt.
-[Windows pair result / Windows-Zweiertest](../../run/qa-mainline064-run20/evidence/windows-local-pair/recovered-result.json) ·
-[Windows driver syntax check / Syntaxprüfung des Windows-Testtreibers](../../run/qa-mainline064-run20/evidence/windows-local-pair-native-parser.json)
+[Windows pair result / Windows-Zweiertest](../evidence/qa-mainline064-run20/evidence/windows-local-pair/recovered-result.json) ·
+[Windows driver syntax check / Syntaxprüfung des Windows-Testtreibers](../evidence/qa-mainline064-run20/evidence/windows-local-pair-native-parser.json)
 
 Candidate 20's Windows host and Linux guest entered the UO credits
 directly. The sequence completed naturally 626.7 seconds after the host
@@ -2545,7 +2545,7 @@ des Hosts von selbst. 33,3 Sekunden später waren beide Spieler gemeinsam
 in United Fronts `intro`. Alle vier Spielprozesse endeten regulär. Die
 temporäre lokale Testumgebung wurde entfernt. Der Test lief über eine
 lokale QEMU-UDP-Verbindung.
-[Mixed credits transition / Plattformübergreifender Abspannwechsel](../../run/qa-mainline064-run20/evidence/windows-host-credits/mixed-credits-reconnect.json)
+[Mixed credits transition / Plattformübergreifender Abspannwechsel](../evidence/qa-mainline064-run20/evidence/windows-host-credits/mixed-credits-reconnect.json)
 
 The Windows credits process was observed 223.6 seconds after the test
 requested launch. Its 420-file verification cache was refreshed against the
@@ -2566,9 +2566,9 @@ Die beobachtete Verzögerung passt dazu. Der frühere Cache-Inhalt wurde
 nicht erfasst und die Ursache ist daher nicht abschließend belegt. Zwei
 Schnellprüfungen per Kommandozeile nutzten nach dem Spieltest denselben
 Cache und dauerten jeweils 3,78 Sekunden.
-[Cache timing / Zeit der Cache-Aktualisierung](../../run/qa-mainline064-run20/evidence/windows-host-credits/verification-cache-observation.json) ·
-[NTFS timestamp probe / NTFS-Zeitstempeltest](../../run/qa-mainline064-run20/evidence/windows-host-credits/windows-hardlink-cache-stamps.json) ·
-[Windows quick checks / Windows-Schnellprüfungen](../../run/qa-mainline064-run20/evidence/windows-quick-check.json)
+[Cache timing / Zeit der Cache-Aktualisierung](../evidence/qa-mainline064-run20/evidence/windows-host-credits/verification-cache-observation.json) ·
+[NTFS timestamp probe / NTFS-Zeitstempeltest](../evidence/qa-mainline064-run20/evidence/windows-host-credits/windows-hardlink-cache-stamps.json) ·
+[Windows quick checks / Windows-Schnellprüfungen](../evidence/qa-mainline064-run20/evidence/windows-quick-check.json)
 
 Candidate 20 passed local two-player checks on Beyond Rostov `kuban2`
 and Operation Market Garden `son`. The installed Linux/Wine host started
@@ -2585,7 +2585,7 @@ beiden Seiten vergingen 29,03 beziehungsweise 17,27 Sekunden. Beide
 Spielpaare beendeten regulär, und die Testumgebung
 wurde entfernt. Missionsziele, Missionsabschluss und Übergänge zwischen
 den Missionen stehen zur weiteren Prüfung aus.
-[Later campaign missions / Spätere Kampagnenmissionen](../../run/qa-mainline064-run20/evidence/later-campaign-maps/result.json)
+[Later campaign missions / Spätere Kampagnenmissionen](../evidence/qa-mainline064-run20/evidence/later-campaign-maps/result.json)
 
 The local Pages build produced both home pages and all six guide pages.
 All 258 local links, anchors and asset references resolved. The two Linux
@@ -2598,7 +2598,7 @@ der Anleitung. Alle 258 lokalen Links, Anker und Dateiverweise waren
 auflösbar. Beide Linux-Anleitungen referenzierten das Bild der Anker-Dateiwarnung
 in der jeweiligen Sprache. Geprüft wurde das erzeugte HTML. Aktualität der
 Bilder, Browser-Interaktionen und Veröffentlichung bleiben separat offen.
-[Pages build link check / Linkprüfung des Pages-Builds](../../run/qa-mainline064-run20/evidence/project-site-link-audit.json)
+[Pages build link check / Linkprüfung des Pages-Builds](../evidence/qa-mainline064-run20/evidence/project-site-link-audit.json)
 
 The Windows lifecycle verified all four package profiles and the matching
 setup EXE digest. Uninstall preserved 36 original-file hashes and two
@@ -2613,7 +2613,7 @@ Verknüpfung wieder her und entfernte die verwalteten Verknüpfungen und den
 temporären Testordner. Die Deinstallationsvorschau ließ das
 Installationsprotokoll, die Launcher-EXE und die Startmenü-Verknüpfung
 unverändert.
-[Windows lifecycle / Windows-Installationszyklus](../../run/qa-mainline064-run20/evidence/windows-installed-lifecycle.json)
+[Windows lifecycle / Windows-Installationszyklus](../evidence/qa-mainline064-run20/evidence/windows-installed-lifecycle.json)
 
 The candidate 20 package inventories and verified locks confirm all 21
 files from the candidate 18 distribution review in both packages, with
@@ -2631,7 +2631,7 @@ aus `content/base-packages.json` fehlen in beiden Paketen. Die sieben
 zuvor aus einer vorhandenen Spielinstallation erzeugten Overlays stimmen
 ebenfalls mit den Prüfsummen beider Pakete überein. Die Rechte zur
 Weitergabe der 21 ausgewählten Dateien bleiben offen.
-[Distribution input inventory / Inventar der Dateien zur Weitergabeprüfung](../../run/qa-mainline064-run20/evidence/selected-distribution-inputs.json)
+[Distribution input inventory / Inventar der Dateien zur Weitergabeprüfung](../evidence/qa-mainline064-run20/evidence/selected-distribution-inputs.json)
 
 A read-only comparison found eight matching inputs in a separate CoD1
 folder, including four original executables or engine modules and four
@@ -2648,7 +2648,7 @@ alle 21 ausgewählten Dateien. In den drei geprüften Steam-Bibliotheken
 des Linux-Hosts lag für CoD1 und UO kein Installationsmanifest vor. Der
 Vergleich liefert lokale Eingabedaten für Importtests. Frische Retail-
 oder Steam-Eingaben und der geführte Erstimport sind weiterhin zu prüfen.
-[Read-only local input comparison / Lesender Vergleich lokaler Eingaben](../../run/qa-mainline064-run20/evidence/local-import-inputs.json)
+[Read-only local input comparison / Lesender Vergleich lokaler Eingaben](../evidence/qa-mainline064-run20/evidence/local-import-inputs.json)
 
 The candidate 20 filename audit found four Python bytecode cache files in
 the Linux AppImage notice directories and no matching files in the Windows
@@ -2665,8 +2665,8 @@ Test blieben die Lizenztexte erhalten. Da der Sammler zum Quellnachweis der
 Launcher gehört, beide Launcher neu bauen und die Paketdateilisten für den
 neuen Quellstand prüfen. Kandidat 20 ist unverändert. Die Prüfung suchte
 anhand der Dateinamen. Datei-Inhalte wurden dabei nicht auf Zugangsdaten geprüft.
-[Filename audit / Dateinamensprüfung](../../run/qa-mainline064-run20/evidence/outer-package-filename-hygiene.json) ·
-[Notice collector source test / Quelltest der Lizenzsammlung](../../run/qa-mainline064-run20/evidence/notice-filter-source-check.json)
+[Filename audit / Dateinamensprüfung](../evidence/qa-mainline064-run20/evidence/outer-package-filename-hygiene.json) ·
+[Notice collector source test / Quelltest der Lizenzsammlung](../evidence/qa-mainline064-run20/evidence/notice-filter-source-check.json)
 
 The candidate 21 build-input snapshot contains 276 source files. Only
 `tools/build-launcher.py` differs from candidate 20. Its staging reused
@@ -2678,7 +2678,7 @@ Kandidat 20 unterscheidet sich nur `tools/build-launcher.py`. Die
 Paketvorbereitung verwendete geprüfte unveränderte Dateien per Hardlink.
 Die Paketprüfung gleicht die neuen Archivdateilisten ab und sucht in den
 Lizenzordnern nach Python-Caches.
-[Build-input delta / Geänderte Build-Eingaben](../../run/qa-mainline064-run21/evidence/source-delta.json)
+[Build-input delta / Geänderte Build-Eingaben](../evidence/qa-mainline064-run21/evidence/source-delta.json)
 
 Candidate 21's Linux and Windows launchers were built and their executable
 capabilities matched the same captured source graph. Both staged suites
@@ -2701,10 +2701,10 @@ bytegleich mit der bereits auf Skalierung geprüften Datei. In den
 Lizenzordnern der Archive fehlen die Python-Cache-Dateien. Der
 Linux-Installationszyklus und die Windows-Reparatur von Kandidat 20 auf 21
 laufen nacheinander.
-[Staging verification / Prüfung der Paketvorbereitung](../../run/qa-mainline064-run21/evidence/stage-verification.json) ·
-[Suite lock comparison / Vergleich der Paketdateilisten](../../run/qa-mainline064-run21/evidence/stage-lock-delta.json) ·
-[Integrated packages / Integrierte Pakete](../../run/qa-mainline064-run21/evidence/integrated-package-result.json) ·
-[SHA-256 checksums / SHA-256-Prüfsummen](../../run/qa-mainline064-run21/installers/SHA256SUMS)
+[Staging verification / Prüfung der Paketvorbereitung](../evidence/qa-mainline064-run21/evidence/stage-verification.json) ·
+[Suite lock comparison / Vergleich der Paketdateilisten](../evidence/qa-mainline064-run21/evidence/stage-lock-delta.json) ·
+[Integrated packages / Integrierte Pakete](../evidence/qa-mainline064-run21/evidence/integrated-package-result.json) ·
+[SHA-256 checksums / SHA-256-Prüfsummen](../evidence/qa-mainline064-run21/installers/SHA256SUMS)
 
 In the final archives, the Linux setup and launcher Python notice folders
 each removed two cache files and retained 14 byte-identical files. The
@@ -2715,7 +2715,7 @@ In den fertigen Archiven entfallen in den Python-Lizenzordnern von
 Linux-Setup und Linux-Launcher jeweils zwei Cache-Dateien. Jeweils 14
 Dateien blieben bytegleich erhalten. Im entsprechenden Launcher-Ordner
 der Windows-ZIP blieben alle 21 Dateien bytegleich.
-[Archived Python notices / Python-Lizenzordner in den Archiven](../../run/qa-mainline064-run21/evidence/archived-notice-delta.json)
+[Archived Python notices / Python-Lizenzordner in den Archiven](../evidence/qa-mainline064-run21/evidence/archived-notice-delta.json)
 
 Candidate 21 passed Linux installation, repair, uninstall preview and
 uninstall with the backend from the verified AppImage. The test checked
@@ -2737,7 +2737,7 @@ geprüft und bereitgestellt. Nach der Windows-Reparatur und der Quelltestsuite
 folgt das Upgrade der bestehenden Linux-Testinstallation. Anschließend
 prüfen die installierten Launcher von Kandidat 21 den nachträglichen
 Beitritt in beiden Host-Rollen über die lokalen QEMU-Verbindungen.
-[Linux lifecycle / Linux-Installationszyklus](../../run/qa-mainline064-run21/evidence/linux-installed-lifecycle.json)
+[Linux lifecycle / Linux-Installationszyklus](../evidence/qa-mainline064-run21/evidence/linux-installed-lifecycle.json)
 
 The candidate 20→21 Windows repair completed in Windows 11 QEMU. The
 installed launcher reported the candidate 21 source graph and verified all
@@ -2753,9 +2753,9 @@ behielten ihre Prüfsummen. Beide verwalteten Verknüpfungen zeigen auf den
 installierten Launcher. In den geprüften Startmenü-Ordnern gibt es einen
 CoDCoop-Eintrag. Die installierten Laufzeitprüfsummen und die Paketdateiliste
 stimmen mit Kandidat 21 überein.
-[Windows repair / Windows-Reparatur](../../run/qa-mainline064-run21/evidence/windows-update-result.json) ·
-[Installed runtime / Installierte Laufzeit](../../run/qa-mainline064-run21/evidence/windows-runtime-digests.json) ·
-[Shortcuts / Verknüpfungen](../../run/qa-mainline064-run21/evidence/windows-package-retry-shortcuts.json)
+[Windows repair / Windows-Reparatur](../evidence/qa-mainline064-run21/evidence/windows-update-result.json) ·
+[Installed runtime / Installierte Laufzeit](../evidence/qa-mainline064-run21/evidence/windows-runtime-digests.json) ·
+[Shortcuts / Verknüpfungen](../evidence/qa-mainline064-run21/evidence/windows-package-retry-shortcuts.json)
 
 The existing Linux QA installation also upgraded to candidate 21. All 13
 captured configuration and save digests were preserved and the isolated
@@ -2767,8 +2767,8 @@ aktualisiert. Alle 13 erfassten Konfigurations- und Spielstandsdateien
 behielten ihre Prüfsummen. Der isolierte XDG-Anwendungsmenü-Eintrag
 startet den installierten Launcher. Linux und Windows melden dieselben
 geprüften Prüfsummen für alle vier Profile.
-[Linux update / Linux-Aktualisierung](../../run/qa-mainline064-run21/evidence/linux-update-result.json) ·
-[Linux application entry / Linux-Anwendungsmenü-Eintrag](../../run/qa-mainline064-run21/evidence/linux-shortcuts.json)
+[Linux update / Linux-Aktualisierung](../evidence/qa-mainline064-run21/evidence/linux-update-result.json) ·
+[Linux application entry / Linux-Anwendungsmenü-Eintrag](../evidence/qa-mainline064-run21/evidence/linux-shortcuts.json)
 
 Candidate 21 repeated the Windows-host late join successfully. The
 Linux/Wine guest started in SP Improved and then joined United Fronts
@@ -2792,8 +2792,8 @@ das Änderungsprotokoll erklären jetzt Deinstallation, Vorprüfung und
 Launcher-Version. Die direkten Installationslinks zielen auf Dateien,
 die noch lokal im Checkout liegen. Nach der Veröffentlichung der
 Release-Dokumentation müssen die Links geprüft werden.
-[Windows-host late join / Nachträglicher Beitritt zum Windows-Host](../../run/qa-mainline064-run21/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Linux-host late join / Nachträglicher Beitritt zum Linux-Host](../../run/qa-mainline064-run21/evidence/late-join-mixed/mixed-package-late-join.json) ·
+[Windows-host late join / Nachträglicher Beitritt zum Windows-Host](../evidence/qa-mainline064-run21/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Linux-host late join / Nachträglicher Beitritt zum Linux-Host](../evidence/qa-mainline064-run21/evidence/late-join-mixed/mixed-package-late-join.json) ·
 [Release notes draft / Entwurf der Versionshinweise](../release-0.6.4.md)
 
 Both installed candidate 21 launchers passed the window geometry checks.
@@ -2810,8 +2810,8 @@ und englischen Aufnahmen decken die Qt-Skalierungen 100 und 200 Prozent ab.
 In beiden geprüften deutschen 200-Prozent-Aufnahmen sind Version 0.6.4,
 Build `b1c507ac` sowie Start- und Prüfknopf sichtbar. Tests auf echter
 Monitorhardware und Prüfungen der Spielgrafik werden separat erfasst.
-[Linux launcher scaling / Linux-Launcher-Skalierung](../../run/qa-mainline064-run21/evidence/linux-launcher-scaling/result.json) ·
-[Windows launcher scaling / Windows-Launcher-Skalierung](../../run/qa-mainline064-run21/evidence/windows-launcher-scaling/result.json)
+[Linux launcher scaling / Linux-Launcher-Skalierung](../evidence/qa-mainline064-run21/evidence/linux-launcher-scaling/result.json) ·
+[Windows launcher scaling / Windows-Launcher-Skalierung](../evidence/qa-mainline064-run21/evidence/windows-launcher-scaling/result.json)
 
 The artifact text scan checked 167 Windows and 256 Linux text files.
 It found no matches for the tested private-key headers, token patterns or
@@ -2821,7 +2821,7 @@ Die Textprüfung der Artefakte erfasste 167 Windows- und 256 Linux-Dateien.
 Die geprüften Muster für private Schlüssel, Tokens und lokale Checkout-Pfade
 hatten keine Treffer. Binärdateien und verschachtelte Archive lagen
 außerhalb dieser Prüfung.
-[Text audit / Textprüfung](../../run/qa-mainline064-run21/evidence/outer-text-content-audit.json)
+[Text audit / Textprüfung](../evidence/qa-mainline064-run21/evidence/outer-text-content-audit.json)
 
 Candidate 21 passed two native checkpoint save and load cycles on UO
 Training with two installed Linux/Wine instances over local UDP. Both
@@ -2835,7 +2835,7 @@ stellten die frühere Serverzeit wieder her. Der Gast blieb im selben Prozess
 und Spielerslot, empfing Spielzustände und konnte sich nach beiden
 Ladevorgängen bewegen. Beide Spiele endeten regulär und der Testordner
 wurde entfernt.
-[Native checkpoint cycles / Native Speicher- und Ladezyklen](../../run/qa-mainline064-run21/evidence/native-checkpoint/result.json)
+[Native checkpoint cycles / Native Speicher- und Ladezyklen](../evidence/qa-mainline064-run21/evidence/native-checkpoint/result.json)
 
 The first lobby run reached a two-player roster. The test driver rejected
 the guest command-line path before simulating a disconnect and closed both
@@ -2859,9 +2859,9 @@ regulär und der Testordner wurde entfernt. Aus der vorhandenen Windows-Suite
 und dem Linux-AppDir entstanden bei der Neuverpackung bytegleiche Archive.
 Die Wiederholungsarchive wurden nach dem Prüfsummenvergleich entfernt.
 Der Lauf verwendete die vorhandenen Programmdateien.
-[Initial lobby test / Erster Lobbylauf](../../run/qa-mainline064-run21/evidence/native-lobby-reconnect/result.json) ·
-[Lobby recovery / Wiederbeitritt zur Lobby](../../run/qa-mainline064-run21/evidence/native-lobby-reconnect-run2/result.json) ·
-[Repeat packaging / Wiederholung der Paketierung](../../run/qa-mainline064-run21/evidence/outer-repack-result.json)
+[Initial lobby test / Erster Lobbylauf](../evidence/qa-mainline064-run21/evidence/native-lobby-reconnect/result.json) ·
+[Lobby recovery / Wiederbeitritt zur Lobby](../evidence/qa-mainline064-run21/evidence/native-lobby-reconnect-run2/result.json) ·
+[Repeat packaging / Wiederholung der Paketierung](../evidence/qa-mainline064-run21/evidence/outer-repack-result.json)
 
 The 21 previously reviewed third-party inputs match both candidate 21 locks.
 The filename check found no license or similar named text documents inside
@@ -2879,7 +2879,7 @@ keinen Weitergabehinweis. Die aktuelle Downloadseite von SP Improved
 bietet ein als 1.5.6 benanntes Archiv an. Für den Import muss dessen
 enthaltene Datei noch mit dem festgelegten 1.5-Stand abgeglichen werden.
 Ein Nachweis zur Weitergabe steht weiterhin aus.
-[Notice check / Prüfung der Hinweise](../../run/qa-mainline064-run21/evidence/distribution-notice-check.json) ·
+[Notice check / Prüfung der Hinweise](../evidence/qa-mainline064-run21/evidence/distribution-notice-check.json) ·
 [SP Improved download](https://www.moddb.com/mods/singleplayer-improved/downloads/singleplayer-improved-15) ·
 [United Fronts download](https://www.moddb.com/mods/call-of-duty-united-fronts/downloads/united-fronts-11)
 
@@ -2891,7 +2891,7 @@ Die drei Ausweicharchive stehen weiterhin unter v0.5.4 auf GitHub. Ihre
 dort angegebenen SHA-256-Prüfsummen entsprechen den in Kandidat 21 für
 Linux und Windows hinterlegten Werten. Der Nachweis zur Weitergabe steht
 weiterhin aus.
-[Fallback metadata comparison / Vergleich der Ausweicharchive](../../run/qa-mainline064-run21/evidence/legacy-fallback-metadata.json) ·
+[Fallback metadata comparison / Vergleich der Ausweicharchive](../evidence/qa-mainline064-run21/evidence/legacy-fallback-metadata.json) ·
 [GitHub v0.5.4 assets](https://github.com/benjarogit/CoDCoop/releases/expanded_assets/v0.5.4)
 
 The exact candidate 21 AppImage backend completed an isolated fresh English
@@ -2914,8 +2914,8 @@ zehn Originalarchive blieben gleich und das Setup erstellte den Eintrag im
 isolierten Anwendungsmenü. Testinstallation und Cache wurden entfernt.
 Das deutsche Sprachpaket und der separate Download der Kampagnenextras
 sind eigene Testfälle.
-[Online setup result / Ergebnis des Online-Setups](../../run/qa-mainline064-run21/evidence/linux-online-base/result.json) ·
-[Setup trace / Setup-Protokoll](../../run/qa-mainline064-run21/evidence/linux-online-base/setup.log)
+[Online setup result / Ergebnis des Online-Setups](../evidence/qa-mainline064-run21/evidence/linux-online-base/result.json) ·
+[Setup trace / Setup-Protokoll](../evidence/qa-mainline064-run21/evidence/linux-online-base/setup.log)
 
 A separate candidate 21 Linux backend run selected German, started with
 verified CoD1 and UO base files and downloaded the 657,419,767-byte language
@@ -2937,8 +2937,8 @@ Prüfsummen der neunzehn Originalarchive und erstellte den Eintrag im
 isolierten Anwendungsmenü. Testinstallation und Cache wurden entfernt.
 Die separate Prüfung des Spielmenüs steht unten. Für das Online-Setup
 unter Windows fehlt der Nachweis weiterhin.
-[German setup result / Ergebnis des deutschen Setups](../../run/qa-mainline064-run21/evidence/linux-online-german/result.json) ·
-[German setup trace / Protokoll des deutschen Setups](../../run/qa-mainline064-run21/evidence/linux-online-german/setup.log)
+[German setup result / Ergebnis des deutschen Setups](../evidence/qa-mainline064-run21/evidence/linux-online-german/result.json) ·
+[German setup trace / Protokoll des deutschen Setups](../evidence/qa-mainline064-run21/evidence/linux-online-german/setup.log)
 
 Following another fresh German installation with candidate 21, its
 installed launcher started United Offensive on Linux/Wine. A separately
@@ -2962,8 +2962,8 @@ die Konsole. Das zweite lief in einen Timeout, weil es auf dem
 der Supervisor protokollierte das reguläre Spielende und beide
 Testumgebungen wurden entfernt. Koop-Untermenü, Sprachausgabe und die
 übrigen Kampagnen sind eigene Prüfpunkte.
-[Visual result / Sichtbefund](../../run/qa-mainline064-run21/evidence/linux-german-game-run2/visual-assessment.json) ·
-[Main menu / Hauptmenü](../../run/qa-mainline064-run21/evidence/linux-german-game-run2/live-display.png)
+[Visual result / Sichtbefund](../evidence/qa-mainline064-run21/evidence/linux-german-game-run2/visual-assessment.json) ·
+[Main menu / Hauptmenü](../evidence/qa-mainline064-run21/evidence/linux-german-game-run2/live-display.png)
 
 **Co-op menu localization after candidate 21.** The submenu title, host,
 host address, join, back, friendly fire and disconnect controls now resolve
@@ -2982,7 +2982,7 @@ Beschriftungen zurück. Die Quelltestsuite umfasste 466 Fälle. 419
 bestanden und 47 wurden übersprungen. Die Pakete von Kandidat 21 wurden
 vor dieser Änderung erstellt. Die dynamischen Verbindungsmeldungen
 stehen im folgenden Abschnitt.
-[Source regression / Quelltests](../../run/qa-mainline064-run21/evidence/native-coop-menu-locale-source-regression.log)
+[Source regression / Quelltests](../evidence/qa-mainline064-run21/evidence/native-coop-menu-locale-source-regression.log)
 
 The locally rebuilt UO menu was opened by clicking the Co-op entry on
 Linux/Wine. The two captures show the seven new labels in German and
@@ -3003,9 +3003,9 @@ Basis-Spieldateien blieben in der Testumgebung aktiv. Deutsche
 Sprachausgabe, native Ja/Nein-Werte, dynamische Statusmeldungen,
 weitere Kampagnen und die neu gebauten Windows- und Linux-Pakete
 benötigen eigene Tests.
-[Menu test / Menütest](../../run/qa-mainline064-run21/evidence/native-coop-menu-locale-run2/result.json) ·
-[Deutsch](../../run/qa-mainline064-run21/evidence/native-coop-menu-locale-run2/de-coop.png) ·
-[English](../../run/qa-mainline064-run21/evidence/native-coop-menu-locale-run2/en-coop.png)
+[Menu test / Menütest](../evidence/qa-mainline064-run21/evidence/native-coop-menu-locale-run2/result.json) ·
+[Deutsch](../evidence/qa-mainline064-run21/evidence/native-coop-menu-locale-run2/de-coop.png) ·
+[English](../evidence/qa-mainline064-run21/evidence/native-coop-menu-locale-run2/en-coop.png)
 
 **Localized connection feedback after candidate 21.** The shared CoD1/UO
 core selects dynamic host, address, Steam, lobby and reconnect messages
@@ -3041,9 +3041,9 @@ Abruf der öffentlichen IPv4 und die finalen Pakete brauchen eigene
 Tests. Im offenen Koop-Fenster und im Hauptmenü erscheint derselbe
 Wartehinweis. Beim geöffneten Koop-Fenster die doppelte Meldung im
 Hauptmenü ausblenden. Der geprüfte Fix steht unten.
-[Runtime evidence / Laufzeitnachweis](../../run/qa-mainline064-run21/evidence/native-coop-status-locale-run1/result.json) ·
-[German waiting message / Deutscher Wartehinweis](../../run/qa-mainline064-run21/evidence/native-coop-status-locale-run1/de-waiting.png) ·
-[Source regression / Quelltests](../../run/qa-mainline064-run21/evidence/native-coop-status-locale-run1/source-regression.log)
+[Runtime evidence / Laufzeitnachweis](../evidence/qa-mainline064-run21/evidence/native-coop-status-locale-run1/result.json) ·
+[German waiting message / Deutscher Wartehinweis](../evidence/qa-mainline064-run21/evidence/native-coop-status-locale-run1/de-waiting.png) ·
+[Source regression / Quelltests](../evidence/qa-mainline064-run21/evidence/native-coop-status-locale-run1/source-regression.log)
 
 **Connection status visibility after candidate 21.** The main-menu
 connection hint is hidden while the Co-op popup displays the same status.
@@ -3076,14 +3076,14 @@ mit sechs geänderten Paketeingaben gegenüber Kandidat 21 erfasst.
 Beide Launcher-Builds sind abgeschlossen und die aktualisierten
 Menüarchive und Sprachpakete sind neu gebaut. Paketbau und native
 Windows-Abnahme stehen aus.
-[Runtime result / Laufzeitnachweis](../../run/qa-mainline064-run21/evidence/native-coop-popup-status-result.json) ·
-[German popup / Deutsches Koop-Fenster](../../run/qa-mainline064-run21/evidence/native-coop-popup-status-run3/de-waiting-popup.png) ·
-[German status in main menu / Deutscher Status im Hauptmenü](../../run/qa-mainline064-run21/evidence/native-coop-popup-status-run3/de-waiting-main.png) ·
-[English popup / Englisches Koop-Fenster](../../run/qa-mainline064-run21/evidence/native-coop-popup-status-run4/en-waiting-popup.png) ·
-[English main menu / Englisches Hauptmenü](../../run/qa-mainline064-run21/evidence/native-coop-popup-status-run4/en-waiting-main.png) ·
-[Source regression / Quelltests](../../run/qa-mainline064-run21/evidence/native-coop-popup-status-source-regression.log) ·
-[Candidate 22 inputs / Quellen von Kandidat 22](../../run/qa-mainline064-run22/evidence/source-delta.json) ·
-[Candidate 22 menu assets / Menüdateien von Kandidat 22](../../run/qa-mainline064-run22/evidence/content-delta.json)
+[Runtime result / Laufzeitnachweis](../evidence/qa-mainline064-run21/evidence/native-coop-popup-status-result.json) ·
+[German popup / Deutsches Koop-Fenster](../evidence/qa-mainline064-run21/evidence/native-coop-popup-status-run3/de-waiting-popup.png) ·
+[German status in main menu / Deutscher Status im Hauptmenü](../evidence/qa-mainline064-run21/evidence/native-coop-popup-status-run3/de-waiting-main.png) ·
+[English popup / Englisches Koop-Fenster](../evidence/qa-mainline064-run21/evidence/native-coop-popup-status-run4/en-waiting-popup.png) ·
+[English main menu / Englisches Hauptmenü](../evidence/qa-mainline064-run21/evidence/native-coop-popup-status-run4/en-waiting-main.png) ·
+[Source regression / Quelltests](../evidence/qa-mainline064-run21/evidence/native-coop-popup-status-source-regression.log) ·
+[Candidate 22 inputs / Quellen von Kandidat 22](../evidence/qa-mainline064-run22/evidence/source-delta.json) ·
+[Candidate 22 menu assets / Menüdateien von Kandidat 22](../evidence/qa-mainline064-run22/evidence/content-delta.json)
 
 **Candidate 22 package assembly.** The first two core rebuilds selected
 a different default PE image base because their output path differed from
@@ -3107,9 +3107,9 @@ plattformspezifischen Launcher-Dateien änderten sich gegenüber
 Kandidat 21 elf Dateien. Der Windows-Paketinhalt umfasst 395 Dateien,
 der Linux-Paketinhalt 554. Das Windows-Setup wurde gebaut. Archivbau
 und Tests nach der Installation werden separat nachgewiesen.
-[Exact core rebuild / Bytegenauer Core-Build](../../run/qa-mainline064-run22/evidence/runtime-core-rebuild.json) ·
-[Verified suite contents / Geprüfte Paketinhalte](../../run/qa-mainline064-run22/evidence/stage-verification.json) ·
-[Windows setup build / Windows-Setup-Build](../../run/qa-mainline064-run22/evidence/windows-setup-build.log)
+[Exact core rebuild / Bytegenauer Core-Build](../evidence/qa-mainline064-run22/evidence/runtime-core-rebuild.json) ·
+[Verified suite contents / Geprüfte Paketinhalte](../evidence/qa-mainline064-run22/evidence/stage-verification.json) ·
+[Windows setup build / Windows-Setup-Build](../evidence/qa-mainline064-run22/evidence/windows-setup-build.log)
 
 Candidate 22's Windows ZIP and Linux AppImage were built and passed full
 bundled-suite inventory and archive digest verification. The two archives contain
@@ -3130,9 +3130,9 @@ früheren Skalierungstest. Ihre ABI-Prüfung umfasste 389 ELF-Dateien
 und bestätigte GLIBC 2.35 als höchste Anforderung. Die
 Installations-, Skalierungs- und Spieltests sowie die Weitergabe
 werden getrennt von der Archivprüfung bewertet.
-[Archive verification / Archivprüfung](../../run/qa-mainline064-run22/evidence/integrated-package-result.json) ·
-[Checksums / Prüfsummen](../../run/qa-mainline064-run22/installers/SHA256SUMS) ·
-[Linux setup ABI / ABI des Linux-Setups](../../run/qa-mainline064-run22/evidence/linux-setup-abi.json)
+[Archive verification / Archivprüfung](../evidence/qa-mainline064-run22/evidence/integrated-package-result.json) ·
+[Checksums / Prüfsummen](../evidence/qa-mainline064-run22/installers/SHA256SUMS) ·
+[Linux setup ABI / ABI des Linux-Setups](../evidence/qa-mainline064-run22/evidence/linux-setup-abi.json)
 
 The exact candidate 22 Linux setup opening page also fit the three tested
 private Xvfb screens. It was 720×580 at 100% on 1366×768 in English,
@@ -3149,8 +3149,8 @@ kompakten Aufnahme war die untere Schaltflächenreihe sichtbar. Der
 Test bediente keine weiteren Schritte und erfasste keinen
 Desktop-Compositor. Das temporäre Einstellungsverzeichnis wurde
 entfernt.
-[Exact setup scaling / Skalierung des exakten Setups](../../run/qa-mainline064-run22/evidence/linux-setup-scaling/result.json) ·
-[Compact German setup / Kompaktes deutsches Setup](../../run/qa-mainline064-run22/evidence/linux-setup-scaling/1366x768-2-de.png)
+[Exact setup scaling / Skalierung des exakten Setups](../evidence/qa-mainline064-run22/evidence/linux-setup-scaling/result.json) ·
+[Compact German setup / Kompaktes deutsches Setup](../evidence/qa-mainline064-run22/evidence/linux-setup-scaling/1366x768-2-de.png)
 
 The exact candidate 22 Linux AppImage backend passed a fresh install with
 local inputs, repair, uninstall preview and uninstall. The launcher
@@ -3171,9 +3171,9 @@ Testspielordner wurde entfernt. Beim Update der bestehenden
 Linux-Testinstallation von Kandidat 21 auf 22 blieben alle 13 erfassten
 Prüfsummen von Einstellungen und Spielständen gleich. Das isolierte
 Anwendungsmenü enthält einen Eintrag für den aktuellen Launcher.
-[Exact Linux lifecycle / Linux-Installationszyklus](../../run/qa-mainline064-run22/evidence/linux-uninstall-package-result.json) ·
-[Linux upgrade / Linux-Update](../../run/qa-mainline064-run22/evidence/linux-update-result.json) ·
-[Linux menu entry / Linux-Menüeintrag](../../run/qa-mainline064-run22/evidence/linux-shortcuts.json)
+[Exact Linux lifecycle / Linux-Installationszyklus](../evidence/qa-mainline064-run22/evidence/linux-uninstall-package-result.json) ·
+[Linux upgrade / Linux-Update](../evidence/qa-mainline064-run22/evidence/linux-update-result.json) ·
+[Linux menu entry / Linux-Menüeintrag](../evidence/qa-mainline064-run22/evidence/linux-shortcuts.json)
 
 The installed candidate 22 Linux launcher fit every tested private Xvfb
 case at 100% or 200% in English and German, on 1366×768, 3840×2160 and
@@ -3186,8 +3186,8 @@ Deutsch und Englisch und auf 1366×768, 3840×2160 und 5120×1440.
 Die kompakte deutsche Aufnahme zeigt Build 55e02476 und beide
 unteren Schaltflächen. Geprüft wurden Launcher-Fenstergröße und
 Startansicht.
-[Installed launcher scaling / Skalierung des installierten Launchers](../../run/qa-mainline064-run22/evidence/linux-launcher-scaling/result.json) ·
-[Compact view / Kompakte Ansicht](../../run/qa-mainline064-run22/evidence/linux-launcher-scaling/1366x768-2-de.png)
+[Installed launcher scaling / Skalierung des installierten Launchers](../evidence/qa-mainline064-run22/evidence/linux-launcher-scaling/result.json) ·
+[Compact view / Kompakte Ansicht](../evidence/qa-mainline064-run22/evidence/linux-launcher-scaling/1366x768-2-de.png)
 
 The installed Windows launcher from the same source graph fit the
 1280×752 QEMU desktop work area at Qt scale 1 in English (740×650)
@@ -3200,8 +3200,8 @@ in die 1280×752 große QEMU-Arbeitsfläche bei Qt-Skalierung 1 auf
 Englisch (740×650) und 2 auf Deutsch (1232×688). Die kompakte Aufnahme
 zeigt Build 55e02476 und die Schaltflächen zum Starten und Prüfen.
 Der Test nutzte die Qt-Skalierung der Anwendung in der VM.
-[Windows launcher scaling / Skalierung des Windows-Launchers](../../run/qa-mainline064-run22/evidence/windows-launcher-scaling/result.json) ·
-[German 200% / Deutsch bei 200 %](../../run/qa-mainline064-run22/evidence/windows-launcher-scaling/de-2.png)
+[Windows launcher scaling / Skalierung des Windows-Launchers](../evidence/qa-mainline064-run22/evidence/windows-launcher-scaling/result.json) ·
+[German 200% / Deutsch bei 200 %](../evidence/qa-mainline064-run22/evidence/windows-launcher-scaling/de-2.png)
 
 **Candidate 22 native Windows upgrade.** The Windows 11 QEMU setup from
 the verified ZIP upgraded the candidate 21 QA installation. The staged
@@ -3229,10 +3229,10 @@ Paketprüfsummen überein. Beide installierten Launcher melden denselben
 Quellgraphen und dieselben vier Kampagnenprüfsummen. Geprüft wurde
 ein Update mit lokalen Eingaben. Windows-Erstinstallation und
 Online-Download mit diesem Kandidaten sind eigene Prüfpunkte.
-[Windows update / Windows-Update](../../run/qa-mainline064-run22/evidence/windows-update-result.json) ·
-[Native installed runtime / Native Laufzeitdateien](../../run/qa-mainline064-run22/evidence/windows-runtime-digests.json) ·
-[Windows shortcuts / Windows-Verknüpfungen](../../run/qa-mainline064-run22/evidence/windows-package-retry-shortcuts.json) ·
-[Platform fingerprints / Plattformübergreifende Prüfsummen](../../run/qa-mainline064-run22/evidence/windows-host-late-join/updated-install-coherence.json)
+[Windows update / Windows-Update](../evidence/qa-mainline064-run22/evidence/windows-update-result.json) ·
+[Native installed runtime / Native Laufzeitdateien](../evidence/qa-mainline064-run22/evidence/windows-runtime-digests.json) ·
+[Windows shortcuts / Windows-Verknüpfungen](../evidence/qa-mainline064-run22/evidence/windows-package-retry-shortcuts.json) ·
+[Platform fingerprints / Plattformübergreifende Prüfsummen](../evidence/qa-mainline064-run22/evidence/windows-host-late-join/updated-install-coherence.json)
 
 **Candidate 22 Linux online base install.** The exact candidate AppImage
 ran its setup backend in a fresh temporary directory containing ten
@@ -3253,7 +3253,7 @@ mit Code 0, erhielt alle zehn ursprünglichen Prüfsummen und trug den
 Launcher im isolierten Anwendungsmenü ein. Installierter Launcher und
 Laufzeit-Prüfdatei stimmten mit dem Paket überein. Der Suite-Prüfer
 bestätigte alle vier Kampagnenprofile. Der Testordner wurde entfernt.
-[Linux online base result / Linux-Online-Erstinstallation](../../run/qa-mainline064-run22/evidence/linux-online-base/result.json)
+[Linux online base result / Linux-Online-Erstinstallation](../evidence/qa-mainline064-run22/evidence/linux-online-base/result.json)
 
 **Candidate 22 packaged Linux verification reuse.** The exact installed
 launcher worker checked the isolated installation in 12.43 seconds with
@@ -3273,7 +3273,7 @@ meldete er. Die Prüfsumme der Quelldatei blieb erhalten. Die temporäre
 Testkopie wurde entfernt. Die Zeiten stammen aus einem einzelnen
 Linux-Test des Hilfsprozesses. Die Qt-Schaltfläche wird separat durch
 ihren Quelltest geprüft.
-[Packaged verification reuse / Wiederverwendung im paketierten Launcher](../../run/qa-mainline064-run22/evidence/packaged-verification-cache/result.json)
+[Packaged verification reuse / Wiederverwendung im paketierten Launcher](../evidence/qa-mainline064-run22/evidence/packaged-verification-cache/result.json)
 
 **Candidate 22 Linux online German language pack.** A second fresh
 installation used the same AppImage with verified CoD1 and UO data and
@@ -3293,7 +3293,7 @@ erhielt alle 19 ursprünglichen Prüfsummen und bestand die Prüfung aller
 vier Kampagnenprofile. Der Launcher wurde im isolierten Anwendungsmenü
 eingetragen und der Testordner entfernt. Geprüft wurden Installation
 und Dateien.
-[Linux German install result / Deutsche Linux-Installation](../../run/qa-mainline064-run22/evidence/linux-online-german/result.json)
+[Linux German install result / Deutsche Linux-Installation](../evidence/qa-mainline064-run22/evidence/linux-online-german/result.json)
 
 **Candidate 23 simulated home networks.** The development-workflow
 probe on local commit `ff871d2f` passed both two-router UDP cases in
@@ -3311,8 +3311,8 @@ Der direkte Fall prüfte Portweiterleitung, die Host-Firewall und die
 UDP auf dem Spielport in beide Richtungen durch den Tunnel. Der
 öffentliche Spielport blieb gesperrt. Geprüft wurden UDP-Pakete.
 Spielbeitritte über das Internet und Tailscale bleiben offen.
-[Direct UDP / Direktes UDP](../../run/qa-mainline064-run23/evidence/home-network-simulation/direct.json) ·
-[WireGuard UDP / WireGuard-UDP](../../run/qa-mainline064-run23/evidence/home-network-simulation/wireguard.json)
+[Direct UDP / Direktes UDP](../evidence/qa-mainline064-run23/evidence/home-network-simulation/direct.json) ·
+[WireGuard UDP / WireGuard-UDP](../evidence/qa-mainline064-run23/evidence/home-network-simulation/wireguard.json)
 
 **Candidate 22 independent-uplink preflight.** The host had one active
 IPv4 default route over wired Ethernet and its Wi-Fi was disconnected.
@@ -3327,7 +3327,7 @@ Windows-VM hatte einen aktiven QEMU-Ethernetadapter und eine Standardroute.
 Die Prüfung erfasste den Zustand ohne Änderungen an den Routen. Getrennte
 öffentliche Internetwege sind für diesen Kandidaten noch nicht belegt.
 Die externen Tests für direkte IPv4, Tailscale und Steam bleiben offen.
-[Uplink preflight / Vorprüfung der Internetwege](../../run/qa-mainline064-run22/evidence/real-uplink-readiness.json)
+[Uplink preflight / Vorprüfung der Internetwege](../evidence/qa-mainline064-run22/evidence/real-uplink-readiness.json)
 
 **Candidate 22 Windows online-install preflight.** The running Windows
 11 VM has one system disk and 2,950,012,928 bytes free. The staged setup
@@ -3350,7 +3350,7 @@ in der fertigen Installation. Für den Online-Test ein separates
 temporäres Laufwerk verwenden und die bestehende Startmenüverknüpfung
 sichern. Bei der Vorprüfung wurde die vorhandene Windows-Installation
 nur gelesen.
-[Native Windows preflight / Native Windows-Vorprüfung](../../run/qa-mainline064-run22/evidence/windows-online-preflight.json)
+[Native Windows preflight / Native Windows-Vorprüfung](../evidence/qa-mainline064-run22/evidence/windows-online-preflight.json)
 
 Candidate 22 completed the English online install on Windows 11 QEMU.
 A separate native observer confirmed the downloaded archive's pinned
@@ -3373,8 +3373,8 @@ blieb nach dem Schreiben des Suite-Ergebnisses aktiv. Er wurde nach der
 unabhängigen Prüfung beendet. Das QEMU-Testlaufwerk wurde getrennt und
 entfernt. Der fehlgeschlagene Rückgabecode des ursprünglichen Testtreibers
 bleibt im Nachweis erhalten.
-[Native Windows online install / Native Windows-Online-Erstinstallation](../../run/qa-mainline064-run22/evidence/windows-online-base/native-install-confirmed.json) ·
-[Cleanup / Aufräumen](../../run/qa-mainline064-run22/evidence/windows-online-base/cleanup-after-observer.json)
+[Native Windows online install / Native Windows-Online-Erstinstallation](../evidence/qa-mainline064-run22/evidence/windows-online-base/native-install-confirmed.json) ·
+[Cleanup / Aufräumen](../evidence/qa-mainline064-run22/evidence/windows-online-base/cleanup-after-observer.json)
 
 **Windows UO download recovery after candidate 22.** The installer
 now uses its pinned UO archive URL in the German and English download
@@ -3399,9 +3399,9 @@ Die SHA-256-Prüfung jedes ZIP-Eintrags bestätigte, dass sich nur die
 Setup-EXE geändert hat. Die übrigen 395 Einträge, das Linux-AppImage
 und das YAP-Quellarchiv sind bytegleich zu Kandidat 22. Die native
 Abnahme der neuen Setup-EXE steht noch aus.
-[Download failure probe / Test des Download-Fehlerpfads](../../run/qa-mainline064-run22/evidence/uo-download-help/test.log) ·
-[Windows setup build / Build des Windows-Setups](../../run/qa-mainline064-run23/evidence/windows-setup-build.log) ·
-[Package comparison / Paketvergleich](../../run/qa-mainline064-run23/evidence/integrated-package-result.json)
+[Download failure probe / Test des Download-Fehlerpfads](../evidence/qa-mainline064-run22/evidence/uo-download-help/test.log) ·
+[Windows setup build / Build des Windows-Setups](../evidence/qa-mainline064-run23/evidence/windows-setup-build.log) ·
+[Package comparison / Paketvergleich](../evidence/qa-mainline064-run23/evidence/integrated-package-result.json)
 
 **Candidate 22 campaign evidence scope.** Three exact-package mixed-role
 reports provide paired renderer and join evidence for `credits` in SP
@@ -3416,7 +3416,7 @@ wurden `credits` in SP Improved sowie `grave`, `intro` und `kuban1`
 in United Fronts. Die Karten wurden mit
 dem eingefrorenen Kampagneninventar abgeglichen. Missionsziele und ein
 vollständiger Kampagnendurchlauf bleiben offen.
-[Selected campaign coverage / Erfasste Kampagnennachweise](../../run/qa-mainline064-run22/evidence/selected-campaign-coverage.json)
+[Selected campaign coverage / Erfasste Kampagnennachweise](../evidence/qa-mainline064-run22/evidence/selected-campaign-coverage.json)
 
 **Candidate 22 automatic UO credits handoff.** The exact installed
 Windows 11 QEMU host and Linux/Wine guest rendered the UO credits
@@ -3436,7 +3436,7 @@ dem Übergang. Nach 24,8 Sekunden waren beide auf `intro` spielbereit.
 Der Gast trat automatisch erneut bei. Alle vier Spielprozesse endeten
 regulär mit Code 0. Die temporären Testdateien wurden entfernt. Der
 Test begann auf der Abspannkarte.
-[Paired runtime result / Laufzeitnachweis beider Spieler](../../run/qa-mainline064-run22/evidence/windows-host-credits/mixed-credits-reconnect.json)
+[Paired runtime result / Laufzeitnachweis beider Spieler](../evidence/qa-mainline064-run22/evidence/windows-host-credits/mixed-credits-reconnect.json)
 
 **Candidate 22 repeat archive packaging.** Repacking the existing
 Windows setup and staged files and the Linux AppDir produced the same
@@ -3448,7 +3448,7 @@ vorhandenen Windows-Setup- und Paketdateien sowie des Linux-AppDir
 ergab dieselben SHA-256-Prüfsummen für das Windows-ZIP und das
 Linux-AppImage. Der Prüflauf verwendete die bereits gebauten Setups
 und enthaltenen Launcher.
-[Repeat packaging / Wiederholung der Paketierung](../../run/qa-mainline064-run22/evidence/outer-repack-result.json)
+[Repeat packaging / Wiederholung der Paketierung](../evidence/qa-mainline064-run22/evidence/outer-repack-result.json)
 
 **Candidate 22 mixed-platform late joins.** Windows 11 QEMU hosted
 United Fronts `grave` and Linux/Wine joined through a QEMU loopback
@@ -3473,8 +3473,8 @@ den Gast mit Windows-Host und nach 55,2 Sekunden mit Linux-Host an. Alle sechs S
 regulär und die temporären Testumgebungen wurden entfernt. Die Tests
 verwendeten das lokale QEMU-Netz. Getrennte Internetanschlüsse, Steam
 und Tailscale sind mit Kandidat 22 noch zu prüfen.
-[Windows host / Windows als Host](../../run/qa-mainline064-run22/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Linux host / Linux als Host](../../run/qa-mainline064-run22/evidence/late-join-mixed/mixed-package-late-join.json)
+[Windows host / Windows als Host](../evidence/qa-mainline064-run22/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Linux host / Linux als Host](../evidence/qa-mainline064-run22/evidence/late-join-mixed/mixed-package-late-join.json)
 
 **Candidate 22 archive metadata and upstream check.** The exact Windows
 ZIP and Linux AppImage matched their recorded SHA-256 digests. The text
@@ -3508,8 +3508,8 @@ Co-op Anything (`836ec31f`). Kandidat 22 enthält keine neu übernommene
 Upstream-Änderung. Im zweisprachigen Änderungsprotokoll und Release-Entwurf
 stehen jetzt das übersetzte Koop-Menü und der einmalig angezeigte
 Wartehinweis.
-[Selected archive content audit / Stichprobe der Archivinhalte](../../run/qa-mainline064-run22/evidence/outer-text-content-audit.json) ·
-[Upstream review / Upstream-Abgleich](../../run/qa-mainline064-run22/evidence/upstream-review.log)
+[Selected archive content audit / Stichprobe der Archivinhalte](../evidence/qa-mainline064-run22/evidence/outer-text-content-audit.json) ·
+[Upstream review / Upstream-Abgleich](../evidence/qa-mainline064-run22/evidence/upstream-review.log)
 
 **Candidate 22 source reconciliation.** The 276 paths in the frozen
 packaging input manifest still match the current working files. Git
@@ -3535,9 +3535,9 @@ insgesamt 467. Auch alle 36 C++-Tests aus dem Entwicklungsworkflow
 bestanden lokal mit AddressSanitizer und UndefinedBehaviorSanitizer.
 Die temporären Testprogramme wurden entfernt. Geprüft wurden die
 Quellen des Arbeitsbaums unter Linux.
-[Source comparison / Quellstandabgleich](../../run/qa-mainline064-run22/evidence/source-worktree-reconciliation.json) ·
-[Local test log / Lokales Testprotokoll](../../run/qa-mainline064-run22/evidence/local-source-regression/unittest.log) ·
-[C++ sanitizer fixtures / C++-Sanitizer-Tests](../../run/qa-mainline064-run22/evidence/local-engine-checks/result.json)
+[Source comparison / Quellstandabgleich](../evidence/qa-mainline064-run22/evidence/source-worktree-reconciliation.json) ·
+[Local test log / Lokales Testprotokoll](../evidence/qa-mainline064-run22/evidence/local-source-regression/unittest.log) ·
+[C++ sanitizer fixtures / C++-Sanitizer-Tests](../evidence/qa-mainline064-run22/evidence/local-engine-checks/result.json)
 
 **Windows download test link fix.** A local reproduction of the
 workflow failed to link the installer’s GDI functions into the WinINet
@@ -3556,8 +3556,8 @@ MinGW-Build gelang. Anschließend bestanden alle zehn HTTP-Loopback-Tests,
 davon fünf mit dem Windows-Testprogramm unter Wine. Die Änderung betrifft
 den Entwicklungsworkflow. Das paketierte Setup war bereits gelinkt.
 Der native Windows-CI-Lauf auf dem finalen Commit steht noch aus.
-[Original linker output / Ursprüngliche Linker-Ausgabe](../../run/qa-mainline064-run22/evidence/wininet-loopback/compiler.log) ·
-[Passed loopback tests / Bestandene Loopback-Tests](../../run/qa-mainline064-run22/evidence/wininet-loopback-run2/test.log)
+[Original linker output / Ursprüngliche Linker-Ausgabe](../evidence/qa-mainline064-run22/evidence/wininet-loopback/compiler.log) ·
+[Passed loopback tests / Bestandene Loopback-Tests](../evidence/qa-mainline064-run22/evidence/wininet-loopback-run2/test.log)
 
 **Candidate 22 installer interoperability under Wine.** The Windows
 suite checker matched its packaged SHA-256. Running it with the native
@@ -3575,8 +3575,8 @@ Suite-Prüfer wurde übersprungen. Die Setup-Suche bestand außerdem ihre
 Testfälle für AnkerGames, Steam, Unicode und Validierung. Das private
 Wine-Präfix wurde entfernt. Geprüft wurden der Suite-Prüfer und die
 Installationssuche.
-[Installer interoperability / Installer-Kompatibilität](../../run/qa-mainline064-run22/evidence/native-interop-wine/interop-tests.log) ·
-[Discovery probe / Test der Installationssuche](../../run/qa-mainline064-run22/evidence/native-interop-wine/discovery-test.log)
+[Installer interoperability / Installer-Kompatibilität](../evidence/qa-mainline064-run22/evidence/native-interop-wine/interop-tests.log) ·
+[Discovery probe / Test der Installationssuche](../evidence/qa-mainline064-run22/evidence/native-interop-wine/discovery-test.log)
 
 **Candidate 22 distribution inventory.** The verified Windows ZIP
 and Linux AppImage both retain all 21 previously selected third-party
@@ -3592,7 +3592,7 @@ unkomprimiert 1.310.892.436 Byte pro Plattform. Die in der eingefrorenen
 `content/base-packages.json` aufgeführten Original-Grundspielpfade fehlen
 in beiden Suites. Die Rechte zur Weitergabe der 21 ausgewählten Dateien
 bleiben offen.
-[Exact candidate distribution inventory / Inventar des exakten Kandidaten](../../run/qa-mainline064-run22/evidence/selected-distribution-inputs.json)
+[Exact candidate distribution inventory / Inventar des exakten Kandidaten](../evidence/qa-mainline064-run22/evidence/selected-distribution-inputs.json)
 
 **Candidate 22 outer package paths.** The Windows ZIP has 396 entries;
 the exact AppImage extraction has 1,121 filesystem entries. Neither
@@ -3608,7 +3608,7 @@ Debug-Artefakte, temporäre oder private Dateien. Im ZIP gab es keine
 doppelten Pfade, auch bei ignorierter Groß- und Kleinschreibung.
 Alle 26 symbolischen Links im Linux-Paket führen innerhalb des
 entpackten Verzeichnisses. Das ergänzt die frühere Inhaltsstichprobe.
-[Outer package path audit / Prüfung der äußeren Paketpfade](../../run/qa-mainline064-run22/evidence/outer-member-paths.json)
+[Outer package path audit / Prüfung der äußeren Paketpfade](../evidence/qa-mainline064-run22/evidence/outer-member-paths.json)
 
 **Candidate 22 guide rebuild.** The current bilingual player guides
 generated eight local HTML pages. The build checked 258 local references
@@ -3638,8 +3638,8 @@ der Bildlink wieder den Fokus.
 Das private Browserprofil und die erzeugten Seiten wurden entfernt.
 Geprüft wurde der lokale Build. GitHub-Pages-Veröffentlichung und
 Live-Release-Metadaten lagen außerhalb dieser Prüfung.
-[Local HTML build / Lokaler HTML-Build](../../run/qa-mainline064-run22/evidence/public-guide-build.json) ·
-[Browser interaction / Browserbedienung](../../run/qa-mainline064-run22/evidence/public-guide-browser.json)
+[Local HTML build / Lokaler HTML-Build](../evidence/qa-mainline064-run22/evidence/public-guide-build.json) ·
+[Browser interaction / Browserbedienung](../evidence/qa-mainline064-run22/evidence/public-guide-browser.json)
 
 **Candidate 22 Linux setup guide images.** The German and English
 installation guides now show the first page of this candidate's AppImage
@@ -3655,8 +3655,8 @@ Aufnahmen mit 720 × 580 Pixeln wurden visuell geprüft. Der neue lokale
 Build bestand alle 258 Verweis- und Ankerprüfungen. Die jeweilige
 Anleitung enthält exakt die geprüfte Bilddatei. Aktualisiert wurde die
 Linux-Seite zur Spielordnerauswahl.
-[Setup captures / Setup-Aufnahmen](../../run/qa-mainline064-run22/evidence/linux-guide-setup/result.json) ·
-[Guide build / Anleitungs-Build](../../run/qa-mainline064-run22/evidence/public-guide-build-setup-images.json)
+[Setup captures / Setup-Aufnahmen](../evidence/qa-mainline064-run22/evidence/linux-guide-setup/result.json) ·
+[Guide build / Anleitungs-Build](../evidence/qa-mainline064-run22/evidence/public-guide-build-setup-images.json)
 
 **Candidate 22 Windows setup guide images.** Both guides now show the
 folder and settings pages from the exact Windows setup EXE under Wine.
@@ -3672,8 +3672,8 @@ einen isolierten Beispielpfad und wurden visuell geprüft. Der lokale
 Build bestätigte die vier Bildprüfsummen in den passenden
 Sprachfassungen und bestand alle 258 Verweis- und Ankerprüfungen.
 Beide Wine-Präfixe wurden entfernt.
-[Windows setup captures / Windows-Setup-Aufnahmen](../../run/qa-mainline064-run22/evidence/windows-guide-setup-run2/result.json) ·
-[Bilingual guide build / Zweisprachiger Anleitungs-Build](../../run/qa-mainline064-run22/evidence/public-guide-build-windows-setup-images.json)
+[Windows setup captures / Windows-Setup-Aufnahmen](../evidence/qa-mainline064-run22/evidence/windows-guide-setup-run2/result.json) ·
+[Bilingual guide build / Zweisprachiger Anleitungs-Build](../evidence/qa-mainline064-run22/evidence/public-guide-build-windows-setup-images.json)
 
 **Candidate 22 launcher guide images.** The four host and join captures
 now come from the exact installed Linux launcher in English and German.
@@ -3688,8 +3688,8 @@ und Englisch. Die isolierte Ansicht nutzt einen Beispielordner und die
 Dokumentationsadresse `192.0.2.10:28960`. Beide Rollen und ihre
 Bedienelemente wurden visuell geprüft. Der lokale Build mit acht Seiten
 bestätigte die Bildprüfsummen und alle 258 lokalen Verweise.
-[Launcher captures / Launcher-Aufnahmen](../../run/qa-mainline064-run22/evidence/launcher-guide/result.json) ·
-[Guide build / Anleitungs-Build](../../run/qa-mainline064-run22/evidence/public-guide-build-launcher-images.json)
+[Launcher captures / Launcher-Aufnahmen](../evidence/qa-mainline064-run22/evidence/launcher-guide/result.json) ·
+[Guide build / Anleitungs-Build](../evidence/qa-mainline064-run22/evidence/public-guide-build-launcher-images.json)
 
 The tracked launcher packaging tests now cover copied license text and
 excluded Python cache files. The new test fails with the candidate 20
@@ -3700,23 +3700,23 @@ Die Launcher-Paketierungstests prüfen jetzt, dass Lizenztexte erhalten
 und Python-Cache-Dateien ausgelassen werden. Der neue Test schlägt mit
 dem Sammler aus Kandidat 20 fehl und besteht mit Kandidat 21. Der Test
 ändert die erfassten Build-Eingaben der Pakete nicht.
-[Regression test / Regressionstest](../../run/qa-mainline064-run21/evidence/notice-regression-test.log) ·
-[Baseline reproduction / Reproduktion mit altem Stand](../../run/qa-mainline064-run21/evidence/notice-regression-baseline.json)
+[Regression test / Regressionstest](../evidence/qa-mainline064-run21/evidence/notice-regression-test.log) ·
+[Baseline reproduction / Reproduktion mit altem Stand](../evidence/qa-mainline064-run21/evidence/notice-regression-baseline.json)
 
 The local source regression suite completed 465 cases, with 418 passing
 and 47 environment-dependent skips. /
 
 Die lokale Quelltestsuite führte 465 Fälle aus. 418 bestanden und 47 wurden
 umgebungsbedingt übersprungen.
-[Source regression / Quelltestsuite](../../run/qa-mainline064-run21/evidence/source-regression.log)
+[Source regression / Quelltestsuite](../evidence/qa-mainline064-run21/evidence/source-regression.log)
 
-[Candidate 20 package check / Paketprüfung für Kandidat 20](../../run/qa-mainline064-run20/evidence/integrated-package-result.json) ·
-[Candidate 20 archive checksums / Archivprüfsummen für Kandidat 20](../../run/qa-mainline064-run20/installers/SHA256SUMS) ·
-[Candidate 20 Linux lifecycle / Linux-Installationszyklus für Kandidat 20](../../run/qa-mainline064-run20/evidence/linux-installed-lifecycle.json) ·
-[Linux lifecycle / Linux-Installationszyklus](../../run/qa-mainline064-run19/evidence/linux-uninstall-package-result.json) ·
-[Windows lifecycle / Windows-Installationszyklus](../../run/qa-mainline064-run19/evidence/windows-installed-lifecycle.json) ·
-[UO credits transition / Wechsel nach dem UO-Abspann](../../run/qa-mainline064-run19/evidence/windows-host-credits/mixed-credits-reconnect.json) ·
-[Credits build identity / Build-Identität des Abspanntests](../../run/qa-mainline064-run19/evidence/windows-host-credits/credits-run-identity.json)
+[Candidate 20 package check / Paketprüfung für Kandidat 20](../evidence/qa-mainline064-run20/evidence/integrated-package-result.json) ·
+[Candidate 20 archive checksums / Archivprüfsummen für Kandidat 20](../evidence/qa-mainline064-run20/installers/SHA256SUMS) ·
+[Candidate 20 Linux lifecycle / Linux-Installationszyklus für Kandidat 20](../evidence/qa-mainline064-run20/evidence/linux-installed-lifecycle.json) ·
+[Linux lifecycle / Linux-Installationszyklus](../evidence/qa-mainline064-run19/evidence/linux-uninstall-package-result.json) ·
+[Windows lifecycle / Windows-Installationszyklus](../evidence/qa-mainline064-run19/evidence/windows-installed-lifecycle.json) ·
+[UO credits transition / Wechsel nach dem UO-Abspann](../evidence/qa-mainline064-run19/evidence/windows-host-credits/mixed-credits-reconnect.json) ·
+[Credits build identity / Build-Identität des Abspanntests](../evidence/qa-mainline064-run19/evidence/windows-host-credits/credits-run-identity.json)
 
 **Candidate 20 Linux lifecycle identity.** The test installed, repaired
 and removed the suite through the backend extracted from the candidate
@@ -3733,8 +3733,8 @@ Originaldateien und zwei persönliche Dateien. Die kopierte Berichtsvorlage
 nannte noch Kandidat 19. Suite-Prüfliste und AppImage-Prüfsumme weisen
 Kandidat 20 nach. Der Rohbericht bleibt erhalten und die kopierte Vorlage
 ist korrigiert.
-[Lifecycle identity / Identität des Installationszyklus](../../run/qa-mainline064-run20/evidence/linux-installed-lifecycle.json) ·
-[Raw lifecycle report / Rohbericht des Installationszyklus](../../run/qa-mainline064-run20/evidence/linux-uninstall-package-result.json)
+[Lifecycle identity / Identität des Installationszyklus](../evidence/qa-mainline064-run20/evidence/linux-installed-lifecycle.json) ·
+[Raw lifecycle report / Rohbericht des Installationszyklus](../evidence/qa-mainline064-run20/evidence/linux-uninstall-package-result.json)
 
 **Candidate 20 player-name check.** An update of the existing Linux test
 installation used the extracted AppImage and retained all 13 tracked
@@ -3754,8 +3754,8 @@ als eingestellten Ersatznamen und übernahmen `François` aus dem zweiten
 Profil. Beide Spiele endeten regulär und ihre temporären Testordner
 wurden entfernt. Echte Steam-Konten und Namensanzeigen in der Mission
 bleiben eigene Prüfpunkte.
-[Linux update and retained files / Linux-Update und erhaltene Dateien](../../run/qa-mainline064-run20/evidence/linux-update-result.json) ·
-[Steam stub roster test / Lobby-Test mit Steam-Testbibliothek](../../run/qa-mainline064-run20/evidence/steam-name-stub/result.json)
+[Linux update and retained files / Linux-Update und erhaltene Dateien](../evidence/qa-mainline064-run20/evidence/linux-update-result.json) ·
+[Steam stub roster test / Lobby-Test mit Steam-Testbibliothek](../evidence/qa-mainline064-run20/evidence/steam-name-stub/result.json)
 
 **Candidate 20 Windows update.** The exact Windows setup updated the
 existing Windows 11 QEMU installation through a staged delta verified
@@ -3773,8 +3773,8 @@ Laufzeit stimmten mit dem Paket überein. Alle neun geprüften Einstellungs-
 und Spielstanddateien behielten ihre Prüfsummen. Beide Verknüpfungen
 verwiesen auf den paketierten Launcher. Die frische Windows-Installation
 und die Deinstallation bleiben eigene Prüfpunkte.
-[Windows update / Windows-Aktualisierung](../../run/qa-mainline064-run20/evidence/windows-update-result.json) ·
-[Installed runtime / Installierte Laufzeit](../../run/qa-mainline064-run20/evidence/windows-runtime-digests.json)
+[Windows update / Windows-Aktualisierung](../evidence/qa-mainline064-run20/evidence/windows-update-result.json) ·
+[Installed runtime / Installierte Laufzeit](../evidence/qa-mainline064-run20/evidence/windows-runtime-digests.json)
 
 **Candidate 20 mixed-platform late joins.** A Linux/Wine guest started
 SP Improved and automatically reopened in the Windows/QEMU host's
@@ -3797,8 +3797,8 @@ ihren jeweiligen Spielprozess.
 Alle beobachteten Spielprozesse endeten regulär. Der erste Testtreiber
 stoppte vor dem Start, weil die neuen Windows-Testskripte fehlten.
 Im Wiederholungslauf wurden beide Skripte zuerst übertragen und geprüft.
-[Windows host late join / Nachträglicher Beitritt zum Windows-Host](../../run/qa-mainline064-run20/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Linux host late join / Nachträglicher Beitritt zum Linux-Host](../../run/qa-mainline064-run20/evidence/late-join-mixed/mixed-package-late-join.json)
+[Windows host late join / Nachträglicher Beitritt zum Windows-Host](../evidence/qa-mainline064-run20/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Linux host late join / Nachträglicher Beitritt zum Linux-Host](../evidence/qa-mainline064-run20/evidence/late-join-mixed/mixed-package-late-join.json)
 
 **Candidate 20 Linux mouse focus.** In a private Xvfb/Openbox session, the
 installed Windows game under Linux/Wine changed its yaw by 19.8° from
@@ -3820,8 +3820,8 @@ Vordergrund-Prozessnummern bestätigten beide Wechsel. Das Spiel endete
 regulär und meldete Version 0.6.4. Geprüft wurden ein einzelner Host im
 Fenstermodus und synthetische relative Eingaben. Physische Mausbindung,
 Desktop-Tastenkürzel und der Windows-Gast bleiben eigene Prüfpunkte.
-[Focus and yaw / Fokus und Blickrichtung](../../run/qa-mainline064-run20/evidence/installed-focus/1920x1080/focus-result.json) ·
-[Native version / Native Version](../../run/qa-mainline064-run20/evidence/installed-focus/runtime-version.log)
+[Focus and yaw / Fokus und Blickrichtung](../evidence/qa-mainline064-run20/evidence/installed-focus/1920x1080/focus-result.json) ·
+[Native version / Native Version](../evidence/qa-mainline064-run20/evidence/installed-focus/runtime-version.log)
 
 **Candidate 20 in-mission nameplate preference.** Two installed
 Linux/Wine games ran United Offensive Training over local UDP. The
@@ -3844,11 +3844,11 @@ endeten regulär. Die ersten Namensaufnahmen entstanden zu früh während
 der Einblendung der Mission. Der Wiederholungslauf zeigt `François`
 und `Jäger` bei 1280 × 720 über den Mitspielern. Aufnahmen vor und
 nach dem Wiedereinschalten bestätigen den sichtbaren Unterschied beim Gast.
-[Nameplate preference run / Test der Namensanzeige](../../run/qa-mainline064-run20/evidence/nameplate-local/result.json) ·
-[Visual repeat results / Ergebnisse der Sichtprüfung](../../run/qa-mainline064-run20/evidence/nameplate-visual/result.json) ·
-[Host view / Host-Ansicht](../../run/qa-mainline064-run20/evidence/nameplate-visual/host-name.jpg) ·
-[Guest view / Gast-Ansicht](../../run/qa-mainline064-run20/evidence/nameplate-visual/guest-restored.jpg) ·
-[Hidden / Ausgeblendet](../../run/qa-mainline064-run20/evidence/nameplate-visual/guest-hidden.jpg)
+[Nameplate preference run / Test der Namensanzeige](../evidence/qa-mainline064-run20/evidence/nameplate-local/result.json) ·
+[Visual repeat results / Ergebnisse der Sichtprüfung](../evidence/qa-mainline064-run20/evidence/nameplate-visual/result.json) ·
+[Host view / Host-Ansicht](../evidence/qa-mainline064-run20/evidence/nameplate-visual/host-name.jpg) ·
+[Guest view / Gast-Ansicht](../evidence/qa-mainline064-run20/evidence/nameplate-visual/guest-restored.jpg) ·
+[Hidden / Ausgeblendet](../evidence/qa-mainline064-run20/evidence/nameplate-visual/guest-hidden.jpg)
 
 **Candidate 20 Linux startup recovery.** A test of the installed launcher
 under Wine started from a complete profile with old hardware values and
@@ -3870,8 +3870,8 @@ erreichte Pathfinder und endete regulär. Fenstergröße, Fenstermodus und
 Lautstärke blieben erhalten. Das reduzierte Profil im ersten Versuch
 löste den Hardwaredialog nicht aus. Natives Windows und weitere
 Engine-Profile liegen außerhalb dieses Nachweises.
-[Startup recovery / Startwiederherstellung](../../run/qa-mainline064-run20/evidence/installed-startup-recovery-retry/1920x1080/result.json) ·
-[Native log / Spielprotokoll](../../run/qa-mainline064-run20/evidence/installed-startup-recovery-retry/1920x1080/native.log)
+[Startup recovery / Startwiederherstellung](../evidence/qa-mainline064-run20/evidence/installed-startup-recovery-retry/1920x1080/result.json) ·
+[Native log / Spielprotokoll](../evidence/qa-mainline064-run20/evidence/installed-startup-recovery-retry/1920x1080/native.log)
 
 **Upstream review for this cycle.** `tools/upstream_check.sh` now covers the
 direct CoDCoop fork, its YAP plugin and Open CoD:UO. The direct upstream is
@@ -3905,7 +3905,7 @@ Server. Die zuletzt geprüften Änderungen am Serverbrowser und Renderer
 betreffen dessen eigene Engine. Das Renderer-Verhalten dient als Referenz
 für CoDCoop-Anzeigeprobleme. Vor einer direkten Codeübernahme die
 Quelllizenz prüfen. Dieser Abgleich hat keinen Spielpatch übernommen.
-[Review log / Abgleichsprotokoll](../../run/qa-mainline064-run13/evidence/upstream-review.log) ·
+[Review log / Abgleichsprotokoll](../evidence/qa-mainline064-run13/evidence/upstream-review.log) ·
 [YAP raw-input commit / YAP-Mauskorrektur](https://github.com/Clippy95/CoDUO-YAP/commit/9fb1b1e567d293263e06901217615a3e6b4a5571) ·
 [Open CoD:UO comparison head / Open-CoD:UO-Vergleichsstand](https://github.com/opencoduo/coduomp/tree/adc3940ae534deb950e72801f0abffa3e6cbc5c3)
 
@@ -3929,8 +3929,8 @@ Git-Quellstand überein. Das separate Quell-ZIP wurde Datei für Datei
 gegen den Commit geprüft. Die Prüfsumme des Extras-Archivs entspricht
 dem offiziellen Download. Ein unabhängiger Nachbau mit MSBuild und die
 Prüfung der Weitergabe anderer Paketbestandteile stehen aus.
-[Artifact and source comparison / Abgleich von Paket und Quellen](../../run/qa-yap-source064-run1/evidence/provenance.json) ·
-[Source archive / Quellarchiv](../../run/qa-yap-source064-run1/artifacts/CoDUO-YAP-cfb01070-source.zip) ·
+[Artifact and source comparison / Abgleich von Paket und Quellen](../evidence/qa-yap-source064-run1/evidence/provenance.json) ·
+[Source archive / Quellarchiv](../evidence/qa-yap-source064-run1/artifacts/CoDUO-YAP-cfb01070-source.zip) ·
 [Build instructions / Build-Anleitung](../yap-compatibility.md#pinned-upstream-build)
 
 **Candidate 18 distribution review and local generation.** Both QA packages
@@ -3986,10 +3986,10 @@ Der vollständige Quellstandlauf bestand 410 Tests und übersprang 47
 umgebungsabhängige Fälle. Kandidat 18 enthält weiterhin seine ursprünglichen Menüarchive. Beim
 nächsten Paketbau beide neu erzeugen und die neuen Prüflisten sowie das
 installierte Paket testen.
-[Selected payload inventory and regeneration / Paketdateien und Erzeugung](../../run/qa-release-payload064-run1/evidence/result.json) ·
-[Base menu rebuilds / Hauptmenü-Neubauten](../../run/qa-release-payload064-run1/evidence/base-menu-regeneration.json) ·
-[Campaign tool tests / Tests der Kampagnenwerkzeuge](../../run/qa-release-payload064-run1/evidence/campaign-tests.log) ·
-[Full source test run / Vollständiger Quellstandlauf](../../run/qa-release-payload064-run1/evidence/current-source-tests.log) ·
+[Selected payload inventory and regeneration / Paketdateien und Erzeugung](../evidence/qa-release-payload064-run1/evidence/result.json) ·
+[Base menu rebuilds / Hauptmenü-Neubauten](../evidence/qa-release-payload064-run1/evidence/base-menu-regeneration.json) ·
+[Campaign tool tests / Tests der Kampagnenwerkzeuge](../evidence/qa-release-payload064-run1/evidence/campaign-tests.log) ·
+[Full source test run / Vollständiger Quellstandlauf](../evidence/qa-release-payload064-run1/evidence/current-source-tests.log) ·
 [Call of Duty store listing](https://store.steampowered.com/app/2620/) ·
 [United Offensive store listing](https://store.steampowered.com/app/2640/) ·
 [Steamworks SDK](https://partner.steamgames.com/doc/sdk/api) ·
@@ -4022,10 +4022,10 @@ Launchers ein. Vor dem nächsten Paketbau sind neue Launcher-Builds für
 beide Plattformen nötig. Der Launcher-Build für Kandidat 19 startete
 mit dem erfassten Quellstand. Danach bestand die Quelltestsuite 412 Tests
 und übersprang 47 umgebungsabhängige Fälle.
-[Exact English input check / Prüfung der englischen Dateien](../../run/qa-release-payload064-run1/evidence/local-english-source-result.json) ·
-[Localization tests / Sprachdateitests](../../run/qa-release-payload064-run1/evidence/localization-source-tests.log) ·
-[Source test suite / Quelltestsuite](../../run/qa-release-payload064-run1/evidence/local-source-regression.log) ·
-[Candidate 19 launcher source graph / Launcher-Quellstand für Kandidat 19](../../run/qa-mainline064-run19/evidence/launcher-source-graph.json)
+[Exact English input check / Prüfung der englischen Dateien](../evidence/qa-release-payload064-run1/evidence/local-english-source-result.json) ·
+[Localization tests / Sprachdateitests](../evidence/qa-release-payload064-run1/evidence/localization-source-tests.log) ·
+[Source test suite / Quelltestsuite](../evidence/qa-release-payload064-run1/evidence/local-source-regression.log) ·
+[Candidate 19 launcher source graph / Launcher-Quellstand für Kandidat 19](../evidence/qa-mainline064-run19/evidence/launcher-source-graph.json)
 
 **Candidate 19 staging and Windows setup build.** The existing launcher
 builders produced Linux and Windows binaries from the new captured source
@@ -4081,12 +4081,12 @@ Windows bleibt offen. Die SHA-256-Prüfsummen für Windows-ZIP, Linux-AppImage,
 Setup-EXE und YAP-Quellarchiv stimmen. Die Inhaltsprüfung bestätigte die
 genauen Dateilisten der eingebetteten Suites und deren Runtime-Prüfsummen. Die Prüfung
 der installierten Pakete wird separat erfasst.
-[Stage comparison / Suite-Vergleich](../../run/qa-mainline064-run19/evidence/stage-verification.json) ·
-[Setup provenance / Setup-Quellnachweis](../../run/qa-mainline064-run19/installers/Install-CoD-Coop.provenance.json) ·
-[Setup source tests / Quelltests zum Setup](../../run/qa-mainline064-run19/evidence/setup-source-tests.log) ·
-[Embedded setup resources / Eingebettete Setup-Ressourcen](../../run/qa-mainline064-run19/evidence/setup-embedded-resources.json) ·
-[Setup scaling / Setup-Skalierung](../../run/qa-mainline064-run19/evidence/setup-dpi/result-candidate19-192-de.json) ·
-[Artifact checksums / Archivprüfsummen](../../run/qa-mainline064-run19/installers/SHA256SUMS)
+[Stage comparison / Suite-Vergleich](../evidence/qa-mainline064-run19/evidence/stage-verification.json) ·
+[Setup provenance / Setup-Quellnachweis](../evidence/qa-mainline064-run19/installers/Install-CoD-Coop.provenance.json) ·
+[Setup source tests / Quelltests zum Setup](../evidence/qa-mainline064-run19/evidence/setup-source-tests.log) ·
+[Embedded setup resources / Eingebettete Setup-Ressourcen](../evidence/qa-mainline064-run19/evidence/setup-embedded-resources.json) ·
+[Setup scaling / Setup-Skalierung](../evidence/qa-mainline064-run19/evidence/setup-dpi/result-candidate19-192-de.json) ·
+[Artifact checksums / Archivprüfsummen](../evidence/qa-mainline064-run19/installers/SHA256SUMS)
 
 **Candidate 19 Linux installation lifecycle.** The backend extracted from
 the exact candidate 19 AppImage installed CoDCoop over verified original
@@ -4115,9 +4115,9 @@ erhalten, Menüeintrag und Symbol wurden entfernt und der Testordner
 aufgeräumt. Die Setup-Aktionen liefen über das entpackte AppImage-Backend.
 Die interaktive Oberfläche und der Windows-Installationsablauf haben eigene
 Prüfungen.
-[Linux lifecycle / Linux-Installationsablauf](../../run/qa-mainline064-run19/evidence/linux-uninstall-package-result.json) ·
-[AppImage content verification / Inhaltsprüfung des AppImage](../../run/qa-mainline064-run19/evidence/package-content.json) ·
-[Installed campaign profiles / Installierte Kampagnenprofile](../../run/qa-mainline064-run19/evidence/linux-uninstall-package-suite.json)
+[Linux lifecycle / Linux-Installationsablauf](../evidence/qa-mainline064-run19/evidence/linux-uninstall-package-result.json) ·
+[AppImage content verification / Inhaltsprüfung des AppImage](../evidence/qa-mainline064-run19/evidence/package-content.json) ·
+[Installed campaign profiles / Installierte Kampagnenprofile](../evidence/qa-mainline064-run19/evidence/linux-uninstall-package-suite.json)
 
 **Candidate 19 repair and launcher display checks.** The native Windows
 repair in QEMU retained all nine tracked configuration and save hashes.
@@ -4146,10 +4146,10 @@ prüft die Fenstergrößen im installierten Spiel und die erneute Verwendung
 des gespeicherten 800-×-600-Profils. Er wartet auf die laufenden Spiel- und
 Abspanntests. Physische Monitore und Desktop-Fokus bleiben eigene
 Prüfungen.
-[Linux launcher scaling / Linux-Launcher-Skalierung](../../run/qa-mainline064-run19/evidence/linux-launcher-scaling/result.json) ·
-[Compact German launcher / Kompakter deutscher Launcher](../../run/qa-mainline064-run19/evidence/linux-launcher-scaling/1366x768-2-de.png) ·
-[Windows repair / Windows-Reparatur](../../run/qa-mainline064-run19/evidence/windows-update-result.json) ·
-[Linux repair / Linux-Reparatur](../../run/qa-mainline064-run19/evidence/linux-update-result.json)
+[Linux launcher scaling / Linux-Launcher-Skalierung](../evidence/qa-mainline064-run19/evidence/linux-launcher-scaling/result.json) ·
+[Compact German launcher / Kompakter deutscher Launcher](../evidence/qa-mainline064-run19/evidence/linux-launcher-scaling/1366x768-2-de.png) ·
+[Windows repair / Windows-Reparatur](../evidence/qa-mainline064-run19/evidence/windows-update-result.json) ·
+[Linux repair / Linux-Reparatur](../evidence/qa-mainline064-run19/evidence/linux-update-result.json)
 
 **Candidate 19 mixed play and Windows uninstall.** Both local UDP
 late-join directions passed on the exact installed package. Windows 11
@@ -4175,9 +4175,9 @@ die ursprünglich verwaltete Datei wieder her und erhielt zwei persönliche
 Testdateien. Die Vorschau änderte die verwaltete Datei nicht. Die
 Testinstallation wurde entfernt. Ein vollständiger nativer Windows-Lauf
 von der Erstinstallation bis zur Deinstallation bleibt eine separate Prüfung.
-[Windows host / Windows als Host](../../run/qa-mainline064-run19/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Linux host / Linux als Host](../../run/qa-mainline064-run19/evidence/late-join-mixed/mixed-package-late-join.json) ·
-[Native uninstall / Native Deinstallation](../../run/qa-mainline064-run19/evidence/windows-exact-native-uninstall.json)
+[Windows host / Windows als Host](../evidence/qa-mainline064-run19/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Linux host / Linux als Host](../evidence/qa-mainline064-run19/evidence/late-join-mixed/mixed-package-late-join.json) ·
+[Native uninstall / Native Deinstallation](../evidence/qa-mainline064-run19/evidence/windows-exact-native-uninstall.json)
 
 **Windows setup and ZIP reproducibility.** The second Windows setup build
 used a different build directory and the same candidate 19 source and
@@ -4207,11 +4207,11 @@ Zwei vollständige Neuverpackungen derselben Eingaben ergaben bytegleiche
 ZIPs. Alle 396 Einträge entsprachen inhaltlich dem ursprünglichen
 Kandidaten. Die Quelltestsuite bestand 416 Tests und übersprang 47
 umgebungsabhängige Fälle.
-[Setup repeat build / Wiederholung des Setup-Builds](../../run/qa-mainline064-run19/evidence/windows-setup-reproducibility.json) ·
-[Packaging regression / Paketbau-Regression](../../run/qa-mainline064-run19/evidence/windows-reproducible-zip-unit.log) ·
-[Python 3.10 builder tests / Tests im Python-3.10-Builder](../../run/qa-mainline064-run19/evidence/windows-reproducible-zip-pinned-python.log) ·
-[Repeat ZIP build / Wiederholung des ZIP-Baus](../../run/qa-mainline064-run19/evidence/windows-zip-reproducibility.json) ·
-[Source tests / Quelltests](../../run/qa-mainline064-run19/evidence/post-zip-source-tests.log)
+[Setup repeat build / Wiederholung des Setup-Builds](../evidence/qa-mainline064-run19/evidence/windows-setup-reproducibility.json) ·
+[Packaging regression / Paketbau-Regression](../evidence/qa-mainline064-run19/evidence/windows-reproducible-zip-unit.log) ·
+[Python 3.10 builder tests / Tests im Python-3.10-Builder](../evidence/qa-mainline064-run19/evidence/windows-reproducible-zip-pinned-python.log) ·
+[Repeat ZIP build / Wiederholung des ZIP-Baus](../evidence/qa-mainline064-run19/evidence/windows-zip-reproducibility.json) ·
+[Source tests / Quelltests](../evidence/qa-mainline064-run19/evidence/post-zip-source-tests.log)
 
 **Linux AppImage reproducibility.** The packaging script sets fixed
 SquashFS creation and entry times. Two complete re-packages of the same
@@ -4235,8 +4235,8 @@ Vergleich prüft das äußere Archiv auf Basis des bereits gebauten AppDir.
 Das ursprüngliche AppImage von Kandidat 19 entstand vor dieser Änderung.
 Alle 1.127 entpackten Einträge stimmten in Inhalt, Dateirechten und
 Zielen symbolischer Links mit dem ursprünglichen Kandidaten überein.
-[AppImage repeat build / Wiederholung des AppImage-Baus](../../run/qa-mainline064-run19/evidence/appimage-repro-full.log) ·
-[Extracted contents / Entpackter Inhalt](../../run/qa-mainline064-run19/evidence/appimage-repro-full.json)
+[AppImage repeat build / Wiederholung des AppImage-Baus](../evidence/qa-mainline064-run19/evidence/appimage-repro-full.log) ·
+[Extracted contents / Entpackter Inhalt](../evidence/qa-mainline064-run19/evidence/appimage-repro-full.json)
 
 **Fresh Linux setup builds.** Two clean PyInstaller runs in the pinned
 builder initially produced different AppImages. Among 466 AppDir entries,
@@ -4256,9 +4256,9 @@ bytegleiche Basisarchive und Setup-AppImages. Das gebaute Setup gab auch
 die Hilfe für den Backend-Befehl aus. Geprüft wurde mit getrennten
 Build-Verzeichnissen und ohne das Suite-Paket. Kandidat 19 enthält
 weiterhin den früheren Build.
-[Fresh build comparison / Vergleich der frischen Builds](../../run/qa-mainline064-run19/evidence/linux-setup-fresh-repro.json) ·
-[Repeat builds with fixed seed / Wiederholungsbuilds mit festem Seed](../../run/qa-mainline064-run19/evidence/linux-setup-fixed-repro.log) ·
-[Backend command help / Backend-Befehlshilfe](../../run/qa-mainline064-run19/evidence/linux-setup-rebuild-fixed-backend.log)
+[Fresh build comparison / Vergleich der frischen Builds](../evidence/qa-mainline064-run19/evidence/linux-setup-fresh-repro.json) ·
+[Repeat builds with fixed seed / Wiederholungsbuilds mit festem Seed](../evidence/qa-mainline064-run19/evidence/linux-setup-fixed-repro.log) ·
+[Backend command help / Backend-Befehlshilfe](../evidence/qa-mainline064-run19/evidence/linux-setup-rebuild-fixed-backend.log)
 
 **Complete Linux package rebuild.** Two fresh setup builds including the
 exact staged candidate 19 suite produced byte-identical AppImages. The
@@ -4276,8 +4276,8 @@ im JSON-Paketbericht. Die Sortierung der Schlüssel lässt die vollständige
 Dateiliste und ihre Prüfsummen unverändert. Das neu gebaute AppImage gab
 die Hilfe für den Backend-Befehl aus. Die neue Spiellaufzeit wird separat
 paketiert.
-[Full build proof / Vollständiger Build-Nachweis](../../run/qa-mainline064-run19/evidence/linux-setup-suite-repro.json) ·
-[Backend help from full bundle / Backend-Hilfe aus dem vollständigen Paket](../../run/qa-mainline064-run19/evidence/linux-setup-suite-backend.log)
+[Full build proof / Vollständiger Build-Nachweis](../evidence/qa-mainline064-run19/evidence/linux-setup-suite-repro.json) ·
+[Backend help from full bundle / Backend-Hilfe aus dem vollständigen Paket](../evidence/qa-mainline064-run19/evidence/linux-setup-suite-backend.log)
 
 **Native game build identity.** Candidate 19's game-loader log still
 showed the previous Git tag as part of its checkout description. The build
@@ -4302,8 +4302,8 @@ separaten Quellstand. Die Prüfung der Versionsangabe und Anführungszeichen
 in den Compilerargumenten bestand auch im nativen Windows-`cmd.exe`.
 Der Test endete vor dem Kompilieren und nutzte `local` als Quellstand,
 da Git fehlte. Kandidat 19 enthält weiterhin seine früheren Binärdateien.
-[Native repeat build / Wiederholung des nativen Builds](../../run/qa-mainline064-run19/evidence/native-rebuild-repro.log) ·
-[Windows command arguments / Windows-Befehlsargumente](../../run/qa-mainline064-run19/evidence/windows-batch-identity.json)
+[Native repeat build / Wiederholung des nativen Builds](../evidence/qa-mainline064-run19/evidence/native-rebuild-repro.log) ·
+[Windows command arguments / Windows-Befehlsargumente](../evidence/qa-mainline064-run19/evidence/windows-batch-identity.json)
 
 **Candidate 19 credits test identity.** The test started directly at the
 UO credits with a Windows/QEMU host and a Linux/Wine guest over local QEMU
@@ -4332,8 +4332,8 @@ Launcher-Quellstand, der Spielkern-Hash, vier übereinstimmende
 Kampagnenprüfsummen und der Hash des übertragenen Windows-Testtreibers
 belegen Kandidat 19. Der Rohbericht bleibt erhalten. Die doppelte
 Zuweisung im Testtreiber wurde für weitere Läufe entfernt.
-[Credits build identity / Build-Identität des Abspanntests](../../run/qa-mainline064-run19/evidence/windows-host-credits/credits-run-identity.json) ·
-[Credits and reconnect / Abspann und erneuter Beitritt](../../run/qa-mainline064-run19/evidence/windows-host-credits/mixed-credits-reconnect.json)
+[Credits build identity / Build-Identität des Abspanntests](../evidence/qa-mainline064-run19/evidence/windows-host-credits/credits-run-identity.json) ·
+[Credits and reconnect / Abspann und erneuter Beitritt](../evidence/qa-mainline064-run19/evidence/windows-host-credits/mixed-credits-reconnect.json)
 
 **Candidate 19 Windows launcher scaling.** The installed Windows launcher's
 client area fit within the VM's 1280 × 752 work area at both tested Qt scale factors. The
@@ -4350,9 +4350,9 @@ Bereich von 1280 × 752 Pixeln. Die englische Host-Ansicht war bei 100 %
 zum Prüfen der Installation und zum Kampagnenstart waren sichtbar.
 Der Test setzte die Qt-Skalierung und änderte die Windows-Anzeigeeinstellungen
 nicht.
-[Windows launcher test / Windows-Launcher-Test](../../run/qa-mainline064-run19/evidence/windows-launcher-scaling/result.json) ·
-[English 100 % / Englisch 100 %](../../run/qa-mainline064-run19/evidence/windows-launcher-scaling/en-1.png) ·
-[German 200 % / Deutsch 200 %](../../run/qa-mainline064-run19/evidence/windows-launcher-scaling/de-2.png)
+[Windows launcher test / Windows-Launcher-Test](../evidence/qa-mainline064-run19/evidence/windows-launcher-scaling/result.json) ·
+[English 100 % / Englisch 100 %](../evidence/qa-mainline064-run19/evidence/windows-launcher-scaling/en-1.png) ·
+[German 200 % / Deutsch 200 %](../evidence/qa-mainline064-run19/evidence/windows-launcher-scaling/de-2.png)
 
 **Candidate 19 Linux game display.** The installed launcher opened
 Pathfinder in a window at 800 × 600, 1920 × 1080, 1920 × 1200, 2560 × 1440,
@@ -4379,9 +4379,9 @@ Im zweiten Protokoll steht ein Miles-Initialisierungsfehler. Beide Versuche
 liefen, bevor alle Originaldateien der Miles-Soundbibliothek im Testordner
 lagen. Beide Protokolle bleiben erhalten. Testordner und Wine-Präfix des
 erfolgreichen Laufs wurden entfernt.
-[Display test matrix / Auflösungsmatrix](../../run/qa-mainline064-run19/evidence/installed-display-matrix.json) ·
-[4K briefing / 4K-Briefing](../../run/qa-mainline064-run19/evidence/installed-display/3840x2160/desktop.jpg) ·
-[32:9 briefing / 32:9-Briefing](../../run/qa-mainline064-run19/evidence/installed-display/5120x1440/desktop.jpg)
+[Display test matrix / Auflösungsmatrix](../evidence/qa-mainline064-run19/evidence/installed-display-matrix.json) ·
+[4K briefing / 4K-Briefing](../evidence/qa-mainline064-run19/evidence/installed-display/3840x2160/desktop.jpg) ·
+[32:9 briefing / 32:9-Briefing](../evidence/qa-mainline064-run19/evidence/installed-display/5120x1440/desktop.jpg)
 
 **Candidate 19 wide-screen HUD.** A follow-up with the installed Linux
 launcher under Wine with Mesa software rendering in Xvfb dismissed the
@@ -4403,10 +4403,10 @@ Aufnahme mit 3440 × 1440 zeigt außerdem Fadenkreuz und Munition. Im
 ersten Lauf zeigte die 4K-Aufnahme noch das Briefing. Beim Wiederholungstest
 wartete der Test vor der HUD-Aufnahme auf das Ende der Pause.
 Fokuswechsel und physische Hardware bleiben offen.
-[HUD test matrix / HUD-Testmatrix](../../run/qa-mainline064-run19/evidence/installed-display-hud-matrix.json) ·
-[Ultrawide](../../run/qa-mainline064-run19/evidence/installed-display-hud-attempt2/3440x1440/after-click.jpg) ·
-[4K](../../run/qa-mainline064-run19/evidence/installed-display-hud-attempt2/3840x2160/after-click.jpg) ·
-[32:9](../../run/qa-mainline064-run19/evidence/installed-display-hud-attempt2/5120x1440/after-click.jpg)
+[HUD test matrix / HUD-Testmatrix](../evidence/qa-mainline064-run19/evidence/installed-display-hud-matrix.json) ·
+[Ultrawide](../evidence/qa-mainline064-run19/evidence/installed-display-hud-attempt2/3440x1440/after-click.jpg) ·
+[4K](../evidence/qa-mainline064-run19/evidence/installed-display-hud-attempt2/3840x2160/after-click.jpg) ·
+[32:9](../evidence/qa-mainline064-run19/evidence/installed-display-hud-attempt2/5120x1440/after-click.jpg)
 
 **Candidate 19 native Windows installation lifecycle.** The packaged
 Windows EXE and matching staged suite ran on Windows 11 in QEMU against a
@@ -4433,7 +4433,7 @@ Startmenü wurde mit identischer Prüfsumme wiederhergestellt. Der
 Testordner wurde entfernt. Der erste WinRM-Start traf auf die
 Standardrichtlinie für Skripte. Der Wiederholungslauf setzte
 `RemoteSigned` ausschließlich für den PowerShell-Testprozess.
-[Windows lifecycle / Windows-Installationszyklus](../../run/qa-mainline064-run19/evidence/windows-installed-lifecycle.json)
+[Windows lifecycle / Windows-Installationszyklus](../evidence/qa-mainline064-run19/evidence/windows-installed-lifecycle.json)
 
 **Co-op Anything review.** The project upstream check also compares Co-op
 Anything `main` with the exact revision used by the QA relay. At reviewed head
@@ -4455,7 +4455,7 @@ Ladevorgang und blockierende Bildschirme hinter sich haben und die
 Spielfigur bewegen können. Spielzustand und Bewegung für jeden Spieler
 einzeln nachweisen.
 [Upstream comparison / Upstream-Vergleich](https://github.com/cranebeaker/coop-anything/compare/e83fc578ad2c3d3bb30b06f98ba11d965d11e105...836ec31f0926ee64f52b4699ae7aa5c613d1a1f7) ·
-[Review log / Abgleichsprotokoll](../../run/qa-uf-campaigns064-run1/evidence/upstream-coop-anything-review.log)
+[Review log / Abgleichsprotokoll](../evidence/qa-uf-campaigns064-run1/evidence/upstream-coop-anything-review.log)
 
 **Selected upstream work.** The YAP focus fix `9fb1b1e` was cherry-picked
 with origin tracking onto the pinned YAP source in an isolated worktree.
@@ -4485,7 +4485,7 @@ Wiederherstellung der Desktop-Helligkeit beim Fokusverlust und Minimieren.
 Die Monitorwahl, das randlose Fenster und die Breitbilddarstellung des Projekts dienen als Referenz für
 den vorhandenen CoDCoop-/YAP-Anzeigepfad. Die Änderungen am Multiplayer-Serverbrowser
 passen funktional nicht zur Kampagnen-Lobby.
-[YAP cherry-pick](../../run/qa-yap-focus064-run1/evidence/focus-patch.txt) ·
+[YAP cherry-pick](../evidence/qa-yap-focus064-run1/evidence/focus-patch.txt) ·
 [Open CoD:UO gamma focus change / Korrektur der Desktop-Helligkeit](https://github.com/opencoduo/coduomp/commit/e5f44dc738a2f9c29d8aeb46e85de14e2ff1e29e)
 
 **Confirmed scope after the catalog review.** For 0.6.4, prioritize display,
@@ -4511,8 +4511,8 @@ Das ZIP enthält keine Bestimmungen zur Weitergabe. Beyond Rostov und
 Market Garden wurden als erste Abschnitte für die zusätzliche Koop-Abnahme
 innerhalb von United Fronts ausgewählt.
 [Better Bangs file / Datei](https://www.moddb.com/mods/better-bangs-gun-sound-replacement/downloads/better-bangs) ·
-[Archive inventory / Archivinventar](../../run/qa-better-bangs-run1/evidence/archive-inventory.json) ·
-[Static asset and alias overlap / Statische Soundpfade und -referenzen](../../run/qa-better-bangs-run1/evidence/audio-and-campaign-overlap.json)
+[Archive inventory / Archivinventar](../evidence/qa-better-bangs-run1/evidence/archive-inventory.json) ·
+[Static asset and alias overlap / Statische Soundpfade und -referenzen](../evidence/qa-better-bangs-run1/evidence/audio-and-campaign-overlap.json)
 
 **United Fronts packaged mission checks.** In candidate 13, a Linux/Wine
 host rendered Beyond Rostov's `kuban1`. A second Linux/Wine instance found the
@@ -4569,14 +4569,14 @@ Beide Spieler waren 24,2 Sekunden später automatisch wieder in United Fronts
 `intro` zusammen. Alle vier
 Spielprozesse wurden sauber beendet. Das temporäre Wine-Präfix und die
 QEMU-Weiterleitung wurden entfernt.
-[Original kuban1 check / kuban1 mit bisherigem Kern](../../run/qa-uf-campaigns064-run1/evidence/result.json) ·
-[Original grave check / grave mit bisherigem Kern](../../run/qa-uf-campaigns064-run2/evidence/result.json) ·
-[Patched kuban1 / kuban1 mit Korrektur](../../run/qa-uf-resource064-run2/evidence/result.json) ·
-[Patched grave / grave mit Korrektur](../../run/qa-uf-resource064-run3/evidence/result.json) ·
-[Model path diagnosis / Diagnose des Modellpfads](../../run/qa-uf-resource064-run1/evidence/kuban1-host-kuban1-host-codcoop.log) ·
-[Regression tests / Regressionstests](../../run/qa-uf-resource064-run2/evidence/unit-tests.log) ·
-[Interrupted credits test / Unterbrochener Abspanntest](../../run/qa-mainline064-run13/evidence/windows-host-credits/mixed-credits-reconnect.json) ·
-[Successful credits retry / Erfolgreicher Abspann-Wiederholungslauf](../../run/qa-mainline064-run13/evidence/windows-host-credits-retry/mixed-credits-reconnect.json)
+[Original kuban1 check / kuban1 mit bisherigem Kern](../evidence/qa-uf-campaigns064-run1/evidence/result.json) ·
+[Original grave check / grave mit bisherigem Kern](../evidence/qa-uf-campaigns064-run2/evidence/result.json) ·
+[Patched kuban1 / kuban1 mit Korrektur](../evidence/qa-uf-resource064-run2/evidence/result.json) ·
+[Patched grave / grave mit Korrektur](../evidence/qa-uf-resource064-run3/evidence/result.json) ·
+[Model path diagnosis / Diagnose des Modellpfads](../evidence/qa-uf-resource064-run1/evidence/kuban1-host-kuban1-host-codcoop.log) ·
+[Regression tests / Regressionstests](../evidence/qa-uf-resource064-run2/evidence/unit-tests.log) ·
+[Interrupted credits test / Unterbrochener Abspanntest](../evidence/qa-mainline064-run13/evidence/windows-host-credits/mixed-credits-reconnect.json) ·
+[Successful credits retry / Erfolgreicher Abspann-Wiederholungslauf](../evidence/qa-mainline064-run13/evidence/windows-host-credits-retry/mixed-credits-reconnect.json)
 
 **Candidate 14 archive acceptance.** The Windows ZIP and Linux AppImage use
 the exact core `1809acaa` from both successful local map checks. Per-platform
@@ -4599,9 +4599,9 @@ Xvfb-Display bei 100 % mit 720 × 580 Pixeln auf Englisch und bei 200 % mit
 1440 × 1160 Pixeln auf Deutsch. Die ABI-Prüfung von 389 ELF-Dateien bestand
 mit glibc 2.35 als Obergrenze. Installation und plattformübergreifendes Spiel
 werden separat geprüft.
-[Package inventory / Paketdateien](../../run/qa-mainline064-run14/evidence/package-content.json) ·
-[Archive checksums / Archivprüfsummen](../../run/qa-mainline064-run14/installers/SHA256SUMS) ·
-[Packaged Linux setup scaling / Skalierung des paketierten Linux-Setups](../../run/qa-mainline064-run14/evidence/linux-setup-frozen-scaling.json)
+[Package inventory / Paketdateien](../evidence/qa-mainline064-run14/evidence/package-content.json) ·
+[Archive checksums / Archivprüfsummen](../evidence/qa-mainline064-run14/installers/SHA256SUMS) ·
+[Packaged Linux setup scaling / Skalierung des paketierten Linux-Setups](../evidence/qa-mainline064-run14/evidence/linux-setup-frozen-scaling.json)
 
 **Candidate 14 installation and Market Garden finding.** The Windows 11
 QEMU and Linux AppImage repairs passed with eight and eleven preserved config
@@ -4637,12 +4637,12 @@ meldete zwei aktive Spieler, Linux bestätigte 512 MiB und alle drei
 Spielprozesse wurden sauber beendet. Kandidat 15 nutzt neu gebaute
 Launcher auf beiden Plattformen. Archivprüfung und Laufzeittest mit den
 installierten Paketen stehen separat an.
-[Windows repair / Windows-Reparatur](../../run/qa-mainline064-run14/evidence/windows-update-result.json) ·
-[Linux repair / Linux-Reparatur](../../run/qa-mainline064-run14/evidence/linux-update-result.json) ·
-[Linux log excerpts / Linux-Protokollauszüge](../../run/qa-mainline064-run14/evidence/windows-host-late-join/linux-guest-failure-observation.log) ·
-[Linux game error / Linux-Spieldialog](../../run/qa-mainline064-run14/evidence/windows-host-late-join/linux-guest-stall.png) ·
-[Mixed test / Gemischter Test](../../run/qa-mainline064-run14/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Source fix retest / Gegenlauf mit korrigiertem Launcher aus dem Quellcode](../../run/qa-mainline064-run14/evidence/windows-host-hunk-proof/mixed-package-late-join.json)
+[Windows repair / Windows-Reparatur](../evidence/qa-mainline064-run14/evidence/windows-update-result.json) ·
+[Linux repair / Linux-Reparatur](../evidence/qa-mainline064-run14/evidence/linux-update-result.json) ·
+[Linux log excerpts / Linux-Protokollauszüge](../evidence/qa-mainline064-run14/evidence/windows-host-late-join/linux-guest-failure-observation.log) ·
+[Linux game error / Linux-Spieldialog](../evidence/qa-mainline064-run14/evidence/windows-host-late-join/linux-guest-stall.png) ·
+[Mixed test / Gemischter Test](../evidence/qa-mainline064-run14/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Source fix retest / Gegenlauf mit korrigiertem Launcher aus dem Quellcode](../evidence/qa-mainline064-run14/evidence/windows-host-hunk-proof/mixed-package-late-join.json)
 
 **Launcher scaling on a small work area.** The built Linux candidate 15
 launcher at 200% scaled a 740 × 650 logical window to 1480 × 1300
@@ -4667,8 +4667,8 @@ bei 1920 × 1080 jeweils 740 × 650 Pixel groß. Alle 39 Qt-Launchertests
 bestanden. Kandidat 16 enthält diese Änderung und passt die eingebettete
 Setup-README an den Ablauf der gemeinsamen Kampagne an. Die Laufzeitprüfung
 unter Windows und mit den neuen Paketen steht aus.
-[Scaling comparison / Skalierungsvergleich](../../run/qa-launcher-scaling064-run1/evidence/result.json) ·
-[German at 200% / Deutsch bei 200 %](../../run/qa-launcher-scaling064-run1/evidence/fixed-source/1366x768-2-de.png)
+[Scaling comparison / Skalierungsvergleich](../evidence/qa-launcher-scaling064-run1/evidence/result.json) ·
+[German at 200% / Deutsch bei 200 %](../evidence/qa-launcher-scaling064-run1/evidence/fixed-source/1366x768-2-de.png)
 
 **Candidate 15 installed cross-platform acceptance.** Both archives passed
 their exact runtime inventories. Windows 11 QEMU repair preserved nine
@@ -4691,8 +4691,8 @@ nach 50,9 Sekunden über die lokale QEMU-NAT-Verbindung bei. Beide Gäste
 starteten in SP Improved und wählten den Abschnitt des Hosts automatisch.
 Alle Spielprozesse endeten sauber. Die temporären Präfixe wurden entfernt.
 Kampagnenfortschritt, WAN und Steam brauchen ihre eigene Abnahme.
-[Windows host, Linux guest / Windows-Host, Linux-Gast](../../run/qa-mainline064-run15/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Linux host, Windows guest / Linux-Host, Windows-Gast](../../run/qa-mainline064-run15/evidence/late-join-mixed/mixed-package-late-join.json)
+[Windows host, Linux guest / Windows-Host, Linux-Gast](../evidence/qa-mainline064-run15/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Linux host, Windows guest / Linux-Host, Windows-Gast](../evidence/qa-mainline064-run15/evidence/late-join-mixed/mixed-package-late-join.json)
 
 **Linux setup scaling.** Candidate 15's extracted setup also exceeded the
 1366 × 768 private display at 200%. It opened at 1440 × 1160 pixels. The
@@ -4715,9 +4715,9 @@ einen synthetischen Spielordner und endete vor der Installation. Auch das
 aus Kandidat 16 extrahierte Setup passte in 1318 × 704 Pixel. Ein Klick auf
 „Weiter“ öffnete die Einstellungen mit sichtbaren Knöpfen für „Zurück“ und
 „Installieren“.
-[German at 200% / Deutsch bei 200 %](../../run/qa-launcher-scaling064-run1/evidence/setup-source-de-2.json) ·
-[English at 100% / Englisch bei 100 %](../../run/qa-launcher-scaling064-run1/evidence/setup-source-en-1.json) ·
-[Packaged compact setup / Kompaktes Setup aus dem Paket](../../run/qa-mainline064-run16/evidence/linux-setup-compact/result.json)
+[German at 200% / Deutsch bei 200 %](../evidence/qa-launcher-scaling064-run1/evidence/setup-source-de-2.json) ·
+[English at 100% / Englisch bei 100 %](../evidence/qa-launcher-scaling064-run1/evidence/setup-source-en-1.json) ·
+[Packaged compact setup / Kompaktes Setup aus dem Paket](../evidence/qa-mainline064-run16/evidence/linux-setup-compact/result.json)
 
 **Candidate 16 installed checks.** The archives passed exact file and
 checksum checks. Both repair installations passed, with nine Windows and
@@ -4749,11 +4749,11 @@ für Installationsprüfung und Kampagnenstart waren in beiden Aufnahmen
 sichtbar. Das belegt den Start der Launcher und die ersten beiden kompakten
 Seiten des Linux-Setups. Die System-DPI des Windows-Installers und der
 Desktop-Fokus brauchen eigene Tests.
-[Windows host / Windows als Host](../../run/qa-mainline064-run16/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Linux host / Linux als Host](../../run/qa-mainline064-run16/evidence/late-join-mixed/mixed-package-late-join.json) ·
-[Native Windows launcher / Nativer Windows-Launcher bei 200 %](../../run/qa-mainline064-run16/evidence/windows-launcher-scaling/de-2.png) ·
-[Linux launcher / Linux-Launcher bei 200 %](../../run/qa-mainline064-run16/evidence/linux-launcher-scaling/1366x768-2-de.png) ·
-[Python test log / Python-Testprotokoll](../../run/qa-mainline064-run16/evidence/current-source-tests.log)
+[Windows host / Windows als Host](../evidence/qa-mainline064-run16/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Linux host / Linux als Host](../evidence/qa-mainline064-run16/evidence/late-join-mixed/mixed-package-late-join.json) ·
+[Native Windows launcher / Nativer Windows-Launcher bei 200 %](../evidence/qa-mainline064-run16/evidence/windows-launcher-scaling/de-2.png) ·
+[Linux launcher / Linux-Launcher bei 200 %](../evidence/qa-mainline064-run16/evidence/linux-launcher-scaling/1366x768-2-de.png) ·
+[Python test log / Python-Testprotokoll](../evidence/qa-mainline064-run16/evidence/current-source-tests.log)
 
 **Windows setup on a compact, high-DPI display.** The candidate 17 setup
 placed its primary action below a private 1366 × 768 desktop at 192 DPI in
@@ -4788,13 +4788,13 @@ dieses Setup und das bytegleiche Linux-AppImage aus Kandidat 17. Dateiinventar
 und SHA-256-Prüfsummen von Kandidat 18 wurden erfolgreich geprüft. Die
 Tests mit installierten Paketen begannen nach Abschluss von Kandidat 17
 in denselben Testinstallationen.
-[Baseline / Ausgangszustand](../../run/qa-win-setup-dpi064-run1/evidence/result-candidate17-192.json) ·
-[Fixed initial dialog / Korrigierter Startdialog](../../run/qa-win-setup-dpi064-run2/evidence/result-fixed-192.json) ·
-[English settings](../../run/qa-win-setup-dpi064-run2/evidence/setup-validated-settings-192.png) ·
-[Deutsche Einstellungen](../../run/qa-win-setup-dpi064-run2/evidence/setup-validated-settings-192-de.png) ·
-[Validation log / Prüfprotokoll](../../run/qa-win-setup-dpi064-run2/evidence/name-validation-validated-settings-192.log) ·
-[Candidate 18 archive inventory / Archivinventar](../../run/qa-mainline064-run18/evidence/package-content.json) ·
-[Candidate 18 checksums / Prüfsummen](../../run/qa-mainline064-run18/installers/SHA256SUMS)
+[Baseline / Ausgangszustand](../evidence/qa-win-setup-dpi064-run1/evidence/result-candidate17-192.json) ·
+[Fixed initial dialog / Korrigierter Startdialog](../evidence/qa-win-setup-dpi064-run2/evidence/result-fixed-192.json) ·
+[English settings](../evidence/qa-win-setup-dpi064-run2/evidence/setup-validated-settings-192.png) ·
+[Deutsche Einstellungen](../evidence/qa-win-setup-dpi064-run2/evidence/setup-validated-settings-192-de.png) ·
+[Validation log / Prüfprotokoll](../evidence/qa-win-setup-dpi064-run2/evidence/name-validation-validated-settings-192.log) ·
+[Candidate 18 archive inventory / Archivinventar](../evidence/qa-mainline064-run18/evidence/package-content.json) ·
+[Candidate 18 checksums / Prüfsummen](../evidence/qa-mainline064-run18/installers/SHA256SUMS)
 
 **Installed candidate 17.** The Windows 11 QEMU and Linux repairs passed
 using the packaged Steam name-conversion core. Windows preserved nine
@@ -4816,10 +4816,10 @@ United Fronts und traten dem laufenden Spiel über lokale QEMU-UDP-Wege bei.
 Alle Spielprozesse endeten regulär. Die temporären Spieltestdaten wurden
 entfernt. Der nachfolgende Block erfasst die Prüfung von Kandidat 18 mit dem
 korrigierten Windows-Setup.
-[Windows repair / Windows-Reparatur](../../run/qa-mainline064-run17/evidence/windows-update-result.json) ·
-[Linux repair / Linux-Reparatur](../../run/qa-mainline064-run17/evidence/linux-update-result.json) ·
-[Windows host / Windows als Host](../../run/qa-mainline064-run17/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Linux host / Linux als Host](../../run/qa-mainline064-run17/evidence/late-join-mixed/mixed-package-late-join.json)
+[Windows repair / Windows-Reparatur](../evidence/qa-mainline064-run17/evidence/windows-update-result.json) ·
+[Linux repair / Linux-Reparatur](../evidence/qa-mainline064-run17/evidence/linux-update-result.json) ·
+[Windows host / Windows als Host](../evidence/qa-mainline064-run17/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Linux host / Linux als Host](../evidence/qa-mainline064-run17/evidence/late-join-mixed/mixed-package-late-join.json)
 
 **Candidate 18 repair and gameplay driver restart.** The packaged Windows
 setup and unchanged Linux AppImage both passed repair and shortcut checks.
@@ -4841,9 +4841,9 @@ lokal ein Nachweisordner fehlte. Das Windows-Host-Skript war bereits
 Die korrigierten Treiber legen den Nachweisordner vor der Vorbereitung an,
 prüfen das übertragene Skript und erfassen die richtige Kandidatennummer.
 Der isolierte Spieltest setzt auf den erfolgreichen Reparaturen auf.
-[Windows repair / Windows-Reparatur](../../run/qa-mainline064-run18/evidence/windows-update-result.json) ·
-[Linux repair / Linux-Reparatur](../../run/qa-mainline064-run18/evidence/linux-update-result.json) ·
-[First test job log / Protokoll des ersten Testlaufs](../../run/qa-mainline064-run18/evidence/first-installed-test-driver.log)
+[Windows repair / Windows-Reparatur](../evidence/qa-mainline064-run18/evidence/windows-update-result.json) ·
+[Linux repair / Linux-Reparatur](../evidence/qa-mainline064-run18/evidence/linux-update-result.json) ·
+[First test job log / Protokoll des ersten Testlaufs](../evidence/qa-mainline064-run18/evidence/first-installed-test-driver.log)
 
 **Candidate 18 reciprocal gameplay.** The resumed installed-package job
 passed both directions. Windows 11 in QEMU hosted `grave` over the local
@@ -4864,8 +4864,8 @@ endeten regulär. Die temporären Profile wurden entfernt. Die Läufe decken
 lokales UDP mit zwei Spielern, die automatische Kapitelauswahl beim
 Beitritt und das Spielende ab. Verbindungen über getrennte Anschlüsse
 und der vollständige Kampagnenverlauf haben eigene Abnahmekriterien.
-[Windows host / Windows als Host](../../run/qa-mainline064-run18/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[Linux host / Linux als Host](../../run/qa-mainline064-run18/evidence/late-join-mixed/mixed-package-late-join.json)
+[Windows host / Windows als Host](../evidence/qa-mainline064-run18/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[Linux host / Linux als Host](../evidence/qa-mainline064-run18/evidence/late-join-mixed/mixed-package-late-join.json)
 
 **Steam player names.** The CoD1/UO Steam display conversion now validates
 UTF-8 before mapping it to the engine's single-byte display. Printable ASCII
@@ -4902,10 +4902,10 @@ Spiele endeten sauber. Der Gegenlauf mit korrigierter Auswertung bestätigte
 beide Lobby-Listen und saubere Spielenden. Kandidat 17 baut beide Pakete
 mit diesem geprüften Spielkern neu. Echte Steam-Konten und die Darstellung
 in Missionen bleiben separat abzunehmen.
-[Native unit check / Nativer Einzeltest](../../run/qa-steam-name064-run1/evidence/lobbytest-literal.log) ·
-[Paired lobby cvars / Lobby-Werte beider Spieler](../../run/qa-steam-name064-run1/evidence/verified-lobby-name-values.json) ·
-[First test driver outcome / Erster Testtreiber](../../run/qa-steam-name064-run1/evidence/result.json) ·
-[Retest with corrected observer / Gegenlauf mit korrigierter Auswertung](../../run/qa-steam-name064-run2/evidence/result.json)
+[Native unit check / Nativer Einzeltest](../evidence/qa-steam-name064-run1/evidence/lobbytest-literal.log) ·
+[Paired lobby cvars / Lobby-Werte beider Spieler](../evidence/qa-steam-name064-run1/evidence/verified-lobby-name-values.json) ·
+[First test driver outcome / Erster Testtreiber](../evidence/qa-steam-name064-run1/evidence/result.json) ·
+[Retest with corrected observer / Gegenlauf mit korrigierter Auswertung](../evidence/qa-steam-name064-run2/evidence/result.json)
 
 **Additional mod candidates / Weitere Mod-Kandidaten.** The Nexus Mods, ModDB
 and GameBanana Call of Duty catalogs were reviewed. These are design and
@@ -4968,7 +4968,7 @@ Die bestehende gemeinsame Kampagne ist der Vergleichsstand.
   RUSSIAN MOD tauscht Rollen und Missionsskripte. Beim Abruf war auf ModDB
   kein Download gelistet. Die Kampagnenabnahme prüft Trigger, Ziele, Tod,
   Spielstände, späteren Beitritt und Missionswechsel mit zwei und vier Spielern.
-  [Package maps / Karten im Paket](../../run/qa-mainline064-run13/evidence/embedded-campaign-maps.json) ·
+  [Package maps / Karten im Paket](../evidence/qa-mainline064-run13/evidence/embedded-campaign-maps.json) ·
   [United Fronts credits](https://www.moddb.com/mods/call-of-duty-united-fronts/downloads/united-fronts-11) ·
   [RUSSIAN MOD](https://www.moddb.com/mods/russian-mod)
 - **GameBanana:** HOB Border Town is categorized as a Deathmatch map.
@@ -5033,16 +5033,16 @@ Die Gegenrichtung bestand mit demselben installierten Paket-Core. Windows
 neu und erreichte dieselbe Mission nach 42,6 Sekunden über lokales UDP.
 Alle drei Prozesse endeten regulär. Der private Wine-Prefix und die
 temporäre QEMU-UDP-Weiterleitung wurden entfernt.
-[Source checksums / Quellprüfsummen](../../run/qa-mainline064-run13/evidence/source.sha256) ·
-[Frozen launcher and staged package checks / Launcher- und Staging-Prüfungen](../../run/qa-mainline064-run13/evidence/staged-pair.json) ·
-[Core comparison / Core-Abgleich](../../run/qa-mainline064-run13/evidence/core-live-comparison.txt) ·
-[Archive inventories / Archivinventare](../../run/qa-mainline064-run13/evidence/package-content.json) ·
-[Source regression / Quellstandtests](../../run/qa-mainline064-run13/evidence/full-python-regression.log) ·
-[Windows repair / Windows-Reparatur](../../run/qa-mainline064-run13/evidence/windows-update-result.json) ·
-[Linux repair / Linux-Reparatur](../../run/qa-mainline064-run13/evidence/linux-update-result.json) ·
-[Linux host, Windows guest / Linux-Host, Windows-Gast](../../run/qa-mainline064-run13/evidence/late-join-mixed/mixed-package-late-join.json) ·
-[Windows host, Linux guest / Windows-Host, Linux-Gast](../../run/qa-mainline064-run13/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-[First driver attempt / Erster Testtreiberlauf](../../run/qa-mainline064-run13/evidence/late-join-mixed-stale-state-attempt/mixed-package-late-join.json)
+[Source checksums / Quellprüfsummen](../evidence/qa-mainline064-run13/evidence/source.sha256) ·
+[Frozen launcher and staged package checks / Launcher- und Staging-Prüfungen](../evidence/qa-mainline064-run13/evidence/staged-pair.json) ·
+[Core comparison / Core-Abgleich](../evidence/qa-mainline064-run13/evidence/core-live-comparison.txt) ·
+[Archive inventories / Archivinventare](../evidence/qa-mainline064-run13/evidence/package-content.json) ·
+[Source regression / Quellstandtests](../evidence/qa-mainline064-run13/evidence/full-python-regression.log) ·
+[Windows repair / Windows-Reparatur](../evidence/qa-mainline064-run13/evidence/windows-update-result.json) ·
+[Linux repair / Linux-Reparatur](../evidence/qa-mainline064-run13/evidence/linux-update-result.json) ·
+[Linux host, Windows guest / Linux-Host, Windows-Gast](../evidence/qa-mainline064-run13/evidence/late-join-mixed/mixed-package-late-join.json) ·
+[Windows host, Linux guest / Windows-Host, Linux-Gast](../evidence/qa-mainline064-run13/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+[First driver attempt / Erster Testtreiberlauf](../evidence/qa-mainline064-run13/evidence/late-join-mixed-stale-state-attempt/mixed-package-late-join.json)
 
 **Current package checks.** Run 10 passed all three artifact checksum checks
 and byte-level inventory checks against the runtime locks. The inventories
@@ -5095,16 +5095,16 @@ Intro von United Fronts 24,1 Sekunden nach dem beobachteten Abschlusssignal. All
 Spielprozesse endeten regulär. Die Speicheraufzeichnung umfasst 215
 Windows-Messungen über 655,1 Sekunden. Das Ergebnis gilt für die Pakete
 aus Lauf 10 und diese Rollenverteilung.
-[Package inventories / Paketinventare](../../run/qa-mainline064-run10/evidence/package-content.json) ·
-[Name preflight / Namensprüfung](../../run/qa-mainline064-run10/evidence/linux-packaged-name-preflight.json) ·
-[Linux repair / Linux-Reparatur](../../run/qa-mainline064-run10/evidence/linux-update-result.json) ·
-[Linux shortcut / Linux-Verknüpfung](../../run/qa-mainline064-run10/evidence/linux-shortcuts.json) ·
-[Windows repair / Windows-Reparatur](../../run/qa-mainline064-run10/evidence/windows-update-result.json) ·
-[Windows shortcuts / Windows-Verknüpfungen](../../run/qa-mainline064-run10/evidence/windows-package-retry-shortcuts.json) ·
-[Installed suite comparison / Vergleich der installierten Suiten](../../run/qa-mainline064-run10/evidence/updated-install-coherence.json) ·
-[Credits and automatic reconnect / Abspann und automatischer Wiederbeitritt](../../run/qa-mainline064-run10/evidence/mixed-credits-reconnect.json) ·
-[Paired Intro state / Gemeinsamer Stand im Intro](../../run/qa-mainline064-run10/evidence/mixed-intro-paired-state.json) ·
-[Windows memory samples / Windows-Speichermessungen](../../run/qa-mainline064-run10/evidence/mixed-credits-memory-summary.json)
+[Package inventories / Paketinventare](../evidence/qa-mainline064-run10/evidence/package-content.json) ·
+[Name preflight / Namensprüfung](../evidence/qa-mainline064-run10/evidence/linux-packaged-name-preflight.json) ·
+[Linux repair / Linux-Reparatur](../evidence/qa-mainline064-run10/evidence/linux-update-result.json) ·
+[Linux shortcut / Linux-Verknüpfung](../evidence/qa-mainline064-run10/evidence/linux-shortcuts.json) ·
+[Windows repair / Windows-Reparatur](../evidence/qa-mainline064-run10/evidence/windows-update-result.json) ·
+[Windows shortcuts / Windows-Verknüpfungen](../evidence/qa-mainline064-run10/evidence/windows-package-retry-shortcuts.json) ·
+[Installed suite comparison / Vergleich der installierten Suiten](../evidence/qa-mainline064-run10/evidence/updated-install-coherence.json) ·
+[Credits and automatic reconnect / Abspann und automatischer Wiederbeitritt](../evidence/qa-mainline064-run10/evidence/mixed-credits-reconnect.json) ·
+[Paired Intro state / Gemeinsamer Stand im Intro](../evidence/qa-mainline064-run10/evidence/mixed-intro-paired-state.json) ·
+[Windows memory samples / Windows-Speichermessungen](../evidence/qa-mainline064-run10/evidence/mixed-credits-memory-summary.json)
 
 **Windows setup name field.** The exact installer from the run 10 Windows
 archive rejected three invalid inputs while editing an existing profile.
@@ -5120,7 +5120,7 @@ Beispielen und setzte den Fokus zurück ins Namensfeld. Die Installation
 blieb aus und die Konfiguration blieb bytegenau erhalten. Der Win32-GUI-Test
 lief unter Wine auf einer isolierten Xvfb-Anzeige. Derselbe Test mit
 ungültigen Eingaben unter nativem Windows steht noch aus.
-[Packaged Windows GUI result / GUI-Ergebnis des Windows-Pakets](../../run/qa-setup-name-gui-run1/evidence/result.json)
+[Packaged Windows GUI result / GUI-Ergebnis des Windows-Pakets](../evidence/qa-setup-name-gui-run1/evidence/result.json)
 
 **Package candidates.** Run 11 was staged from the verified run 10
 payloads. The runtime delta consists of the Core DLL and the four campaign
@@ -5165,18 +5165,18 @@ Fronts Training. Beide installierten Core-Prüfsummen stimmten mit dem
 Paketkandidaten überein.
 Der vollständige Quellstandtest umfasste 453 Fälle. Davon bestanden 406,
 47 wurden übersprungen.
-[Runtime file changes / Geänderte Laufzeitdateien](../../run/qa-mainline064-run11/evidence/lobby-runtime-delta.json) ·
-[Package checksums / Paketprüfsummen](../../run/qa-mainline064-run11/evidence/package-checksums.log) ·
-[AppImage ABI check / ABI-Prüfung des AppImage](../../run/qa-mainline064-run11/evidence/linux-setup-abi.json) ·
-[Run 11 archive inventories / Archivinventare für Lauf 11](../../run/qa-mainline064-run11/evidence/package-content.json) ·
-[Run 12 name filter delta / Namensfilter in Lauf 12](../../run/qa-mainline064-run12/evidence/name-filter-runtime-delta.json) ·
-[Run 12 archive inventories / Archivinventare für Lauf 12](../../run/qa-mainline064-run12/evidence/package-content.json) ·
-[Run 12 package checksums / Paketprüfsummen für Lauf 12](../../run/qa-mainline064-run12/evidence/package-checksums.log) ·
-[Run 12 Linux repair / Linux-Reparatur für Lauf 12](../../run/qa-mainline064-run12/evidence/linux-update-result.json) ·
-[Windows staging evidence / Vorbereitung der Windows-Reparatur](../../run/qa-mainline064-run12/evidence/windows-repair-delta-stage.json) ·
-[Windows repair / Windows-Reparatur](../../run/qa-mainline064-run12/evidence/windows-update-result.json) ·
-[Linux-host gameplay / Spieltest mit Linux-Host](../../run/qa-mainline064-run12/evidence/reverse-mixed/mixed-package-reconnect.json) ·
-[Source regression / Quellstandtest](../../run/qa-mainline064-run12/evidence/full-python-regression.log)
+[Runtime file changes / Geänderte Laufzeitdateien](../evidence/qa-mainline064-run11/evidence/lobby-runtime-delta.json) ·
+[Package checksums / Paketprüfsummen](../evidence/qa-mainline064-run11/evidence/package-checksums.log) ·
+[AppImage ABI check / ABI-Prüfung des AppImage](../evidence/qa-mainline064-run11/evidence/linux-setup-abi.json) ·
+[Run 11 archive inventories / Archivinventare für Lauf 11](../evidence/qa-mainline064-run11/evidence/package-content.json) ·
+[Run 12 name filter delta / Namensfilter in Lauf 12](../evidence/qa-mainline064-run12/evidence/name-filter-runtime-delta.json) ·
+[Run 12 archive inventories / Archivinventare für Lauf 12](../evidence/qa-mainline064-run12/evidence/package-content.json) ·
+[Run 12 package checksums / Paketprüfsummen für Lauf 12](../evidence/qa-mainline064-run12/evidence/package-checksums.log) ·
+[Run 12 Linux repair / Linux-Reparatur für Lauf 12](../evidence/qa-mainline064-run12/evidence/linux-update-result.json) ·
+[Windows staging evidence / Vorbereitung der Windows-Reparatur](../evidence/qa-mainline064-run12/evidence/windows-repair-delta-stage.json) ·
+[Windows repair / Windows-Reparatur](../evidence/qa-mainline064-run12/evidence/windows-update-result.json) ·
+[Linux-host gameplay / Spieltest mit Linux-Host](../evidence/qa-mainline064-run12/evidence/reverse-mixed/mixed-package-reconnect.json) ·
+[Source regression / Quellstandtest](../evidence/qa-mainline064-run12/evidence/full-python-regression.log)
 
 **Integrated campaign source changes after run 12.** The shared launcher
 starts the combined CoDCoop campaign and no longer lists the original
@@ -5202,8 +5202,8 @@ Abschnittserkennung beim späteren Beitritt ist im Quellcode umgesetzt.
 Der Spieltest und der Test der fertigen Pakete stehen noch aus.
 Die Website nutzt die aktualisierten deutschen und englischen Anleitungen
 und bietet Schaltflächen zum Kopieren von Befehlsblöcken.
-[Launcher source tests / Launcher-Quellstandtests](../../run/qa-mainline064-run12/evidence/integrated-campaign-gui-source.log) ·
-[Linux shortcut generation / Linux-Startskripte](../../run/qa-mainline064-run12/evidence/integrated-campaign-linux-launchers-source.log)
+[Launcher source tests / Launcher-Quellstandtests](../evidence/qa-mainline064-run12/evidence/integrated-campaign-gui-source.log) ·
+[Linux shortcut generation / Linux-Startskripte](../evidence/qa-mainline064-run12/evidence/integrated-campaign-linux-launchers-source.log)
 
 **Bilingual website preview.** The setup and connection guides illustrate the
 Windows and Linux installers, hosting, joining, and a two-player United
@@ -5235,8 +5235,8 @@ The guide's section list tracks anchor navigation and scrolling. /
 Die Linux-Anleitung zeigt die Dateiwarnung mit echten deutschen und englischen
 Aufnahmen aus Anker Launcher 0.1.30 in einem isolierten Testprofil. Das
 Inhaltsverzeichnis markiert beim Springen und Scrollen den aktuellen Abschnitt.
-[Changed-files screenshots / Screenshots der Dateiwarnung](../../run/qa-project-site-run3/evidence/screenshot-sha256.txt) ·
-[Setup screenshot build evidence / Build-Nachweis der Setup-Bilder](../../run/qa-project-site-run2/evidence/published-image-source.sha256)
+[Changed-files screenshots / Screenshots der Dateiwarnung](../evidence/qa-project-site-run3/evidence/screenshot-sha256.txt) ·
+[Setup screenshot build evidence / Build-Nachweis der Setup-Bilder](../evidence/qa-project-site-run2/evidence/published-image-source.sha256)
 
 **Late join by host address.** The next source change lets the current host
 signal the other mainline chapter in its existing compatibility response.
@@ -5267,9 +5267,9 @@ und die temporären Testordner wurden entfernt. Auf beiden Seiten liefen
 Linux/Wine, der aktuelle Core und der Supervisor aus dem Quellstand.
 Lauf 13 bestätigt den lokalen UDP-Beitritt mit den Paketen in beiden
 Host-Richtungen. Offen sind spätere Beitritte über Steam und getrennte Netze.
-[Protocol test / Protokolltest](../../run/qa-chapter-autojoin064-run1/evidence/protocol-test.log) ·
-[Supervisor tests / Supervisor-Tests](../../run/qa-chapter-autojoin064-run1/evidence/supervisor-tests.log) ·
-[Live UDP test / UDP-Spieltest](../../run/qa-chapter-autojoin064-run2/evidence/result.json)
+[Protocol test / Protokolltest](../evidence/qa-chapter-autojoin064-run1/evidence/protocol-test.log) ·
+[Supervisor tests / Supervisor-Tests](../evidence/qa-chapter-autojoin064-run1/evidence/supervisor-tests.log) ·
+[Live UDP test / UDP-Spieltest](../evidence/qa-chapter-autojoin064-run2/evidence/result.json)
 
 This is the current CoDCoop handoff under the native release workflow. The
 intake compared the available CoDCoop chat context and the local checkout,
@@ -5407,12 +5407,12 @@ der Hardware-Abfrage in CoD 1 steht noch aus. Die Abschnitte unten
 dokumentieren die UO-Nachprüfung unter Windows 11 in QEMU und den
 Linux-Grafikstart.
 
-[Artifact checksums / Paketprüfsummen](../../run/qa-release064-run4/installers/SHA256SUMS) ·
-[Package integrity / Paketintegrität](../../run/qa-release064-run4/evidence/package-content.json) ·
-[Installed Linux suite / Installierte Linux-Suite](../../run/qa-release064-run4/evidence/linux-package-validated.json) ·
-[Installed Windows suite / Installierte Windows-Suite](../../run/qa-release064-run4/evidence/windows-package-retry-validated.json) ·
-[Installed UO startup / Installierter UO-Start](../../run/qa-release064-run4/evidence/linux-packaged-startup.json) ·
-[First OpenGL result / Erster OpenGL-Befund](../../run/qa-release064-run4/evidence/linux-startup-first-attempt/linux-packaged-startup-screen.jpg)
+[Artifact checksums / Paketprüfsummen](../evidence/qa-release064-run4/installers/SHA256SUMS) ·
+[Package integrity / Paketintegrität](../evidence/qa-release064-run4/evidence/package-content.json) ·
+[Installed Linux suite / Installierte Linux-Suite](../evidence/qa-release064-run4/evidence/linux-package-validated.json) ·
+[Installed Windows suite / Installierte Windows-Suite](../evidence/qa-release064-run4/evidence/windows-package-retry-validated.json) ·
+[Installed UO startup / Installierter UO-Start](../evidence/qa-release064-run4/evidence/linux-packaged-startup.json) ·
+[First OpenGL result / Erster OpenGL-Befund](../evidence/qa-release064-run4/evidence/linux-startup-first-attempt/linux-packaged-startup-screen.jpg)
 
 **Mixed package recovery retest.** With this package, a Windows 11 QEMU
 host and a Linux/Wine guest joined Pathfinder over forwarded QEMU UDP.
@@ -5467,15 +5467,15 @@ weiterhin 0,37. Die Ursache des ersten Wartens bei der Prüfung bleibt
 offen. Der Host löste den Wechsel in beiden Läufen aus.
 Die Abnahme des automatischen Auslösers nach Kampagnenende steht separat unten.
 
-[Cross-platform installer identity / Vergleich der installierten Plattformpakete](../../run/qa-release064-run4/evidence/cross-platform-install-coherence.json) ·
-[First mixed recovery attempt / Erster plattformübergreifender Wechselversuch](../../run/qa-release064-run4/evidence/mixed-run2-mixed-package-reconnect.json) ·
-[Windows events / Windows-Ereignisse](../../run/qa-release064-run4/evidence/mixed-run2-mixed-host-events.jsonl) ·
-[Windows memory samples / Windows-Speicherstichproben](../../run/qa-release064-run4/evidence/mixed-run2-mixed-host-memory.jsonl) ·
-[File and map timings / Datei- und Missionsprüfung](../../run/qa-release064-run4/evidence/windows-payload-verification-profile.json) ·
-[Cached timings / Dauer mit Wiederverwendung](../../run/qa-release064-run4/evidence/windows-cache-comparison.json) ·
-[Successful retry / Bestandener Wiederholungslauf](../../run/qa-release064-run4/evidence/mixed-package-reconnect.json) ·
-[Windows hardware prompt / Windows-Hardware-Abfrage](../../run/qa-release064-run4/evidence/mixed-host-pathfinder-startup.log) ·
-[Saved Windows settings / Gespeicherte Windows-Einstellungen](../../run/qa-release064-run4/evidence/mixed-host-settings-after-retry.log)
+[Cross-platform installer identity / Vergleich der installierten Plattformpakete](../evidence/qa-release064-run4/evidence/cross-platform-install-coherence.json) ·
+[First mixed recovery attempt / Erster plattformübergreifender Wechselversuch](../evidence/qa-release064-run4/evidence/mixed-run2-mixed-package-reconnect.json) ·
+[Windows events / Windows-Ereignisse](../evidence/qa-release064-run4/evidence/mixed-run2-mixed-host-events.jsonl) ·
+[Windows memory samples / Windows-Speicherstichproben](../evidence/qa-release064-run4/evidence/mixed-run2-mixed-host-memory.jsonl) ·
+[File and map timings / Datei- und Missionsprüfung](../evidence/qa-release064-run4/evidence/windows-payload-verification-profile.json) ·
+[Cached timings / Dauer mit Wiederverwendung](../evidence/qa-release064-run4/evidence/windows-cache-comparison.json) ·
+[Successful retry / Bestandener Wiederholungslauf](../evidence/qa-release064-run4/evidence/mixed-package-reconnect.json) ·
+[Windows hardware prompt / Windows-Hardware-Abfrage](../evidence/qa-release064-run4/evidence/mixed-host-pathfinder-startup.log) ·
+[Saved Windows settings / Gespeicherte Windows-Einstellungen](../evidence/qa-release064-run4/evidence/mixed-host-settings-after-retry.log)
 
 **Automatic transition after the UO credits.** The installed `876a1c62`
 Linux/Wine launcher started a host directly in the stock UO credits.
@@ -5518,10 +5518,10 @@ und alle vier Spielprozesse endeten regulär mit Exitcode 0. Der Lauf begann
 beim Abspann. Die vorangehenden Missionen, ein vollständiges Durchspielen
 und der automatische Wechsel mit einem Windows-Host erfordern eigene Läufe.
 
-[Installed reference route / Installierter Referenzablauf](../../run/qa-mainline064-run1/evidence/result.json) ·
-[Supervisor regression / Regressionstest des Sitzungshelfers](../../run/qa-mainline064-run1/evidence/supervisor-tests.log) ·
-[Two-player Linux/Wine run / Zweispielerlauf unter Linux/Wine](../../run/qa-mainline064-run2/evidence/result.json) ·
-[Full source suite / Vollständiger Quelltestlauf](../../run/qa-mainline064-run2/evidence/source-suite.log)
+[Installed reference route / Installierter Referenzablauf](../evidence/qa-mainline064-run1/evidence/result.json) ·
+[Supervisor regression / Regressionstest des Sitzungshelfers](../evidence/qa-mainline064-run1/evidence/supervisor-tests.log) ·
+[Two-player Linux/Wine run / Zweispielerlauf unter Linux/Wine](../evidence/qa-mainline064-run2/evidence/result.json) ·
+[Full source suite / Vollständiger Quelltestlauf](../evidence/qa-mainline064-run2/evidence/source-suite.log)
 
 The first mixed run with the repaired `9256bdc2` packages started a
 Windows game process, but no ready credits state appeared within the
@@ -5540,9 +5540,9 @@ zugesicherten Speicher. Der Wiederholungslauf misst Aufgabenstart und
 Spielbereitschaft getrennt. Der automatische Wechsel mit Windows als Host
 steht noch zur Abnahme aus.
 
-[First mixed run / Erster gemischter Lauf](../../run/qa-mainline064-run2/evidence/mixed-credits-reconnect.json) ·
-[Windows process events / Windows-Prozessereignisse](../../run/qa-mainline064-run2/evidence/mainline-host-events.jsonl) ·
-[Memory samples / Speicherstichproben](../../run/qa-mainline064-run2/evidence/mainline-host-memory.jsonl)
+[First mixed run / Erster gemischter Lauf](../evidence/qa-mainline064-run2/evidence/mixed-credits-reconnect.json) ·
+[Windows process events / Windows-Prozessereignisse](../evidence/qa-mainline064-run2/evidence/mainline-host-events.jsonl) ·
+[Memory samples / Speicherstichproben](../evidence/qa-mainline064-run2/evidence/mainline-host-memory.jsonl)
 
 The repeat expired before the old Windows worker launched the game. A
 process sample showed about 1.85 GB read with no game process or ready
@@ -5570,11 +5570,11 @@ Inhaltsprüfung die Sitzung beendet, ohne das Spiel zu starten oder
 einen neuen Prüfcache zu speichern.
 Die Laufzeitprüfung im Windows-Paket steht aus.
 
-[Repeat outcome / Wiederholungslauf](../../run/qa-mainline064-run3/evidence/mixed-credits-reconnect.json) ·
-[Startup sampling / Stichprobe beim Start](../../run/qa-mainline064-run3/evidence/windows-startup-observation.log) ·
-[Sampling after stop / Stichprobe nach Abbruch](../../run/qa-mainline064-run3/evidence/windows-startup-after-timeout.log) ·
-[Final worker observation / Abschluss des Sitzungshelfers](../../run/qa-mainline064-run3/evidence/windows-startup-final-observation.log) ·
-[Cancellation tests / Abbruchtests](../../run/qa-mainline064-run3/evidence/cancellable-launch-tests.log)
+[Repeat outcome / Wiederholungslauf](../evidence/qa-mainline064-run3/evidence/mixed-credits-reconnect.json) ·
+[Startup sampling / Stichprobe beim Start](../evidence/qa-mainline064-run3/evidence/windows-startup-observation.log) ·
+[Sampling after stop / Stichprobe nach Abbruch](../evidence/qa-mainline064-run3/evidence/windows-startup-after-timeout.log) ·
+[Final worker observation / Abschluss des Sitzungshelfers](../evidence/qa-mainline064-run3/evidence/windows-startup-final-observation.log) ·
+[Cancellation tests / Abbruchtests](../evidence/qa-mainline064-run3/evidence/cancellable-launch-tests.log)
 
 **Windows verification cache across Python runtimes.** A native Windows
 probe found a cache miss on 420 files caused by differing volume serial
@@ -5603,8 +5603,8 @@ inkompatible Cache-Einträge führen zu einer vollständigen Prüfung. Dieser
 Nachweis stammt aus einer nativen Quellstandprobe. Neu gebaute Pakete und
 der gemischte Abspann-Test brauchen ihre eigene Abnahme.
 
-[Cache rebuild baseline / Messung des Cache-Aufbaus](../../run/qa-mainline064-run3/evidence/windows-cache-comparison.json) ·
-[Native cross-runtime check / Native Prüfung beider Python-Laufzeiten](../../run/qa-mainline064-run3/evidence/native-cache-cross-runtime.json)
+[Cache rebuild baseline / Messung des Cache-Aufbaus](../evidence/qa-mainline064-run3/evidence/windows-cache-comparison.json) ·
+[Native cross-runtime check / Native Prüfung beider Python-Laufzeiten](../evidence/qa-mainline064-run3/evidence/native-cache-cross-runtime.json)
 
 The corrected standalone Windows and Linux launchers now report the same
 source graph `bedc4275` and protocol 9. Windows capabilities were checked
@@ -5617,8 +5617,8 @@ meldete ihre Fähigkeiten unter Wine. Der Linux-Build bestand außerdem
 die Prüfung gegen GLIBC 2.35. Paketbau und native Spielabnahme dieses
 Quellstands folgen separat.
 
-[Updated launcher builds / Aktualisierte Launcher-Builds](../../run/qa-mainline064-run4/evidence/build-result.json) ·
-[Linux ABI check / Linux-ABI-Prüfung](../../run/qa-mainline064-run4/evidence/linux-launcher-abi.json)
+[Updated launcher builds / Aktualisierte Launcher-Builds](../evidence/qa-mainline064-run4/evidence/build-result.json) ·
+[Linux ABI check / Linux-ABI-Prüfung](../evidence/qa-mainline064-run4/evidence/linux-launcher-abi.json)
 
 **Candidate packages for the corrected transition.** The Linux AppImage
 and Windows ZIP both contain launcher graph `9256bdc2` and suite version
@@ -5656,13 +5656,13 @@ meldeten denselben Quellgraphen und dieselben Prüfsummen für alle vier
 Varianten. Der Windows-Test nutzte das unbeaufsichtigte Setup. Der neue
 plattformübergreifende Spieltest wird separat erfasst.
 
-[Package checksums / Paketprüfsummen](../../run/qa-mainline064-run2/installers/SHA256SUMS) ·
-[Exact payload checks / Prüfung der Paketdateien](../../run/qa-mainline064-run2/evidence/package-content.json) ·
-[Linux setup ABI / ABI des Linux-Setups](../../run/qa-mainline064-run2/evidence/linux-setup-abi.json) ·
-[Linux repair and update / Linux-Reparatur und -Update](../../run/qa-mainline064-run2/evidence/linux-update-result.json) ·
-[Linux save preservation / Erhalt des Spielstands unter Linux](../../run/qa-mainline064-run2/evidence/linux-save-repair-verified.log) ·
-[Windows repair and update / Windows-Reparatur und -Update](../../run/qa-mainline064-run2/evidence/windows-update-result.json) ·
-[Installed campaign fingerprints / Prüfsummen der installierten Kampagnen](../../run/qa-mainline064-run2/evidence/updated-install-coherence.json)
+[Package checksums / Paketprüfsummen](../evidence/qa-mainline064-run2/installers/SHA256SUMS) ·
+[Exact payload checks / Prüfung der Paketdateien](../evidence/qa-mainline064-run2/evidence/package-content.json) ·
+[Linux setup ABI / ABI des Linux-Setups](../evidence/qa-mainline064-run2/evidence/linux-setup-abi.json) ·
+[Linux repair and update / Linux-Reparatur und -Update](../evidence/qa-mainline064-run2/evidence/linux-update-result.json) ·
+[Linux save preservation / Erhalt des Spielstands unter Linux](../evidence/qa-mainline064-run2/evidence/linux-save-repair-verified.log) ·
+[Windows repair and update / Windows-Reparatur und -Update](../evidence/qa-mainline064-run2/evidence/windows-update-result.json) ·
+[Installed campaign fingerprints / Prüfsummen der installierten Kampagnen](../evidence/qa-mainline064-run2/evidence/updated-install-coherence.json)
 
 **Staged payload inventory.** Both package builders now verify the staged
 file inventory and emit only those files. Locked files must match their
@@ -5683,9 +5683,9 @@ hinzugefügte Datei ab. Der Inventarabgleich der bisherigen QA-Pakete
 Beide enthalten festgelegte Originaldateien der Engine. Die Klärung der
 Weitergaberechte an diesen Dateien bleibt ein eigener Release-Prüfpunkt.
 
-[Payload inventory / Dateiinventar](../../run/qa-mainline064-run3/evidence/package-inventory.json) ·
-[Packaging regression / Regressionstests der Paketierung](../../run/qa-mainline064-run3/evidence/packaging-inventory-tests.log) ·
-[New packagers over verified stage / Neue Paketbauer mit dem geprüften Staging](../../run/qa-mainline064-run3/evidence/repack-inventory-result.json)
+[Payload inventory / Dateiinventar](../evidence/qa-mainline064-run3/evidence/package-inventory.json) ·
+[Packaging regression / Regressionstests der Paketierung](../evidence/qa-mainline064-run3/evidence/packaging-inventory-tests.log) ·
+[New packagers over verified stage / Neue Paketbauer mit dem geprüften Staging](../evidence/qa-mainline064-run3/evidence/repack-inventory-result.json)
 
 **Initial join feedback in the launcher.** The previous launcher marked a
 session active as soon as the game process started. The shared Windows and
@@ -5713,9 +5713,9 @@ wird. Quellstandtests prüfen die Abfolge der Engine-Zustände und die
 zweisprachige Qt-Anzeige. Die Änderung ist jünger als der Paketkandidat
 `9256bdc2` und muss noch im Spiel mit den Paketen geprüft werden.
 
-[Supervisor tests / Tests des Sitzungshelfers](../../run/qa-mainline064-run2/evidence/join-feedback-supervisor.log) ·
-[Qt launcher tests / Qt-Launchertests](../../run/qa-mainline064-run2/evidence/join-feedback-ui.log) ·
-[Full source suite / Vollständige Quelltests](../../run/qa-mainline064-run2/evidence/join-feedback-final-source.log)
+[Supervisor tests / Tests des Sitzungshelfers](../evidence/qa-mainline064-run2/evidence/join-feedback-supervisor.log) ·
+[Qt launcher tests / Qt-Launchertests](../evidence/qa-mainline064-run2/evidence/join-feedback-ui.log) ·
+[Full source suite / Vollständige Quelltests](../evidence/qa-mainline064-run2/evidence/join-feedback-final-source.log)
 
 **Shared launcher visual direction.** The user asked for purposeful color
 and icons for Windows and Linux and proposed a sidebar with content or tabs
@@ -5751,12 +5751,12 @@ Windows sowie breitere Prüfungen der Fenstergrößen und DPI stehen noch aus.
 Eine separate Offscreen-Prüfung nutzte die deutsche Oberfläche des
 gebauten Linux-Launchers `bedc4275` bei 100 % und 200 % Skalierung.
 
-[Joining / Verbindungsaufbau](../../run/qa-mainline064-run2/evidence/launcher-joining_host-en.png) ·
-[Success / Erfolg](../../run/qa-mainline064-run2/evidence/launcher-joined_host-de.png) ·
-[Error / Fehler](../../run/qa-mainline064-run2/evidence/launcher-failed-de.png) ·
-[Error at 590 × 460 / Fehler bei 590 × 460](../../run/qa-mainline064-run2/evidence/launcher-failed-de-narrow.png) ·
-[Status text contrast / Textkontrast der Statusmeldungen](../../run/qa-mainline064-run2/evidence/launcher-status-text-contrast.log) ·
-[Linux frozen launcher scaling / Skalierung des gebauten Linux-Launchers](../../run/qa-mainline064-run4/evidence/linux-frozen-gui-scale.json)
+[Joining / Verbindungsaufbau](../evidence/qa-mainline064-run2/evidence/launcher-joining_host-en.png) ·
+[Success / Erfolg](../evidence/qa-mainline064-run2/evidence/launcher-joined_host-de.png) ·
+[Error / Fehler](../evidence/qa-mainline064-run2/evidence/launcher-failed-de.png) ·
+[Error at 590 × 460 / Fehler bei 590 × 460](../evidence/qa-mainline064-run2/evidence/launcher-failed-de-narrow.png) ·
+[Status text contrast / Textkontrast der Statusmeldungen](../evidence/qa-mainline064-run2/evidence/launcher-status-text-contrast.log) ·
+[Linux frozen launcher scaling / Skalierung des gebauten Linux-Launchers](../evidence/qa-mainline064-run4/evidence/linux-frozen-gui-scale.json)
 
 **Package repair checkpoint.** SHA-256 verification passed for the local
 Windows setup executable, Windows ZIP and Linux AppImage. The extracted
@@ -5937,41 +5937,41 @@ blieben auf dem Datenträger. Beide Installer bieten das Zurücksetzen einer
 Installationstransaktion an. Die vollständige Deinstallation nach einem
 oder mehreren Updates braucht noch eine Umsetzung und eine eigene Abnahme.
 
-[Package checksums / Paketprüfsummen](../../run/qa-mainline064-run4/evidence/package-checksums.log) ·
-[Package inventories / Paketdateilisten](../../run/qa-mainline064-run4/evidence/package-content.json) ·
-[Linux repair / Linux-Reparatur](../../run/qa-mainline064-run4/evidence/linux-update-result.json) ·
-[Linux application menu / Linux-Anwendungsmenü](../../run/qa-mainline064-run4/evidence/linux-shortcuts.json) ·
-[Linux fresh install and rollback / Linux-Neuinstallation und Rollback](../../run/qa-mainline064-run4/evidence/linux-clean-rollback-result.json) ·
-[Initial Windows transfer / Erster Windows-Transfer](../../run/qa-mainline064-run4/evidence/windows-update-driver.log) ·
-[Windows archive extraction / Entpacken des Windows-Archivs](../../run/qa-mainline064-run4/evidence/windows-extract-process-recheck.log) ·
-[Recovered Windows package / Wiederaufgenommenes Windows-Paket](../../run/qa-mainline064-run4/evidence/windows-package-retry-transfer-reattached.json) ·
-[Native repair / Native Reparatur](../../run/qa-mainline064-run4/evidence/windows-package-retry-repair.log) ·
-[Windows runtime validation / Windows-Runtime-Prüfung](../../run/qa-mainline064-run4/evidence/windows-package-retry-validated.json) ·
-[Windows shortcut probe / Prüfung der Windows-Verknüpfungen](../../run/qa-mainline064-run4/evidence/windows-package-retry-shortcuts.json) ·
-[Mixed startup timeout / Zeitlimit beim gemischten Spielstart](../../run/qa-mainline064-run4/evidence/mixed-credits-reconnect.json) ·
-[Windows cleanup probe / Windows-Nachprüfung](../../run/qa-mainline064-run4/evidence/mixed-windows-terminal-probe.log) ·
-[Late worker exit / Beendeter verspäteter Worker](../../run/qa-mainline064-run6/evidence/windows-draining-prior-worker.log) ·
-[Retry startup events / Startereignisse der Wiederholung](../../run/qa-mainline064-run6/evidence/mainline-candidate-host-events.jsonl) ·
-[Actual native cache stamps / Metadaten des nativen Prüfcaches](../../run/qa-mainline064-run6/evidence/native-start-cache-snapshot.json) ·
-[Native incremental check / Native Einzeldateiprüfung](../../run/qa-mainline064-run6/evidence/native-incremental-verification.json) ·
-[Incremental verification regressions / Regression der Einzeldateiprüfung](../../run/qa-mainline064-run6/evidence/incremental-verification-source-tests.log) ·
-[Launcher startup feedback / Launcher-Rückmeldung beim Start](../../run/qa-mainline064-run6/evidence/launch-progress-gui-tests.log) ·
-[Mixed replay with verified cache / Gemischter Lauf mit geprüftem Cache](../../run/qa-mainline064-run7/evidence/mixed-credits-reconnect.json) ·
-[Mixed run terminal recovery / Nachprüfung des gemischten Laufs](../../run/qa-mainline064-run7/evidence/mixed-terminal-recovery.json) ·
-[Frozen startup sources / Festgehaltener Start-Quellstand](../../run/qa-mainline064-run8/evidence/changed-source.sha256) ·
-[Launcher build hashes and Linux ABI / Launcher-Prüfsummen und Linux-ABI](../../run/qa-mainline064-run8/evidence/launcher-build-coherence.json) ·
-[Updated package checksums / Aktualisierte Paketprüfsummen](../../run/qa-mainline064-run8/evidence/package-checksums.log) ·
-[Updated package inventories / Aktualisierte Paketdateilisten](../../run/qa-mainline064-run8/evidence/package-content.json) ·
-[Linux setup scaling / Skalierung des Linux-Setups](../../run/qa-mainline064-run8/evidence/linux-setup-frozen-scaling.json) ·
-[Linux setup ABI / Linux-Setup-ABI](../../run/qa-mainline064-run8/evidence/linux-setup-abi.json) ·
-[Updated Linux repair / Aktualisierte Linux-Reparatur](../../run/qa-mainline064-run8/evidence/linux-update-result.json) ·
-[Updated Linux menu entry / Aktualisierter Linux-Menüeintrag](../../run/qa-mainline064-run8/evidence/linux-shortcuts.json) ·
-[Updated native Windows repair / Aktualisierte native Windows-Reparatur](../../run/qa-mainline064-run8/evidence/windows-update-result.json) ·
-[Updated Windows shortcuts / Aktualisierte Windows-Verknüpfungen](../../run/qa-mainline064-run8/evidence/windows-package-retry-shortcuts.json) ·
-[Mixed package run / Plattformübergreifender Pakettest](../../run/qa-mainline064-run8/evidence/mixed-credits-reconnect.json) ·
-[Observer recovery test / Wiederholung fehlgeschlagener Statusabfragen](../../run/qa-mainline064-run10/evidence/observer-retry-source-test.log) ·
-[Installed launcher, English at 100% / Installierter Launcher, Englisch bei 100 %](../../run/qa-mainline064-run8/evidence/linux-launcher-frozen-en-1.png) ·
-[Installed launcher, German at 200% / Installierter Launcher, Deutsch bei 200 %](../../run/qa-mainline064-run8/evidence/linux-launcher-frozen-de-2.png)
+[Package checksums / Paketprüfsummen](../evidence/qa-mainline064-run4/evidence/package-checksums.log) ·
+[Package inventories / Paketdateilisten](../evidence/qa-mainline064-run4/evidence/package-content.json) ·
+[Linux repair / Linux-Reparatur](../evidence/qa-mainline064-run4/evidence/linux-update-result.json) ·
+[Linux application menu / Linux-Anwendungsmenü](../evidence/qa-mainline064-run4/evidence/linux-shortcuts.json) ·
+[Linux fresh install and rollback / Linux-Neuinstallation und Rollback](../evidence/qa-mainline064-run4/evidence/linux-clean-rollback-result.json) ·
+[Initial Windows transfer / Erster Windows-Transfer](../evidence/qa-mainline064-run4/evidence/windows-update-driver.log) ·
+[Windows archive extraction / Entpacken des Windows-Archivs](../evidence/qa-mainline064-run4/evidence/windows-extract-process-recheck.log) ·
+[Recovered Windows package / Wiederaufgenommenes Windows-Paket](../evidence/qa-mainline064-run4/evidence/windows-package-retry-transfer-reattached.json) ·
+[Native repair / Native Reparatur](../evidence/qa-mainline064-run4/evidence/windows-package-retry-repair.log) ·
+[Windows runtime validation / Windows-Runtime-Prüfung](../evidence/qa-mainline064-run4/evidence/windows-package-retry-validated.json) ·
+[Windows shortcut probe / Prüfung der Windows-Verknüpfungen](../evidence/qa-mainline064-run4/evidence/windows-package-retry-shortcuts.json) ·
+[Mixed startup timeout / Zeitlimit beim gemischten Spielstart](../evidence/qa-mainline064-run4/evidence/mixed-credits-reconnect.json) ·
+[Windows cleanup probe / Windows-Nachprüfung](../evidence/qa-mainline064-run4/evidence/mixed-windows-terminal-probe.log) ·
+[Late worker exit / Beendeter verspäteter Worker](../evidence/qa-mainline064-run6/evidence/windows-draining-prior-worker.log) ·
+[Retry startup events / Startereignisse der Wiederholung](../evidence/qa-mainline064-run6/evidence/mainline-candidate-host-events.jsonl) ·
+[Actual native cache stamps / Metadaten des nativen Prüfcaches](../evidence/qa-mainline064-run6/evidence/native-start-cache-snapshot.json) ·
+[Native incremental check / Native Einzeldateiprüfung](../evidence/qa-mainline064-run6/evidence/native-incremental-verification.json) ·
+[Incremental verification regressions / Regression der Einzeldateiprüfung](../evidence/qa-mainline064-run6/evidence/incremental-verification-source-tests.log) ·
+[Launcher startup feedback / Launcher-Rückmeldung beim Start](../evidence/qa-mainline064-run6/evidence/launch-progress-gui-tests.log) ·
+[Mixed replay with verified cache / Gemischter Lauf mit geprüftem Cache](../evidence/qa-mainline064-run7/evidence/mixed-credits-reconnect.json) ·
+[Mixed run terminal recovery / Nachprüfung des gemischten Laufs](../evidence/qa-mainline064-run7/evidence/mixed-terminal-recovery.json) ·
+[Frozen startup sources / Festgehaltener Start-Quellstand](../evidence/qa-mainline064-run8/evidence/changed-source.sha256) ·
+[Launcher build hashes and Linux ABI / Launcher-Prüfsummen und Linux-ABI](../evidence/qa-mainline064-run8/evidence/launcher-build-coherence.json) ·
+[Updated package checksums / Aktualisierte Paketprüfsummen](../evidence/qa-mainline064-run8/evidence/package-checksums.log) ·
+[Updated package inventories / Aktualisierte Paketdateilisten](../evidence/qa-mainline064-run8/evidence/package-content.json) ·
+[Linux setup scaling / Skalierung des Linux-Setups](../evidence/qa-mainline064-run8/evidence/linux-setup-frozen-scaling.json) ·
+[Linux setup ABI / Linux-Setup-ABI](../evidence/qa-mainline064-run8/evidence/linux-setup-abi.json) ·
+[Updated Linux repair / Aktualisierte Linux-Reparatur](../evidence/qa-mainline064-run8/evidence/linux-update-result.json) ·
+[Updated Linux menu entry / Aktualisierter Linux-Menüeintrag](../evidence/qa-mainline064-run8/evidence/linux-shortcuts.json) ·
+[Updated native Windows repair / Aktualisierte native Windows-Reparatur](../evidence/qa-mainline064-run8/evidence/windows-update-result.json) ·
+[Updated Windows shortcuts / Aktualisierte Windows-Verknüpfungen](../evidence/qa-mainline064-run8/evidence/windows-package-retry-shortcuts.json) ·
+[Mixed package run / Plattformübergreifender Pakettest](../evidence/qa-mainline064-run8/evidence/mixed-credits-reconnect.json) ·
+[Observer recovery test / Wiederholung fehlgeschlagener Statusabfragen](../evidence/qa-mainline064-run10/evidence/observer-retry-source-test.log) ·
+[Installed launcher, English at 100% / Installierter Launcher, Englisch bei 100 %](../evidence/qa-mainline064-run8/evidence/linux-launcher-frozen-en-1.png) ·
+[Installed launcher, German at 200% / Installierter Launcher, Deutsch bei 200 %](../evidence/qa-mainline064-run8/evidence/linux-launcher-frozen-de-2.png)
 
 **Connection method in the shared launcher.** The host now chooses the
 connection method beside the other play settings. Home network is the
@@ -6015,16 +6015,16 @@ Setup verwendet dieselben festgelegten Launcher- und Spieldateien und
 enthält die neue Namensprüfung. Der native Test der installierten Anwendung
 steht aus.
 
-[Launcher tests / Launcher-Tests](../../run/qa-launch-connection-run1/evidence/launcher-gui-tests.log) ·
-[Session supervisor tests / Tests des Sitzungshelfers](../../run/qa-launch-connection-run1/evidence/launcher-supervisor-tests.log) ·
-[Source regression / Regression im Quellstand](../../run/qa-launch-connection-run1/evidence/source-regression.log) ·
-[Windows build receipt / Windows-Buildnachweis](../../run/qa-mainline064-run9/evidence/launcher-windows-build.json) ·
-[Linux build receipt / Linux-Buildnachweis](../../run/qa-mainline064-run9/evidence/launcher-linux-build.json) ·
-[Windows launcher under Wine / Windows-Launcher unter Wine](../../run/qa-mainline064-run9/evidence/launcher-frozen-windows-de-2.png) ·
-[Package checksums / Paketprüfsummen](../../run/qa-mainline064-run9/evidence/package-checksums.log) ·
-[Exact package inventories / Genaue Paketdateilisten](../../run/qa-mainline064-run9/evidence/package-content.json) ·
-[English Tailscale setup at 100% / Englische Tailscale-Einrichtung bei 100 %](../../run/qa-launch-connection-run1/evidence/host-en-1-tailscale.png) ·
-[German Tailscale setup at 200% / Deutsche Tailscale-Einrichtung bei 200 %](../../run/qa-launch-connection-run1/evidence/host-de-2-tailscale.png)
+[Launcher tests / Launcher-Tests](../evidence/qa-launch-connection-run1/evidence/launcher-gui-tests.log) ·
+[Session supervisor tests / Tests des Sitzungshelfers](../evidence/qa-launch-connection-run1/evidence/launcher-supervisor-tests.log) ·
+[Source regression / Regression im Quellstand](../evidence/qa-launch-connection-run1/evidence/source-regression.log) ·
+[Windows build receipt / Windows-Buildnachweis](../evidence/qa-mainline064-run9/evidence/launcher-windows-build.json) ·
+[Linux build receipt / Linux-Buildnachweis](../evidence/qa-mainline064-run9/evidence/launcher-linux-build.json) ·
+[Windows launcher under Wine / Windows-Launcher unter Wine](../evidence/qa-mainline064-run9/evidence/launcher-frozen-windows-de-2.png) ·
+[Package checksums / Paketprüfsummen](../evidence/qa-mainline064-run9/evidence/package-checksums.log) ·
+[Exact package inventories / Genaue Paketdateilisten](../evidence/qa-mainline064-run9/evidence/package-content.json) ·
+[English Tailscale setup at 100% / Englische Tailscale-Einrichtung bei 100 %](../evidence/qa-launch-connection-run1/evidence/host-en-1-tailscale.png) ·
+[German Tailscale setup at 200% / Deutsche Tailscale-Einrichtung bei 200 %](../evidence/qa-launch-connection-run1/evidence/host-de-2-tailscale.png)
 
 **Shortcut cleanup after rollback.** The source change removes the
 bundled Linux icon when rollback removes the matching application entry.
@@ -6045,8 +6045,8 @@ Wine-Test entfernte die neu gebaute Windows-EXE die eigene Verknüpfung
 und erhielt eine Verknüpfung mit einem anderen Ziel. Der Pakettest
 unter Linux und die Prüfung unter nativem Windows stehen noch aus.
 
-[Linux installer tests / Linux-Installer-Tests](../../run/qa-mainline064-run4/evidence/linux-rollback-icon-source-tests.log) ·
-[Windows shortcut rollback under Wine / Rücknahme der Windows-Verknüpfung unter Wine](../../run/qa-mainline064-run4/evidence/windows-shortcut-rollback-wine.log)
+[Linux installer tests / Linux-Installer-Tests](../evidence/qa-mainline064-run4/evidence/linux-rollback-icon-source-tests.log) ·
+[Windows shortcut rollback under Wine / Rücknahme der Windows-Verknüpfung unter Wine](../evidence/qa-mainline064-run4/evidence/windows-shortcut-rollback-wine.log)
 
 The Linux rollback source now checks the entire selected journal before
 restoring files. Duplicate destinations and paths redirected through
@@ -6121,15 +6121,15 @@ Wine ebenfalls bis zum Abbruch und bis zum erfolgreichen Abschluss
 getestet. Die Prüfung unter nativem Windows und der Linux-AppImage-Test
 stehen noch aus.
 
-[Linux rollback preflight / Vorprüfung beim Linux-Rollback](../../run/qa-mainline064-run4/evidence/linux-rollback-preflight-source-tests.log) ·
-[Linux journal checksums / Prüfsummen im Linux-Journal](../../run/qa-mainline064-run4/evidence/linux-ownership-journal-tests.log) ·
-[Linux uninstall tests / Linux-Deinstallationstests](../../run/qa-mainline064-run4/evidence/linux-uninstall-source-tests.log) ·
-[Linux uninstall with package data / Linux-Deinstallation mit Paketdaten](../../run/qa-mainline064-run4/evidence/linux-uninstall-source-result.json) ·
-[Windows uninstall under Wine / Windows-Deinstallation unter Wine](../../run/qa-mainline064-run4/evidence/windows-uninstall-wine.log) ·
-[Windows journal history under Wine / Windows-Journalverlauf unter Wine](../../run/qa-mainline064-run4/evidence/windows-uninstall-written-journals-wine.log) ·
-[Linux confirmation in German / Linux-Bestätigung auf Deutsch](../../run/qa-mainline064-run4/evidence/linux-uninstall-confirm-de.png) ·
-[Linux GUI flow / Linux-Dialogablauf](../../run/qa-mainline064-run4/evidence/linux-uninstall-gui-de.log) ·
-[Windows GUI under Wine / Windows-Oberfläche unter Wine](../../run/qa-mainline064-run4/evidence/windows-uninstall-gui-wine.log)
+[Linux rollback preflight / Vorprüfung beim Linux-Rollback](../evidence/qa-mainline064-run4/evidence/linux-rollback-preflight-source-tests.log) ·
+[Linux journal checksums / Prüfsummen im Linux-Journal](../evidence/qa-mainline064-run4/evidence/linux-ownership-journal-tests.log) ·
+[Linux uninstall tests / Linux-Deinstallationstests](../evidence/qa-mainline064-run4/evidence/linux-uninstall-source-tests.log) ·
+[Linux uninstall with package data / Linux-Deinstallation mit Paketdaten](../evidence/qa-mainline064-run4/evidence/linux-uninstall-source-result.json) ·
+[Windows uninstall under Wine / Windows-Deinstallation unter Wine](../evidence/qa-mainline064-run4/evidence/windows-uninstall-wine.log) ·
+[Windows journal history under Wine / Windows-Journalverlauf unter Wine](../evidence/qa-mainline064-run4/evidence/windows-uninstall-written-journals-wine.log) ·
+[Linux confirmation in German / Linux-Bestätigung auf Deutsch](../evidence/qa-mainline064-run4/evidence/linux-uninstall-confirm-de.png) ·
+[Linux GUI flow / Linux-Dialogablauf](../evidence/qa-mainline064-run4/evidence/linux-uninstall-gui-de.log) ·
+[Windows GUI under Wine / Windows-Oberfläche unter Wine](../evidence/qa-mainline064-run4/evidence/windows-uninstall-gui-wine.log)
 
 **Package refresh for uninstall.** The next local Windows ZIP and Linux
 AppImage build from a frozen setup snapshot. The launcher source graph
@@ -6165,14 +6165,14 @@ bestand Installation, Reparatur, Vorschau und Deinstallation. Nach der
 Deinstallation wurden 559 verwaltete Pfade, 45 Originalpfade und zwei
 persönliche Testdateien geprüft. Menüeintrag und Symbol wurden entfernt.
 
-[Frozen setup source checksums / Prüfsummen der Setup-Quellen](../../run/qa-mainline064-run5/evidence/setup-source.sha256) ·
-[New Windows EXE under Wine / Neue Windows-EXE unter Wine](../../run/qa-mainline064-run5/evidence/windows-exact-exe-gui-wine.log) ·
-[Local EXE reproduction / Lokaler Wiederholungsbuild der EXE](../../run/qa-mainline064-run5/evidence/windows-exe-reproducibility.json) ·
-[Native Windows uninstall / Native Windows-Deinstallation](../../run/qa-mainline064-run5/evidence/windows-exact-native-uninstall.json) ·
-[ZIP against the tested EXE / ZIP-Abgleich mit der getesteten EXE](../../run/qa-mainline064-run5/evidence/windows-zip-tested-exe.json) ·
-[Package checksums / Paketprüfsummen](../../run/qa-mainline064-run5/evidence/package-checksums.log) ·
-[Extracted inventories / Entpackte Dateilisten](../../run/qa-mainline064-run5/evidence/package-content.json) ·
-[AppImage install, repair and uninstall / AppImage-Installation, Reparatur und Deinstallation](../../run/qa-mainline064-run5/evidence/linux-uninstall-package-result.json)
+[Frozen setup source checksums / Prüfsummen der Setup-Quellen](../evidence/qa-mainline064-run5/evidence/setup-source.sha256) ·
+[New Windows EXE under Wine / Neue Windows-EXE unter Wine](../evidence/qa-mainline064-run5/evidence/windows-exact-exe-gui-wine.log) ·
+[Local EXE reproduction / Lokaler Wiederholungsbuild der EXE](../evidence/qa-mainline064-run5/evidence/windows-exe-reproducibility.json) ·
+[Native Windows uninstall / Native Windows-Deinstallation](../evidence/qa-mainline064-run5/evidence/windows-exact-native-uninstall.json) ·
+[ZIP against the tested EXE / ZIP-Abgleich mit der getesteten EXE](../evidence/qa-mainline064-run5/evidence/windows-zip-tested-exe.json) ·
+[Package checksums / Paketprüfsummen](../evidence/qa-mainline064-run5/evidence/package-checksums.log) ·
+[Extracted inventories / Entpackte Dateilisten](../evidence/qa-mainline064-run5/evidence/package-content.json) ·
+[AppImage install, repair and uninstall / AppImage-Installation, Reparatur und Deinstallation](../evidence/qa-mainline064-run5/evidence/linux-uninstall-package-result.json)
 
 The completed Linux AppDir bundle passed the GLIBC 2.35 ABI gate across
 389 ELF files. With the built setup executable, the first page rendered at
@@ -6192,10 +6192,10 @@ und ihr Backend stimmte mit dem festgehaltenen Quellstand überein.
 Die vollständige Paketprüfung und der erneute Installationstest
 sind eigene Prüfschritte.
 
-[Linux setup ABI / Linux-Setup-ABI](../../run/qa-mainline064-run5/evidence/linux-setup-abi.json) ·
-[Linux setup scaling / Skalierung des Linux-Setups](../../run/qa-mainline064-run5/evidence/linux-setup-frozen-scaling.json) ·
-[German setup at 200% / Deutsches Setup bei 200 %](../../run/qa-mainline064-run5/evidence/linux-setup-frozen-de-2.png) ·
-[Extracted AppImage setup / Entpacktes AppImage-Setup](../../run/qa-mainline064-run5/evidence/linux-appimage-setup-exact.json)
+[Linux setup ABI / Linux-Setup-ABI](../evidence/qa-mainline064-run5/evidence/linux-setup-abi.json) ·
+[Linux setup scaling / Skalierung des Linux-Setups](../evidence/qa-mainline064-run5/evidence/linux-setup-frozen-scaling.json) ·
+[German setup at 200% / Deutsches Setup bei 200 %](../evidence/qa-mainline064-run5/evidence/linux-setup-frozen-de-2.png) ·
+[Extracted AppImage setup / Entpacktes AppImage-Setup](../evidence/qa-mainline064-run5/evidence/linux-appimage-setup-exact.json)
 
 A new local Python regression run completed 447 tests with 400 passes
 and 47 skips. Skips include platform-specific Windows checks and
@@ -6206,7 +6206,7 @@ Der erneute lokale Python-Regressionslauf umfasste 447 Tests mit
 Tests zählen Windows-spezifische Prüfungen und Tests, die eine separat
 aktivierte Testumgebung brauchen.
 
-[Source regression / Quellcode-Regression](../../run/qa-mainline064-run5/evidence/source-regression-run5.log)
+[Source regression / Quellcode-Regression](../evidence/qa-mainline064-run5/evidence/source-regression-run5.log)
 
 **Windows language repair.** The current source keeps active English
 language files whose hashes already match the packaged originals. It
@@ -6223,7 +6223,7 @@ bestätigte eine unverändert beibehaltene Datei, eine reparierte Datei
 und den Abbruch bei beschädigten Quelldaten. Die Änderung ist jünger
 als die neu gebaute Windows-ZIP.
 
-[Language repair under Wine / Sprachreparatur unter Wine](../../run/qa-mainline064-run5/evidence/windows-locale-repair-under-wine.log)
+[Language repair under Wine / Sprachreparatur unter Wine](../evidence/qa-mainline064-run5/evidence/windows-locale-repair-under-wine.log)
 
 **MEGA input archive and installer delivery.** The user identified their
 MEGA folder “COD1+United. O.” as the archive for the separately packaged
@@ -6313,12 +6313,12 @@ gesamte Suite umfasste 432 Fälle, davon 385 bestanden und 47 übersprungen.
 Die Korrektur ist im Paketkandidaten `9256bdc2` enthalten. Die oben
 genannte Auflösungsmatrix gilt für den eigenständigen Launcher `dcbd6030`.
 
-[Failed mode selection / Fehlgeschlagene Moduswahl](../../run/qa-release064-run4/evidence/linux-renderer-diagnostic/console.log) ·
-[Successful explicit 800×600 mode / Erfolgreicher expliziter Modus](../../run/qa-release064-run4/evidence/linux-renderer-explicit800/console.log) ·
-[Source-worker runtime check / Laufzeitprüfung des Sitzungshelfers aus dem Quellstand](../../run/qa-release064-run4/evidence/linux-renderer-source-fix/linux-packaged-startup.json) ·
-[Frozen launcher runtime check / Laufzeitprüfung des gebauten Launchers](../../run/qa-release064-run5/evidence/linux-renderer-frozen-fix/linux-packaged-startup.json) ·
-[Window size matrix / Fenstermodus-Matrix](../../run/qa-release064-run5/evidence/linux-display-matrix/result.json) ·
-[Full regression suite / Vollständige Regressionstests](../../run/qa-release064-run4/evidence/linux-early-video-final-regression.log)
+[Failed mode selection / Fehlgeschlagene Moduswahl](../evidence/qa-release064-run4/evidence/linux-renderer-diagnostic/console.log) ·
+[Successful explicit 800×600 mode / Erfolgreicher expliziter Modus](../evidence/qa-release064-run4/evidence/linux-renderer-explicit800/console.log) ·
+[Source-worker runtime check / Laufzeitprüfung des Sitzungshelfers aus dem Quellstand](../evidence/qa-release064-run4/evidence/linux-renderer-source-fix/linux-packaged-startup.json) ·
+[Frozen launcher runtime check / Laufzeitprüfung des gebauten Launchers](../evidence/qa-release064-run5/evidence/linux-renderer-frozen-fix/linux-packaged-startup.json) ·
+[Window size matrix / Fenstermodus-Matrix](../evidence/qa-release064-run5/evidence/linux-display-matrix/result.json) ·
+[Full regression suite / Vollständige Regressionstests](../evidence/qa-release064-run4/evidence/linux-early-video-final-regression.log)
 
 **Previous QA build.** Both packages from the previous 0.6.4 run use launcher graph `f400af5c`.
 The four missing English archives were restored from the previous Windows
@@ -6353,12 +6353,12 @@ Der interaktive Windows-Installationsassistent und die übrige Paketabnahme
 stehen aus. Der gemischte Wiederbeitritt mit Windows-Host und Linux-Gast
 gelang im unten beschriebenen Lauf.
 
-[Package hashes / Paketprüfsummen](../../run/qa-release064-run3/installers/SHA256SUMS) ·
-[English inputs / Englische Eingaben](../../run/qa-release064-run3/evidence/english-baseline-restored.log) ·
-[Windows ZIP contents / Inhalt der Windows-ZIP](../../run/qa-release064-run3/evidence/windows-package-content.json) ·
-[Linux installed suite / Installierte Suite unter Linux](../../run/qa-release064-run3/evidence/linux-package-validated.json) ·
-[Linux launcher / Linux-Launcher](../../run/qa-release064-run3/evidence/linux-package-menu-launch-de.png) ·
-[Source tests / Quellstandtests](../../run/qa-release064-run3/evidence/python-full.log)
+[Package hashes / Paketprüfsummen](../evidence/qa-release064-run3/installers/SHA256SUMS) ·
+[English inputs / Englische Eingaben](../evidence/qa-release064-run3/evidence/english-baseline-restored.log) ·
+[Windows ZIP contents / Inhalt der Windows-ZIP](../evidence/qa-release064-run3/evidence/windows-package-content.json) ·
+[Linux installed suite / Installierte Suite unter Linux](../evidence/qa-release064-run3/evidence/linux-package-validated.json) ·
+[Linux launcher / Linux-Launcher](../evidence/qa-release064-run3/evidence/linux-package-menu-launch-de.png) ·
+[Source tests / Quellstandtests](../evidence/qa-release064-run3/evidence/python-full.log)
 
 **Nameplate tests before packaging.** The range, scaling and local menu
 toggle were tested in the runtime before packaging. Two real game instances on one
@@ -6383,8 +6383,8 @@ bereits bei der Konvertierung nach Latin-1 Zeichen verlieren. Die übrigen
 Grenzen in Konfiguration, Übertragung, Lobby und Zeichendarstellung sind
 noch durchgängig zu prüfen.
 
-[Nameplate runtime proof / Laufzeitnachweis der Namensanzeige](../../run/qa-release064-run3/evidence/nameplate-range-toggle-native.json) ·
-[Updated source tests / Neuere Quellstandtests](../../run/qa-release064-run3/evidence/nameplate-source-tests.log)
+[Nameplate runtime proof / Laufzeitnachweis der Namensanzeige](../evidence/qa-release064-run3/evidence/nameplate-range-toggle-native.json) ·
+[Updated source tests / Neuere Quellstandtests](../evidence/qa-release064-run3/evidence/nameplate-source-tests.log)
 
 **Campaign verification at source level.** The packaged Windows-host run
 observed both restarts after 119.4 seconds. The current supervisor requests the
@@ -6405,8 +6405,8 @@ Die gesamte Quellstandsuite meldete 382 bestandene und 47 übersprungene
 Tests. Die späteren Pakettests zum manuell ausgelösten Wechsel zwischen
 Windows und Linux und ihre Zeiten stehen oben.
 
-[Targeted verification tests / Gezielte Tests der Installationsprüfung](../../run/qa-release064-run3/evidence/reverse-mixed/switch-verification-tests.log) ·
-[Source regression results / Quellstand-Regressionstests](../../run/qa-release064-run3/evidence/reverse-mixed/source-tests.log)
+[Targeted verification tests / Gezielte Tests der Installationsprüfung](../evidence/qa-release064-run3/evidence/reverse-mixed/switch-verification-tests.log) ·
+[Source regression results / Quellstand-Regressionstests](../evidence/qa-release064-run3/evidence/reverse-mixed/source-tests.log)
 
 **Verified before this build.** Candidate `38c146d1` passed isolated
 installation and repair on Windows and Linux, including the Windows wizard
@@ -6582,31 +6582,31 @@ bleiben ihrem jeweiligen Build zugeordnet. Vor der Freigabe die
 zweisprachigen Anleitungen, Upstream-Änderungen und die CI auf dem exakten
 Release-Commit prüfen.
 
-[Windows guest status / Windows-Gaststatus](../../run/qa-release064-run3/evidence/windows-vm-status.json) ·
-[Recovered Windows remote access / Wieder erreichbarer Windows-Fernzugriff](../../run/qa-release064-run3/evidence/windows-ready-after-boot.txt) ·
-[Verified Windows test inputs / Geprüfte Windows-Testdateien](../../run/qa-release064-run3/evidence/windows-base.json) ·
-[Interrupted ZIP transfer / Abgebrochene ZIP-Übertragung](../../run/qa-release064-run3/evidence/windows-package-transfer.json.stderr) ·
-[Resumed transfer and guest hash / Fortgesetzte Übertragung und Prüfsumme im Gast](../../run/qa-release064-run3/evidence/windows-package-retry-transfer.json) ·
-[Windows setup result / Ergebnis des Windows-Setups](../../run/qa-release064-run3/evidence/windows-package-retry-fresh.log) ·
-[Installed Windows launcher / Installierter Windows-Launcher](../../run/qa-release064-run3/evidence/windows-package-retry-launcher.json) ·
-[Installed Windows suite / Installierte Windows-Suite](../../run/qa-release064-run3/evidence/windows-package-retry-validated.json) ·
-[Windows mixed-test driver / Windows-Testtreiber für den gemischten Test](../../run/qa-release064-run3/evidence/mixed-host-driver-stage.json) ·
-[First mixed-test controller error / Fehler der Teststeuerung im ersten gemischten Lauf](../../run/qa-release064-run3/evidence/mixed-package-reconnect.log) ·
-[Second mixed attempt / Zweiter gemischter Versuch](../../run/qa-release064-run3/evidence/mixed-run2-mixed-package-reconnect.json) ·
-[Restart events on Windows / Neustartereignisse unter Windows](../../run/qa-release064-run3/evidence/mixed-run2-mixed-host-events.jsonl) ·
-[Restart events on Linux / Neustartereignisse unter Linux](../../run/qa-release064-run3/evidence/mixed-run2-mixed-linux-guest.log) ·
-[Earlier Windows memory sample / Frühere Windows-Speichermessung](../../run/qa-release064-run3/evidence/mixed-run2-memory-summary.json) ·
-[Confirmed native reconnect / Bestätigter nativer Wiederbeitritt](../../run/qa-release064-run3/evidence/mixed-package-reconnect.json) ·
-[Windows memory during reconnect / Windows-Speicher beim Wiederbeitritt](../../run/qa-release064-run3/evidence/mixed-run4-memory-summary.json) ·
-[Windows game log and exit observation / Windows-Spielprotokoll und Beenden](../../run/qa-release064-run3/evidence/mixed-run4-host-native-tail.log) ·
-[Windows driver error / Fehler des Windows-Testtreibers](../../run/qa-release064-run3/evidence/mixed-host-driver-error.log) ·
-[File-sharing probe on Windows / Dateifreigabe-Probe unter Windows](../../run/qa-release064-run3/evidence/mixed-host-shared-log-proof.log) ·
-[Linux host and Windows guest / Linux-Host und Windows-Gast](../../run/qa-release064-run3/evidence/reverse-mixed/mixed-package-reconnect.json) ·
-[Guest memory / Speichermessung des Gasts](../../run/qa-release064-run3/evidence/reverse-mixed/memory-summary.json) ·
-[Checkpoint and reserved seat / Checkpoint und reservierter Sitz](../../run/qa-release064-run3/evidence/reserved-checkpoint/checkpoint-reserved-switch.json) ·
-[Connected players only / Nur aktuell verbundene Spieler](../../run/qa-release064-run3/evidence/connected-only/connected-only-switch.json) ·
-[Mission start prompt / Aufforderung zum Missionsstart](../../run/qa-release064-run3/evidence/connected-only/host-training-briefing.jpg) ·
-[Test click on private display / Testklick auf isolierter Anzeige](../../run/qa-release064-run3/evidence/connected-only/host-start-input.txt)
+[Windows guest status / Windows-Gaststatus](../evidence/qa-release064-run3/evidence/windows-vm-status.json) ·
+[Recovered Windows remote access / Wieder erreichbarer Windows-Fernzugriff](../evidence/qa-release064-run3/evidence/windows-ready-after-boot.txt) ·
+[Verified Windows test inputs / Geprüfte Windows-Testdateien](../evidence/qa-release064-run3/evidence/windows-base.json) ·
+[Interrupted ZIP transfer / Abgebrochene ZIP-Übertragung](../evidence/qa-release064-run3/evidence/windows-package-transfer.json.stderr) ·
+[Resumed transfer and guest hash / Fortgesetzte Übertragung und Prüfsumme im Gast](../evidence/qa-release064-run3/evidence/windows-package-retry-transfer.json) ·
+[Windows setup result / Ergebnis des Windows-Setups](../evidence/qa-release064-run3/evidence/windows-package-retry-fresh.log) ·
+[Installed Windows launcher / Installierter Windows-Launcher](../evidence/qa-release064-run3/evidence/windows-package-retry-launcher.json) ·
+[Installed Windows suite / Installierte Windows-Suite](../evidence/qa-release064-run3/evidence/windows-package-retry-validated.json) ·
+[Windows mixed-test driver / Windows-Testtreiber für den gemischten Test](../evidence/qa-release064-run3/evidence/mixed-host-driver-stage.json) ·
+[First mixed-test controller error / Fehler der Teststeuerung im ersten gemischten Lauf](../evidence/qa-release064-run3/evidence/mixed-package-reconnect.log) ·
+[Second mixed attempt / Zweiter gemischter Versuch](../evidence/qa-release064-run3/evidence/mixed-run2-mixed-package-reconnect.json) ·
+[Restart events on Windows / Neustartereignisse unter Windows](../evidence/qa-release064-run3/evidence/mixed-run2-mixed-host-events.jsonl) ·
+[Restart events on Linux / Neustartereignisse unter Linux](../evidence/qa-release064-run3/evidence/mixed-run2-mixed-linux-guest.log) ·
+[Earlier Windows memory sample / Frühere Windows-Speichermessung](../evidence/qa-release064-run3/evidence/mixed-run2-memory-summary.json) ·
+[Confirmed native reconnect / Bestätigter nativer Wiederbeitritt](../evidence/qa-release064-run3/evidence/mixed-package-reconnect.json) ·
+[Windows memory during reconnect / Windows-Speicher beim Wiederbeitritt](../evidence/qa-release064-run3/evidence/mixed-run4-memory-summary.json) ·
+[Windows game log and exit observation / Windows-Spielprotokoll und Beenden](../evidence/qa-release064-run3/evidence/mixed-run4-host-native-tail.log) ·
+[Windows driver error / Fehler des Windows-Testtreibers](../evidence/qa-release064-run3/evidence/mixed-host-driver-error.log) ·
+[File-sharing probe on Windows / Dateifreigabe-Probe unter Windows](../evidence/qa-release064-run3/evidence/mixed-host-shared-log-proof.log) ·
+[Linux host and Windows guest / Linux-Host und Windows-Gast](../evidence/qa-release064-run3/evidence/reverse-mixed/mixed-package-reconnect.json) ·
+[Guest memory / Speichermessung des Gasts](../evidence/qa-release064-run3/evidence/reverse-mixed/memory-summary.json) ·
+[Checkpoint and reserved seat / Checkpoint und reservierter Sitz](../evidence/qa-release064-run3/evidence/reserved-checkpoint/checkpoint-reserved-switch.json) ·
+[Connected players only / Nur aktuell verbundene Spieler](../evidence/qa-release064-run3/evidence/connected-only/connected-only-switch.json) ·
+[Mission start prompt / Aufforderung zum Missionsstart](../evidence/qa-release064-run3/evidence/connected-only/host-training-briefing.jpg) ·
+[Test click on private display / Testklick auf isolierter Anzeige](../evidence/qa-release064-run3/evidence/connected-only/host-start-input.txt)
 
 ### Master goal acceptance / Abnahme des Master-Goals
 
@@ -6686,9 +6686,9 @@ ausdrückliche Freigabe des Nutzers.
   Im SP-Improved-Hostmenü waren Kennzeichnung und Name unter Wine
   im 800 × 600-Fenster sichtbar. Steam war in dieser Probe deaktiviert.
   Der Test mit aktiven Steam-Freunden und die Paketprüfung stehen aus.
-  [Lobby source tests / Lobby-Quelltests](../../run/qa-lobby-host-label-run1/evidence/campaign-patch-tests.log) ·
-  [Lobby screenshot / Lobby-Aufnahme](../../run/qa-lobby-host-label-run1/evidence/native-lobby-host-badge.png) ·
-  [Lobby build hashes / Lobby-Buildprüfsummen](../../run/qa-lobby-host-label-run1/evidence/lobby-build.sha256)
+  [Lobby source tests / Lobby-Quelltests](../evidence/qa-lobby-host-label-run1/evidence/campaign-patch-tests.log) ·
+  [Lobby screenshot / Lobby-Aufnahme](../evidence/qa-lobby-host-label-run1/evidence/native-lobby-host-badge.png) ·
+  [Lobby build hashes / Lobby-Buildprüfsummen](../evidence/qa-lobby-host-label-run1/evidence/lobby-build.sha256)
 - **Display (§7).** Partial Linux evidence. Cover HD, Full HD, WQHD, 4K and
   higher resolutions at 4:3, 16:9, 16:10, 21:9 and 32:9 on Windows and Linux.
   Cover initial detection, manual selection, fullscreen, windowed and
@@ -6751,7 +6751,7 @@ ausdrückliche Freigabe des Nutzers.
   Steam, den Spielschriften und den fertigen Paketen bleibt offen. Die
   bisherige Steam-Konvertierung ersetzt weiterhin Zeichen außerhalb
   von Latin-1 vor der Übertragung.
-  [Lobby name filter test / Lobby-Namensfiltertest](../../run/qa-player-name-filter064-run1/evidence/lobbytest.log)
+  [Lobby name filter test / Lobby-Namensfiltertest](../evidence/qa-player-name-filter064-run1/evidence/lobbytest.log)
 
   A static audit of the four installed campaign folders found six bitmap
   font tables in the English base archive. Each has 256 byte-indexed
@@ -6776,8 +6776,8 @@ ausdrückliche Freigabe des Nutzers.
   Anzeige im Spiel sind noch zu prüfen. REA meldete eine Pfadkollision
   bei `maps`. Der Nachweis stammt daher aus der direkten ZIP- und
   Texturanalyse.
-  [Font coverage / Schriftabdeckung](../../run/qa-player-name-font064-run1/evidence/font-coverage.json) ·
-  [REA archive diagnostic / REA-Archivdiagnose](../../run/qa-player-name-font064-run1/evidence/rea-artifact.json)
+  [Font coverage / Schriftabdeckung](../evidence/qa-player-name-font064-run1/evidence/font-coverage.json) ·
+  [REA archive diagnostic / REA-Archivdiagnose](../evidence/qa-player-name-font064-run1/evidence/rea-artifact.json)
 
   Source changes add a range cutoff at 1536 game units, distance-dependent
   label size and a bilingual Co-op menu toggle. The projection test covers
@@ -6793,14 +6793,14 @@ ausdrückliche Freigabe des Nutzers.
   speicherte die ausgeschaltete Einstellung mit `writeconfig` und lud sie
   mit `exec`. Die Sichtprüfung des Menüs und der Neustart aus den Paketen
   stehen aus.
-  [Native toggle test / Nativer Schaltertest](../../run/qa-release064-run3/evidence/nameplate-range-toggle-native.json) ·
-  [Projection test / Projektionstest](../../run/qa-release064-run3/evidence/nameplate-distance-test.log) ·
-  [Name conversion probe / Namenskonvertierung](../../run/qa-release064-run3/evidence/name-encoding-probe.log) ·
-  [Linux config before / Linux-Konfiguration vorher](../../run/qa-player-config-run1/evidence/linux-config-encoding-before.json) ·
-  [Linux config after / Linux-Konfiguration nachher](../../run/qa-player-config-run1/evidence/linux-config-encoding-after.json) ·
-  [Linux installer tests / Tests des Linux-Setups](../../run/qa-player-config-run1/evidence/linux-installer-source-tests.log) ·
-  [English and German Linux UI / Linux-Oberfläche auf Englisch und Deutsch](../../run/qa-player-config-run1/evidence/linux-setup-name-gui.log) ·
-  [Windows name validation under Wine / Windows-Namensprüfung unter Wine](../../run/qa-player-config-run1/evidence/windows-name-probe-wine.log)
+  [Native toggle test / Nativer Schaltertest](../evidence/qa-release064-run3/evidence/nameplate-range-toggle-native.json) ·
+  [Projection test / Projektionstest](../evidence/qa-release064-run3/evidence/nameplate-distance-test.log) ·
+  [Name conversion probe / Namenskonvertierung](../evidence/qa-release064-run3/evidence/name-encoding-probe.log) ·
+  [Linux config before / Linux-Konfiguration vorher](../evidence/qa-player-config-run1/evidence/linux-config-encoding-before.json) ·
+  [Linux config after / Linux-Konfiguration nachher](../evidence/qa-player-config-run1/evidence/linux-config-encoding-after.json) ·
+  [Linux installer tests / Tests des Linux-Setups](../evidence/qa-player-config-run1/evidence/linux-installer-source-tests.log) ·
+  [English and German Linux UI / Linux-Oberfläche auf Englisch und Deutsch](../evidence/qa-player-config-run1/evidence/linux-setup-name-gui.log) ·
+  [Windows name validation under Wine / Windows-Namensprüfung unter Wine](../evidence/qa-player-config-run1/evidence/windows-name-probe-wine.log)
 - **Network and play (§§4, 11–12).** Candidate 27 passed direct local UDP
   joins for all four OS pairings. Candidate 28 carries the same game payloads
   and also passed four-player local Linux/Wine Training over loopback UDP. Windows→Windows uses one QEMU guest and
@@ -6837,11 +6837,11 @@ ausdrückliche Freigabe des Nutzers.
   reservierte Plätze und Langzeitstabilität prüfen.
   Auslagerungsfehler der VM und Speicherfehler des Spiels getrennt verfolgen.
   Frühere Ergebnisse stehen unten bei der Verbindungsabnahme.
-  [Windows→Windows](../../run/qa-mainline064-run27/evidence/windows-local-pair/result.json) ·
-  [Linux→Linux](../../run/qa-mainline064-run27/evidence/installed-checkpoint/result.json) ·
-  [Windows→Linux](../../run/qa-mainline064-run27/evidence/windows-host-late-join/mixed-package-late-join.json) ·
-  [Linux→Windows](../../run/qa-mainline064-run27/evidence/late-join-mixed/mixed-package-late-join.json) ·
-  [Four players / Vier Spieler](../../run/qa-mainline064-run28/evidence/installed-four-player-run2/result.json)
+  [Windows→Windows](../evidence/qa-mainline064-run27/evidence/windows-local-pair/result.json) ·
+  [Linux→Linux](../evidence/qa-mainline064-run27/evidence/installed-checkpoint/result.json) ·
+  [Windows→Linux](../evidence/qa-mainline064-run27/evidence/windows-host-late-join/mixed-package-late-join.json) ·
+  [Linux→Windows](../evidence/qa-mainline064-run27/evidence/late-join-mixed/mixed-package-late-join.json) ·
+  [Four players / Vier Spieler](../evidence/qa-mainline064-run28/evidence/installed-four-player-run2/result.json)
 - **Build and release evidence (§§3, 12–20, 26, 28).** Open. Use the existing
   project tests and Orqen handoff workflow, independent review and a final
   exact-revision CI check. Verify input integrity, repeatable build,
@@ -6881,7 +6881,7 @@ Paketinhaltsprüfungen hin. Der WoltLab-Adapter dokumentiert eine entsprechende
 Aufgabenteilung. Private WoltLab-Laufnachweise lagen bei dieser Prüfung nicht
 vor. Bei einem Sitzungswechsel dieselbe Übergabe und dieselben Nachweise nutzen.
 
-[Orqen handoff / Orqen-Übergabe](../../run/qa-release064-run3/evidence/orqen-master-handoff.json)
+[Orqen handoff / Orqen-Übergabe](../evidence/qa-release064-run3/evidence/orqen-master-handoff.json)
 
 #### Binding criteria / Verbindliche Einzelkriterien
 
@@ -6961,8 +6961,8 @@ und Windows-ZIP gebaut. Beide enthalten den Launcher-Quellstand `38c146d1`
 und dieselbe 32-Bit-Laufzeit wie der Test der Spielernamen in United Offensive.
 Linux-Launcher und Setup halten die glibc-2.35-Grenze ein.
 
-[Package hashes / Paketprüfsummen](../../run/qa-release064-run2/installers/SHA256SUMS) ·
-[Source test log / Quellstand-Testprotokoll](../../run/qa-release064-run2/evidence/python-full.log)
+[Package hashes / Paketprüfsummen](../evidence/qa-release064-run2/installers/SHA256SUMS) ·
+[Source test log / Quellstand-Testprotokoll](../evidence/qa-release064-run2/evidence/python-full.log)
 
 The extracted Linux AppImage installed over verified base files. The installed
 start script selected German on a German system and displayed build `38c146d1`.
@@ -6974,8 +6974,8 @@ auf Deutsch und zeigte Build `38c146d1`. Die Dateiprüfung aus dem Paket
 bestätigte alle vier Kampagnenprofile. Die Reparatur erhielt die bearbeitete
 Spielkonfiguration bytegenau. Im Anwendungsmenü blieb ein CoDCoop-Eintrag.
 
-[Linux repair and shortcut / Linux-Reparatur und Verknüpfung](../../run/qa-release064-run2/evidence/linux-package-result.txt) ·
-[Linux launcher in German / Linux-Launcher auf Deutsch](../../run/qa-release064-run2/evidence/linux-package-menu-launch-de.png)
+[Linux repair and shortcut / Linux-Reparatur und Verknüpfung](../evidence/qa-release064-run2/evidence/linux-package-result.txt) ·
+[Linux launcher in German / Linux-Launcher auf Deutsch](../evidence/qa-release064-run2/evidence/linux-package-menu-launch-de.png)
 
 Two isolated Linux installations used the packaged launcher worker to switch from SP
 Improved Pathfinder to United Fronts Training. The host wrote the transition
@@ -6989,7 +6989,7 @@ automatisch wieder demselben Host bei. Beide zeigten die neue Mission,
 verarbeiteten Spielerbewegung und ließen sich sauber beenden. Der Wechsel
 zwischen Windows und Linux ist für diesen Build noch offen.
 
-[Campaign switch and reconnect / Kampagnenwechsel und Wiederbeitritt](../../run/qa-release064-run2/evidence/linux-package-switch.json)
+[Campaign switch and reconnect / Kampagnenwechsel und Wiederbeitritt](../evidence/qa-release064-run2/evidence/linux-package-switch.json)
 
 The Windows 11 VM verified the transferred ZIP and ran the native setup in
 unattended mode. The worker reported the same launcher source graph as Linux
@@ -6999,8 +6999,8 @@ und führte das native Setup unbeaufsichtigt aus. Der Launcher meldete
 denselben Quellstand wie unter Linux und bestätigte alle vier Kampagnenprofile. Die
 Verknüpfung im Spielordner verweist auf den installierten Launcher.
 
-[Windows package verification / Windows-Paketprüfung](../../run/qa-release064-run2/evidence/windows-package-validated.json) ·
-[Game-folder shortcut / Verknüpfung im Spielordner](../../run/qa-release064-run2/evidence/windows-package-shortcuts.json)
+[Windows package verification / Windows-Paketprüfung](../evidence/qa-release064-run2/evidence/windows-package-validated.json) ·
+[Game-folder shortcut / Verknüpfung im Spielordner](../evidence/qa-release064-run2/evidence/windows-package-shortcuts.json)
 
 The interactive Windows setup also repaired the isolated installation while
 preserving the changed game configuration. **Open CoDCoop** launched the
@@ -7012,7 +7012,7 @@ isolierte Installation und erhielt die geänderte Spieleinstellung.
 Assistenten. Die vom Setup angelegte Startmenü-Verknüpfung öffnete denselben
 Launcher. Anschließend stellte der Test die vorherige Verknüpfung der VM wieder her.
 
-[Windows wizard and Start menu / Windows-Assistent und Startmenü](../../run/qa-release064-run2/evidence/windows-wizard.json)
+[Windows wizard and Start menu / Windows-Assistent und Startmenü](../evidence/qa-release064-run2/evidence/windows-wizard.json)
 
 Both packaged launchers reused a successful file check for an unchanged
 installation. The first Windows check after a repair verified all files and
@@ -7025,8 +7025,8 @@ Reparatur las alle Dateien, die nächste verwendete das Ergebnis erneut.
 **Überspringen** führt im Launcher zum Start. Fehlt eine aktuelle Prüfung,
 werden die Dateien beim Start geprüft.
 
-[Linux file check / Linux-Dateiprüfung](../../run/qa-release064-run2/evidence/linux-package-reused-verification.json) ·
-[Second Windows check after repair / Zweite Windows-Prüfung nach Reparatur](../../run/qa-release064-run2/evidence/windows-package-second-check-after-repair.json)
+[Linux file check / Linux-Dateiprüfung](../evidence/qa-release064-run2/evidence/linux-package-reused-verification.json) ·
+[Second Windows check after repair / Zweite Windows-Prüfung nach Reparatur](../evidence/qa-release064-run2/evidence/windows-package-second-check-after-repair.json)
 
 The Linux release package opened the SP Improved training briefing in
 3440×1440 and 3840×2160 windows on a private Wine display. The briefing
@@ -7039,8 +7039,8 @@ ursprüngliches Seitenverhältnis. Der Hinweis zum Missionsstart blieb in beiden
 Auflösungen sichtbar. Dieser Pakettest deckte das Briefing ab. Die HUD-Prüfungen
 im laufenden Spiel sind unten beim früheren Build dokumentiert.
 
-[Ultrawide briefing / Ultrawide-Briefing](../../run/qa-release064-run2/evidence/linux-package-display-3440x1440.jpg) ·
-[4K briefing / 4K-Briefing](../../run/qa-release064-run2/evidence/linux-package-display-3840x2160.jpg)
+[Ultrawide briefing / Ultrawide-Briefing](../evidence/qa-release064-run2/evidence/linux-package-display-3440x1440.jpg) ·
+[4K briefing / 4K-Briefing](../evidence/qa-release064-run2/evidence/linux-package-display-3840x2160.jpg)
 
 The packaged Windows host and Linux guest connected in Pathfinder over a
 temporary local QEMU UDP forward. Both remained in Pathfinder while preparing
@@ -7058,8 +7058,8 @@ ausführen. Das Windows-Spiel zeigte außerdem einen Anwendungsfehler beim
 Lesen aus dem Speicher. Ein erneuter Lauf mit ausreichend Speicher muss
 die Ursache und den automatischen Wiederbeitritt prüfen.
 
-[Mixed-platform result / Ergebnis Windows und Linux](../../run/qa-release064-run2/evidence/mixed-package-automatic-reconnect.json) ·
-[Windows game error / Windows-Spielfehler](../../run/qa-release064-run2/evidence/mixed-windows-host-crash.jpg)
+[Mixed-platform result / Ergebnis Windows und Linux](../evidence/qa-release064-run2/evidence/mixed-package-automatic-reconnect.json) ·
+[Windows game error / Windows-Spielfehler](../evidence/qa-release064-run2/evidence/mixed-windows-host-crash.jpg)
 
 The Windows test log included an empty error from the campaign verifier. The
 source now reports an explicit message for a memory allocation failure and
@@ -7073,15 +7073,15 @@ Die Quellstandtests bestanden. Die Korrektur steckt in den gepackten Launchern
 `f400af5c` auf beiden Plattformen. Die Wiederherstellung mit dem
 Windows-Paket steht im Laufzeittest noch aus.
 
-[Verifier regression test / Regressionstest der Kampagnenprüfung](../../run/qa-release064-run2/evidence/verifier-memory-source-test.log)
+[Verifier regression test / Regressionstest der Kampagnenprüfung](../evidence/qa-release064-run2/evidence/verifier-memory-source-test.log)
 
 ### Previous package checks / Frühere Paketprüfungen
 
 The following checks used build `2023f201`. /
 Die folgenden Prüfungen liefen mit Build `2023f201`.
 
-[Python test log / Python-Testprotokoll](../../run/qa-release064-run1/evidence/python-full.log) ·
-[C++ test log / C++-Testprotokoll](../../run/qa-release064-run1/evidence/cpp-source-gates.log)
+[Python test log / Python-Testprotokoll](../evidence/qa-release064-run1/evidence/python-full.log) ·
+[C++ test log / C++-Testprotokoll](../evidence/qa-release064-run1/evidence/cpp-source-gates.log)
 
 The extracted AppImage passed a fresh install over verified owned base files,
 the installed start script opened the German GUI, and the frozen launcher
@@ -7092,7 +7092,7 @@ Basisdateien. Das installierte Startskript öffnete den deutschen Launcher,
 und dessen Paketprüfung bestätigte alle vier Kampagnenprofile. Die Reparatur
 erhielt das bearbeitete Profil. Im isolierten Testprofil blieb ein CoDCoop-
 Eintrag im Anwendungsmenü.
-[Linux package acceptance / Linux-Paketabnahme](../../run/qa-release064-run1/evidence/linux-package-result.txt)
+[Linux package acceptance / Linux-Paketabnahme](../evidence/qa-release064-run1/evidence/linux-package-result.txt)
 
 In the Windows 11 VM, the ZIP matched the candidate hash. Setup installed
 the suite over verified owned base files and created a game-folder shortcut
@@ -7107,7 +7107,7 @@ dem Paket meldete den erwarteten Build. Die Reparatur erhielt das
 bearbeitete Kampagnenprofil. Der Test lief im unbeaufsichtigten Setup-Modus.
 Startmenü und Übergabe aus dem grafischen Setup bleiben in der Paketabnahme
 offen.
-[Windows package acceptance / Windows-Paketabnahme](../../run/qa-release064-run1/evidence/windows-package-install.json)
+[Windows package acceptance / Windows-Paketabnahme](../evidence/qa-release064-run1/evidence/windows-package-install.json)
 
 The frozen Linux launcher's HTTPS public-address lookup returned a global
 IPv4. Direct gameplay across two internet connections is a separate test.
@@ -7117,7 +7117,7 @@ Die HTTPS-Abfrage des Linux-Launchers aus dem Paket ergab eine öffentliche
 IPv4. Für den direkten Spielbeitritt bleibt der Test über zwei Anschlüsse
 offen. Der deutsche Launcher-Standard wurde nach Build `2023f201`
 korrigiert und geht in den nächsten Paketkandidaten ein.
-[Public IPv4 lookup / Öffentliche IPv4 ermitteln](../../run/qa-release064-run1/evidence/linux-package-public-ipv4.txt)
+[Public IPv4 lookup / Öffentliche IPv4 ermitteln](../evidence/qa-release064-run1/evidence/linux-package-public-ipv4.txt)
 
 The installed packages passed Windows hosting with a Linux guest in
 Pathfinder over locally forwarded QEMU UDP. The campaign switch committed and
@@ -7133,7 +7133,7 @@ Der Test brach den Linux-Spielprozess beim automatischen Wiederverbinden ab. Nac
 einem erneuten Start trat Linux demselben Windows-Host bei, der zwei aktive
 Spieler zählte. Der automatische Wiederbeitritt nach dem Kampagnenwechsel
 braucht noch einen vollständigen Lauf mit den neu gebauten Paketen.
-[Packaged Windows host test / Windows-Host-Test mit installierten Paketen](../../run/qa-release064-run1/evidence/packaged-windows-host-reverse-udp.json)
+[Packaged Windows host test / Windows-Host-Test mit installierten Paketen](../evidence/qa-release064-run1/evidence/packaged-windows-host-reverse-udp.json)
 
 Upstream was refreshed read-only to `5c88ff8`. The incoming CoD 1/UO lobby
 change `185533d` is already functionally represented by our native lobby.
@@ -7143,7 +7143,7 @@ Upstream wurde lesend auf `5c88ff8` aktualisiert. Die CoD-1/UO-Lobby
 aus `185533d` ist funktional bereits in unserer nativen Lobby vorhanden.
 Die neueren Änderungen an CoD-2-Installer und -Animationen betreffen den
 experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
-[Upstream comparison / Upstream-Abgleich](../../run/qa-release064-run1/evidence/upstream-check.log)
+[Upstream comparison / Upstream-Abgleich](../evidence/qa-release064-run1/evidence/upstream-check.log)
 
 ### Findings for 0.6.4 / Befunde für 0.6.4
 
@@ -7193,7 +7193,7 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
   Der Windows-Sitzungshelfer aus `f400af5c` archivierte den alten
   UO-Marker nach dem erzwungenen Teststopp und startete danach Pathfinder.
   Der sichtbare Launcher-Hinweis und der Linux-Pakettest bleiben offen.
-  [Windows archived marker / Archivierter Windows-Marker](../../run/qa-release064-run3/evidence/mixed-run4-exit-marker-with-hidden.log)
+  [Windows archived marker / Archivierter Windows-Marker](../evidence/qa-release064-run3/evidence/mixed-run4-exit-marker-with-hidden.log)
 - **Linux desktop switching / Linux-Desktopwechsel:** The user reported that
   the windowed Proton game still prevented switching to the desktop on KDE
   Wayland. KDE has Super+D for Show Desktop and Super+Page Down for minimizing
@@ -7215,8 +7215,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
   des Startdialogs brach Xwayland bei einer `lock_pointer`-Anfrage mit
   einem Null-Argument die Verbindung ab. Der Test erreichte die Prüfung
   der Tastenkürzel bei fokussiertem Spiel nicht.
-  [Isolated Xwayland error / Isolierter Xwayland-Fehler](../../run/qa-release064-run3/evidence/linux-focus/xwayland-pointer-failure.txt) ·
-  [Compositor observation / Compositor-Beobachtung](../../run/qa-release064-run3/evidence/linux-focus/fresh-proton-observation.txt)
+  [Isolated Xwayland error / Isolierter Xwayland-Fehler](../evidence/qa-release064-run3/evidence/linux-focus/xwayland-pointer-failure.txt) ·
+  [Compositor observation / Compositor-Beobachtung](../evidence/qa-release064-run3/evidence/linux-focus/fresh-proton-observation.txt)
 - **Engine prompt after environment change / Engine-Dialog nach
   Umgebungswechsel:** On the first start with the fresh Proton prefix, the
   installed SP Improved profile displayed untranslated
@@ -7247,10 +7247,10 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
   die Abfrage dort nicht aus, daher steht die Laufzeitprüfung dieses Pfads
   noch aus. Die oben dokumentierten Pakettests bestätigten die UO-Abfrage
   unter Linux/Wine und Windows 11 in QEMU.
-  [Original prompt / Ursprünglicher Dialog](../../run/qa-release064-run3/evidence/linux-focus/fresh-proton-computer-change.jpg) ·
-  [UO runtime results / UO-Laufzeitergebnisse](../../run/qa-release064-run3/evidence/startup-prompt/runtime.json) ·
-  [CoD native log / Natives CoD-Protokoll](../../run/qa-release064-run3/evidence/startup-prompt/cod1-native.log) ·
-  [Source suite / Quelltests](../../run/qa-release064-run3/evidence/startup-prompt/full-source-tests.log)
+  [Original prompt / Ursprünglicher Dialog](../evidence/qa-release064-run3/evidence/linux-focus/fresh-proton-computer-change.jpg) ·
+  [UO runtime results / UO-Laufzeitergebnisse](../evidence/qa-release064-run3/evidence/startup-prompt/runtime.json) ·
+  [CoD native log / Natives CoD-Protokoll](../evidence/qa-release064-run3/evidence/startup-prompt/cod1-native.log) ·
+  [Source suite / Quelltests](../evidence/qa-release064-run3/evidence/startup-prompt/full-source-tests.log)
 - **Campaign switch after changing networks / Kampagnenwechsel nach
   Verbindungswechsel:** The 0.6.4 preview had two active players in
   Pathfinder after the Windows guest switched from Steam to local QEMU
@@ -7267,7 +7267,7 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
   Host zwischen Warten auf reservierte Mitspieler und dem Wechsel mit
   den derzeit verbundenen Spielern. Beim Warten bleiben reservierte
   Plätze für diesen Wechsel eingeplant. Mit den fertigen Paketen nachtesten.
-  [First switch attempt / Erster Wechselversuch](../../run/qa-connect064-run1/evidence/united-fronts-switch-reserved-steam-slot.json)
+  [First switch attempt / Erster Wechselversuch](../evidence/qa-connect064-run1/evidence/united-fronts-switch-reserved-steam-slot.json)
 - **Modern displays / Moderne Monitore:** Preserve the configured game
   resolution and aspect ratio on Windows and Linux. When the player
   applies graphics settings in setup, the resolution and field of view
@@ -7318,8 +7318,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
   mit 3440×1440 dargestellt. Kompass, Fadenkreuz, Munition und Gesundheit
   waren sichtbar. Physische Monitore, Desktop-Wechsel und das überarbeitete
   Coop-Menü mit den fertigen Paketen nachtesten.
-  [Linux display test / Linux-Auflösungstest](../../run/qa-connect064-run1/evidence/display-linux-native-matrix.json)
-  [Ultrawide fullscreen / Ultrawide-Vollbild](../../run/qa-connect064-run1/evidence/display-linux-ultrawide-gameplay.jpg)
+  [Linux display test / Linux-Auflösungstest](../evidence/qa-connect064-run1/evidence/display-linux-native-matrix.json)
+  [Ultrawide fullscreen / Ultrawide-Vollbild](../evidence/qa-connect064-run1/evidence/display-linux-ultrawide-gameplay.jpg)
 
   A Windows 11 VM source retest loaded United Fronts with Mesa at 1280×720
   and kept the requested 2560×1440 in the game profile. After a second
@@ -7331,7 +7331,7 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
   weiteren Start und regulären Beenden wählte der Launcher aus diesem
   Profil wieder 2560×1440, als der Test eine größere Arbeitsfläche
   simulierte. Nur die größere Arbeitsfläche wurde simuliert.
-  [Mesa restart test / Mesa-Neustarttest](../../run/qa-connect064-run1/evidence/mesa-resolution-roundtrip.json)
+  [Mesa restart test / Mesa-Neustarttest](../evidence/qa-connect064-run1/evidence/mesa-resolution-roundtrip.json)
 - **Language / Sprache:** German was selected during Linux setup, while the
   launcher opened in English. A later source change defaults the launcher to
   German on a German desktop and keeps the saved launcher choice on later
@@ -7371,9 +7371,9 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
   Klick öffnete den Coop-Dialog nicht. Bei der Paketabnahme unter Windows
   und Linux sind beide Sprachen, Fenster und Vollbild sowie die Lesbarkeit
   der Erfolgs- und Fehlermeldungen noch zu prüfen.
-  [Source menu check / Menüprüfung im Quellstand](../../run/qa-native-menu064-run1/evidence/overlay-verification.log)
-  · [Ultrawide](../../run/qa-native-menu064-run1/evidence/sp_improved-fullscreen-main.jpg)
-  · [4K](../../run/qa-native-menu064-run1/evidence/sp_improved-4k-main.jpg)
+  [Source menu check / Menüprüfung im Quellstand](../evidence/qa-native-menu064-run1/evidence/overlay-verification.log)
+  · [Ultrawide](../evidence/qa-native-menu064-run1/evidence/sp_improved-fullscreen-main.jpg)
+  · [4K](../evidence/qa-native-menu064-run1/evidence/sp_improved-4k-main.jpg)
 - **Windows startup / Windows-Spielstart:** The installed preview still shows
   `WIN_IMPROPER_QUIT_TITLE` after an unclean exit. The current launcher source
   archives a stale marker after checking for a running engine and gives a
@@ -7402,8 +7402,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
   eine Wunschauflösung von 1920×1080. Der Spielprozess endete mit Exitcode 0.
   Geprüft wurde der gepackte Sitzungshelfer. Echte Windows-Hardware
   steht zur Prüfung aus.
-  [Windows renderer parameters / Windows-Grafikparameter](../../run/qa-release064-run3/evidence/windows-input/renderer-configuration.log) ·
-  [Pathfinder after input / Pathfinder nach den Eingaben](../../run/qa-release064-run3/evidence/windows-input/pathfinder-after-input.jpg)
+  [Windows renderer parameters / Windows-Grafikparameter](../evidence/qa-release064-run3/evidence/windows-input/renderer-configuration.log) ·
+  [Pathfinder after input / Pathfinder nach den Eingaben](../evidence/qa-release064-run3/evidence/windows-input/pathfinder-after-input.jpg)
 - **Windows movement / Windows-Bewegung:** The host and guest controlled their
   own players after the focus check. The Windows VM still stuttered while the
   window was visible. The LAN ICMP sample was below 1 ms and its animation
@@ -7435,8 +7435,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
   lokale Figur um 124,4 Spieleinheiten. Nach Umschalten auf das USB-Tablet
   und Win+M war der Windows-Desktop sichtbar. Der Test stellte den
   ursprünglichen Zeigermodus wieder her.
-  [Native input proof / Nachweis der Spieleingaben](../../run/qa-release064-run3/evidence/windows-input/input-proof.json) ·
-  [Visible Windows desktop / Sichtbarer Windows-Desktop](../../run/qa-release064-run3/evidence/windows-input/windows-desktop.jpg)
+  [Native input proof / Nachweis der Spieleingaben](../evidence/qa-release064-run3/evidence/windows-input/input-proof.json) ·
+  [Visible Windows desktop / Sichtbarer Windows-Desktop](../evidence/qa-release064-run3/evidence/windows-input/windows-desktop.jpg)
 - **VM keyboard / VM-Tastatur:** Windows uses the German keyboard by default.
   QEMU GTK captured Ctrl+Alt+Q as Quit even with window closing disabled. The
   local VM launcher removes that accelerator. A diskless GTK instance closed
@@ -7674,8 +7674,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    In beiden Läufen meldeten beide Spielprotokolle zwei Spieler in der Lobby,
    bevor der Host Pathfinder startete. Der Gast folgte automatisch und
    trat auf Spielerplatz 1 bei.
-   [Windows host / Windows als Host](../../run/qa-connect064-run1/evidence/lobby-windows-host-linux-guest.json)
-   [Linux host / Linux als Host](../../run/qa-connect064-run1/evidence/lobby-linux-host-windows-guest-pass.json)
+   [Windows host / Windows als Host](../evidence/qa-connect064-run1/evidence/lobby-windows-host-linux-guest.json)
+   [Linux host / Linux als Host](../evidence/qa-connect064-run1/evidence/lobby-linux-host-windows-guest-pass.json)
 4. **Steam:** On 2026-11-28, with the 0.6.4 preview game and SP Improved,
    the Windows launcher run initialized AppID 480 and published join presence.
    The Steam overlay was unavailable. The Linux launcher run using system Wine
@@ -7707,8 +7707,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    Mit vertauschten Host-Rollen wiederholen. Der Quellstand akzeptiert
    jetzt SteamID64 ohne Präfix und numerische Steam-Profillinks.
    Ein klarer Steam-Startweg unter Linux bleibt für 0.6.4 offen.
-   [Linux Proton preflight / Linux-Proton-Vorprüfung](../../run/qa-connect064-run1/evidence/steam-linux-proton-preflight.json)
-   [Runtime and account check / Laufzeit- und Kontoprüfung](../../run/qa-connect064-run1/evidence/steam-preflight-build-and-accounts.json)
+   [Linux Proton preflight / Linux-Proton-Vorprüfung](../evidence/qa-connect064-run1/evidence/steam-linux-proton-preflight.json)
+   [Runtime and account check / Laufzeit- und Kontoprüfung](../evidence/qa-connect064-run1/evidence/steam-preflight-build-and-accounts.json)
    **Windows host → Linux guest, manual Steam-ID join:** On 2026-11-28 the
    guest targeted the confirmed host SteamID64. Windows hosted Pathfinder
    and published join presence. Windows could not fetch the Steam relay
@@ -7732,8 +7732,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    überprüfen und den Beitritt vor den Einladungswegen wiederholen. Der
    gemeinsame Launcher-Quellstand zeigt eine kopierbare Steam-Beitrittsadresse
    für das lokal ausgewählte Host-Konto.
-   [Join evidence / Beitrittsnachweis](../../run/qa-connect064-run1/evidence/steam-windows-host-linux-guest.json)
-   [Windows HTTPS probes / Windows-HTTPS-Tests](../../run/qa-connect064-run1/evidence/steam-windows-https-probes.json)
+   [Join evidence / Beitrittsnachweis](../evidence/qa-connect064-run1/evidence/steam-windows-host-linux-guest.json)
+   [Windows HTTPS probes / Windows-HTTPS-Tests](../evidence/qa-connect064-run1/evidence/steam-windows-https-probes.json)
    **Steam-ID retry passed / Wiederholung per Steam-ID bestanden:** On
    2026-11-28, Windows hosted Pathfinder via the mobile uplink and Linux
    joined from the wired home connection. Both Tailscale clients were
@@ -7749,8 +7749,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    auf Pathfinder. Windows trat über Steam auf Spielerplatz 1 bei.
    Tailscale blieb auf beiden Seiten getrennt. Die Ergebnisse für
    Steam-Freundesliste und Einladung folgen unten.
-   [Windows host / Windows als Host](../../run/qa-connect064-run1/evidence/steam-windows-host-linux-guest-pass.json)
-   [Linux host / Linux als Host](../../run/qa-connect064-run1/evidence/steam-linux-host-windows-guest-pass.json)
+   [Windows host / Windows als Host](../evidence/qa-connect064-run1/evidence/steam-windows-host-linux-guest-pass.json)
+   [Linux host / Linux als Host](../evidence/qa-connect064-run1/evidence/steam-linux-host-windows-guest-pass.json)
    **Steam Friends with the guest game closed / Steam-Freundesliste bei
    geschlossenem Gastspiel:** On 2026-11-28 Steam showed the correct Linux
    host ID in its launch confirmation for Spacewar. The Windows CoDCoop
@@ -7779,8 +7779,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    von fünf Sekunden wurden zwei Aufrufe protokolliert. Die Ursache ist
    offen. Beim Rollentausch empfing Linux den Steam-Aufruf und trat auf
    Spielerplatz 1 bei. Windows meldete zwei Spieler auf Pathfinder.
-   [Linux host / Linux als Host](../../run/qa-connect064-run1/evidence/steam-friends-linux-host-windows-guest-pass.json)
-   [Windows host / Windows als Host](../../run/qa-connect064-run1/evidence/steam-friends-windows-host-linux-guest-pass.json)
+   [Linux host / Linux als Host](../evidence/qa-connect064-run1/evidence/steam-friends-linux-host-windows-guest-pass.json)
+   [Windows host / Windows als Host](../evidence/qa-connect064-run1/evidence/steam-friends-windows-host-linux-guest-pass.json)
    **Steam invitation with the game open passed / Steam-Einladung bei
    offenem Spiel bestanden:** On 2026-11-28 the user confirmed accepting a
    Linux host's Steam invitation on Windows. In the new run Windows recorded
@@ -7800,8 +7800,8 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    den Steam-Aufruf und trat Pathfinder auf Spielerplatz 1 bei. Windows
    zählte zwei Spieler. Tailscale war auf beiden Seiten getrennt.
    Die Annahme bei geschlossenem Gastspiel bleibt offen.
-   [Linux host / Linux als Host](../../run/qa-connect064-run1/evidence/steam-invite-linux-host-windows-guest-pass.json)
-   [Windows host / Windows als Host](../../run/qa-connect064-run1/evidence/steam-invite-windows-host-linux-guest-pass.json)
+   [Linux host / Linux als Host](../evidence/qa-connect064-run1/evidence/steam-invite-linux-host-windows-guest-pass.json)
+   [Windows host / Windows als Host](../evidence/qa-connect064-run1/evidence/steam-invite-windows-host-linux-guest-pass.json)
 5. **Tailscale:** Linux host with a Windows VM guest passed on Pathfinder over
    a Frankfurt DERP relay, using separate accounts and separate internet
    connections. The user repeated the join from the installed Windows preview
@@ -7840,7 +7840,7 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    dann einen und erneut zwei Spieler. Das Gastprotokoll bestätigte
    Steam und Spielerplatz 1. Im fertigen Paket wiederholen. Das
    Checkpoint-Ergebnis folgt unten. Der Kampagnenwechsel steht noch aus.
-   [Rejoin evidence / Nachweis des Wiederbeitritts](../../run/qa-connect064-run1/evidence/steam-active-mission-rejoin-pass.json)
+   [Rejoin evidence / Nachweis des Wiederbeitritts](../evidence/qa-connect064-run1/evidence/steam-active-mission-rejoin-pass.json)
 
 7. **Checkpoint reload / Checkpoint laden:** On 2026-11-28 the 0.6.4
    preview passed a native save-and-load round trip in Pathfinder with
@@ -7858,7 +7858,7 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    zeigte Pathfinder ohne neuen Beitrittsbefehl an. Der Linux-Host
    zählte zwei Spieler und die Mission lief weiter. Die Mobilfunkverbindung
    war vor dem Test ausgefallen. Mit den fertigen Paketen wiederholen.
-   [Checkpoint evidence / Checkpoint-Nachweis](../../run/qa-connect064-run1/evidence/pathfinder-checkpoint-reload-pass.json)
+   [Checkpoint evidence / Checkpoint-Nachweis](../evidence/qa-connect064-run1/evidence/pathfinder-checkpoint-reload-pass.json)
 
 8. **Campaign switch / Kampagnenwechsel:** On 2026-11-28 a clean two-player
    session on the 0.6.4 preview committed the switch from SP Improved
@@ -7879,9 +7879,9 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    explizitem Fenstermodus, Modus 3 und erlaubtem Software-OpenGL.
    Der gemeinsame Wechsel ist noch nicht bestanden. Der Pathfinder-
    Spielstand vom Wechsel bleibt verfügbar.
-   [Switch log / Wechselprotokoll](../../run/qa-connect064-run1/evidence/united-fronts-switch-clean-session-failure.json)
-   [Windows OpenGL error / Windows-OpenGL-Fehler](../../run/qa-connect064-run1/evidence/united-fronts-switch-windows-opengl.png)
-   [Explicit render settings / Explizite Grafikeinstellungen](../../run/qa-connect064-run1/evidence/united-fronts-windows-opengl-software-allowed.png)
+   [Switch log / Wechselprotokoll](../evidence/qa-connect064-run1/evidence/united-fronts-switch-clean-session-failure.json)
+   [Windows OpenGL error / Windows-OpenGL-Fehler](../evidence/qa-connect064-run1/evidence/united-fronts-switch-windows-opengl.png)
+   [Explicit render settings / Explizite Grafikeinstellungen](../evidence/qa-connect064-run1/evidence/united-fronts-windows-opengl-software-allowed.png)
 
    The isolated source retest passed on 2026-11-28 with the rebuilt Core,
    Linux Proton hosting, and Windows 11 QEMU joining over local UDP.
@@ -7900,7 +7900,7 @@ experimentellen CoD-2-Pfad außerhalb der 0.6.4-Pakete.
    bei einer parallel geöffneten Installation. Der Lauf hatte zwei aktive
    Spieler ohne reservierten Platz. Im fertigen Paket und separat mit
    reserviertem Platz wiederholen.
-   [Switch retest / Wiederholung des Kampagnenwechsels](../../run/qa-connect064-run1/evidence/switch-fix-native-final-retest.json)
+   [Switch retest / Wiederholung des Kampagnenwechsels](../evidence/qa-connect064-run1/evidence/switch-fix-native-final-retest.json)
 
 For this run, Linux and the Windows VM are signed in with separate Tailscale
 accounts. Share only the Linux host with the Windows account, accept the share
@@ -8018,9 +8018,9 @@ Spieltests beheben.
   Die Paketabnahme auf Windows und Linux umfasst noch die Anzeige nach
   Checkpoint, Wiederbeitritt und Kampagnenwechsel sowie LAN, Tailscale und
   Steam.
-  [CoD Classic](../../run/qa-nameplate-render064-run1/evidence/cod1-visible-guest.jpg)
-  · [United Offensive](../../run/qa-nameplate-render064-run1/evidence/uo-widescreen-motion.jpg)
-  · [Checkpoint](../../run/qa-nameplate-render064-run1/evidence/cod1-checkpoint-guest.jpg)
+  [CoD Classic](../evidence/qa-nameplate-render064-run1/evidence/cod1-visible-guest.jpg)
+  · [United Offensive](../evidence/qa-nameplate-render064-run1/evidence/uo-widescreen-motion.jpg)
+  · [Checkpoint](../evidence/qa-nameplate-render064-run1/evidence/cod1-checkpoint-guest.jpg)
 
 
 ## Historical development checkpoints / Historische Entwicklungsstände

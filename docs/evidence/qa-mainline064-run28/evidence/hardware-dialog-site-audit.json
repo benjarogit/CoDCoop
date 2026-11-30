@@ -1,0 +1,36 @@
+{
+  "candidate_commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "platforms": {
+    "linux": {
+      "loader_sha256": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+      "engines": {
+        "CoDSP.exe": {
+          "sha256": "c755c7da411c87039ade462a2299402c3c4ca5c4fc4f1ae5cea6e25b05c69f47",
+          "exact_dialog_key_pair": true,
+          "call_sites_matching": 2
+        },
+        "CoDUOSP.exe": {
+          "sha256": "0a0c52e5aa3e15f4b7039bb22593b8b58f594db5061b4fd4e25a2b4ca3a10018",
+          "exact_dialog_key_pair": true,
+          "call_sites_matching": 2
+        }
+      }
+    },
+    "windows": {
+      "loader_sha256": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+      "engines": {
+        "CoDSP.exe": {
+          "sha256": "c755c7da411c87039ade462a2299402c3c4ca5c4fc4f1ae5cea6e25b05c69f47",
+          "exact_dialog_key_pair": true,
+          "call_sites_matching": 2
+        },
+        "CoDUOSP.exe": {
+          "sha256": "0a0c52e5aa3e15f4b7039bb22593b8b58f594db5061b4fd4e25a2b4ca3a10018",
+          "exact_dialog_key_pair": true,
+          "call_sites_matching": 2
+        }
+      }
+    }
+  },
+  "scope": "Static exact-hash verification of hardware prompt call-site guards in both packaged 32-bit executables. No execution or binary modification."
+}

@@ -1,0 +1,65 @@
+{
+  "candidate": 21,
+  "launcher_sha256": "d0aca68d63b249f6339a9538627106d123e98a6683ce1c21c470c966a90e4406",
+  "source_graph_sha256": "b1c507ac5728bf29ecda8a223682e91450b292bdd730c560f87c87860fed930b",
+  "scope": "Installed launcher window snapshot on private Xvfb at configured Qt scale",
+  "runs": [
+    {
+      "display": [
+        1366,
+        768
+      ],
+      "qt_scale": 1,
+      "locale": "en",
+      "client_pixels": [
+        740,
+        650
+      ],
+      "screenshot": "1366x768-1-en.png",
+      "sha256": "b495b642f729ab07d1a05a2675497d14d275da950a80583312fec55b6ead5d2f"
+    },
+    {
+      "display": [
+        1366,
+        768
+      ],
+      "qt_scale": 2,
+      "locale": "de",
+      "client_pixels": [
+        1318,
+        704
+      ],
+      "screenshot": "1366x768-2-de.png",
+      "sha256": "d59b900523532af98957ffb6e800f3ad18fdadc8a3e7e7f47c548fd7055ba39e"
+    },
+    {
+      "display": [
+        3840,
+        2160
+      ],
+      "qt_scale": 2,
+      "locale": "en",
+      "client_pixels": [
+        1480,
+        1300
+      ],
+      "screenshot": "3840x2160-2-en.png",
+      "sha256": "cece88f87ad404c93c8892569c729934402da279240f565fd7b2ab96b0ee7f4c"
+    },
+    {
+      "display": [
+        5120,
+        1440
+      ],
+      "qt_scale": 2,
+      "locale": "de",
+      "client_pixels": [
+        1480,
+        1300
+      ],
+      "screenshot": "5120x1440-2-de.png",
+      "sha256": "87dc81456eb598890a06aa1cdfb0274e4fb4b696c97258f1ed507b129c6224aa"
+    }
+  ],
+  "all_geometry_checks_passed": true
+}

@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "/mnt/intern-1tb/.cod-work/winvm/venv/lib/python3.14/site-packages/winrm/protocol.py", line 268, in send_message
+    root = ET.fromstring(ex.response_text)
+  File "/usr/lib/python3.14/xml/etree/ElementTree.py", line 1363, in XML
+    return parser.close()
+           ~~~~~~~~~~~~^^
+xml.etree.ElementTree.ParseError: no element found: line 1, column 0
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run4/install-windows-package.py", line 24, in <module>
+    run('transfer.json',rf"""
+    ~~~^^^^^^^^^^^^^^^^^^^^^^
+    $zip=Join-Path $qa 'installer-mainline-run4.zip'
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<20 lines>...
+    Remove-Item -LiteralPath $zip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """)
+    ^^^^
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run4/install-windows-package.py", line 17, in run
+    status,out,err=ps(command)
+                   ~~^^^^^^^^^
+  File "/mnt/intern-1tb/.cod-work/winvm/winclient.py", line 27, in ps
+    result = s.run_ps(command)
+  File "/mnt/intern-1tb/.cod-work/winvm/venv/lib/python3.14/site-packages/winrm/__init__.py", line 57, in run_ps
+    rs = self.run_cmd("powershell -encodedcommand {0}".format(encoded_ps))
+  File "/mnt/intern-1tb/.cod-work/winvm/venv/lib/python3.14/site-packages/winrm/__init__.py", line 46, in run_cmd
+    rs = Response(self.protocol.get_command_output(shell_id, command_id))
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/intern-1tb/.cod-work/winvm/venv/lib/python3.14/site-packages/winrm/protocol.py", line 485, in get_command_output
+    stdout, stderr, return_code, command_done = self.get_command_output_raw(shell_id, command_id)
+                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/intern-1tb/.cod-work/winvm/venv/lib/python3.14/site-packages/winrm/protocol.py", line 522, in get_command_output_raw
+    res = self.send_message(xmltodict.unparse(req))
+  File "/mnt/intern-1tb/.cod-work/winvm/venv/lib/python3.14/site-packages/winrm/protocol.py", line 271, in send_message
+    raise ex
+  File "/mnt/intern-1tb/.cod-work/winvm/venv/lib/python3.14/site-packages/winrm/protocol.py", line 263, in send_message
+    resp = self.transport.send_message(message)
+  File "/mnt/intern-1tb/.cod-work/winvm/venv/lib/python3.14/site-packages/winrm/transport.py", line 336, in send_message
+    response = self._send_message_request(session, prepared_request)
+  File "/mnt/intern-1tb/.cod-work/winvm/venv/lib/python3.14/site-packages/winrm/transport.py", line 352, in _send_message_request
+    raise WinRMTransportError("http", ex.response.status_code, response_text.decode())
+winrm.exceptions.WinRMTransportError: Bad HTTP response returned from server. Code 500

@@ -1,0 +1,64 @@
+{
+  "candidate": 19,
+  "launcher_graph": "428bbb6a67781b33ffb95d53833aae7c341c1aef68ff3fd7d6b7c2bb816f9765",
+  "launcher_sha256": "1268babd90b9d6987b68c5a9bd279c6f2dfe88ad1e79c32aef7e3701bf54fea1",
+  "all_geometry_checks_passed": true,
+  "runs": [
+    {
+      "display": [
+        1366,
+        768
+      ],
+      "client_size": [
+        740,
+        650
+      ],
+      "qt_scale": 1,
+      "language": "en",
+      "fits": true,
+      "screenshot": "1366x768-1-en.png"
+    },
+    {
+      "display": [
+        1366,
+        768
+      ],
+      "client_size": [
+        1318,
+        704
+      ],
+      "qt_scale": 2,
+      "language": "de",
+      "fits": true,
+      "screenshot": "1366x768-2-de.png"
+    },
+    {
+      "display": [
+        3840,
+        2160
+      ],
+      "client_size": [
+        1480,
+        1300
+      ],
+      "qt_scale": 2,
+      "language": "en",
+      "fits": true,
+      "screenshot": "3840x2160-2-en.png"
+    },
+    {
+      "display": [
+        5120,
+        1440
+      ],
+      "client_size": [
+        1480,
+        1300
+      ],
+      "qt_scale": 2,
+      "language": "de",
+      "fits": true,
+      "screenshot": "5120x1440-2-de.png"
+    }
+  ]
+}

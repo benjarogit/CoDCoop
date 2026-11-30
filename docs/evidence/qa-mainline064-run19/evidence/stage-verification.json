@@ -1,0 +1,22 @@
+{
+  "suite_version": "0.6.4",
+  "legacy_ready_zip_present": false,
+  "platforms": {
+    "linux": {
+      "locked_files": 554,
+      "shared_changes_from_candidate18": [
+        "Main/pakz_coop.pk3",
+        "uo/pakz_coop.pk3"
+      ],
+      "english_bank_matches_candidate18": true
+    },
+    "windows": {
+      "locked_files": 393,
+      "shared_changes_from_candidate18": [
+        "Main/pakz_coop.pk3",
+        "uo/pakz_coop.pk3"
+      ],
+      "english_bank_matches_candidate18": true
+    }
+  }
+}

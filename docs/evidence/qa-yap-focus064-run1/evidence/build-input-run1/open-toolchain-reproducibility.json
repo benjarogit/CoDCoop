@@ -1,0 +1,11 @@
+{
+  "scope": "experimental x86 configuration with fixed source paths and link order",
+  "bit_identical": true,
+  "builds": [
+    8,
+    9
+  ],
+  "dll_sha256": "75a26220fe9770fffc67bbbd7bd6418ad7370079238e38543bd66fc8ed78c92f",
+  "earlier_fixture_dll_sha256": "6066fdac76616ad54ab255cf24d29ea3e55272d7254de3b482d914c241cdec2d",
+  "same_as_earlier_fixture": false
+}

@@ -1,0 +1,17 @@
+{
+  "steam_config": {
+    "exit": 28,
+    "result": "HTTP=000 TCP=0.000000 TLS=0.000000",
+    "timeout": true
+  },
+  "steam_store": {
+    "exit": 28,
+    "result": "HTTP=000 TCP=0.000000 TLS=0.000000",
+    "timeout": true
+  },
+  "windows_connectivity": {
+    "exit": 28,
+    "result": "HTTP=000 TCP=0.000000 TLS=0.000000",
+    "timeout": true
+  }
+}

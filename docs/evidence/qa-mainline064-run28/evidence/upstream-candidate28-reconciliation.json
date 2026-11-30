@@ -1,0 +1,31 @@
+{
+  "candidate_commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "upstream_heads": {
+    "direct": "5c88ff89e4b31f6ce7a99e9c8a94780db7da2cbb",
+    "open_coduomp": "adc3940ae534deb950e72801f0abffa3e6cbc5c3",
+    "yap": "ec5c73aecdcbaf061fffd2dd1ae826cce1f539c9",
+    "coop_anything": "836ec31f0926ee64f52b4699ae7aa5c613d1a1f7"
+  },
+  "unchanged_since_candidate22_review": true,
+  "selected_integration_commits": {
+    "1cfb017a": "31af5129",
+    "c1da93fc": "3edda5a2",
+    "52dd2bcf": "cfd85338",
+    "3386c4f4": "cfd85338",
+    "1435a93e": "e3d88edb",
+    "1ab63911": "e3d88edb",
+    "fa87f10c": "e3d88edb"
+  },
+  "remaining_late_models_decision": "Preserve the candidate's approved-model check. The broad upstream renderer conflict override has a different policy.",
+  "yap_packaged_revision": "633d551790227b7a1cc9a8e13e9883e5e0c38ee9",
+  "coop_anything_reviewed_path_changes": [
+    "playbook/automated-qa.md",
+    "playbook/network-chaos-testing.md"
+  ],
+  "scope": "Fetched upstream heads, candidate ancestry of selected ports, current model rule and archived YAP input source. No application patch integrated by this review.",
+  "direct_lobby_decision": {
+    "upstream": "185533df",
+    "candidate": "Has its own in-game host lobby, locally verified using the carried candidate 27 runtime. A full port that also changes CoD2 would require new validation."
+  },
+  "steam_qa_followup": "14496f12"
+}

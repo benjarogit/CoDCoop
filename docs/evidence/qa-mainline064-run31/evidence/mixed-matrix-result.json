@@ -1,0 +1,22 @@
+{
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "scope": "local direct UDP through QEMU",
+  "directions": {
+    "host": {
+      "windows_role": "host",
+      "passed": true,
+      "report": "windows-host-late-join/mixed-package-late-join.json",
+      "linux_fixture_removed": true,
+      "windows_fixture": "removed"
+    },
+    "guest": {
+      "windows_role": "guest",
+      "passed": true,
+      "report": "late-join-mixed/mixed-package-late-join.json",
+      "linux_fixture_removed": true,
+      "windows_fixture": "removed"
+    }
+  },
+  "passed": true
+}

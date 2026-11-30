@@ -1,0 +1,15 @@
+{
+  "candidate": 18,
+  "ready_archive_provided": false,
+  "both_locks_match": true,
+  "files": {
+    "Main/localized_english_pak0.pk3": "337e86f0b1341fa6316789c8dcf0014df9c631a458b3e981e53d99815ec50779",
+    "Main/localized_english_pak1.pk3": "35aae87aa440bbb1b9b7a9620bf811fdb3614f589a3af99b04f1479f3c800415",
+    "Main/localized_english_pak3.pk3": "4b388466e6aa6a6bd14e354b0a8195cda897914f3d67cda0bec4adc3bf40d9a0",
+    "Main/localized_english_pak5.pk3": "d55073400da20f8a10cfdcc0e18997e56ce5a498f2e14d0756cf0bbd794d56c2",
+    "uo/localized_english_pakuo00.pk3": "38fa7e0813fb3d82c51a2809ac85ec059ef0673478a31bd237d466521bc200b0",
+    "uo/localized_english_pakuo01.pk3": "fe31114cfa1e7323c6d9788642d9cd831cb47a58458b016797df23308a63ed0c",
+    "uo/localized_english_pakuo02.pk3": "dc86f634c4123a98448c876331aff56ed5c9786760a743401f3bf543f2781ca5"
+  },
+  "temporary_generation_cleaned": true
+}

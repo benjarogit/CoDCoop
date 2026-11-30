@@ -1,0 +1,37 @@
+{
+  "candidate": 21,
+  "baseline": 20,
+  "scope": "exact Python-distribution notice directories in the Windows ZIP and extracted Linux AppImage, compared by SHA-256",
+  "linux_setup": {
+    "unchanged_files": 14,
+    "removed_cache_files": [
+      "packaging/packaging/licenses/__pycache__/__init__.cpython-310.pyc",
+      "packaging/packaging/licenses/__pycache__/_spdx.cpython-310.pyc"
+    ]
+  },
+  "linux_launcher": {
+    "unchanged_files": 14,
+    "removed_cache_files": [
+      "packaging/packaging/licenses/__pycache__/__init__.cpython-310.pyc",
+      "packaging/packaging/licenses/__pycache__/_spdx.cpython-310.pyc"
+    ]
+  },
+  "windows_launcher": {
+    "unchanged_files": 21,
+    "removed_cache_files": []
+  },
+  "artifact_hashes": {
+    "qa-mainline064-run20": {
+      "Install-CoD-Coop.exe": "f83b62595029ff37e1b2b7d3f0695974a731e532562b3e18ee5a51e83ca5f6aa",
+      "Install-CoD-Coop-Linux-x86_64.AppImage": "490669b7a935f45929d5d99b2a0aa940bdb354862aafc41e2db946b71c7480f3",
+      "Install-CoD-Coop-Windows-x86_64.zip": "f3488b1fed39b181aa0f9ed6f42afa5281ce366f21b02c965c0faf41e4a4cd14",
+      "CoDUO-YAP-cfb01070-source.zip": "bfb3eb5e16495d43aaae3f384698f06c0019a07b81d4b6b7fa6e8c59789a7653"
+    },
+    "qa-mainline064-run21": {
+      "Install-CoD-Coop.exe": "f83b62595029ff37e1b2b7d3f0695974a731e532562b3e18ee5a51e83ca5f6aa",
+      "Install-CoD-Coop-Linux-x86_64.AppImage": "9d7e590d3b9beff8a43bd1c1197474329ce8dd1834d19a44daa9e5a149c3917f",
+      "Install-CoD-Coop-Windows-x86_64.zip": "b6596ade93bec05614eee9d0bfcaab3afab4d2ae44453ad3b807752705dbba5a",
+      "CoDUO-YAP-cfb01070-source.zip": "bfb3eb5e16495d43aaae3f384698f06c0019a07b81d4b6b7fa6e8c59789a7653"
+    }
+  }
+}

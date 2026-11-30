@@ -1,0 +1,1576 @@
+{
+  "fixture": "/mnt/daten/.codcoop-mainline064-guest-run2",
+  "scope": "static fixture archive font directory and alpha atlas inspection",
+  "variant_folders_scanned": [
+    "Main",
+    "uo",
+    "sp_improved",
+    "UnitedFronts"
+  ],
+  "archive_entries": {
+    "Main/pak5.pk3": [
+      "fonts/fontImage_0_12.dds",
+      "fonts/fontImage_0_16.dds",
+      "fonts/fontImage_0_18.dds",
+      "fonts/fontImage_0_24.dds",
+      "fonts/fontImage_0_30.dds",
+      "fonts/fontImage_0_32.dds",
+      "fonts/fontImage_12.dat",
+      "fonts/fontImage_16.dat",
+      "fonts/fontImage_18.dat",
+      "fonts/fontImage_1_24.dds",
+      "fonts/fontImage_1_30.dds",
+      "fonts/fontImage_1_32.dds",
+      "fonts/fontImage_24.dat",
+      "fonts/fontImage_2_30.dds",
+      "fonts/fontImage_2_32.dds",
+      "fonts/fontImage_30.dat",
+      "fonts/fontImage_32.dat"
+    ]
+  },
+  "limits": "Does not establish renderer behavior or font coverage in other language packs.",
+  "font_tables": {
+    "fonts/fontImage_12.dat": {
+      "metrics_sha256": "f2db064b2052f13eef437c991f7f315a771d8f47733a3543f63f1a9acb52e6d9",
+      "metric_record_stride": 80,
+      "metric_slots": 256,
+      "characters": {
+        "?": {
+          "code_point": 63,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            9
+          ],
+          "alpha_sha256": "1c74c98f393c04a3705f006e07c2f954ca6e467fc176a2175a4f91e09c89a9e4"
+        },
+        "F": {
+          "code_point": 70,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            9
+          ],
+          "alpha_sha256": "d4eb87cce8cd440ad7d759a11dc8717879990fee05dcac682d3d84c76dce7e5e"
+        },
+        "J": {
+          "code_point": 74,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            9
+          ],
+          "alpha_sha256": "d5cb4b02217766f1795e3e2cbe3b2709fce30d546dbc2cb6dd3b2ba874d895cf"
+        },
+        "M": {
+          "code_point": 77,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            12,
+            9
+          ],
+          "alpha_sha256": "21c7fd8807c218dad0155737b0a64bdcca8efa796f1139117991f5c26232dbba"
+        },
+        "a": {
+          "code_point": 97,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            7
+          ],
+          "alpha_sha256": "a0d9f5f81aa3ce17ef63fdb570f51d0e5ff7f7e869d755009d5057e2a3c5b3a7"
+        },
+        "e": {
+          "code_point": 101,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            7
+          ],
+          "alpha_sha256": "6a124bef858f855551e80fd8a1bafe06b89887d8022eeebed627ac17600594be"
+        },
+        "g": {
+          "code_point": 103,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            10
+          ],
+          "alpha_sha256": "df8b70da7cb7dc231cdbf259609f338cc7e34045d9b1c06c01e23d09db0e180f"
+        },
+        "i": {
+          "code_point": 105,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            4,
+            10
+          ],
+          "alpha_sha256": "83da65e6295ac12946761e63eb10ddb7e0e9c441a48bec094feed66f6ee88db9"
+        },
+        "k": {
+          "code_point": 107,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            10
+          ],
+          "alpha_sha256": "ab3af6ecf2675d30dfd649f45b1f846eefd5a4281bfaf1b4af608ada7de29cc5"
+        },
+        "l": {
+          "code_point": 108,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            4,
+            10
+          ],
+          "alpha_sha256": "dfb304f2e6565c0321847bcf13392b6cd5c17dafb84523b057654a72b5d7ee05"
+        },
+        "n": {
+          "code_point": 110,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            7
+          ],
+          "alpha_sha256": "d234f06a0992f7b1dc032cd6a70e9285a57106954150b4d65391fc510d41d4dc"
+        },
+        "o": {
+          "code_point": 111,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            7
+          ],
+          "alpha_sha256": "2567a3b4ce35fdf687bc6a09c235b86896df1ed4336bc681d42e14ceff9d6980"
+        },
+        "r": {
+          "code_point": 114,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            7
+          ],
+          "alpha_sha256": "91e729e54094e4a28b8bde2bd02c6f0165212958ab91bb0fd73396e04145f9b0"
+        },
+        "s": {
+          "code_point": 115,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            4,
+            7
+          ],
+          "alpha_sha256": "19d2dbd825e8cd568e196ed715b054a74d7d6674968697f5a072f2b957c4f28a"
+        },
+        "u": {
+          "code_point": 117,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            7
+          ],
+          "alpha_sha256": "61a09d45e87fcb783091a48f53aac25744545d17ea2390ffdd41c943e80e3b8e"
+        },
+        "z": {
+          "code_point": 122,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            4,
+            7
+          ],
+          "alpha_sha256": "8018f11d1b8d5aaf08f41a97bf3ff3ead57eac5d1aa46b4207b50c93bff69721"
+        },
+        "ä": {
+          "code_point": 228,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            10
+          ],
+          "alpha_sha256": "45dd7f05b7431452aa33901c52dd12dcc980dc0b0d4b60f9ff49954e2a0aaf98"
+        },
+        "ç": {
+          "code_point": 231,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            10
+          ],
+          "alpha_sha256": "76e7b2b5c1b681b17328fbe2662a4b296977decc5ee3a35a0575e0ea1fdd7cdf"
+        },
+        "ü": {
+          "code_point": 252,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_12.dds",
+          "pixel_size": [
+            8,
+            10
+          ],
+          "alpha_sha256": "5a737507e2e183c0f4888a29629b4bfeb9c4ee85f26c7c2f6d36f6067fc4d05e"
+        },
+        "ÿ": {
+          "code_point": 255,
+          "mapping": "empty texture reference"
+        },
+        "Ł": {
+          "code_point": 321,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "А": {
+          "code_point": 1040,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "е": {
+          "code_point": 1077,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "й": {
+          "code_point": 1081,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "к": {
+          "code_point": 1082,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "л": {
+          "code_point": 1083,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "с": {
+          "code_point": 1089,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "太": {
+          "code_point": 22826,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "山": {
+          "code_point": 23665,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "田": {
+          "code_point": 30000,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "郎": {
+          "code_point": 37070,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "김": {
+          "code_point": 44608,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "민": {
+          "code_point": 48124,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "수": {
+          "code_point": 49688,
+          "mapping": "outside observed byte-indexed metrics"
+        }
+      }
+    },
+    "fonts/fontImage_16.dat": {
+      "metrics_sha256": "81866927aeea18161b9fa45fcbf7daeceaf054d099fc583bd7d84f76d7e83c4f",
+      "metric_record_stride": 80,
+      "metric_slots": 256,
+      "characters": {
+        "?": {
+          "code_point": 63,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            11
+          ],
+          "alpha_sha256": "5d66b26d127a68b9a4ad47dc4bf233fe2333b40cc80811845ef7ccd967a03f8e"
+        },
+        "F": {
+          "code_point": 70,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            11
+          ],
+          "alpha_sha256": "243fd646e12f6dfc6f746528c50578ee7c92d64880bc251a19f4b198043dacdc"
+        },
+        "J": {
+          "code_point": 74,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            11
+          ],
+          "alpha_sha256": "9ab7e5cf11e36750746aa3379e38039781b0d847d69c815f2be751e138e62f5f"
+        },
+        "M": {
+          "code_point": 77,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            16,
+            11
+          ],
+          "alpha_sha256": "6b6766f3b58ad1b0bfdaadcac0193d74ebe1429a4e08c797d4c5ed0f8ec9ef71"
+        },
+        "a": {
+          "code_point": 97,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            8
+          ],
+          "alpha_sha256": "ba8bc419d9a57245789f99a631e665e731eb96e599aba5d525cb695ff6bdabc3"
+        },
+        "e": {
+          "code_point": 101,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            8
+          ],
+          "alpha_sha256": "aaccbda163eead884edd1f97c83d7cfb809f512e6bc85e162e366932e6447661"
+        },
+        "g": {
+          "code_point": 103,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            11
+          ],
+          "alpha_sha256": "8089fa7c09a9eb062aecdbe4705383c1281ff68946bfb1f24594a7144fe69a16"
+        },
+        "i": {
+          "code_point": 105,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            4,
+            12
+          ],
+          "alpha_sha256": "22ba3301a8b87e692f6af88e894fd5e46fa7d1da5d95efc45d42844999af7dfe"
+        },
+        "k": {
+          "code_point": 107,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            12
+          ],
+          "alpha_sha256": "2dff9d7ef5cd6974c9f4c722019369d5cacfeb1923e1005d63be446152e4be3b"
+        },
+        "l": {
+          "code_point": 108,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            4,
+            12
+          ],
+          "alpha_sha256": "7a79bfa0af58ca20b65350c183db8ccb99bf339f272b72598da9ca76083a2487"
+        },
+        "n": {
+          "code_point": 110,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            8
+          ],
+          "alpha_sha256": "749e085d168f6c8740ac1630424e7a39253bee74f0d8b13bfbb678ca99f864d4"
+        },
+        "o": {
+          "code_point": 111,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            8
+          ],
+          "alpha_sha256": "2a022d0f3040489d309f259f90a5e3142de8706d1e80b1481cfe02c55fdf3844"
+        },
+        "r": {
+          "code_point": 114,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            8
+          ],
+          "alpha_sha256": "aba7df72f5c2af1d45fc4e655be8dbff9dd9c7b1cc891d09ab764c71af722b1b"
+        },
+        "s": {
+          "code_point": 115,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            8
+          ],
+          "alpha_sha256": "1507969a707d22ee5034f004b9ebeaa9c892f0c95a50e13f177aabd5cdc68b75"
+        },
+        "u": {
+          "code_point": 117,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            8
+          ],
+          "alpha_sha256": "05db34b7c8cca1d2562510425693e954f82001ec733b96a9caa646693010a7dd"
+        },
+        "z": {
+          "code_point": 122,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            8
+          ],
+          "alpha_sha256": "01af08574eb477fd125cf87d2212cd93d8eecda37e8649d48fa3398405771b30"
+        },
+        "ä": {
+          "code_point": 228,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            12
+          ],
+          "alpha_sha256": "d9c6412fc3ad8f623f0a7ab7ff25e2195653444300f53d4c99490902974bd85d"
+        },
+        "ç": {
+          "code_point": 231,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            11
+          ],
+          "alpha_sha256": "03b90c5af6101a81d36a5ca56cfe71f9f116f5e776e66e6f0b1963d8e6031325"
+        },
+        "ü": {
+          "code_point": 252,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_16.dds",
+          "pixel_size": [
+            8,
+            12
+          ],
+          "alpha_sha256": "fc4adacec5bc207d37820de4a0ab25f892f8bc050896e832ea99310f872c9fdb"
+        },
+        "ÿ": {
+          "code_point": 255,
+          "mapping": "empty texture reference"
+        },
+        "Ł": {
+          "code_point": 321,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "А": {
+          "code_point": 1040,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "е": {
+          "code_point": 1077,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "й": {
+          "code_point": 1081,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "к": {
+          "code_point": 1082,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "л": {
+          "code_point": 1083,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "с": {
+          "code_point": 1089,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "太": {
+          "code_point": 22826,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "山": {
+          "code_point": 23665,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "田": {
+          "code_point": 30000,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "郎": {
+          "code_point": 37070,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "김": {
+          "code_point": 44608,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "민": {
+          "code_point": 48124,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "수": {
+          "code_point": 49688,
+          "mapping": "outside observed byte-indexed metrics"
+        }
+      }
+    },
+    "fonts/fontImage_18.dat": {
+      "metrics_sha256": "56ea73b251b172aab4431296d6064dc3942317f7a8a6b0cbb1ccdc621a8c11c8",
+      "metric_record_stride": 80,
+      "metric_slots": 256,
+      "characters": {
+        "?": {
+          "code_point": 63,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "bb0df2526bfdbf6b0257fc40ef3e29c871f78bb4ad55c4424bc9321a4dcdc58e"
+        },
+        "F": {
+          "code_point": 70,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "f8458b3b5f11859302606d54c3781d320e337ff7eca31ca046f9b7f43b9a6385"
+        },
+        "J": {
+          "code_point": 74,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "d5e6cdeffd001280c4a3299efe83386b1043e1aad14e15c533cd8542882c4887"
+        },
+        "M": {
+          "code_point": 77,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "787ebc18f197400f6ff1783ce564de64e5665a88b177fa97a952c18d63e42c76"
+        },
+        "a": {
+          "code_point": 97,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "99ce44a7d6730a9f30ed2d5b87829584226313f60f8c57a9505e61219463335e"
+        },
+        "e": {
+          "code_point": 101,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "b04ec917cd0d3e6075725ee2c45cb654104231310d7d6b61c4ec35f767f39f03"
+        },
+        "g": {
+          "code_point": 103,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "299d06485af6116af1f1ef15f32b45f13daf1762291f698ba62b3bfa29d6f38a"
+        },
+        "i": {
+          "code_point": 105,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "1eae9f1cd2e967ca9201cf4cb2f7c1d4a7f74176eb1d4b021461b23bea9a89f2"
+        },
+        "k": {
+          "code_point": 107,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "73d3740f5f93ae274be8f3bfec8b526b4511f8653326adc26e040c703257ffad"
+        },
+        "l": {
+          "code_point": 108,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "e63c66dac6ffa93ef5cd66fd5e8718ac042450ecf1c418ab4121c5c7e5296987"
+        },
+        "n": {
+          "code_point": 110,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "8354e139d978439f0522c7f880b350d4d9c442bfcf997e78d0da50f76412d6d0"
+        },
+        "o": {
+          "code_point": 111,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "bd9c8213ae390437d7850ccd3111c70395beddcdeed2781e719c906fa2fcace5"
+        },
+        "r": {
+          "code_point": 114,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "89333ab8dc360fd134f4c500e7ab8c6e543a457762ecc0ff144465e28bf327fc"
+        },
+        "s": {
+          "code_point": 115,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "20d265035967220b426c3993d95786c4f9ade3a81661b73b27ed6e0856d170b8"
+        },
+        "u": {
+          "code_point": 117,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "59ced345ecf9a80207d9beff8df9009efe7aea63ed610e7d23fcfc41600b7f22"
+        },
+        "z": {
+          "code_point": 122,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "9ad265baf800bf8e67d9db9be2797e39a85b3a4771e3af010a30679d2cc19142"
+        },
+        "ä": {
+          "code_point": 228,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "9567c24004fefad7d778c2bd233639fb2bd0f751815b60aae71367f54c335b95"
+        },
+        "ç": {
+          "code_point": 231,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "2de29fd84df685b0360cbc539527453587adcceaac31652a38053e11a5b45273"
+        },
+        "ü": {
+          "code_point": 252,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_18.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "69fd97b872eb46a2a5d4aa629d55c404343015235763ff2a310edab5efe0c13c"
+        },
+        "ÿ": {
+          "code_point": 255,
+          "mapping": "empty texture reference"
+        },
+        "Ł": {
+          "code_point": 321,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "А": {
+          "code_point": 1040,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "е": {
+          "code_point": 1077,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "й": {
+          "code_point": 1081,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "к": {
+          "code_point": 1082,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "л": {
+          "code_point": 1083,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "с": {
+          "code_point": 1089,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "太": {
+          "code_point": 22826,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "山": {
+          "code_point": 23665,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "田": {
+          "code_point": 30000,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "郎": {
+          "code_point": 37070,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "김": {
+          "code_point": 44608,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "민": {
+          "code_point": 48124,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "수": {
+          "code_point": 49688,
+          "mapping": "outside observed byte-indexed metrics"
+        }
+      }
+    },
+    "fonts/fontImage_24.dat": {
+      "metrics_sha256": "0c32349b2274409ab42296de97e180cf05c644e79997c9be1aa4f922091791e8",
+      "metric_record_stride": 80,
+      "metric_slots": 256,
+      "characters": {
+        "?": {
+          "code_point": 63,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            12,
+            17
+          ],
+          "alpha_sha256": "4f1df686f743db1bf8b31a461ad4212db860594000a5718163e407f1c453e825"
+        },
+        "F": {
+          "code_point": 70,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            16,
+            17
+          ],
+          "alpha_sha256": "845a0fa3deab1139d93f57fa1051e9db23949be31567664618b8cd219bc1ccbc"
+        },
+        "J": {
+          "code_point": 74,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            12,
+            17
+          ],
+          "alpha_sha256": "ac5edcde71672a89005fc132f72322f8f4f943acddc34ac923e370864416f395"
+        },
+        "M": {
+          "code_point": 77,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            20,
+            17
+          ],
+          "alpha_sha256": "467acc235079e8a160dcf6135ca1a6bb25003cfcf89386954363914702fe0c63"
+        },
+        "a": {
+          "code_point": 97,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            12,
+            12
+          ],
+          "alpha_sha256": "2b11be1f73124cfbcc3fc45d1b223013b6f3d7469fa6e27b45fa83759bb72333"
+        },
+        "e": {
+          "code_point": 101,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            12,
+            12
+          ],
+          "alpha_sha256": "2a954bbd74c88ae3aea8c50d6361fdf686fbf29ce2994086d2cb87fc69960b77"
+        },
+        "g": {
+          "code_point": 103,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            12,
+            17
+          ],
+          "alpha_sha256": "ac287d9eca11d9b7002584e658b39545721be167c147f346c5d793a1065cb822"
+        },
+        "i": {
+          "code_point": 105,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            8,
+            17
+          ],
+          "alpha_sha256": "2d7d9c2e6991795b44f2c6f7c8afa0863f5a6a092f6f81ae48d39bbb4d3d1fe7"
+        },
+        "k": {
+          "code_point": 107,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            16,
+            18
+          ],
+          "alpha_sha256": "eab76d2d3515e037f74769f9a3171dda08a747602e759d8b61e7a0ae1d0d28fa"
+        },
+        "l": {
+          "code_point": 108,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            8,
+            18
+          ],
+          "alpha_sha256": "6444e6428d12eb7d44c58a1ed86db9acdf2f1ee15382811399ddce41e22bdda6"
+        },
+        "n": {
+          "code_point": 110,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            16,
+            12
+          ],
+          "alpha_sha256": "64f6c6acdb4c65af29219cddec10501a2ca31dc25ebe4d7889fafcada6425e16"
+        },
+        "o": {
+          "code_point": 111,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            12,
+            12
+          ],
+          "alpha_sha256": "1d13375738681dc774d2e225a2d0ddac3a80227124d093cb0b047fb92648fd53"
+        },
+        "r": {
+          "code_point": 114,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            12,
+            12
+          ],
+          "alpha_sha256": "c840a809d3d13cd2a465bb14575af87218a07e8004b1f66df339aa8a651ee3e1"
+        },
+        "s": {
+          "code_point": 115,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            8,
+            12
+          ],
+          "alpha_sha256": "f7104efcdff41c30a2963e94dd27a098cc1dfbe3852fb1f08c72fd2c3a1217ec"
+        },
+        "u": {
+          "code_point": 117,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            16,
+            12
+          ],
+          "alpha_sha256": "cee46c126c78887415dd6d5f1ab7b1d2b96d66519b564d77ed3a7c8effc90796"
+        },
+        "z": {
+          "code_point": 122,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_24.dds",
+          "pixel_size": [
+            12,
+            12
+          ],
+          "alpha_sha256": "15c1389db4551f6c5a6b5394e6d17a055cfab7fe68c848dc27df5faab67c526d"
+        },
+        "ä": {
+          "code_point": 228,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_24.dds",
+          "pixel_size": [
+            12,
+            17
+          ],
+          "alpha_sha256": "f4c30263b74921a988b0a3462b0ebf7db1d1a0fc926cfcca2c8e2a3c3a09f0e7"
+        },
+        "ç": {
+          "code_point": 231,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_24.dds",
+          "pixel_size": [
+            12,
+            17
+          ],
+          "alpha_sha256": "870b7c520ed3821b93b37a3c2c29686a3ca6148777e8c4c095adb4230f5e3dc5"
+        },
+        "ü": {
+          "code_point": 252,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_24.dds",
+          "pixel_size": [
+            16,
+            17
+          ],
+          "alpha_sha256": "b7467ea1ba0cbac4de2106435e0491f38338b497fc2aa1a807c7ec718cafff42"
+        },
+        "ÿ": {
+          "code_point": 255,
+          "mapping": "empty texture reference"
+        },
+        "Ł": {
+          "code_point": 321,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "А": {
+          "code_point": 1040,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "е": {
+          "code_point": 1077,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "й": {
+          "code_point": 1081,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "к": {
+          "code_point": 1082,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "л": {
+          "code_point": 1083,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "с": {
+          "code_point": 1089,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "太": {
+          "code_point": 22826,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "山": {
+          "code_point": 23665,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "田": {
+          "code_point": 30000,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "郎": {
+          "code_point": 37070,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "김": {
+          "code_point": 44608,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "민": {
+          "code_point": 48124,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "수": {
+          "code_point": 49688,
+          "mapping": "outside observed byte-indexed metrics"
+        }
+      }
+    },
+    "fonts/fontImage_30.dat": {
+      "metrics_sha256": "1afd640985d43758b73eda0bbe6b24ca827aa4766d294501ec4fbf54e2999638",
+      "metric_record_stride": 80,
+      "metric_slots": 256,
+      "characters": {
+        "?": {
+          "code_point": 63,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_30.dds",
+          "pixel_size": [
+            16,
+            21
+          ],
+          "alpha_sha256": "4afde2455916c9352530fb95f41be81186b61dd92f57171d59c895f1a77f78f1"
+        },
+        "F": {
+          "code_point": 70,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_30.dds",
+          "pixel_size": [
+            20,
+            21
+          ],
+          "alpha_sha256": "72c6052dac33d90572de89b3f6aad26e875d6ce3c5df13efb862a5ad7e3c35f1"
+        },
+        "J": {
+          "code_point": 74,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_30.dds",
+          "pixel_size": [
+            20,
+            21
+          ],
+          "alpha_sha256": "169abb323187e4e852720fa29e7a97de041a430c3727373b1958cde6259693d9"
+        },
+        "M": {
+          "code_point": 77,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_30.dds",
+          "pixel_size": [
+            32,
+            21
+          ],
+          "alpha_sha256": "c72d6f495ef9fa5c26cf6f069e34ae793488b127dae4c0bad79316dfbd5c43b7"
+        },
+        "a": {
+          "code_point": 97,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            16,
+            15
+          ],
+          "alpha_sha256": "a3b142a2ef25e3561e5d92e5f5f22036d56941ebd12887e02bfba6ea2b7ea0bc"
+        },
+        "e": {
+          "code_point": 101,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            16,
+            15
+          ],
+          "alpha_sha256": "1c3bc71117ac2ffb0a40260385537c8faedb7bc52d6bdf625d2f502b1eeba722"
+        },
+        "g": {
+          "code_point": 103,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            20,
+            22
+          ],
+          "alpha_sha256": "5be3ea064c3814f24fd5e2af3240c446f7099d4b94c1218752feb129a22d229d"
+        },
+        "i": {
+          "code_point": 105,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            12,
+            23
+          ],
+          "alpha_sha256": "7b69ebed8370f75735745e5525421c8024e57e448139949cbaaff27dbcb7207b"
+        },
+        "k": {
+          "code_point": 107,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            20,
+            23
+          ],
+          "alpha_sha256": "55278911d1ce00de640cc25c9f05aeea86648de310498a23f8cff97324a195df"
+        },
+        "l": {
+          "code_point": 108,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            12,
+            23
+          ],
+          "alpha_sha256": "d4db1104d785ca6f72c4a9fc91b1cef67632a33dd9a223475cc81b29484a6f6a"
+        },
+        "n": {
+          "code_point": 110,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            20,
+            15
+          ],
+          "alpha_sha256": "2963aa5e53e98d6c091031c423b9f31b6ac1b229363e5f187c49570a14ee5e26"
+        },
+        "o": {
+          "code_point": 111,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            20,
+            15
+          ],
+          "alpha_sha256": "815dd6ad11947c220985ab45db72730c058e06b5b05a7edf3e8cdd232dbdb660"
+        },
+        "r": {
+          "code_point": 114,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            16,
+            15
+          ],
+          "alpha_sha256": "12f0393e84e6eea5fa3458c492719362e8175ff13e23c5c8a0ac60e28038d5f0"
+        },
+        "s": {
+          "code_point": 115,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            16,
+            15
+          ],
+          "alpha_sha256": "57e0ec787d88e13266ca7ecf2a7dc7e532bc5075ea5e0f8704dbbe38bff7f051"
+        },
+        "u": {
+          "code_point": 117,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            20,
+            15
+          ],
+          "alpha_sha256": "50d273d00500f80830246c715babe0c78255d394dcabcb07bc17472413df5f20"
+        },
+        "z": {
+          "code_point": 122,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_30.dds",
+          "pixel_size": [
+            16,
+            15
+          ],
+          "alpha_sha256": "fb8bb4baa4bb50094442cc7fd1b199b108fb724f6cf4c066d10150c04b1a69f5"
+        },
+        "ä": {
+          "code_point": 228,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_2_30.dds",
+          "pixel_size": [
+            16,
+            22
+          ],
+          "alpha_sha256": "5e7be1097b4ce71b6f1ef54d5bdbb8761b12a905853f778b47363726a6979e6b"
+        },
+        "ç": {
+          "code_point": 231,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_2_30.dds",
+          "pixel_size": [
+            16,
+            22
+          ],
+          "alpha_sha256": "653f62dac96b25da19c5fe1eaaac1dbbb6ad1fe510f0b849bda858d0e2664fb4"
+        },
+        "ü": {
+          "code_point": 252,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_2_30.dds",
+          "pixel_size": [
+            20,
+            22
+          ],
+          "alpha_sha256": "6e93066ff497fbb985a17b13b098dbc89e4e68e708b231c089363bec9619c96f"
+        },
+        "ÿ": {
+          "code_point": 255,
+          "mapping": "empty texture reference"
+        },
+        "Ł": {
+          "code_point": 321,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "А": {
+          "code_point": 1040,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "е": {
+          "code_point": 1077,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "й": {
+          "code_point": 1081,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "к": {
+          "code_point": 1082,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "л": {
+          "code_point": 1083,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "с": {
+          "code_point": 1089,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "太": {
+          "code_point": 22826,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "山": {
+          "code_point": 23665,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "田": {
+          "code_point": 30000,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "郎": {
+          "code_point": 37070,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "김": {
+          "code_point": 44608,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "민": {
+          "code_point": 48124,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "수": {
+          "code_point": 49688,
+          "mapping": "outside observed byte-indexed metrics"
+        }
+      }
+    },
+    "fonts/fontImage_32.dat": {
+      "metrics_sha256": "5d886f31ffea667a48e96db05c854d614f4bb99d8255f596dc9879c0d4d9ac7b",
+      "metric_record_stride": 80,
+      "metric_slots": 256,
+      "characters": {
+        "?": {
+          "code_point": 63,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_32.dds",
+          "pixel_size": [
+            12,
+            22
+          ],
+          "alpha_sha256": "0c00616b3b1e5965eec8d186f2aef6f4b7e9b118d8f4ba0c822a4ae446907939"
+        },
+        "F": {
+          "code_point": 70,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_32.dds",
+          "pixel_size": [
+            20,
+            22
+          ],
+          "alpha_sha256": "e10a3e85c744686607679a3db1452fa7ae56dcd8310c77820716d8a8ad26e8bf"
+        },
+        "J": {
+          "code_point": 74,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_32.dds",
+          "pixel_size": [
+            16,
+            22
+          ],
+          "alpha_sha256": "887c50a3b9a95a218b6b75a20cc08b61b3e5d8a1f1c7ddca49450501c9d6e2e5"
+        },
+        "M": {
+          "code_point": 77,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_0_32.dds",
+          "pixel_size": [
+            28,
+            22
+          ],
+          "alpha_sha256": "b87b0ec21d54c180ea3dd039f540c902bb195157d7086265f4e4dec4d6637c83"
+        },
+        "a": {
+          "code_point": 97,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "db31f58d74dd7eeeed14570339b31f8d11a49ab077580dd9bdf8eb16b62df51e"
+        },
+        "e": {
+          "code_point": 101,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "f5b2572e78036051b8ac81e400ba643bb393ac9c6cc885c0450efb847716bcd6"
+        },
+        "g": {
+          "code_point": 103,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            16,
+            23
+          ],
+          "alpha_sha256": "24828476f3327b2e9bb96231dafd9e65cc837d49ee4e8e01e037ea80a39afac5"
+        },
+        "i": {
+          "code_point": 105,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            8,
+            24
+          ],
+          "alpha_sha256": "f64eb10a71583100dcc9218a7db9ca51a0b5cfc45c2ea384524adcc381a02ea8"
+        },
+        "k": {
+          "code_point": 107,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            20,
+            24
+          ],
+          "alpha_sha256": "8d383160d8434953b63d35bd8c8669ae69fdf6602c10802a342a24e64bb1cbfb"
+        },
+        "l": {
+          "code_point": 108,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            8,
+            24
+          ],
+          "alpha_sha256": "21a8eacf8cb85822db9f8387332e496ee45aa5daaa3b4af89d7fcc533ab7d26c"
+        },
+        "n": {
+          "code_point": 110,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            20,
+            16
+          ],
+          "alpha_sha256": "c1918a9dd0b4d18bca9388820575af8852ed72ee14fbbade2e5778a189d422b0"
+        },
+        "o": {
+          "code_point": 111,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            16,
+            16
+          ],
+          "alpha_sha256": "5aa892c6d57c955d3881f1b514607d53c079977819ad636d6150d219f4b652e7"
+        },
+        "r": {
+          "code_point": 114,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            12,
+            16
+          ],
+          "alpha_sha256": "d9c89e123a7ed6bf96920455ae3a40859f777a829e76781a121dd4f871c29651"
+        },
+        "s": {
+          "code_point": 115,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            12,
+            16
+          ],
+          "alpha_sha256": "a67785c57440fda01ebe1622391bca242ae3d9090e7d05b747b1cd435ceb6198"
+        },
+        "u": {
+          "code_point": 117,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            20,
+            16
+          ],
+          "alpha_sha256": "960f41ac52ab3c9f33e5e9cdde16ea980f54e562d01c6d5d7760896fc6b1856a"
+        },
+        "z": {
+          "code_point": 122,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_1_32.dds",
+          "pixel_size": [
+            12,
+            16
+          ],
+          "alpha_sha256": "75ddc7b98db48a37033c94d9b7463429eb652d833fa85c41aba9ed9d29eeaee5"
+        },
+        "ä": {
+          "code_point": 228,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_2_32.dds",
+          "pixel_size": [
+            16,
+            23
+          ],
+          "alpha_sha256": "8a305ef92a59f143a91d521014b5383372a4a93ff29cef96244d361064361bf1"
+        },
+        "ç": {
+          "code_point": 231,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_2_32.dds",
+          "pixel_size": [
+            16,
+            23
+          ],
+          "alpha_sha256": "6e4d468d290d414d6166d18a74721939bb47a42c17343b3c3407371a375a449a"
+        },
+        "ü": {
+          "code_point": 252,
+          "mapping": "bitmap",
+          "texture": "fonts/fontImage_2_32.dds",
+          "pixel_size": [
+            20,
+            23
+          ],
+          "alpha_sha256": "34dff168f718450f7631a642fe23850047738023a93abec1af2dc1ba177e8d73"
+        },
+        "ÿ": {
+          "code_point": 255,
+          "mapping": "empty texture reference"
+        },
+        "Ł": {
+          "code_point": 321,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "А": {
+          "code_point": 1040,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "е": {
+          "code_point": 1077,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "й": {
+          "code_point": 1081,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "к": {
+          "code_point": 1082,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "л": {
+          "code_point": 1083,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "с": {
+          "code_point": 1089,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "太": {
+          "code_point": 22826,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "山": {
+          "code_point": 23665,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "田": {
+          "code_point": 30000,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "郎": {
+          "code_point": 37070,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "김": {
+          "code_point": 44608,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "민": {
+          "code_point": 48124,
+          "mapping": "outside observed byte-indexed metrics"
+        },
+        "수": {
+          "code_point": 49688,
+          "mapping": "outside observed byte-indexed metrics"
+        }
+      }
+    }
+  }
+}

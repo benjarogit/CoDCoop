@@ -1,0 +1,7 @@
+{
+  "matching_runtime": {
+    "codcoop_core.dll": true,
+    "ddraw.dll": true
+  },
+  "separate_steam_accounts": true
+}

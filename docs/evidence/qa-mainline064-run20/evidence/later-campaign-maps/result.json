@@ -1,0 +1,161 @@
+{
+  "candidate": 20,
+  "transport": "IPv4 UDP loopback",
+  "systems": [
+    "Linux/Wine",
+    "Linux/Wine"
+  ],
+  "core_sha256": "c7144afcbbd2a4c5450d6900d8ad8d069f397077af173ef62060b85bc7172474",
+  "port": 28986,
+  "passed": true,
+  "missions": {
+    "kuban2": {
+      "before_join": {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 36434464,
+        "map": "kuban2",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      "runtime": [
+        {
+          "variant": "united_fronts",
+          "role": "host",
+          "joined": false,
+          "render_ready": true,
+          "live_players": 2,
+          "tick": 36463610,
+          "map": "kuban2",
+          "mainline_finished": false,
+          "reserved_members": false,
+          "switch": {
+            "transaction": 0,
+            "phase": 0,
+            "retry_round": 0,
+            "waiting": false
+          }
+        },
+        {
+          "variant": "united_fronts",
+          "role": "joiner",
+          "joined": true,
+          "render_ready": true,
+          "live_players": 0,
+          "tick": 36463647,
+          "map": "kuban2",
+          "mainline_finished": false,
+          "reserved_members": false,
+          "switch": {
+            "transaction": 0,
+            "phase": 0,
+            "retry_round": 0,
+            "waiting": false
+          }
+        }
+      ],
+      "join_seconds": 29.03,
+      "guest_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1205748,
+          "code": 0,
+          "forced": false
+        }
+      ],
+      "host_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1205235,
+          "code": 0,
+          "forced": false
+        }
+      ]
+    },
+    "son": {
+      "before_join": {
+        "variant": "united_fronts",
+        "role": "host",
+        "joined": false,
+        "render_ready": true,
+        "live_players": 0,
+        "tick": 36496935,
+        "map": "son",
+        "mainline_finished": false,
+        "reserved_members": false,
+        "switch": {
+          "transaction": 0,
+          "phase": 0,
+          "retry_round": 0,
+          "waiting": false
+        }
+      },
+      "runtime": [
+        {
+          "variant": "united_fronts",
+          "role": "host",
+          "joined": false,
+          "render_ready": true,
+          "live_players": 2,
+          "tick": 36513986,
+          "map": "son",
+          "mainline_finished": false,
+          "reserved_members": false,
+          "switch": {
+            "transaction": 0,
+            "phase": 0,
+            "retry_round": 0,
+            "waiting": false
+          }
+        },
+        {
+          "variant": "united_fronts",
+          "role": "joiner",
+          "joined": true,
+          "render_ready": true,
+          "live_players": 0,
+          "tick": 36513736,
+          "map": "son",
+          "mainline_finished": false,
+          "reserved_members": false,
+          "switch": {
+            "transaction": 0,
+            "phase": 0,
+            "retry_round": 0,
+            "waiting": false
+          }
+        }
+      ],
+      "join_seconds": 17.27,
+      "guest_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1206717,
+          "code": 0,
+          "forced": false
+        }
+      ],
+      "host_exit": [
+        {
+          "phase": "game_stopped",
+          "pid": 1206454,
+          "code": 0,
+          "forced": false
+        }
+      ]
+    }
+  },
+  "coverage": "mission load, late join and clean exit; no campaign completion",
+  "loader_sha256": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+  "fixture_file_count": 591,
+  "temporary_removed": true
+}

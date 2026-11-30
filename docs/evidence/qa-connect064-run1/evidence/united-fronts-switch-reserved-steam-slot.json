@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-28",
+  "status": "cancelled test due to third participant reserved while two were active",
+  "suspected_cause": "Windows guest switched from Steam slot 1 to local QEMU UDP slot 2 after hotspot outage",
+  "host_state": {
+    "variant": "sp_improved",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 2,
+    "tick": 38520378,
+    "map": "pathfinder",
+    "mainline_finished": false,
+    "switch": {
+      "transaction": 50793470,
+      "phase": 1,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "switch_request": {
+    "action": "prepare",
+    "transaction": 50793470,
+    "variant": "united_fronts",
+    "role": "host",
+    "host": "",
+    "port": 28960,
+    "map": "training",
+    "difficulty": 1,
+    "players": 3
+  }
+}

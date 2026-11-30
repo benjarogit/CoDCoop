@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "display": ":99",
+  "scope": "Standalone host on Linux/Wine using private Xvfb",
+  "window_manager": "Openbox",
+  "before_focused_motion": {
+    "angles": [
+      0.0,
+      29.99817,
+      0.0
+    ],
+    "pid": 284,
+    "foreground_pid": 284,
+    "window": "20971528"
+  },
+  "after_focused_motion": {
+    "angles": [
+      0.0,
+      10.20081,
+      0.0
+    ],
+    "pid": 284,
+    "foreground_pid": 284,
+    "window": "20971528"
+  },
+  "before_background_motion": {
+    "angles": [
+      0.0,
+      10.20081,
+      0.0
+    ],
+    "pid": 284,
+    "foreground_pid": 340,
+    "window": "27262977"
+  },
+  "after_background_motion": {
+    "angles": [
+      0.0,
+      10.20081,
+      0.0
+    ],
+    "pid": 284,
+    "foreground_pid": 340,
+    "window": "27262977"
+  },
+  "after_return_before_motion": {
+    "angles": [
+      0.0,
+      10.20081,
+      0.0
+    ],
+    "pid": 284,
+    "foreground_pid": 284,
+    "window": "20971528"
+  },
+  "after_return_motion": {
+    "angles": [
+      0.0,
+      -6.30066,
+      0.0
+    ],
+    "pid": 284,
+    "foreground_pid": 284,
+    "window": "20971528"
+  },
+  "yaw_changes": {
+    "focused": 19.797359999999998,
+    "unfocused": 0.0,
+    "focus_return": 0.0,
+    "resumed": 16.501470000000012
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "candidate": 28,
+  "setup_program_sha256": "0911e28b087648cb0f37b58f36af62a7bdc24cff59a2f9364ee2cf5404e89a10",
+  "appimage_sha256": "1b523e630c910e0d636134d33a483ea204604a12c507a4c2b8e916750c0e4ba1",
+  "screen": [
+    1366,
+    768
+  ],
+  "qt_scale": 2,
+  "scope": "Extracted candidate 28 AppImage setup in private Xvfb, wheel over unexpanded resolution selector, no install operation",
+  "runs": {
+    "en": {
+      "client_pixels": [
+        1318,
+        704
+      ],
+      "verified_continue_and_back": true,
+      "resolution_unchanged_after_wheel": true,
+      "scroll_changed_capture": true,
+      "screenshots_sha256": {
+        "folder": "111f0aebea1c76ffd2a5ba7a5328f7e64cfeaa6d58c5f151aa683070f60e6577",
+        "settings": "12557789b201493b5642f2053ad87b9dfd55bc54773deaae457a28dd51eba21c",
+        "settings-scrolled": "9a305f6f2a9d23c1e82da054db5dc0cd81826c66f932a91ba03c369df6f3475d",
+        "settings-returned": "23f8af0c6ad54d12ba554e155b754c36f1a20a340651780fb724c4b06578d470",
+        "back": "57516e1f730b66f2deb515180779c3718744c3c99331c39ad5f1ee0f4477855b"
+      }
+    },
+    "de": {
+      "client_pixels": [
+        1318,
+        704
+      ],
+      "verified_continue_and_back": true,
+      "resolution_unchanged_after_wheel": true,
+      "scroll_changed_capture": true,
+      "screenshots_sha256": {
+        "folder": "a9b39392ee7c5252f0fa0aed9dad9dc4639cb146949dce7334d030f91b668988",
+        "settings": "5c4c00a86ac4a66880ae285c97a34c8f1a0493aaed6e005adccb7d1e736eb2e7",
+        "settings-scrolled": "6584c57653c5711b4601736118d0adc4bcc0607c925ff23b91bba0230f8baa9a",
+        "settings-returned": "1ac1b76a205b6c042c03605ce7ed9e340e337cd0a5a99049f8e2a8bfb7e47d39",
+        "back": "bfe77c2f1bb4436f634ff58f344df4f8df85837a4738d6761df6aae1ac40aa43"
+      }
+    }
+  },
+  "temporary_removed": true
+}

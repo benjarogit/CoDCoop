@@ -1,0 +1,19 @@
+{
+  "candidate": 20,
+  "baseline": 19,
+  "suite_version": "0.6.4",
+  "source_snapshot_sha256": "cd27dbd1eb6491db26097dd025666ba58b467d9c24a3b6f9e3c87f2d6e0b366e",
+  "source_checkout_head": "44c38d1414a8fb2271cbf58f65db55cce79949f6",
+  "shared_game_lock_changes": {
+    "codcoop_core.dll": "c7144afcbbd2a4c5450d6900d8ad8d069f397077af173ef62060b85bc7172474",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c"
+  },
+  "artifacts": {
+    "Install-CoD-Coop.exe": "f83b62595029ff37e1b2b7d3f0695974a731e532562b3e18ee5a51e83ca5f6aa",
+    "Install-CoD-Coop-Linux-x86_64.AppImage": "490669b7a935f45929d5d99b2a0aa940bdb354862aafc41e2db946b71c7480f3",
+    "Install-CoD-Coop-Windows-x86_64.zip": "f3488b1fed39b181aa0f9ed6f42afa5281ce366f21b02c965c0faf41e4a4cd14",
+    "CoDUO-YAP-cfb01070-source.zip": "bfb3eb5e16495d43aaae3f384698f06c0019a07b81d4b6b7fa6e8c59789a7653"
+  },
+  "package_contents_verified": true,
+  "play_acceptance_pending": true
+}

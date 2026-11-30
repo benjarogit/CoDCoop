@@ -1,0 +1,11 @@
+{
+  "commit": "3d5bcb8f77c6354fc86ba6c1c0878b0ba54e16be",
+  "parent": "5c4bfe4916126a8a81cc22b3ffe0de76973e35a4",
+  "package_source_commit": "5c4bfe4916126a8a81cc22b3ffe0de76973e35a4",
+  "changed_paths": [
+    "CHANGELOG.md",
+    "docs/release-0.6.4.md",
+    "docs/yap-compatibility.md"
+  ],
+  "package_source_inputs_changed": false
+}

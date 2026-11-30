@@ -1,0 +1,16 @@
+{
+  "candidate": 22,
+  "scope": "Fresh isolated Linux directory with recognized CoD1 test data only, English, actual GitHub source",
+  "artifact_sha256": "14b860ac32eb4f92cd4082e5c34f3dea73ecf7c9843e9be54e505f3953e3fdfe",
+  "passed": true,
+  "original_base_files": 10,
+  "clean_download_cache": true,
+  "setup_exit": 0,
+  "download_requested": true,
+  "downloaded_bytes": 1036938510,
+  "verified_archive_sha256": "c5f22a300a4186ad07755e704606bde9e2dfc9fbb3c15ac214ea7d96ec5b2f3d",
+  "profile_count": 4,
+  "original_base_unchanged": true,
+  "application_menu_entry": true,
+  "temporary_removed": true
+}

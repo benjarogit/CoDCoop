@@ -1,0 +1,36 @@
+{
+  "scope": "United Offensive, Linux/Wine private Xvfb, candidate 21 base with rebuilt source menu and core",
+  "source_digests": {
+    "ui/coop_button.menu": "bbdf2b0c025b7d8938f50e57a53a863d1f568db831f45382abc917ea539dd4b2",
+    "ui/coop_popmenu.menu": "a635921bb1f3b7cd6fbb0b9029337803a6e8f804b37bcffc81a6355290f58a37",
+    "src/core.cpp": "3950b567275fa2fbe42153242cc67b7f3231da0f94510c7bb1c15a45a562eec2"
+  },
+  "languages": {
+    "de": {
+      "folder": "native-coop-popup-status-run3",
+      "expected_close": "Escape",
+      "main_hidden_while_open": true,
+      "restored_after_close": true,
+      "game_exit": {
+        "phase": "game_stopped",
+        "pid": 1255689,
+        "code": 0,
+        "forced": false
+      },
+      "fixture_removed": true
+    },
+    "en": {
+      "folder": "native-coop-popup-status-run4",
+      "expected_close": "Back",
+      "main_hidden_while_open": true,
+      "restored_after_close": true,
+      "game_exit": {
+        "phase": "game_stopped",
+        "pid": 1257072,
+        "code": 0,
+        "forced": false
+      },
+      "fixture_removed": true
+    }
+  }
+}

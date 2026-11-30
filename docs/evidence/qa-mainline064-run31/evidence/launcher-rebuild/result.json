@@ -1,0 +1,24 @@
+{
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "platforms": {
+    "linux": {
+      "bundled_files": 416,
+      "pinned_files": 416,
+      "changed": [],
+      "expected_executable_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+      "actual_executable_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+      "byte_identical": true
+    },
+    "windows": {
+      "bundled_files": 257,
+      "pinned_files": 257,
+      "changed": [],
+      "expected_executable_sha256": "f178a3ec7599d767e2f10ca346969bf974ef2fd0e40e88363746e005be77d690",
+      "actual_executable_sha256": "f178a3ec7599d767e2f10ca346969bf974ef2fd0e40e88363746e005be77d690",
+      "byte_identical": true
+    }
+  },
+  "temporary_removed": true,
+  "passed": true
+}

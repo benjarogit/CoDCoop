@@ -1,0 +1,19 @@
+a CoDCoop Setup
+
+2 of 3 - Set up your game
+
+/tmp/codcoop-scaled-wizard-run27.dja4p874/qa-game
+
+Game language English
+
+Player name benny
+
+j
+
+Resolution 3840x2160| M
+
+Back
+
+=l
+
+Install

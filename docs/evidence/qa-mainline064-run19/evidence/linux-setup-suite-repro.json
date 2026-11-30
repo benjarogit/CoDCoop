@@ -1,0 +1,16 @@
+{
+  "candidate_inputs": 19,
+  "fresh_setup_builds": 2,
+  "different_inherited_pythonhashseed_values": [
+    1,
+    2
+  ],
+  "same_full_appimage_bytes": true,
+  "entry_count": 1127,
+  "differences_from_candidate19": [
+    "bundled-suite.json",
+    "usr/bin/CoDCoop-Setup/_internal/base_library.zip"
+  ],
+  "bundled_suite_report_semantically_equal": true,
+  "sha256": "c17c65bca3f99bdc69c5cebc80950e125635c509c8f063c8ee70704cbee218cc"
+}

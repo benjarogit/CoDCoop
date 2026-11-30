@@ -1,0 +1,10 @@
+{
+  "package_commit": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "versions": "3.12.16 6.12.0 50.0.2",
+  "summary": "Ran 472 tests in 51.414s",
+  "outcome": "OK (skipped=55)",
+  "exit_code": 0,
+  "temporary_removed": true,
+  "passed": true
+}

@@ -1,0 +1,105 @@
+{
+  "transport": "local QEMU UDP",
+  "host": "Linux Proton",
+  "guest": "Windows Mesa",
+  "host_before": {
+    "variant": "sp_improved",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 1,
+    "tick": 41137882,
+    "map": "pathfinder",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "guest_before": {
+    "variant": "sp_improved",
+    "role": "joiner",
+    "joined": true,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 35392734,
+    "map": "pathfinder",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "host_pair": {
+    "variant": "sp_improved",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 2,
+    "tick": 41193933,
+    "map": "pathfinder",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "host_after": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 2,
+    "tick": 41331606,
+    "map": "training",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "guest_after": {
+    "variant": "united_fronts",
+    "role": "joiner",
+    "joined": true,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 35531828,
+    "map": "training",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "guest_video_log": [
+    "18:03:36.028 codcoop cargado en C:\\CoopQA\\switch-fix-run1\\game\\CoDUOSP.exe +set fs_basepath C:\\CoopQA\\switch-fix-run1\\game +set fs_homepath C:\\CoopQA\\switch-fix-run1\\game +set fs_cdpath C:\\CoopQA\\switch-fix-run1\\game +set fs_game UnitedFronts +set com_introplayed 1 +set coop_mainline 0 +set coop_mainline_handoff 0 +set coop_mainline_finished 0 +set r_fullscreen 0 +set r_mode_auto 0 +set r_mode -1 +set r_customwidth 1280 +set r_customheight 720 +set com_hunkmegs 512 +set g_gameskill 1 +set g_player_maxhealth 600 +set coop_expected_players 1 +spmap training +coophost 28966, exe base 00400000",
+    "18:14:24.266 codcoop cargado en C:\\CoopQA\\switch-fix-run1\\game\\CoDUOSP.exe +set fs_basepath C:\\CoopQA\\switch-fix-run1\\game +set fs_homepath C:\\CoopQA\\switch-fix-run1\\game +set fs_cdpath C:\\CoopQA\\switch-fix-run1\\game +set fs_game UnitedFronts +set com_introplayed 1 +set coop_mainline 0 +set coop_mainline_handoff 0 +set coop_mainline_finished 0 +set r_fullscreen 0 +set r_mode_auto 0 +set r_mode -1 +set r_customwidth 1280 +set r_customheight 720 +set com_hunkmegs 512 +set g_gameskill 1 +set g_player_maxhealth 600 +set coop_expected_players 2 +spmap training +coopjoin 10.0.2.2:28964, exe base 00400000",
+    "18:14:48.422 inventory: observed native init serial=1 intent=0 map=training native_world=35492223 hosting=0",
+    "18:14:55.749 joiner: el host esta en training, lo cargo y vuelvo a entrar",
+    "18:14:55.759 Resource bootstrap: verified transfer permits native map training serial=1",
+    "18:15:00.802 inventory: observed native init serial=2 intent=0 map=training native_world=35513492 hosting=0",
+    "18:15:09.759 joiner: native map training ready, generation 35492223 -> 35513492; rejoin now",
+    "18:15:11.042 joiner: el host esta en training, lo cargo y vuelvo a entrar",
+    "18:15:11.050 joiner: el host esta en training, lo cargo y vuelvo a entrar",
+    "18:15:11.050 joiner: el host esta en training, lo cargo y vuelvo a entrar",
+    "18:15:11.093 joiner: conectado al host como slot 1 en training"
+  ],
+  "guest_worker": "{\"phase\": \"previous_unclean_exit\"}\r\n{\"phase\": \"running\", \"variant\": \"sp_improved\", \"pid\": 9888, \"recovering\": false}\r\n{\"phase\": \"verifying\", \"variant\": \"united_fronts\", \"transaction\": 54825882}\r\n{\"phase\": \"prepared\", \"variant\": \"united_fronts\", \"transaction\": 54825882}\r\n{\"phase\": \"restarting\", \"variant\": \"united_fronts\"}\r\n{\"phase\": \"game_stopped\", \"pid\": 9888, \"code\": 0, \"forced\": false}\r\n{\"phase\": \"running\", \"variant\": \"united_fronts\", \"pid\": 3400, \"recovering\": true}\r\n{\"phase\": \"reconnecting\", \"variant\": \"united_fronts\", \"pid\": 3400, \"committed\": true}\r\n{\"phase\": \"resumed\", \"variant\": \"united_fronts\"}",
+  "status": "PASS"
+}

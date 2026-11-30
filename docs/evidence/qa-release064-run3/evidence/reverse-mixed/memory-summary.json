@@ -1,0 +1,6 @@
+{
+  "samples": 48,
+  "minimum_commit_headroom_bytes": 6364909568,
+  "minimum_commit_headroom_gib": 5.93,
+  "minimum_available_mib": 4490
+}

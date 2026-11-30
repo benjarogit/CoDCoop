@@ -1,0 +1,6 @@
+Name=CoDCoop
+Exec=sh ./Start-CoD-Coop.sh
+Path=/mnt/daten/.codcoop-release064-linux-run2
+Icon=codcoop
+
+PASS: repair preserved the edited SP Improved configuration and one launcher entry.

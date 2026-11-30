@@ -1,0 +1,12 @@
+{
+  "host": "Windows 11 QEMU",
+  "guest": "Linux/Wine",
+  "transport": "QEMU loopback UDP forward",
+  "entry_map": "credits",
+  "ok": false,
+  "launcher_graph": "bedc4275480c6a505cab0ca7a0f64b9c9719c842f3e2642787c3c4ae02ad1e74",
+  "error": "native Windows game process starts",
+  "cleanup_errors": [
+    "Windows worker shutdown was not verified"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "candidate": 31,
+  "client_size": [
+    1318,
+    704
+  ],
+  "scale": 2,
+  "locale": "de",
+  "launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "launcher_graph": "6822d3fc5b4bbc2863a51110ea297b493253d83c328152fbd37b3562e580b86c",
+  "tailscale_action_visible_after_selecting_method": true,
+  "start_action_visible": true,
+  "temporary_removed": true
+}

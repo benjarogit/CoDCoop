@@ -1,0 +1,3 @@
+exit 0
+{"driver":[{"ProcessId":9192,"ParentProcessId":1676,"CreationDate":"\/Date(1795959966455)\/","KernelModeTime":13281250,"UserModeTime":5312500}],"task":[],"game":[],"proofFiles":[{"Name":"mainline-candidate-host-control.json","Length":17},{"Name":"mainline-candidate-host-events.jsonl","Length":0},{"Name":"mainline-candidate-host-memory.jsonl","Length":0},{"Name":"mainline-candidate-host-stderr.log","Length":0}]}
+

@@ -1,0 +1,9 @@
+{
+  "samples": 91,
+  "first_utc": "2026-11-29T09:28:11.8421291Z",
+  "last_utc": "2026-11-29T09:32:43.9247691Z",
+  "peak_committed_bytes": 4128735232,
+  "minimum_commit_headroom_bytes": 6467723264,
+  "minimum_available_mib": 4500,
+  "minimum_commit_headroom_gib": 6.02
+}

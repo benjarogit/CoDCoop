@@ -1,0 +1,176 @@
+From f96ddcc901ff427f94b2a6810779f79c65e5cf99 Mon Sep 17 00:00:00 2001
+From: benjarogit <sanny.cue@gmail.com>
+Date: Mon, 30 Nov 2026 02:05:58 +0100
+Subject: [PATCH 1/2] Route absolute mouse input through the cursor path
+
+Use legacy cursor motion for absolute devices and preserve relative raw motion. Validate raw packets and clear pending motion on focus loss.
+---
+ src/rinput.cpp | 87 +++++++++++++++++++++++++++++---------------------
+ 1 file changed, 51 insertions(+), 36 deletions(-)
+
+diff --git a/src/rinput.cpp b/src/rinput.cpp
+index 7face164..f5bf045a 100644
+--- a/src/rinput.cpp
++++ b/src/rinput.cpp
+@@ -4,6 +4,7 @@
+ #include "safetyhook.hpp"
+ #include "MemoryMgr.h"
+ #include "rinput.h"
++#include <cstddef>
+ #include <hidusage.h>
+ 
+ #include "Hooking.Patterns.h"
+@@ -15,10 +16,15 @@ import game;
+ 
+ namespace rinput {
+ 	cevar_s* raw_input;
+-	int rawinput_x_current = 0;
+-	int rawinput_y_current = 0;
+-	int rawinput_x_old = 0;
+-	int rawinput_y_old = 0;
++	static int pending_x = 0;
++	static int pending_y = 0;
++	static bool absolute_cursor = false;
++
++	static void ClearRawMotion()
++	{
++		pending_x = 0;
++		pending_y = 0;
++	}
+ 
+ 	uint32_t* window_center_x = 0;
+ 	uint32_t* window_center_y = 0;
+@@ -30,41 +36,48 @@ namespace rinput {
+ 	static uintptr_t in_mouseold;
+ 	static int rawInput_move()
+ 	{
+-		if (raw_input && raw_input->base->integer) {
+-			auto delta_x = rawinput_x_current - rawinput_x_old;
+-			auto delta_y = rawinput_y_current - rawinput_y_old;
+-
+-			rawinput_x_old = rawinput_x_current;
+-			rawinput_y_old = rawinput_y_current;
+-
+-			POINT cursorPos;
+-			GetCursorPos(&cursorPos);
+-			SetCursorPos(*window_center_x, *window_center_y);
+-			return MessageMouse_454590(3, delta_x, delta_y, 0, 0);
++		if (!raw_input || !raw_input->base->integer) {
++			absolute_cursor = false;
++			ClearRawMotion();
++			return cdecl_call<int>(in_mouseold);
+ 		}
+-		else {
+-			rawinput_x_current = 0;
+-			rawinput_y_current = 0;
+-			rawinput_x_old = 0;
+-			rawinput_y_old = 0;
++		if (absolute_cursor || !window_center_x || !window_center_y) {
++			ClearRawMotion();
+ 			return cdecl_call<int>(in_mouseold);
+-
+ 		}
+-	}
+-
+ 
++		const auto delta_x = pending_x;
++		const auto delta_y = pending_y;
++		ClearRawMotion();
++		SetCursorPos(*window_center_x, *window_center_y);
++		return MessageMouse_454590(3, delta_x, delta_y, 0, 0);
++	}
+ 
+ 	static void WM_INPUT_process(LPARAM lParam)
+ 	{
++		if (!raw_input || !raw_input->base->integer) {
++			return;
++		}
+ 
+-		////
++		RAWINPUT raw{};
++		UINT size = sizeof(raw);
++		const UINT bytes = GetRawInputData(reinterpret_cast<HRAWINPUT>(lParam), RID_INPUT, &raw, &size, sizeof(RAWINPUTHEADER));
++		if (bytes == static_cast<UINT>(-1) ||
++		    bytes < offsetof(RAWINPUT, data) + sizeof(RAWMOUSE) ||
++		    raw.header.dwType != RIM_TYPEMOUSE) {
++			return;
++		}
+ 
+-		UINT dwSize = sizeof(RAWINPUT);
+-		static RAWINPUT raw;
+-		GetRawInputData(reinterpret_cast<HRAWINPUT>(lParam), RID_INPUT, &raw, &dwSize, sizeof(RAWINPUTHEADER));
+-		if (raw_input && raw_input->base->integer) {
+-			rawinput_x_current += raw.data.mouse.lLastX;
+-			rawinput_y_current += raw.data.mouse.lLastY;
++		const RAWMOUSE& mouse = raw.data.mouse;
++		if (mouse.usFlags & MOUSE_MOVE_ABSOLUTE) {
++			// The existing cursor path handles absolute pointing devices.
++			// Their normalized screen coordinates are not movement deltas.
++			ClearRawMotion();
++			absolute_cursor = true;
++		} else if (mouse.lLastX || mouse.lLastY) {
++			absolute_cursor = false;
++			pending_x += mouse.lLastX;
++			pending_y += mouse.lLastY;
+ 		}
+ 	}
+ 
+@@ -86,7 +99,12 @@ namespace rinput {
+ 		{
+ 		case WM_INPUT:
+ 			WM_INPUT_process(lParam);
+-			return true;
++			return DefWindowProcA(hWnd, uMsg, wParam, lParam);
++
++		case WM_KILLFOCUS:
++			// Keep the last pointer mode while the tablet is stationary.
++			ClearRawMotion();
++			break;
+ 
+ 		case WM_CREATE:
+ 			//SetWindowLong(hWnd, GWL_STYLE, GetWindowLong(hWnd, GWL_STYLE) | WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
+@@ -115,12 +133,9 @@ namespace rinput {
+ 
+ 		if (!pattern.empty()) {
+ 			static auto clear_rawinput = safetyhook::create_mid(pattern.get_first(), [](SafetyHookContext& ctx) {
+-				rawinput_x_current = 0;
+-				rawinput_y_current = 0;
+-				rawinput_x_old = 0;
+-				rawinput_y_old = 0;
++				ClearRawMotion();
+ 				});
+ 		}
+ 
+ 	}
+-}
+\ No newline at end of file
++}
+-- 
+2.56.1
+
+
+From 1dc413dbc81faef42265f7e6dc5cb7c7270edb31 Mon Sep 17 00:00:00 2001
+From: benjarogit <sanny.cue@gmail.com>
+Date: Mon, 30 Nov 2026 02:08:18 +0100
+Subject: [PATCH 2/2] Preserve the window procedure pointer type when patching
+
+---
+ src/rinput.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/rinput.cpp b/src/rinput.cpp
+index f5bf045a..a9f8c0a2 100644
+--- a/src/rinput.cpp
++++ b/src/rinput.cpp
+@@ -121,7 +121,7 @@ namespace rinput {
+ 
+ 		printf("MainWndProc_addr %p stub_MainWndProc %p\n", &MainWndProc_addr, stub_MainWndProc);
+ 		Memory::VP::Read(exe(0x454992 + 1, 0x46BF01 + 1), MainWndProc_addr);
+-		Memory::VP::Patch<void*>(exe(0x454992 + 1, 0x46BF01 + 1), stub_MainWndProc);
++		Memory::VP::Patch(exe(0x454992 + 1, 0x46BF01 + 1), &stub_MainWndProc);
+ 
+ 		auto pattern = hook::pattern("8B 15 ? ? ? ? 51 52 FF 15 ? ? ? ? 8B 0D ? ? ? ? ? ? ? 8B 15");
+ 		if (!pattern.empty()) {
+-- 
+2.56.1
+

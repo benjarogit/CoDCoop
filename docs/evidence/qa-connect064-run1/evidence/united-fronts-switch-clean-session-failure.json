@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-28",
+  "transaction": 50461114,
+  "error": "Switch did not reach United Fronts with two players",
+  "stages": [
+    [
+      "sp_improved",
+      "pathfinder",
+      "prepare",
+      2
+    ],
+    [
+      "sp_improved",
+      "pathfinder",
+      "commit",
+      2
+    ],
+    [
+      "sp_improved",
+      "pathfinder",
+      null,
+      2
+    ],
+    [
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "",
+      "nomap",
+      null,
+      0
+    ],
+    [
+      "united_fronts",
+      "training",
+      null,
+      0
+    ]
+  ],
+  "runtime": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 38824556,
+    "map": "training",
+    "mainline_finished": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "request": {},
+  "windows_guest_commit": {
+    "transaction": 50461114,
+    "players": 2,
+    "variant": "united_fronts",
+    "map": "training"
+  },
+  "pathfinder_transition_save_bytes": 59675,
+  "windows_first_launch_error": "OpenGL could not be loaded",
+  "windows_recovery_attempts": [
+    {
+      "mode": "windowed configuration file",
+      "result": "same OpenGL error"
+    },
+    {
+      "mode": "explicit r_fullscreen=0 and r_mode=3",
+      "result": "same OpenGL error"
+    },
+    {
+      "mode": "explicit r_fullscreen=0, r_mode=3 and r_allowSoftwareGL=1",
+      "result": "same OpenGL error"
+    }
+  ]
+}

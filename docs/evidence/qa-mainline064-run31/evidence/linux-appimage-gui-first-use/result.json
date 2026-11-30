@@ -1,0 +1,23 @@
+{
+  "setup_window": [
+    1318,
+    704
+  ],
+  "clicked_install": true,
+  "setup_completion_shown": true,
+  "opened_exact_launcher": true,
+  "launcher_screenshot_sha256": "08cd80772d6e1381a94c0bed1c3460108f189b52f6d0cb12860af4faba68747f",
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "artifact_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "display": [
+    1366,
+    768
+  ],
+  "qt_scale": 2,
+  "language": "de",
+  "personal_test_files": 2,
+  "shortcut_written": true,
+  "temporary_removed": true,
+  "passed": true
+}

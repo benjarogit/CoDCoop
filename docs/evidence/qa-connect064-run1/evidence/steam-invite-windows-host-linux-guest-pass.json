@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-28",
+  "method": "Manual host-sent Steam invitation, guest game open",
+  "invite_observation": "user confirmed the separate Windows-to-Linux invite",
+  "windows_host": {
+    "map": "pathfinder",
+    "live_players": 2,
+    "tailscale": "Stopped"
+  },
+  "linux_guest": {
+    "map": "pathfinder",
+    "joined": true,
+    "slot": 1,
+    "rich_presence_callback": "16:59:06.888",
+    "joined_at": "16:59:23.049",
+    "tailscale": "Stopped"
+  }
+}

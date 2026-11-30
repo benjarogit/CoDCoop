@@ -1,0 +1,9 @@
+{
+  "correct_package_run": 19,
+  "original_report_label": 13,
+  "original_report_label_came_from_copied_test_code": true,
+  "actual_graph": "428bbb6a67781b33ffb95d53833aae7c341c1aef68ff3fd7d6b7c2bb816f9765",
+  "actual_core": "d22de680bf8150a15dd81430ca691ccdb3e5e4f01c04f800e4524c6c8a46ec42",
+  "observed_both_players_in_credits": true,
+  "raw_report_left_intact": true
+}

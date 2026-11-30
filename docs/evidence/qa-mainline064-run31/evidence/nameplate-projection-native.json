@@ -1,0 +1,16 @@
+{
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "scope": "Native projection, range cutoff, interpolated scale, invalid coordinates, widescreen and inset viewport unit assertions",
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "input_sha256": {
+    "src/teammate_nameplate.h": "06991ae238a69bb2170d86ff9ad18a34b28b85ab3f123c33e005d1a144fd12ff",
+    "tests/test_teammate_nameplate.cpp": "0c2c02b4a9c2fb58b20a79a69b978b527eccf2d55b4785248a5581ef211bf968"
+  },
+  "geometry_driver_sha256": "53610eb466429287bdd6a6eda7cf79c5bd921fc0fb75ab1687e9907918e5d023",
+  "temporary_removed": true,
+  "passed": true
+}

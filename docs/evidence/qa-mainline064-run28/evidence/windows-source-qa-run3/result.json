@@ -1,0 +1,38 @@
+{
+  "commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "source_archive_sha256": "47ca6ecb5dbfc984961f4a625f063681a2ab71bf11b686ed89af55fcc6959f9c",
+  "selected_git_paths": [
+    ".github",
+    "AGENTS.md",
+    "README.md",
+    "README.de.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "build.bat",
+    "build.sh",
+    "campaign_patches",
+    "content",
+    "docs",
+    "installer",
+    "site",
+    "src",
+    "tests",
+    "third_party",
+    "tools",
+    "ui"
+  ],
+  "test_overlays": {
+    "tests/test_launch_difficulty.py": "16796713ea5845f304111070e091c0ab8152fbcb875c58f04bdbea1230b78bb9",
+    "tests/test_launch_gui.py": "ae278195b5fc21214e5de1c0242e91186ebf3c1f22af3b0f4856d8a10341f75c",
+    "tests/test_qa_ui_languages.py": "79ba3fbd9c351ceb5cbdf151844611a58368e5239abe8860bb3e5a85a6066577",
+    "tests/test_party_native_bridge.py": "e340f615529a44228927ac9c8262249b3446c6dcfeb4fee8191d919e4b210079"
+  },
+  "scope": "Candidate source plus four working-tree test fixes on Windows 11 QEMU with isolated embedded Python 3.11. Hosted CI and native probe binaries are separate.",
+  "Python": "3.11.9 6.12.0 50.0.2",
+  "ExitCode": 0,
+  "ExactArchive": true,
+  "temporary_removed": true,
+  "test_count": 459,
+  "skipped": 64,
+  "passed": true
+}

@@ -1,0 +1,18 @@
+{
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "scope": "Exact Linux launcher started without a variant, private Xvfb, fresh preferences",
+  "checks": {
+    "en": {
+      "default_campaign": "CoDCoop campaign",
+      "fallback_entry": "United Fronts",
+      "chapter_visible_only_after_expanding": true
+    },
+    "de": {
+      "default_campaign": "CoDCoop-Kampagne",
+      "fallback_entry": "United Fronts",
+      "chapter_visible_only_after_expanding": true
+    }
+  },
+  "passed": true
+}

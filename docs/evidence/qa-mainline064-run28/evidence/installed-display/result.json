@@ -1,0 +1,132 @@
+{
+  "candidate": 28,
+  "scope": "Installed Linux/Wine Pathfinder, private Xvfb, renderer and persisted config checks. Physical monitors and visual layout are separate.",
+  "results": {
+    "800x600": {
+      "ok": true,
+      "mode": "800x600",
+      "display_mode": "windowed",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 28.67,
+      "requested_mode_in_renderer": true,
+      "saved_config_retained": true,
+      "normal_exit": true,
+      "driver_exit": 0
+    },
+    "800x600-restart": {
+      "ok": true,
+      "mode": "800x600",
+      "display_mode": "windowed",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": true,
+      "ready_seconds": 13.6,
+      "requested_mode_in_renderer": true,
+      "saved_config_retained": true,
+      "normal_exit": true,
+      "driver_exit": 0
+    },
+    "1920x1080": {
+      "ok": true,
+      "mode": "1920x1080",
+      "display_mode": "windowed",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 18.14,
+      "requested_mode_in_renderer": true,
+      "saved_config_retained": true,
+      "normal_exit": true,
+      "driver_exit": 0
+    },
+    "1920x1200": {
+      "ok": true,
+      "mode": "1920x1200",
+      "display_mode": "windowed",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 70.47,
+      "requested_mode_in_renderer": true,
+      "saved_config_retained": true,
+      "normal_exit": true,
+      "driver_exit": 0
+    },
+    "2560x1440": {
+      "ok": true,
+      "mode": "2560x1440",
+      "display_mode": "windowed",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 113.37,
+      "requested_mode_in_renderer": true,
+      "saved_config_retained": true,
+      "normal_exit": true,
+      "driver_exit": 0
+    },
+    "3440x1440": {
+      "ok": true,
+      "mode": "3440x1440",
+      "display_mode": "windowed",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 124.91,
+      "requested_mode_in_renderer": true,
+      "saved_config_retained": true,
+      "normal_exit": true,
+      "driver_exit": 0
+    },
+    "3840x2160": {
+      "ok": false,
+      "mode": "3840x2160",
+      "display_mode": "windowed",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": false,
+      "error": "Pathfinder did not reach the renderer",
+      "driver_exit": 1
+    },
+    "5120x1440": {
+      "ok": true,
+      "mode": "5120x1440",
+      "display_mode": "windowed",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 137.6,
+      "requested_mode_in_renderer": true,
+      "saved_config_retained": true,
+      "normal_exit": true,
+      "driver_exit": 0
+    },
+    "1920x1080-fullscreen": {
+      "ok": false,
+      "mode": "1920x1080",
+      "display_mode": "fullscreen",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": false,
+      "error": "Blocking engine modal appeared",
+      "driver_exit": 1
+    },
+    "1920x1080-borderless": {
+      "ok": true,
+      "mode": "1920x1080",
+      "display_mode": "borderless",
+      "graph": "b8cd51af7b6dcf395fa8fa6768fe8be39a86287b14b3175a22b4ca3250710891",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 19.63,
+      "borderless_window_style": {
+        "style": 2483027968,
+        "caption": false,
+        "thick_frame": false,
+        "width": 1920,
+        "height": 1080
+      },
+      "borderless_cvar_retained": true,
+      "requested_mode_in_renderer": true,
+      "saved_config_retained": true,
+      "normal_exit": true,
+      "driver_exit": 0
+    }
+  },
+  "commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "appimage_sha256": "1b523e630c910e0d636134d33a483ea204604a12c507a4c2b8e916750c0e4ba1",
+  "temporary_removed": true,
+  "passed": false
+}

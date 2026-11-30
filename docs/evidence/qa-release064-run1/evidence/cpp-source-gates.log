@@ -1,0 +1,124 @@
+test_suite_protocol
+protocol negative cases: PASS
+test_anim_fragments
+fragmentation, loss, reorder, duplicates, stale frames and bounds: PASS
+test_cinematics
+script cinematic origin, command safety, forwarding, role and VM lifetime: PASS
+test_patch_ownership
+owned relative jumps and explicit-versus-temporary party departure: PASS
+test_pregame_gate
+stable native readiness, late-pause retry, world reset, user pause and retry bounds: PASS
+test_host_rules
+test_archive_rules
+test_reload_delivery
+test_qa_renderer_preload
+test_qa_deferred_models
+test_tree_ownership
+test_mt_epoch
+test_qa_dobj_mapping_barrier
+test_world_wire
+test_host_body_ownership
+tests/test_host_body_ownership.cpp: In function ‘int main()’:
+tests/test_host_body_ownership.cpp:6:56: warning: missing initializer for member ‘host_body_owner::Record::heap’ [-Wmissing-field-initializers]
+    6 |     Record r{MT_BASE+8*2048,0x123456,2,2048,9494,1185,1};
+      |                                                        ^
+test_host_body_policy
+test_peer_inventory
+test_peer_pose
+test_party_native_bridge
+In file included from tests/../src/party_native_bridge.h:2,
+                 from tests/../src/party_native_bridge_plan.h:2,
+                 from tests/test_party_native_bridge.cpp:1:
+tests/../src/party_native_bridge_json.h: In member function ‘bool party_native_json::Parser::Text(std::string&)’:
+tests/../src/party_native_bridge_json.h:32:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   32 |   if(p==end||*p++!='"')return false;out.clear();
+      |   ^~
+tests/../src/party_native_bridge_json.h:32:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   32 |   if(p==end||*p++!='"')return false;out.clear();
+      |                                     ^~~
+tests/../src/party_native_bridge_json.h:38:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   38 |     if(p==end)return false;c=(unsigned char)*p++;
+      |     ^~
+tests/../src/party_native_bridge_json.h:38:28: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   38 |     if(p==end)return false;c=(unsigned char)*p++;
+      |                            ^
+tests/../src/party_native_bridge_json.h:44:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   44 |    if(out.size()==MAX_STRING)return false;out.push_back((char)c);
+      |    ^~
+tests/../src/party_native_bridge_json.h:44:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   44 |    if(out.size()==MAX_STRING)return false;out.push_back((char)c);
+      |                                           ^~~
+tests/../src/party_native_bridge_json.h: In member function ‘bool party_native_json::Parser::Read(party_native_json::Value&, unsigned int)’:
+tests/../src/party_native_bridge_json.h:59:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   59 |   if(*p<'0'||*p>'9')return false;bool zero=*p=='0';
+      |   ^~
+tests/../src/party_native_bridge_json.h:59:34: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   59 |   if(*p<'0'||*p>'9')return false;bool zero=*p=='0';
+      |                                  ^~~~
+tests/../src/party_native_bridge_json.h:63:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   63 |   if(v.negative&&!v.integer)v.negative=false;return true;
+      |   ^~
+tests/../src/party_native_bridge_json.h:63:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   63 |   if(v.negative&&!v.integer)v.negative=false;return true;
+      |                                              ^~~~~~
+tests/../src/party_native_bridge.h: In function ‘bool party_native_bridge::Valid(const Roster&)’:
+tests/../src/party_native_bridge.h:34:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   34 |  if(!r.count||r.count>PLAYERS)return false;unsigned mask=0;
+      |  ^~
+tests/../src/party_native_bridge.h:34:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   34 |  if(!r.count||r.count>PLAYERS)return false;unsigned mask=0;
+      |                                            ^~~~~~~~
+tests/../src/party_native_bridge.h: In function ‘bool party_native_bridge::ParseEndpoint(const std::string&, Endpoint&)’:
+tests/../src/party_native_bridge.h:80:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   80 |  if(s.empty()||s.size()>21)return false;size_t p=0;uint32_t address=0,port=0;
+      |  ^~
+tests/../src/party_native_bridge.h:80:41: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   80 |  if(s.empty()||s.size()>21)return false;size_t p=0;uint32_t address=0,port=0;
+      |                                         ^~~~~~
+tests/../src/party_native_bridge.h: In function ‘bool party_native_bridge::ChallengeJson(const Challenge&, party_native_json::Value&)’:
+tests/../src/party_native_bridge.h:91:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   91 |  if(!Valid(c))return false;using V=party_native_json::Value;auto v=ContextJson(c.context);
+      |  ^~
+tests/../src/party_native_bridge.h:91:28: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   91 |  if(!Valid(c))return false;using V=party_native_json::Value;auto v=ContextJson(c.context);
+      |                            ^~~~~
+tests/../src/party_native_bridge.h: In function ‘bool party_native_bridge::ReadHexNumber(const party_native_json::Value*, unsigned int, uint64_t&)’:
+tests/../src/party_native_bridge.h:121:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  121 |  if(!v||v->kind!=party_native_json::Value::String||v->string.size()!=digits||!Hex(v->string.c_str(),digits,true))return false;uint64_t n=0;for(char c:v->string)n=(n<<4)|(c<='9'?c-'0':c-'a'+10);out=n;return true;
+      |  ^~
+tests/../src/party_native_bridge.h:121:127: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  121 |  if(!v||v->kind!=party_native_json::Value::String||v->string.size()!=digits||!Hex(v->string.c_str(),digits,true))return false;uint64_t n=0;for(char c:v->string)n=(n<<4)|(c<='9'?c-'0':c-'a'+10);out=n;return true;
+      |                                                                                                                               ^~~~~~~~
+tests/../src/party_native_bridge_plan.h: In function ‘bool party_native_bridge::ParsePlan(const std::string&, const Hex64&, const Hex64&, Hash, VerifyCatalogAndUnion, Plan&)’:
+tests/../src/party_native_bridge_plan.h:35:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   35 |   if(!Keys(member,{"guid","slot"})||!ReadHex(member.Find("guid"),p.roster.member[i].guid)||!Unsigned(member.Find("slot"),3,slot))return false;p.roster.member[i].slot=(uint8_t)slot;
+      |   ^~
+tests/../src/party_native_bridge_plan.h:35:143: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   35 |   if(!Keys(member,{"guid","slot"})||!ReadHex(member.Find("guid"),p.roster.member[i].guid)||!Unsigned(member.Find("slot"),3,slot))return false;p.roster.member[i].slot=(uint8_t)slot;
+      |                                                                                                                                               ^
+tests/../src/party_native_bridge_plan.h:63:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   63 |  if(!verify(p,*world,*plan))return false;out=p;return true;
+      |  ^~
+tests/../src/party_native_bridge_plan.h:63:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   63 |  if(!verify(p,*world,*plan))return false;out=p;return true;
+      |                                          ^~~
+test_peer_vitals
+test_save_provenance
+test_spawn_ticket
+test_weapon_selection
+test_asset_bootstrap
+test_resource_bootstrap_state
+test_resource_mapping_barrier
+test_resource_model_shadow
+test_first_use_resources
+first-use POD/caller/cache/binding/contract/peer lifecycle PASS; Store=58248 bytes
+test_resource_approval_save
+canonical 259 bytes SHA256 9607056233120768983bddeb8bb7c51eec9fd6fc81c7eba40a550fa6860c0375
+resource approval SAVE manifest canonical codec/actual SHA256/context/fresh-only PASS
+test_inventory_preservation
+test_saved_remote_patch
+test_actor_eligibility
+test_input_frame_clock
+test_saved_ghost_cleanup
+test_near_body_draw
+35/35 C++ fixture gates passed

@@ -1,0 +1,17 @@
+{
+  "baseline": 21,
+  "candidate": 22,
+  "changed_inputs": [
+    "content/variants.json",
+    "src/core.cpp",
+    "tools/build_coop_localization.py",
+    "tools/stage_suite.py",
+    "ui/coop_button.menu",
+    "ui/coop_popmenu.menu"
+  ],
+  "files": 276,
+  "manifests": {
+    "baseline": "d86bdde8e6603c88d0a48c3f13ca015484b3cf49d175e2d78998a5d9a213d484",
+    "current": "31e95a67151de53c91f63774543fdc95018bc6db136fdfd7ec0d883b1d12f2ac"
+  }
+}

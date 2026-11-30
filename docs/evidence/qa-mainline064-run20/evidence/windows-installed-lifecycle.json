@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "validatedVariants": [
+    "cod1",
+    "sp_improved",
+    "united_fronts",
+    "uo"
+  ],
+  "originalHashes": 36,
+  "personalHashes": 2,
+  "previewReadOnly": true,
+  "managedShortcutsRemoved": true,
+  "setupSha": "f83b62595029ff37e1b2b7d3f0695974a731e532562b3e18ee5a51e83ca5f6aa",
+  "originalShortcutRestored": true,
+  "temporaryRemoved": true
+}

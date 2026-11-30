@@ -1,0 +1,27 @@
+{
+  "candidate": 22,
+  "appimage_sha256": "14b860ac32eb4f92cd4082e5c34f3dea73ecf7c9843e9be54e505f3953e3fdfe",
+  "setup_program_sha256": "0e7f23c52460484a79c4e4498f913bc13f43ca062fbb20a4ec443b29c52fd8c0",
+  "scope": "Native Linux setup first page, private Xvfb and controlled example directory",
+  "captures": {
+    "en": {
+      "file": "setup-linux-folder-en.png",
+      "sha256": "53716d111653edde3f586db03e743317b401681b2657628a7677ad1151192600",
+      "screen": [
+        1366,
+        768
+      ],
+      "scale": 1
+    },
+    "de": {
+      "file": "setup-linux-folder-de.png",
+      "sha256": "56e81868abfa98517455306ad021f67a3170d6686ae15db7ec8cceda14d5ba8b",
+      "screen": [
+        1366,
+        768
+      ],
+      "scale": 1
+    }
+  },
+  "temporary_removed": true
+}

@@ -1,0 +1,1 @@
+Read-only transient HTTP retry, rejection of permanent HTTP errors, and fresh paired state after observer outage passed.

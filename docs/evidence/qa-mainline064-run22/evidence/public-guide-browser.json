@@ -1,0 +1,33 @@
+{
+  "candidate": 22,
+  "scope": "Current locally generated guides, headless Chromium",
+  "cases": [
+    {
+      "language": "de",
+      "targetHash": "#2-der-launcher-meldet-ge%C3%A4nderte-dateien",
+      "clipboardExact": true,
+      "screenshotDialog": "Bildbetrachter",
+      "decodedPixels": [
+        980,
+        465
+      ],
+      "screenshot": "public-guide-viewer-de.png",
+      "focusRestored": true
+    },
+    {
+      "language": "en",
+      "targetHash": "#2-the-launcher-says-the-files-changed",
+      "clipboardExact": true,
+      "screenshotDialog": "Image viewer",
+      "decodedPixels": [
+        980,
+        465
+      ],
+      "screenshot": "public-guide-viewer-en.png",
+      "focusRestored": true
+    }
+  ],
+  "chromium": "Chrome/158.0.8127.88",
+  "ok": true,
+  "temporary_removed": true
+}

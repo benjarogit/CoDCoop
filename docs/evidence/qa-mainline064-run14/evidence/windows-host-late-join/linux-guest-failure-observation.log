@@ -1,0 +1,17 @@
+Candidate 14, original installed Linux launcher. Excerpts from the live QA
+logs read before the retry overwrote the fixture's logs.
+
+mixed-linux-guest.log:
+{"phase": "matching_host_chapter", "variant": "united_fronts"}
+
+codcoop_join.log:
+18:39:02.299 Resource bootstrap: SHA verified serial=1 models=265 weapons=119 BEFORE native map load
+18:39:02.324 joiner: el host esta en grave, lo cargo y vuelvo a entrar
+18:39:02.325 Resource bootstrap: verified transfer permits native map grave serial=1
+18:39:04.809 Resource bootstrap: native item/alt registration completed before GSC start serial=1
+
+UnitedFronts/console.log:
+134217728 bytes total hunk
+134074294 total hunk in use
+
+Private display capture: linux-guest-stall.png.

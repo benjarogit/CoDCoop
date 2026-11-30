@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "setup": "0b724c12684b1e23637c45fd7c50c2ed8678032e5af11d836a2c01d7441ba81c",
+  "platform": "Microsoft Windows NT 10.0.26300.0",
+  "transactions": 2,
+  "previewReadOnly": true,
+  "personalFilesRetained": 2,
+  "state": "uninstalled",
+  "temporary_removed": true
+}

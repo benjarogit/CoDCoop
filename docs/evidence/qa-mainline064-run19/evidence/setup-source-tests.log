@@ -1,0 +1,117 @@
+test_embedded_campaigns_cannot_skip_missing_required_suite_patches (test_installer_suite.BaseCompletenessTests.test_embedded_campaigns_cannot_skip_missing_required_suite_patches) ... CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmp0tvcngns/game
+Overlay: /tmp/tmp0tvcngns/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Required suite patch missing or changed in payload: Main/zzz_patch.pk3. Rebuild or download the complete matching suite payload.
+CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmp3bqet34v/game
+Overlay: /tmp/tmp3bqet34v/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Required suite patch missing or changed in payload: Main/zzz_patch.pk3. Rebuild or download the complete matching suite payload.
+ok
+test_missing_original_mission_data_aborts_before_any_mutation (test_installer_suite.BaseCompletenessTests.test_missing_original_mission_data_aborts_before_any_mutation) ... CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpraopzbxv/game
+Overlay: /tmp/tmpraopzbxv/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+INSTALLATION FAILED: Original CoD campaign content is missing: Main/pak4.pk3. Restore your complete owned CoD 1.5 installation or use a verified full suite payload; the UO Ready ZIP does not contain this base game data.
+ok
+test_only_known_invalid_placeholder_is_removed_and_backed_up (test_installer_suite.BaseCompletenessTests.test_only_known_invalid_placeholder_is_removed_and_backed_up) ...   removed known invalid one-byte pakb placeholder (backed up)
+ok
+test_suite_patch_preflight_checks_actual_pin_even_when_file_exists (test_installer_suite.BaseCompletenessTests.test_suite_patch_preflight_checks_actual_pin_even_when_file_exists) ... ok
+test_config_encoding_failure_leaves_existing_bytes_and_legacy_punctuation (test_installer_suite.DiscoveryTests.test_config_encoding_failure_leaves_existing_bytes_and_legacy_punctuation) ... ok
+test_configure_applies_resolution_to_all_uo_campaign_profiles (test_installer_suite.DiscoveryTests.test_configure_applies_resolution_to_all_uo_campaign_profiles) ...   Einstellungen: 3440x1440, Vollbild, FOV 112 (Hor+), hoch, Name "Player"
+  PCGamingWiki-Fixes: Intro aus, Multicore, maxfps 125, hunkmegs 256,
+                      kein Maus-Lag, korrekte Helligkeit nach Alt+Tab
+ok
+test_discovery_labels_valid_games_by_source (test_installer_suite.DiscoveryTests.test_discovery_labels_valid_games_by_source) ... ok
+test_manual_selection_requires_original_game_data (test_installer_suite.DiscoveryTests.test_manual_selection_requires_original_game_data) ... ok
+test_setup_validates_the_legacy_player_name_before_writing (test_installer_suite.DiscoveryTests.test_setup_validates_the_legacy_player_name_before_writing) ... ok
+test_archive_cannot_escape_destination (test_installer_suite.InstallerTests.test_archive_cannot_escape_destination) ... Extracting bad.zip
+ok
+test_backup_directory_cannot_escape_game (test_installer_suite.InstallerTests.test_backup_directory_cannot_escape_game) ... ok
+test_completed_transaction_can_be_rolled_back_later (test_installer_suite.InstallerTests.test_completed_transaction_can_be_rolled_back_later) ...   installed  ddraw.dll
+Installation restored from backup: 20261129-195359-1095223-1795978439871565544
+  installed  ddraw.dll
+Installation restored from backup: 20261129-195359-1095223-1795978439873092041
+ok
+test_each_completed_transaction_records_before_and_after_digests (test_installer_suite.InstallerTests.test_each_completed_transaction_records_before_and_after_digests) ... ok
+test_existing_personal_files_are_preserved (test_installer_suite.InstallerTests.test_existing_personal_files_are_preserved) ...   preserved  Main/config.cfg
+  preserved  uo/config_mp.cfg
+  preserved  sp_improved/uoconfig.cfg
+  preserved  uo/save/test.svg
+ok
+test_incomplete_install_rolls_back_and_reports_failure (test_installer_suite.InstallerTests.test_incomplete_install_rolls_back_and_reports_failure) ... CoDCoop setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmpacv3wkme/game
+Overlay: /tmp/tmpacv3wkme/payload
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 3
+CoD-Coop-Launcher
+  installed  coop/launcher/CoD-Coop-Launcher
+Checking and copying Co-op files · file 2 / 3
+variants.json
+  installed  coop/variants.json
+Checking and copying Co-op files · file 3 / 3
+ddraw.dll
+  installed  ddraw.dll
+Verifying the installation
+INSTALLATION FAILED: full-suite validation failed; no successful installation receipt was accepted
+Restoring files changed by this attempt.
+ok
+test_lowercase_main_reuses_existing_settings (test_installer_suite.InstallerTests.test_lowercase_main_reuses_existing_settings) ...   preserved  Main/config.cfg
+ok
+test_package_does_not_import_foreign_saves_or_configs (test_installer_suite.InstallerTests.test_package_does_not_import_foreign_saves_or_configs) ...   skipped package personal file  Main/config.cfg
+  skipped package personal file  uo/save/autosave.svg
+ok
+test_path_traversal_and_external_symlink_are_rejected (test_installer_suite.InstallerTests.test_path_traversal_and_external_symlink_are_rejected) ... ok
+test_public_rollback_allows_normal_launcher_cache_and_profile_changes (test_installer_suite.InstallerTests.test_public_rollback_allows_normal_launcher_cache_and_profile_changes) ... Installation restored from backup: 20261129-195359-1095223-1795978439883846794
+ok
+test_public_rollback_does_not_follow_a_changed_destination (test_installer_suite.InstallerTests.test_public_rollback_does_not_follow_a_changed_destination) ... ok
+test_public_rollback_preserves_later_personal_settings (test_installer_suite.InstallerTests.test_public_rollback_preserves_later_personal_settings) ... Installation restored from backup: 20261129-195359-1095223-1795978439886702944
+ok
+test_public_rollback_refuses_changed_files_and_backups (test_installer_suite.InstallerTests.test_public_rollback_refuses_changed_files_and_backups) ... ok
+test_public_rollback_rejects_duplicate_destinations_before_restoring (test_installer_suite.InstallerTests.test_public_rollback_rejects_duplicate_destinations_before_restoring) ... ok
+test_resume_appends_only_at_verified_offset (test_installer_suite.InstallerTests.test_resume_appends_only_at_verified_offset) ... Downloading asset.zip  0.0 / 0.0 MiB (36%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+ok
+test_rollback_removes_only_the_managed_application_icon (test_installer_suite.InstallerTests.test_rollback_removes_only_the_managed_application_icon) ... CoDCoop added to the application menu.
+Installation restored from backup: 20261129-195359-1095223-1795978439892512401
+CoDCoop added to the application menu.
+Installation restored from backup: 20261129-195359-1095223-1795978439894899783
+CoDCoop added to the application menu.
+Installation restored from backup: 20261129-195359-1095223-1795978439897750227
+ok
+test_same_size_file_is_replaced_and_rollback_restores_original (test_installer_suite.InstallerTests.test_same_size_file_is_replaced_and_rollback_restores_original) ...   installed  ddraw.dll
+  installed  new.dll
+ok
+test_server_ignoring_range_replaces_partial (test_installer_suite.InstallerTests.test_server_ignoring_range_replaces_partial) ... Downloading asset.zip  0.0 / 0.0 MiB (31%)
+Downloading asset.zip  0.0 / 0.0 MiB (0%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+ok
+test_uninstall_checks_both_updates_and_restores_original_files (test_installer_suite.InstallerTests.test_uninstall_checks_both_updates_and_restores_original_files) ... CoDCoop added to the application menu.
+Uninstall would restore or remove 4 managed files. Personal files stay in place.
+CoDCoop removed. Original files, personal settings and saves were retained.
+ok
+test_uninstall_recovers_files_after_a_restore_error (test_installer_suite.InstallerTests.test_uninstall_recovers_files_after_a_restore_error) ... ok
+test_uninstall_rejects_edits_between_updates_before_removing_files (test_installer_suite.InstallerTests.test_uninstall_rejects_edits_between_updates_before_removing_files) ... ok
+test_upgrade_retires_only_unchanged_publisher_owned_overlays (test_installer_suite.InstallerTests.test_upgrade_retires_only_unchanged_publisher_owned_overlays) ...   retired previous owned file  sp_improved/pakzz_codcoop.pk3
+ok
+test_wrong_hash_never_replaces_verified_file (test_installer_suite.InstallerTests.test_wrong_hash_never_replaces_verified_file) ... Verifying asset.zip
+Downloading asset.zip  0.0 / 0.0 MiB (0%)
+Downloading asset.zip  0.0 / 0.0 MiB (100%)
+Verifying asset.zip
+ok
+test_canonical_english_inventory_rejects_changed_source (test_installer_suite.LocalizationTests.test_canonical_english_inventory_rejects_changed_source) ... ok
+test_language_cleanup_preserves_personal_files_and_rolls_back (test_installer_suite.LocalizationTests.test_language_cleanup_preserves_personal_files_and_rolls_back) ... ok
+test_installed_resource_record_accepts_an_older_protocol (test_installer_suite.WindowsSetupResourceTests.test_installed_resource_record_accepts_an_older_protocol) ... ok
+test_staged_resource_pin_is_verified_before_compiling (test_installer_suite.WindowsSetupResourceTests.test_staged_resource_pin_is_verified_before_compiling) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.083s
+
+OK

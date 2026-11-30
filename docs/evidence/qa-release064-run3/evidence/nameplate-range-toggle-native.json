@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "source": "/mnt/daten/.codcoop-release064-linux-run3",
+  "variant": "uo",
+  "map": "training",
+  "players": 2,
+  "runner_sha256": "a1231ccc0e03164dea8cd6b78067a29446f3ba543de463475fd435c98d46586b",
+  "ui_languages": [
+    "en",
+    "en"
+  ],
+  "ui_locale_banks": [
+    {
+      "scope": "OWNED_GENERATED_QA_LOCALE_BANK_ONLY",
+      "language": "en",
+      "folder": "host",
+      "installed_path": "Main/localized_english_codcoop_ui.pk3",
+      "sha256": "a3ae7fb5ec88b2dbe24ae7e18d7b89f7d69746047764869019dedfb9e6b303de",
+      "size": 1090,
+      "installer_language_selection_verified": false,
+      "action": "generated-bank"
+    },
+    {
+      "scope": "OWNED_GENERATED_QA_LOCALE_BANK_ONLY",
+      "language": "en",
+      "folder": "join1",
+      "installed_path": "Main/localized_english_codcoop_ui.pk3",
+      "sha256": "a3ae7fb5ec88b2dbe24ae7e18d7b89f7d69746047764869019dedfb9e6b303de",
+      "size": 1090,
+      "installer_language_selection_verified": false,
+      "action": "generated-bank"
+    }
+  ],
+  "runtime_source": "/mnt/daten/.codcoop-nameplate-range-run1/reviewed-runtime",
+  "transport": "ip",
+  "network_scope": "same-host",
+  "starts_in_lobby": false,
+  "host_delay_seconds": 0,
+  "checkpoint_reloads": 0,
+  "initial_expected_players": 2,
+  "runtime": {
+    "ddraw.dll": "27e6993531cdc224aa775f535ff8b3de0c48c6e1b762d37d3f1f54a94b6c42ae",
+    "codcoop_core.dll": "82d31db8df6798f6ba5ed4cc768192c22863c8ba75d19b3fafba38809eb562a3"
+  },
+  "coverage": "Linux/Wine native two-player nameplate toggle and config smoke",
+  "scope": "targeted-native-scenario",
+  "checks": [
+    "real connected host and joiners",
+    "host and every remote user-command clock advance",
+    "both peers draw names by default",
+    "guest toggle does not affect the host",
+    "native writeconfig archives choice; exec restores it",
+    "stable observation with unallocated packet rejected",
+    "all game processes shut down cleanly"
+  ],
+  "expected_intentional_departures": [],
+  "scenario_evidence": {
+    "host_mask": 2,
+    "guest_mask": 0
+  }
+}

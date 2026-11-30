@@ -1,0 +1,48 @@
+{
+  "ok": false,
+  "build": "38c146d1",
+  "transport": "loopback QEMU UDP forwarding",
+  "host": "Windows 11 VM (Mesa llvmpipe)",
+  "guest": "Linux (Wine)",
+  "tests": [
+    "Windows host and Linux guest in Pathfinder"
+  ],
+  "before": [
+    {
+      "variant": "sp_improved",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 41860609,
+      "map": "pathfinder",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    {
+      "variant": "sp_improved",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 47662129,
+      "map": "pathfinder",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  ],
+  "cleanup_error": "S\u0000t\u0000a\u0000r\u0000t\u0000i\u0000n\u0000g\u0000 \u0000t\u0000h\u0000e\u0000 \u0000C\u0000L\u0000R\u0000 \u0000f\u0000a\u0000i\u0000l\u0000e\u0000d\u0000 \u0000w\u0000i\u0000t\u0000h\u0000 \u0000H\u0000R\u0000E\u0000S\u0000U\u0000L\u0000T\u0000 \u00008\u00000\u00000\u00000\u00004\u00000\u00000\u00005\u0000.\u0000\r\u0000\n\u0000",
+  "forward_removed": false
+}

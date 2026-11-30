@@ -1,0 +1,22 @@
+{
+  "root": "/mnt/intern-1tb/Projekte - Vibe Coding/call-of-duty-coop-mod",
+  "has_spaces": true,
+  "checks": {
+    "developer_build_help": {
+      "exit": 0,
+      "log": "relocation-developer_build_help.log"
+    },
+    "frozen_launcher_internal_cli": {
+      "exit": 0,
+      "log": "relocation-frozen_launcher_internal_cli.log"
+    },
+    "appimage_runtime_version": {
+      "exit": 0,
+      "log": "relocation-appimage_runtime_version.log"
+    },
+    "desktop_source_path": {
+      "quoted_existing_path": true
+    }
+  },
+  "passed": true
+}

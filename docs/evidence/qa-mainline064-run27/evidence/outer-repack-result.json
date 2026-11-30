@@ -1,0 +1,16 @@
+{
+  "candidate": 27,
+  "scope": "Outer archive repeat packaging using the already built Windows setup, staged suite and Linux AppDir. No compiler or bundled launcher rebuild.",
+  "artifacts": {
+    "Install-CoD-Coop-Windows-x86_64.zip": {
+      "expected": "4fdc2607a33fff79b5ceeb5c782cb6cc45351d29c6e5a4c6daed69265b07c13a",
+      "repeated": "4fdc2607a33fff79b5ceeb5c782cb6cc45351d29c6e5a4c6daed69265b07c13a",
+      "matches": true
+    },
+    "Install-CoD-Coop-Linux-x86_64.AppImage": {
+      "expected": "0f53a4129dab3e41bd4f0f3c38e2aab2a02a24b817fa46c1a0d64262ab703bd4",
+      "repeated": "0f53a4129dab3e41bd4f0f3c38e2aab2a02a24b817fa46c1a0d64262ab703bd4",
+      "matches": true
+    }
+  }
+}

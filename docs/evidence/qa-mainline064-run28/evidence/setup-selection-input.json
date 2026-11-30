@@ -1,0 +1,26 @@
+{
+  "candidate": 28,
+  "commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "setup_source_sha256": "a00d282e5306f1ff7daf1dbfc531f9dda2d0da9e9ff5e639f50c54ffa3252340",
+  "scope": "Source Qt input validation, no installation started.",
+  "inputs": {
+    "main.<locals>.FormComboBox-0": {
+      "unchanged_after_wheel": true,
+      "closed_selection": true
+    },
+    "main.<locals>.FormComboBox-1": {
+      "unchanged_after_wheel": true,
+      "closed_selection": true
+    },
+    "main.<locals>.FormComboBox-2": {
+      "unchanged_after_wheel": true,
+      "closed_selection": true
+    },
+    "main.<locals>.FormSpinBox-3": {
+      "unchanged_after_wheel": true,
+      "closed_selection": true
+    },
+    "intentional_keyboard_selection_and_fov_passed": true
+  },
+  "temporary_removed": true
+}

@@ -15,7 +15,9 @@ jobs:
           python-version: '3.12'
       - name: Repository hygiene (duplicates, leftovers, versions, guide pairs, links)
         timeout-minutes: 5
-        run: python3 tools/check-repo-hygiene.py --strict
+        run: |
+          python3 tools/check-repo-hygiene.py --strict
+          python3 tools/archive-run-evidence.py --check
   tools:
     strategy:
       fail-fast: false

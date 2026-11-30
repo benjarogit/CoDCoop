@@ -1,0 +1,26 @@
+{
+  "candidate_commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "version": "0.6.4",
+  "platforms": {
+    "linux": {
+      "version": "0.6.4",
+      "build": "b8cd51af",
+      "sha256": "3b94aa45218af461860d2b7072f5a8613ce16ef1c5c42bf28df1490cf919fce0",
+      "bytecode_python": "3.10.12",
+      "native_suite_check": "run/qa-mainline064-run28/evidence/linux-uninstall-package-suite.json"
+    },
+    "windows": {
+      "version": "0.6.4",
+      "build": "b8cd51af",
+      "sha256": "537733740c38883de8dc986f375ee854919e39a91b8437c081de1dcb8ee69b54",
+      "bytecode_python": "3.12.16",
+      "native_suite_check": "run/qa-mainline064-run27/evidence/windows-updated-suite.json"
+    }
+  },
+  "source_version_files": [
+    "content/variants.json",
+    "docs/release-0.6.4.md",
+    "CHANGELOG.md"
+  ],
+  "scope": "Frozen launcher module, staged suite manifest and lock, and native suite check output."
+}

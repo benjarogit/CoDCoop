@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "candidate": 22,
+  "files": {
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "steam_api.dll": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003",
+    "coop/suite-check.exe": "0cd064f6d495114db2def1fecbd5cded9898c92a7c77d30083781594724637a8",
+    "coop/runtime-lock.json": "afefcb2cf0545d157d40c22bc4abafecb374fbe20072f44c178b235d33bc1053"
+  }
+}

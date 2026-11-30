@@ -1,0 +1,28 @@
+{
+  "candidate": 22,
+  "scope": "Exact Windows setup binary under Wine in private Xvfb, recognized sample folder",
+  "windows_setup_sha256": "0514d6f5c22f09e3c582de32181566560de114d71b484b86d75ab2836a6ab49a",
+  "dimensions": [
+    698,
+    506
+  ],
+  "screen": [
+    1280,
+    800
+  ],
+  "pages": [
+    "folder",
+    "settings"
+  ],
+  "languages": [
+    "en",
+    "de"
+  ],
+  "captures": {
+    "setup-windows-folder-de.png": "3a8279edf470fc4f8e92d8ac637a49ccb7f265570f0e1d3316ff7e5e3258ca52",
+    "setup-windows-folder-en.png": "5bb54bba4a09a1f4b8d247fb4edef4e5019cb653db64f60101f2b94bb8be179a",
+    "setup-windows-settings-de.png": "cd4c9a96a2353a2f9fc4a79294babd8bd228163043a3b942e6280c55c3bbee0f",
+    "setup-windows-settings-en.png": "62db528e00b49a370f62bd0383f3e391f77407928f1b7d5954e026778a329545"
+  },
+  "temporary_removed": true
+}

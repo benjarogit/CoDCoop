@@ -1,0 +1,21 @@
+{
+  "commit": "633d551790227b7a1cc9a8e13e9883e5e0c38ee9",
+  "github_release_baseline": "cfb01070cea05ab7055684fa340070731026252b",
+  "dll_sha256": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d",
+  "builds": [
+    "tracked-build-run1",
+    "tracked-build-run2"
+  ],
+  "bit_identical": true,
+  "source_asset": "CoDUO-YAP-633d5517-source.zip",
+  "source_sha256": "859f1dae57253d3de993f7a240f8b481e66ccc4b430d5627f0671b7d282dad31",
+  "source_files": 63,
+  "source_matches_git_tree": true,
+  "build_driver_sha256": "e46b57e8c13d03c44002436f2a41f7df6fb605a671835bb04509d224544c32f5",
+  "patch_series_sha256": "bfad2813f814aeee8ad4ed0cbe61fb1a36615f6831fc983bb91d5eb5383489af",
+  "compile_toolchains": {
+    "clang++": "clang version 23.1.5",
+    "ld.lld": "LLD 23.1.5 (compatible with GNU linkers)",
+    "i686-w64-mingw32-g++": "i686-w64-mingw32-g++ (GCC) 16.2.0"
+  }
+}

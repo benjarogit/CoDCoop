@@ -1,0 +1,100 @@
+wine: created the configuration directory '/mnt/daten/.codcoop-wininet-run22.QqIlX1MI/wine'
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: DRI3 error: Could not get DRI3 device
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+MESA-EGL: warning: Ensure your X server supports DRI3 to get accelerated rendering
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 43: 10de:1f08, driver (null)
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+pci id for fd 44: 10de:1f08, driver (null)
+MESA-EGL: warning: egl: failed to create dri2 screen
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+MESA-EGL: warning: pci id for fd 42: 10de:1f08, driver (null)
+test_corrupt_cache_is_repaired_and_bad_checksum_never_promoted (test_installer_http.NativeDownloadHTTP.test_corrupt_cache_is_repaired_and_bad_checksum_never_promoted) ... ok
+test_ignored_range_replaces_partial_and_cache_hit_performs_no_http (test_installer_http.NativeDownloadHTTP.test_ignored_range_replaces_partial_and_cache_hit_performs_no_http) ... ok
+test_invalid_range_or_length_never_modifies_existing_partial (test_installer_http.NativeDownloadHTTP.test_invalid_range_or_length_never_modifies_existing_partial) ... ok
+test_real_disconnect_keeps_partial_then_resumes_exact_stored_offset (test_installer_http.NativeDownloadHTTP.test_real_disconnect_keeps_partial_then_resumes_exact_stored_offset) ... ok
+test_valid_segment_can_resume_again_and_unknown_length_is_hash_checked (test_installer_http.NativeDownloadHTTP.test_valid_segment_can_resume_again_and_unknown_length_is_hash_checked) ... ok
+test_corrupt_cache_is_repaired_and_bad_checksum_never_promoted (test_installer_http.PythonDownloadHTTP.test_corrupt_cache_is_repaired_and_bad_checksum_never_promoted) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+ok
+test_ignored_range_replaces_partial_and_cache_hit_performs_no_http (test_installer_http.PythonDownloadHTTP.test_ignored_range_replaces_partial_and_cache_hit_performs_no_http) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Verifying asset.zip
+ok
+test_invalid_range_or_length_never_modifies_existing_partial (test_installer_http.PythonDownloadHTTP.test_invalid_range_or_length_never_modifies_existing_partial) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+ok
+test_real_disconnect_keeps_partial_then_resumes_exact_stored_offset (test_installer_http.PythonDownloadHTTP.test_real_disconnect_keeps_partial_then_resumes_exact_stored_offset) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+ok
+test_valid_segment_can_resume_again_and_unknown_length_is_hash_checked (test_installer_http.PythonDownloadHTTP.test_valid_segment_can_resume_again_and_unknown_length_is_hash_checked) ... Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (50%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+Downloading asset.zip  0.0 / 2.0 MiB (0%)
+Downloading asset.zip  1.0 / 2.0 MiB (49%)
+Downloading asset.zip  2.0 / 2.0 MiB (99%)
+Downloading asset.zip  2.0 / 2.0 MiB (100%)
+Verifying asset.zip
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.353s
+
+OK
+XIO:  fatal IO error 2 (Datei oder Verzeichnis nicht gefunden) on X server ":99"
+      after 234 requests (220 known processed) with 0 events remaining.
+X connection to :99 broken (explicit kill or server shutdown).

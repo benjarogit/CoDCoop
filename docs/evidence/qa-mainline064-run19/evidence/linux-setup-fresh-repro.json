@@ -1,0 +1,17 @@
+{
+  "builder_image": "sha256:7753d0aff231b54e0ae31c0f512c958e97c47940171e855f21bb908c2d360b0b",
+  "separate_pyinstaller_outputs": true,
+  "suite_bundled": false,
+  "appimage_digests": [
+    "83e9f8ce57dd4ecd27f1867f0da1501183d68c2564ff9f703273ea753ec7472a",
+    "625e2d9e240e570c448c05f61f6e773f78df1b126fa28e4fda32e82ef01cec56"
+  ],
+  "identical_appimages": false,
+  "entry_count": [
+    466,
+    466
+  ],
+  "changed_appdir_entries": [
+    "usr/bin/CoDCoop-Setup/_internal/base_library.zip"
+  ]
+}

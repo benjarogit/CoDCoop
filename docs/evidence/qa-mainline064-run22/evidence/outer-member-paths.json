@@ -1,0 +1,131 @@
+{
+  "candidate": 22,
+  "scope": "Every member path in the exact outer Windows ZIP and every filesystem entry in the existing exact AppImage extraction. Filename patterns, selected private basenames, links and privileged permission bits. Does not inspect content bodies or nested proprietary archives.",
+  "artifact_sha256": {
+    "Install-CoD-Coop.exe": "0514d6f5c22f09e3c582de32181566560de114d71b484b86d75ab2836a6ab49a",
+    "Install-CoD-Coop-Linux-x86_64.AppImage": "14b860ac32eb4f92cd4082e5c34f3dea73ecf7c9843e9be54e505f3953e3fdfe",
+    "Install-CoD-Coop-Windows-x86_64.zip": "4826daf6aa2750c6981bf06c55cbaf31133d5bff886264208911a19a74388fed"
+  },
+  "results": {
+    "windows_zip": {
+      "entries": 396,
+      "flagged_paths": [],
+      "links": [],
+      "structural_issues": [],
+      "case_collisions": {}
+    },
+    "linux_extracted_appimage": {
+      "entries": 1121,
+      "flagged_paths": [],
+      "links": [
+        [
+          ".DirIcon",
+          "codcoop-setup.png"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6Core.so.6",
+          "PySide6/Qt/lib/libQt6Core.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6DBus.so.6",
+          "PySide6/Qt/lib/libQt6DBus.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6EglFSDeviceIntegration.so.6",
+          "PySide6/Qt/lib/libQt6EglFSDeviceIntegration.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6EglFsKmsSupport.so.6",
+          "PySide6/Qt/lib/libQt6EglFsKmsSupport.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6Gui.so.6",
+          "PySide6/Qt/lib/libQt6Gui.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6Network.so.6",
+          "PySide6/Qt/lib/libQt6Network.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6OpenGL.so.6",
+          "PySide6/Qt/lib/libQt6OpenGL.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6Pdf.so.6",
+          "PySide6/Qt/lib/libQt6Pdf.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6Qml.so.6",
+          "PySide6/Qt/lib/libQt6Qml.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6QmlMeta.so.6",
+          "PySide6/Qt/lib/libQt6QmlMeta.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6QmlModels.so.6",
+          "PySide6/Qt/lib/libQt6QmlModels.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6QmlWorkerScript.so.6",
+          "PySide6/Qt/lib/libQt6QmlWorkerScript.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6Quick.so.6",
+          "PySide6/Qt/lib/libQt6Quick.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6Svg.so.6",
+          "PySide6/Qt/lib/libQt6Svg.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6VirtualKeyboard.so.6",
+          "PySide6/Qt/lib/libQt6VirtualKeyboard.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6VirtualKeyboardQml.so.6",
+          "PySide6/Qt/lib/libQt6VirtualKeyboardQml.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6WaylandClient.so.6",
+          "PySide6/Qt/lib/libQt6WaylandClient.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6Widgets.so.6",
+          "PySide6/Qt/lib/libQt6Widgets.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6WlShellIntegration.so.6",
+          "PySide6/Qt/lib/libQt6WlShellIntegration.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libQt6XcbQpa.so.6",
+          "PySide6/Qt/lib/libQt6XcbQpa.so.6"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libicudata.so.73",
+          "PySide6/Qt/lib/libicudata.so.73"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libicui18n.so.73",
+          "PySide6/Qt/lib/libicui18n.so.73"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libicuuc.so.73",
+          "PySide6/Qt/lib/libicuuc.so.73"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libpyside6.abi3.so.6.12",
+          "PySide6/libpyside6.abi3.so.6.12"
+        ],
+        [
+          "usr/bin/CoDCoop-Setup/_internal/libshiboken6.abi3.so.6.12",
+          "shiboken6/libshiboken6.abi3.so.6.12"
+        ]
+      ],
+      "structural_issues": [],
+      "in_tree_resolved_links": 26
+    }
+  },
+  "ok": true
+}

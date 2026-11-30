@@ -1,0 +1,157 @@
+{
+  "artifact_sha256": {
+    "Install-CoD-Coop-Linux-x86_64.AppImage": "e2a97c8551300083d4413004e30f2cc174ce554dab27aec78e45161e7096a96a",
+    "Install-CoD-Coop-Windows-x86_64.zip": "39aca61e352833d3fe4dff191b516a58f84bcd6c347c67ed398e319c4a0410d3"
+  },
+  "candidate": 30,
+  "hygiene": {
+    "Install-CoD-Coop-Linux-x86_64.AppImage": {
+      "credential_indicator_paths": [],
+      "flagged_filenames": [],
+      "regular_entries": 921,
+      "text_configuration_files_inspected": 81
+    },
+    "Install-CoD-Coop-Windows-x86_64.zip": {
+      "credential_indicator_paths": [],
+      "flagged_filenames": [],
+      "regular_entries": 396,
+      "text_configuration_files_inspected": 79
+    }
+  },
+  "manifest_listed_full_base_archives": {
+    "Install-CoD-Coop-Linux-x86_64.AppImage": [],
+    "Install-CoD-Coop-Windows-x86_64.zip": []
+  },
+  "package_source_commit": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "redistribution_clearance": "unresolved",
+  "scope": "All regular filenames and configuration text up to 2 MiB in the two installer archives. No binaries, embedded executable resources, or nested archives scanned for credentials.",
+  "selected_third_party_files": {
+    "additional_visual_mod_archives": {
+      "bytes": 572728,
+      "files": [
+        {
+          "bytes": 544551,
+          "path": "Main/zzz_patch.pk3",
+          "sha256": "4a4f76f0a58176e8e84739740f9487556a29170f6262b4f459294414b0548c04"
+        },
+        {
+          "bytes": 28177,
+          "path": "Main/zzzzzzz_kar98k_firing_anim_fix.pk3",
+          "sha256": "a0ff833f949b2cf8d7cc76570a5e85e73d1a02fea787a6f106bedc83dac8eff8"
+        }
+      ]
+    },
+    "english_game_language_archives": {
+      "bytes": 420970806,
+      "files": [
+        {
+          "bytes": 167895169,
+          "path": "coop/languages/en/Main/localized_english_pak0.pk3",
+          "sha256": "337e86f0b1341fa6316789c8dcf0014df9c631a458b3e981e53d99815ec50779"
+        },
+        {
+          "bytes": 126070475,
+          "path": "coop/languages/en/Main/localized_english_pak1.pk3",
+          "sha256": "35aae87aa440bbb1b9b7a9620bf811fdb3614f589a3af99b04f1479f3c800415"
+        },
+        {
+          "bytes": 8501,
+          "path": "coop/languages/en/Main/localized_english_pak3.pk3",
+          "sha256": "4b388466e6aa6a6bd14e354b0a8195cda897914f3d67cda0bec4adc3bf40d9a0"
+        },
+        {
+          "bytes": 9544,
+          "path": "coop/languages/en/Main/localized_english_pak5.pk3",
+          "sha256": "d55073400da20f8a10cfdcc0e18997e56ce5a498f2e14d0756cf0bbd794d56c2"
+        },
+        {
+          "bytes": 123141455,
+          "path": "coop/languages/en/uo/localized_english_pakuo00.pk3",
+          "sha256": "38fa7e0813fb3d82c51a2809ac85ec059ef0673478a31bd237d466521bc200b0"
+        },
+        {
+          "bytes": 72866,
+          "path": "coop/languages/en/uo/localized_english_pakuo01.pk3",
+          "sha256": "fe31114cfa1e7323c6d9788642d9cd831cb47a58458b016797df23308a63ed0c"
+        },
+        {
+          "bytes": 3772796,
+          "path": "coop/languages/en/uo/localized_english_pakuo02.pk3",
+          "sha256": "dc86f634c4123a98448c876331aff56ed5c9786760a743401f3bf543f2781ca5"
+        }
+      ]
+    },
+    "original_campaign_mod_archives": {
+      "bytes": 882212798,
+      "files": [
+        {
+          "bytes": 138685803,
+          "path": "sp_improved/sp_improved_1.5.pk3",
+          "sha256": "25c1978fb48ec9324babed270be78d2f647e0d8a3e24c2415cd88aabb012e678"
+        },
+        {
+          "bytes": 743526995,
+          "path": "UnitedFronts/ZUnitedFronts_1.1_beta.pk3",
+          "sha256": "b4f6bb7d03477d7e77e5150af4ca88eeb3dee30e0f715edfa1e2338d3e9d1cbe"
+        }
+      ]
+    },
+    "original_executables_and_engine_modules": {
+      "bytes": 7136104,
+      "files": [
+        {
+          "bytes": 1716224,
+          "path": "CoDSP.exe",
+          "sha256": "c755c7da411c87039ade462a2299402c3c4ca5c4fc4f1ae5cea6e25b05c69f47"
+        },
+        {
+          "bytes": 1806336,
+          "path": "CoDUOSP.exe",
+          "sha256": "0a0c52e5aa3e15f4b7039bb22593b8b58f594db5061b4fd4e25a2b4ca3a10018"
+        },
+        {
+          "bytes": 737280,
+          "path": "gamex86.dll",
+          "sha256": "27930aa3f663d0af39a90e6956c980be1e599e0f0c98191a9fb7eaba61481577"
+        },
+        {
+          "bytes": 462848,
+          "path": "cgamex86.dll",
+          "sha256": "6e51c61f3780654cbaecdef149810ccf3ab665aaeafa5ae75a13f714abc0f29b"
+        },
+        {
+          "bytes": 253952,
+          "path": "uix86.dll",
+          "sha256": "dd0738043c287a923357afe53bf2084fda8dd121ece20fcd57828bf5d8c68a4e"
+        },
+        {
+          "bytes": 774144,
+          "path": "uo_gamex86.dll",
+          "sha256": "9fd3665ba2b67426bfd76df673d7e6575e237224bd5e86c4b979a4287bbeb32e"
+        },
+        {
+          "bytes": 520192,
+          "path": "uo_cgamex86.dll",
+          "sha256": "38f65a0dfb63b69b2029524c8a7445256bf6281bd338213c4cedff17b30e4e9b"
+        },
+        {
+          "bytes": 258048,
+          "path": "uo_uix86.dll",
+          "sha256": "dd1c36329c30a89baea4c119a8f19f0d58d52fdc81bc45df2b429d5530959513"
+        },
+        {
+          "bytes": 338944,
+          "path": "binkw32.dll",
+          "sha256": "e9d6d25157b435cf3216794a3ed1b4d8ec6b7c9815885f3bdff342db01d97715"
+        },
+        {
+          "bytes": 268136,
+          "path": "steam_api.dll",
+          "sha256": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003"
+        }
+      ]
+    }
+  },
+  "selected_unchanged_count": 21,
+  "selected_uncompressed_bytes_per_archive": 1310892436
+}

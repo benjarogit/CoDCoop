@@ -1,0 +1,19 @@
+usage: CoD-Coop-Launcher [-h] --game GAME [--variant VARIANT]
+                         [--runner RUNNER] [--host HOST] [--map MAP_NAME]
+                         {check,seal,prepare,launch}
+CoD-Coop-Launcher: error: unrecognized arguments: --quick
+Traceback (most recent call last):
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run31/test-linux-upgrade.py", line 101, in <module>
+    old_receipt_hash = validate("v063", old_lock)
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run31/test-linux-upgrade.py", line 88, in validate
+    result = subprocess.check_output([str(game / launch_name), "--internal-command", "suite", "check",
+                                      "--game", str(game), "--quick"], cwd=game, env=env, timeout=240)
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/mnt/daten/.codcoop-upgrade-063-run31.n17xugz_/coop/launcher/CoD-Coop-Launcher', '--internal-command', 'suite', 'check', '--game', '/mnt/daten/.codcoop-upgrade-063-run31.n17xugz_', '--quick']' returned non-zero exit status 2.

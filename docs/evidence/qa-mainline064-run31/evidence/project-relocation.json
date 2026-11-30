@@ -1,0 +1,14 @@
+{
+  "old_path": "/mnt/intern-1tb/.cod-work/CoDCoop",
+  "canonical_path": "/mnt/intern-1tb/Projekte - Vibe Coding/call-of-duty-coop-mod",
+  "compatibility_symlink": true,
+  "same_directory_inode": true,
+  "working_tree_status_and_git_refs_preserved": true,
+  "artifact_inodes_preserved": true,
+  "linked_yap_worktree_repaired": true,
+  "git_identity_before_and_after": {
+    "head": "44c38d1414a8fb2271cbf58f65db55cce79949f6",
+    "refs_sha256": "8b080ce3ca293618cea0e644a7f406bda88abe18bf5f1d1c6de7170591f636a7",
+    "status_sha256": "35d984aa539cbde91c830abac7df60da5324bd656fc812c27a24e600df165372"
+  }
+}

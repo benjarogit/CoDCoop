@@ -1,0 +1,7 @@
+{
+  "terminalExit": 1,
+  "testedHash": "6066fdac76616ad54ab255cf24d29ea3e55272d7254de3b482d914c241cdec2d",
+  "baselineHash": "9111847c9ed2f1afbdb513d22f2f87f60e23766ba48df60f813d22e1dcaaf431",
+  "temporary_removed": true,
+  "error": "Experimental fixture sealing timed out"
+}

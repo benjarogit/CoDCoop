@@ -1,0 +1,649 @@
+logfile opened on Sun Nov 29 11:52:38 2026
+
+      cvar set arch winnt
+...detecting CPU, found       cvar set sys_cpustring Intel Pentium III
+      cvar set sys_cpuid 35
+Intel Pentium III
+Measured CPU speed is 2.90 GHz
+System memory is 1024 MB (capped at 1 GB)
+Video card memory is 1024 MB
+Streaming SIMD Extensions (SSE) supported
+
+      cvar set username benny
+----- Client Initialization -----
+----- Initializing Renderer ----
+-------------------------------
+      cvar set cl_paused 0
+      cvar set cl_running 1
+----- Client Initialization Complete -----
+      cvar set r_uiFullScreen 1
+----- R_Init -----
+      cvar set r_colorMipLevels 0
+      cvar set r_intensity 1
+      cvar set r_fastsky 0
+      cvar set r_minEntLightIntensity 0.02
+      cvar set r_clear 0
+      cvar set cg_shadows 0
+Initializing OpenGL subsystem
+...initializing QGL
+...calling LoadLibrary( 'C:\windows\system32\opengl32.dll' ): succeeded
+...setting mode -1: 800 600 W
+      cvar set r_mode -1
+...registered window class
+      cvar set vid_xpos 0
+      cvar set vid_ypos 0
+...created window@0,0 (806x632)
+Initializing OpenGL driver
+...getting DC: succeeded
+...GLW_ChoosePFD( 32, 24, 8 )
+...224 PFDs found
+...hardware acceleration found
+...PIXELFORMAT 79 selected
+...creating GL context: succeeded
+...making context current: succeeded
+      cvar set r_optimize 1
+      cvar set r_textureMode GL_LINEAR_MIPMAP_NEAREST
+      cvar set r_lastValidRenderer llvmpipe (LLVM 23.1.5, 256 bits)
+Initializing OpenGL extensions
+...using OpenGL 1.2 draw element range
+...using OpenGL 1.3 texture add environment mode
+...using OpenGL 1.3 texture combine environment mode
+...using OpenGL 1.3 texture dot3 environment mode
+...using OpenGL 1.3 cube map textures
+...using GL_ARB_vertex_program
+...GL_NV_texture_shader not found
+...GL_NV_register_combiners not found
+...using WGL_EXT_swap_control
+...using OpenGL 1.3 multitexture
+...using GL_EXT_compiled_vertex_array
+...using OpenGL 1.2 normal rescaling
+...GL_ATI_pn_triangles not found
+      cvar set r_ati_pntriangles 0
+...using GL_ARB_vertex_buffer_object
+...using GL_NV_fog_distance
+      cvar set r_nv_fog_available 1
+...GL_NV_vertex_array_range not found
+...GL_NV_fence not found
+...GL_ATI_vertex_array_object not found
+[CoDUO-YAP] Skipping wrapped GL_ARB_FRAGMENT_SHADER because GL_NV_texture_shader or GL_NV_register_combiners or GL_ATI_fragment_shader already exists, disable r_nv_register_combiners or r_nv_texture_shader
+as for GL_ATI_FRAGMENT_SHADER use r_arb_fragment_shader_wrap_ati 2 to force wrapping it!
+...using GL_ATI_fragment_shader
+...ignoring GL_EXT_texture_filter_anisotropic
+
+GL_VENDOR: Mesa
+GL_RENDERER: llvmpipe (LLVM 23.1.5, 256 bits)
+GL_VERSION: 4.6 (Compatibility Profile) Mesa 26.3.1-arch3.5
+GL_EXTENSIONS: GL_ARB_multisample GL_EXT_abgr GL_EXT_bgra GL_EXT_blend_color GL_EXT_blend_minmax GL_EXT_blend_subtract GL_EXT_copy_texture GL_EXT_subtexture GL_EXT_texture_object GL_EXT_vertex_array GL_EXT_compiled_vertex_array GL_EXT_texture GL_EXT_texture3D GL_IBM_rasterpos_clip GL_ARB_point_parameters GL_EXT_draw_range_elements GL_EXT_packed_pixels GL_EXT_point_parameters GL_EXT_rescale_normal GL_EXT_separate_specular_color GL_EXT_texture_edge_clamp GL_SGIS_generate_mipmap GL_SGIS_texture_border_clamp GL_SGIS_texture_edge_clamp GL_SGIS_texture_lod GL_ARB_framebuffer_sRGB GL_ARB_multitexture GL_EXT_framebuffer_sRGB GL_IBM_multimode_draw_arrays GL_IBM_texture_mirrored_repeat GL_3DFX_texture_compression_FXT1 GL_ARB_texture_cube_map GL_ARB_texture_env_add GL_ARB_transpose_matrix GL_EXT_blend_func_separate GL_EXT_fog_coord GL_EXT_multi_draw_arrays GL_EXT_secondary_color GL_EXT_texture_env_add GL_EXT_texture_filter_anisotropic GL_EXT_texture_lod_bias GL_INGR_blend_func_separate GL_NV_blend_square GL_NV_light_max_exponent GL_NV_texgen_reflection GL_NV_texture_env_combine4 GL_S3_s3tc GL_SUN_multi_draw_arrays GL_ARB_texture_border_clamp GL_ARB_texture_compression GL_EXT_framebuffer_object GL_EXT_texture_compression_s3tc GL_EXT_texture_env_combine GL_EXT_texture_env_dot3 GL_MESA_window_pos GL_NV_packed_depth_stencil GL_NV_texture_rectangle GL_ARB_depth_texture GL_ARB_occlusion_query GL_ARB_shadow GL_ARB_texture_env_combine GL_ARB_texture_env_crossbar GL_ARB_texture_env_dot3 GL_ARB_texture_mirrored_repeat GL_ARB_window_pos GL_ATI_fragment_shader GL_EXT_stencil_two_side GL_EXT_texture_cube_map GL_NV_copy_depth_to_color GL_NV_depth_clamp GL_NV_fog_distance GL_NV_half_float GL_APPLE_packed_pixels GL_ARB_draw_buffers GL_ARB_fragment_program GL_ARB_fragment_shader GL_ARB_shader_objects GL_ARB_vertex_program GL_ARB_vertex_shader GL_ATI_draw_buffers GL_ATI_texture_env_combine3 GL_ATI_texture_float GL_EXT_depth_bounds_test GL_EXT_shadow_funcs GL_EXT_stencil_wrap GL_MESA_pack_invert GL_NV_primitive_restart GL_ARB_depth_clamp GL_ARB_fragment_program_shadow GL_ARB_half_float_pixel GL_ARB_occlusion_query2 GL_ARB_point_sprite GL_ARB_shading_language_100 GL_ARB_sync GL_ARB_texture_non_power_of_two GL_ARB_vertex_buffer_object GL_ATI_blend_equation_separate GL_EXT_blend_equation_separate GL_OES_read_format WGL_EXT_extensions_string WGL_EXT_swap_control 
+WGL_EXTENSIONS: WGL_ARB_create_context WGL_ARB_create_context_no_error WGL_ARB_create_context_profile WGL_ARB_extensions_string WGL_ARB_framebuffer_sRGB WGL_ARB_make_current_read WGL_ARB_multisample WGL_ARB_pbuffer WGL_ARB_pixel_format WGL_ARB_pixel_format_float WGL_ARB_render_texture WGL_ATI_pixel_format_float WGL_EXT_extensions_string WGL_EXT_framebuffer_sRGB WGL_EXT_pixel_format_packed_float WGL_EXT_swap_control WGL_EXT_swap_control_tear WGL_WINE_pixel_format_passthrough WGL_WINE_query_renderer
+GL_MAX_TEXTURE_SIZE: 8192
+GL_MAX_ACTIVE_TEXTURES_ARB: 8
+
+PIXELFORMAT: color(32-bits) Z(24-bit) stencil(8-bits)
+MODE: -1, 800 x 600 windowed hz:N/A
+GAMMA: software w/ 0 overbright bits
+CPU: Intel Pentium III
+rendering primitives: single glDrawElements
+texturemode: GL_LINEAR_MIPMAP_NEAREST
+picmip: 0
+picmip2: 0
+texture bits: 0
+multitexture: enabled
+compiled vertex arrays: enabled
+texenv add: enabled
+ATI truform: disabled
+NV distance fog: enabled
+Fog Mode: GL_EYE_RADIAL_NV
+      cvar set r_intensity 1
+Initializing Shaders
+----- finished R_Init -----
+
+------- Miles sound system initialization -------
+Attempting 44 kHz 16 bit stereo sound
+2D provider initialized at 75521368 0 85129844
+available 3D providers:
+  Aureal A3D Interactive (TM)
+  Aureal A3D 2.0 (TM)
+  DirectSound3D Software Emulation
+  DirectSound3D Hardware Support
+  DirectSound3D 7+ Software - Pan and Volume
+  DirectSound3D 7+ Software - Light HRTF
+  DirectSound3D 7+ Software - Full HRTF
+  Creative Labs EAX 3 (TM)
+  Creative Labs EAX 2 (TM)
+  Creative Labs EAX (TM)
+  RAD Game Tools RSX 3D Audio
+  Dolby Surround
+  Miles Fast 2D Positional Audio
+using 3D provider 'Miles Fast 2D Positional Audio'
+32 max 3D channels
+------- Miles successfully initialized -------
+Parsing menu file:ui/main.menu
+Parsing menu file:ui/options.menu
+Parsing menu file:ui/options_look.menu
+Parsing menu file:ui/options_move.menu
+Parsing menu file:ui/options_shoot.menu
+Parsing menu file:ui/options_misc.menu
+Parsing menu file:ui/options_graphics.menu
+Parsing menu file:ui/options_sound.menu
+Parsing menu file:ui/options_performance.menu
+Parsing menu file:ui/options_driverinfo.menu
+Parsing menu file:ui/options_credits.menu
+Parsing menu file:ui/options_control_defaults.menu
+Parsing menu file:ui/options_graphics_defaults.menu
+Parsing menu file:ui/connect.menu
+Parsing menu file:ui/quit.menu
+Parsing menu file:ui/vid_restart.menu
+Parsing menu file:ui/language_restart.menu
+Parsing menu file:ui/snd_restart.menu
+Parsing menu file:ui/rec_restart.menu
+Parsing menu file:ui/error.menu
+Parsing menu file:ui/save_load.menu
+Parsing menu file:ui/briefing.menu
+Parsing menu file:ui_mp/mods.menu
+Parsing menu file:ui/mission_select.menu
+^3WARNING: Could not translate menu string reference @Attacking Pavlov house
+Parsing menu file:ui/mission_select_difficulty_menu.menu
+Parsing menu file:ui/mission_select_uo_game_missions.menu
+Parsing menu file:ui/options_other.menu
+Parsing menu file:ui/options_yap.menu
+UI menu load time = 355 milli seconds
+Parsing menu file:ui/pregame.menu
+Parsing menu file:ui/deadscreen.menu
+Parsing menu file:ui/victoryscreen.menu
+Parsing menu file:ui/gameendscreen.menu
+UI menu load time = 76 milli seconds
+      cvar set ui_mousePitch 0
+=============================== CVAR DUMP ========================================
+      com_maxfps "30"
+
+507 total cvars
+507 cvar indexes
+=============================== END CVAR DUMP =====================================
+      cvar set cl_movieplaying 0
+      cvar set com_statmon 0
+--- Common Initialization Complete ---
+Working directory: Z:\mnt\daten\.codcoop-release064-linux-run4
+      cvar set coop_select_pathfinder_api 0
+      cvar set coop_actor_mode SOLO
+      cvar set coop_actor_0_state WAIT
+      cvar set coop_actor_0_identity solo|0|0
+      cvar set coop_actor_1_state INELIGIBLE
+      cvar set coop_actor_2_state INELIGIBLE
+      cvar set coop_actor_3_state INELIGIBLE
+      cvar set coop_actor_api 1
+      cvar set ui_coop_paused 0
+      cvar set fs_basepath /mnt/daten/.codcoop-release064-linux-run4
+      cvar set fs_homepath /mnt/daten/.codcoop-release064-linux-run4
+      cvar set fs_cdpath /mnt/daten/.codcoop-release064-linux-run4
+      cvar set fs_game sp_improved
+      cvar set com_introplayed 1
+      cvar set coop_mainline 1
+      cvar set coop_mainline_handoff 0
+      cvar set coop_mainline_finished 0
+      cvar set r_fullscreen 0
+      cvar set g_gameskill 1
+      cvar set g_player_maxhealth 600
+      cvar set coop_expected_players 1
+      cvar set r_mode -1
+      cvar set r_mode_auto 0
+      cvar set r_customwidth 800
+      cvar set r_customheight 600
+      cvar set logfile 2
+      cvar set com_maxfps 30
+      cvar set coop_draw_names 1
+      cvar set com_expectedhunkusage 96912566
+      cvar set nextmap 
+      cvar set r_uiFullScreen 1
+      cvar set cl_paused 0
+      cvar set r_intensity 1
+RE_Shutdown( 0 )
+------ Server Initialization ------
+Server: pathfinder
+Hunk_Clear: reset the hunk ok
+Current language: english
+Current search path:
+/mnt/daten/.codcoop-release064-linux-run4\sp_improved\zzzz_coop_triggers.pk3 (11 files)
+/mnt/daten/.codcoop-release064-linux-run4\sp_improved\zzzz_codcoop.pk3 (2 files)
+/mnt/daten/.codcoop-release064-linux-run4\sp_improved\zzzzzz_codcoop_mainline.pk3 (9 files)
+/mnt/daten/.codcoop-release064-linux-run4\sp_improved\sp_improved_1.5.pk3 (354 files)
+/mnt/daten/.codcoop-release064-linux-run4/sp_improved
+/mnt/daten/.codcoop-release064-linux-run4\uo\zzzz_coop_triggers.pk3 (11 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakz_coop.pk3 (1 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakuo07.pk3 (157 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakuo06_lowres.pk3 (1918 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakuo06.pk3 (12 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakuo05.pk3 (3 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakuo04.pk3 (7646 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakuo03.pk3 (2275 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakuo02.pk3 (790 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakuo01.pk3 (1657 files)
+/mnt/daten/.codcoop-release064-linux-run4\uo\pakuo00.pk3 (6233 files)
+/mnt/daten/.codcoop-release064-linux-run4/uo
+/mnt/daten/.codcoop-release064-linux-run4\main\zzz_patch.pk3 (40 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\zzzz_coop_triggers.pk3 (11 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\zzzzzzz_kar98k_firing_anim_fix.pk3 (12 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pakz_coop.pk3 (1 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\paka.pk3 (41 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pak9.pk3 (149 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pak8.pk3 (235 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pak6.pk3 (3 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pak5.pk3 (4858 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pak4.pk3 (1668 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pak3.pk3 (1992 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pak2.pk3 (694 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pak1.pk3 (2642 files)
+/mnt/daten/.codcoop-release064-linux-run4\main\pak0.pk3 (12816 files)
+/mnt/daten/.codcoop-release064-linux-run4/main
+/mnt/daten/.codcoop-release064-linux-run4\uo\localized_english_pakuo02.pk3 (12 files)
+    localized assets pak file for english
+/mnt/daten/.codcoop-release064-linux-run4\uo\localized_english_pakuo01.pk3 (37 files)
+    localized assets pak file for english
+/mnt/daten/.codcoop-release064-linux-run4\uo\localized_english_pakuo00.pk3 (2578 files)
+    localized assets pak file for english
+/mnt/daten/.codcoop-release064-linux-run4\main\localized_english_pak5.pk3 (46 files)
+    localized assets pak file for english
+/mnt/daten/.codcoop-release064-linux-run4\main\localized_english_pak3.pk3 (7 files)
+    localized assets pak file for english
+/mnt/daten/.codcoop-release064-linux-run4\main\localized_english_pak1.pk3 (3736 files)
+    localized assets pak file for english
+/mnt/daten/.codcoop-release064-linux-run4\main\localized_english_pak0.pk3 (1204 files)
+    localized assets pak file for english
+/mnt/daten/.codcoop-release064-linux-run4\main\localized_english_codcoop_ui.pk3 (1 files)
+    localized assets pak file for english
+
+File Handles:
+handle 1: console.log
+----------------------
+107724 files in pk3 files
+      cvar set cl_languagesavailable 1
+      cvar set cl_paused 1
+      cvar set nextmap map_restart
+      cvar set mapname pathfinder
+      cvar set sv_serverid 648927
+----- R_Init -----
+      cvar set r_colorMipLevels 0
+      cvar set r_fullbright 0
+      cvar set r_intensity 1
+      cvar set r_singleShader 0
+      cvar set r_znear 4
+      cvar set r_zfar 0
+      cvar set r_znear_depthhack 0.1
+      cvar set r_fastsky 0
+      cvar set r_debugSort 0
+      cvar set r_LightScale 1
+      cvar set r_showLeafLights 0
+      cvar set r_debugEntLight 0
+      cvar set r_minEntLightIntensity 0.02
+      cvar set r_entFullbright 0
+      cvar set r_entMinLight .15
+      cvar set r_fog 1
+      cvar set r_drawworld 1
+      cvar set r_lightmap 0
+      cvar set r_graymap 0
+      cvar set r_portalOnly 0
+      cvar set r_flareSize 96
+      cvar set r_flareFadeIn .2
+      cvar set r_flareFadeOut .2
+      cvar set r_skipBackEnd 0
+      cvar set r_measureOverdraw 0
+      cvar set r_norefresh 0
+      cvar set r_drawentities 1
+      cvar set r_drawBModels 1
+      cvar set r_drawSModels 1
+      cvar set r_drawXModels 1
+      cvar set r_nocull 0
+      cvar set outsideMapEnts 0
+      cvar set r_speeds 0
+      cvar set r_profileDrawElements 0
+      cvar set r_nobind 0
+      cvar set r_showtris 0
+      cvar set r_showtricounts 0
+      cvar set r_showsurfcounts 0
+      cvar set r_showsky 0
+      cvar set r_shownormals 
+      cvar set r_clear 0
+      cvar set r_offsetfactor -1
+      cvar set r_offsetunits -2
+      cvar set r_drawBuffer GL_BACK
+      cvar set r_lockpvs 0
+      cvar set r_noportals 0
+      cvar set cg_shadows 0
+      cvar set r_showportals 0
+      cvar set r_showaabbtrees 0
+      cvar set r_showCullBModels 0
+      cvar set r_showCullSModels 0
+      cvar set r_showCullXModels 0
+      cvar set r_singlecell 0
+      cvar set r_xdebug 
+      cvar set r_highLodDist -1
+      cvar set r_mediumLodDist 0
+      cvar set r_lowLodDist 0
+      cvar set r_lodViewDist 0
+      cvar set r_suntest 0
+      cvar set player_sprintmult 0.66666669
+      cvar set cg_hudelem_printnames 0
+Cmd_AddCommand: qol_showallcvars already defined
+
+GL_VENDOR: Mesa
+GL_RENDERER: llvmpipe (LLVM 23.1.5, 256 bits)
+GL_VERSION: 4.6 (Compatibility Profile) Mesa 26.3.1-arch3.5
+GL_EXTENSIONS: GL_ARB_multisample GL_EXT_abgr GL_EXT_bgra GL_EXT_blend_color GL_EXT_blend_minmax GL_EXT_blend_subtract GL_EXT_copy_texture GL_EXT_subtexture GL_EXT_texture_object GL_EXT_vertex_array GL_EXT_compiled_vertex_array GL_EXT_texture GL_EXT_texture3D GL_IBM_rasterpos_clip GL_ARB_point_parameters GL_EXT_draw_range_elements GL_EXT_packed_pixels GL_EXT_point_parameters GL_EXT_rescale_normal GL_EXT_separate_specular_color GL_EXT_texture_edge_clamp GL_SGIS_generate_mipmap GL_SGIS_texture_border_clamp GL_SGIS_texture_edge_clamp GL_SGIS_texture_lod GL_ARB_framebuffer_sRGB GL_ARB_multitexture GL_EXT_framebuffer_sRGB GL_IBM_multimode_draw_arrays GL_IBM_texture_mirrored_repeat GL_3DFX_texture_compression_FXT1 GL_ARB_texture_cube_map GL_ARB_texture_env_add GL_ARB_transpose_matrix GL_EXT_blend_func_separate GL_EXT_fog_coord GL_EXT_multi_draw_arrays GL_EXT_secondary_color GL_EXT_texture_env_add GL_EXT_texture_filter_anisotropic GL_EXT_texture_lod_bias GL_INGR_blend_func_separate GL_NV_blend_square GL_NV_light_max_exponent GL_NV_texgen_reflection GL_NV_texture_env_combine4 GL_S3_s3tc GL_SUN_multi_draw_arrays GL_ARB_texture_border_clamp GL_ARB_texture_compression GL_EXT_framebuffer_object GL_EXT_texture_compression_s3tc GL_EXT_texture_env_combine GL_EXT_texture_env_dot3 GL_MESA_window_pos GL_NV_packed_depth_stencil GL_NV_texture_rectangle GL_ARB_depth_texture GL_ARB_occlusion_query GL_ARB_shadow GL_ARB_texture_env_combine GL_ARB_texture_env_crossbar GL_ARB_texture_env_dot3 GL_ARB_texture_mirrored_repeat GL_ARB_window_pos GL_ATI_fragment_shader GL_EXT_stencil_two_side GL_EXT_texture_cube_map GL_NV_copy_depth_to_color GL_NV_depth_clamp GL_NV_fog_distance GL_NV_half_float GL_APPLE_packed_pixels GL_ARB_draw_buffers GL_ARB_fragment_program GL_ARB_fragment_shader GL_ARB_shader_objects GL_ARB_vertex_program GL_ARB_vertex_shader GL_ATI_draw_buffers GL_ATI_texture_env_combine3 GL_ATI_texture_float GL_EXT_depth_bounds_test GL_EXT_shadow_funcs GL_EXT_stencil_wrap GL_MESA_pack_invert GL_NV_primitive_restart GL_ARB_depth_clamp GL_ARB_fragment_program_shadow GL_ARB_half_float_pixel GL_ARB_occlusion_query2 GL_ARB_point_sprite GL_ARB_shading_language_100 GL_ARB_sync GL_ARB_texture_non_power_of_two GL_ARB_vertex_buffer_object GL_ATI_blend_equation_separate GL_EXT_blend_equation_separate GL_OES_read_format WGL_EXT_extensions_string WGL_EXT_swap_control 
+WGL_EXTENSIONS: WGL_ARB_create_context WGL_ARB_create_context_no_error WGL_ARB_create_context_profile WGL_ARB_extensions_string WGL_ARB_framebuffer_sRGB WGL_ARB_make_current_read WGL_ARB_multisample WGL_ARB_pbuffer WGL_ARB_pixel_format WGL_ARB_pixel_format_float WGL_ARB_render_texture WGL_ATI_pixel_format_float WGL_EXT_extensions_string WGL_EXT_framebuffer_sRGB WGL_EXT_pixel_format_packed_float WGL_EXT_swap_control WGL_EXT_swap_control_tear WGL_WINE_pixel_format_passthrough WGL_WINE_query_renderer
+GL_MAX_TEXTURE_SIZE: 8192
+GL_MAX_ACTIVE_TEXTURES_ARB: 8
+
+PIXELFORMAT: color(32-bits) Z(24-bit) stencil(8-bits)
+MODE: -1, 800 x 600 windowed hz:N/A
+GAMMA: software w/ 0 overbright bits
+CPU: Intel Pentium III
+rendering primitives: single glDrawElements
+texturemode: GL_LINEAR_MIPMAP_NEAREST
+picmip: 0
+picmip2: 0
+texture bits: 0
+multitexture: enabled
+compiled vertex arrays: enabled
+texenv add: enabled
+ATI truform: disabled
+NV distance fog: enabled
+Fog Mode: GL_EYE_RADIAL_NV
+      cvar set r_intensity 1
+Initializing Shaders
+----- finished R_Init -----
+Parsing menu file:ui/main.menu
+Parsing menu file:ui/options.menu
+Parsing menu file:ui/options_look.menu
+Parsing menu file:ui/options_move.menu
+Parsing menu file:ui/options_shoot.menu
+Parsing menu file:ui/options_misc.menu
+Parsing menu file:ui/options_graphics.menu
+Parsing menu file:ui/options_sound.menu
+Parsing menu file:ui/options_performance.menu
+Parsing menu file:ui/options_driverinfo.menu
+Parsing menu file:ui/options_credits.menu
+Parsing menu file:ui/options_control_defaults.menu
+Parsing menu file:ui/options_graphics_defaults.menu
+Parsing menu file:ui/connect.menu
+Parsing menu file:ui/quit.menu
+Parsing menu file:ui/vid_restart.menu
+Parsing menu file:ui/language_restart.menu
+Parsing menu file:ui/snd_restart.menu
+Parsing menu file:ui/rec_restart.menu
+Parsing menu file:ui/error.menu
+Parsing menu file:ui/save_load.menu
+Parsing menu file:ui/briefing.menu
+Parsing menu file:ui_mp/mods.menu
+Parsing menu file:ui/mission_select.menu
+^3WARNING: Could not translate menu string reference @Attacking Pavlov house
+Parsing menu file:ui/mission_select_difficulty_menu.menu
+Parsing menu file:ui/mission_select_uo_game_missions.menu
+Parsing menu file:ui/options_other.menu
+Parsing menu file:ui/options_yap.menu
+UI menu load time = 346 milli seconds
+Parsing menu file:ui/pregame.menu
+Parsing menu file:ui/deadscreen.menu
+Parsing menu file:ui/victoryscreen.menu
+Parsing menu file:ui/gameendscreen.menu
+UI menu load time = 76 milli seconds
+      cvar set ui_mousePitch 0
+=============================== CVAR DUMP ========================================
+
+520 total cvars
+520 cvar indexes
+=============================== END CVAR DUMP =====================================
+      cvar set r_uiFullScreen 0
+      cvar set cl_paused 1
+      cvar set sv_running 1
+      cvar set coop_inventory_0_state WAIT
+      cvar set coop_actor_0_identity solo|648927|0
+      cvar set coop_inventory_1_state WAIT
+      cvar set coop_inventory_2_state WAIT
+      cvar set coop_inventory_3_state WAIT
+      cvar set coop_uf_native_api 0
+      cvar set coop_uf_native_mode NONE
+      cvar set cg_deadscreen_backdrop 
+      cvar set cg_deadscreen_levelname 
+      cvar set cg_victoryscreen_backdrop 
+      cvar set cg_victoryscreen_levelname 
+      cvar set cg_weaponSelect 0
+      cvar set cg_weaponSelectTime 0
+      cvar set cl_stance 0
+      cvar set cl_run 1
+      cvar set g_gravity 800
+^3WARNING: Pathnode (Scripted) at (-1058 4745 20) is in solid
+^3Spawner at (-37 5668 32) is in solid
+^3Spawner at (-17 6690 32) is in solid
+^3Spawner at (35 6426 32) is in solid
+^3Spawner at (-222 5890 32) is in solid
+^3Spawner at (-4015 8208 32) is in solid
+FinishSpawningItem: item_health startsolid at (370 347 34)
+FinishSpawningItem: item_health startsolid at (-1620 8474 76)
+FinishSpawningItem: item_health startsolid at (-1623 8434 76)
+      cvar set sv_paks 
+      cvar set sv_pakNames 
+      cvar set sv_referencedPaks -295619540 893626587 195783916 -409530812 419375006 401794639 -914447005 -659938473 1622099944 77111478 -1825805837 616334813 1048127331 411039402 323984529 -788625739 -961133319 -1551651524 
+      cvar set sv_referencedPakNames sp_improved/zzzz_coop_triggers sp_improved/zzzz_codcoop sp_improved/zzzzzz_codcoop_mainline sp_improved/sp_improved_1.5 uo/pakuo07 uo/pakuo04 uo/pakuo03 uo/pakuo00 main/pak9 main/pak5 main/pak4 main/pak2 main/pak0 uo/localized_english_pakuo01 uo/localized_english_pakuo00 main/localized_english_pak3 main/localized_english_pak1 main/localized_english_codcoop_ui
+      cvar set cg_norender 1
+-----------------------------------
+      cvar set animscriptent -1
+      cvar set start start
+      cvar set debug 0
+      cvar set chain 0
+      cvar set fallback 0
+      cvar set angles 0
+      cvar set camera off
+      cvar set nextcamera on
+      cvar set lastcamera on
+      cvar set dollycamera 
+      cvar set debug_drawcone off
+      cvar set debug_tankque off
+      cvar set debug_stundraw off
+      cvar set debug_tanksamples off
+      cvar set debug_tankall off
+      cvar set debug_tanknone off
+      cvar set cg_victoryscreen_menu off
+      cvar set cg_deadscreen_levelname levelshots/level_name_text/hud@Pathfinder.tga
+      cvar set cg_victoryscreen_levelname levelshots/level_name_text/hud@Pathfinder.tga
+      cvar set cg_deadscreen_backdrop levelshots/deadscreen/main_game_defeat_american.tga
+      cvar set cg_victoryscreen_backdrop levelshots/victoryscreen/main_game_victory_american.dds
+      cvar set ui_campaign main_game_american
+      cvar set ui_victoryquote @VICTORYQUOTE_IF_WE_DONT_END_WAR_WAR
+Loading eWeapons from: Z:\mnt\daten\.codcoop-release064-linux-run4\eWeapons
+Loading eWeapons from: Z:\mnt\daten\.codcoop-release064-linux-run4\uo\eWeapons
+Loaded eWeapon '30cal' - sprintBobH: 8.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'bar' - sprintBobH: 8.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'bar_slow' - sprintBobH: 8.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'bazooka' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'binoculars' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'bren' - sprintBobH: 8.000, sprintBobV: 5.000, sprintSpeedScale 1.000
+Loaded eWeapon 'colt' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'dp28' - sprintBobH: 8.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'enfield' - sprintBobH: 10.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'fg42' - sprintBobH: 8.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'fg42_auto' - sprintBobH: 8.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'flamethrower' - sprintBobH: 2.500, sprintBobV: 3.750, sprintSpeedScale 1.000
+Loaded eWeapon 'fraggrenade' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'gewehr43' - sprintBobH: 10.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'kar98k' - sprintBobH: 10.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'kar98k_pavlovsniper' - sprintBobH: 10.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'kar98k_sniper' - sprintBobH: 10.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'luger' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'm1carbine' - sprintBobH: 10.000, sprintBobV: 10.000, sprintSpeedScale 1.000
+Loaded eWeapon 'm1garand' - sprintBobH: 10.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'mg30cal' - sprintBobH: 8.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'mg34' - sprintBobH: 8.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'MK1britishfrag' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'mosin_nagant' - sprintBobH: 10.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'mosin_nagant_sniper' - sprintBobH: 10.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'mp40' - sprintBobH: 10.000, sprintBobV: 10.000, sprintSpeedScale 1.000
+Loaded eWeapon 'mp44' - sprintBobH: 10.000, sprintBobV: 10.000, sprintSpeedScale 1.000
+Loaded eWeapon 'mp44_semi' - sprintBobH: 10.000, sprintBobV: 10.000, sprintSpeedScale 1.000
+Loaded eWeapon 'panzerfaust' - sprintBobH: 2.500, sprintBobV: 3.750, sprintSpeedScale 1.000
+Loaded eWeapon 'panzerschreck' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'ppsh' - sprintBobH: 10.000, sprintBobV: 9.000, sprintSpeedScale 1.000
+Loaded eWeapon 'ppsh_semi' - sprintBobH: 10.000, sprintBobV: 9.000, sprintSpeedScale 1.000
+Loaded eWeapon 'smokegrenade' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'springfield' - sprintBobH: 10.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'stalingrad_ammo' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'sten' - sprintBobH: 10.000, sprintBobV: 10.000, sprintSpeedScale 1.000
+Loaded eWeapon 'sten_silenced' - sprintBobH: 10.000, sprintBobV: 10.000, sprintSpeedScale 1.000
+Loaded eWeapon 'svt40' - sprintBobH: 10.000, sprintBobV: 6.000, sprintSpeedScale 1.000
+Loaded eWeapon 'thompson' - sprintBobH: 10.000, sprintBobV: 10.000, sprintSpeedScale 1.000
+Loaded eWeapon 'thompson_semi' - sprintBobH: 10.000, sprintBobV: 10.000, sprintSpeedScale 1.000
+Loaded eWeapon 'tt33' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loaded eWeapon 'webley' - sprintBobH: 6.000, sprintBobV: 8.000, sprintSpeedScale 1.000
+Loading eWeapons from: Z:\mnt\daten\.codcoop-release064-linux-run4\sp_improved\eWeapons
+Loaded 42 eWeapon definitions (fs_game: 'sp_improved' has priority)
+      cvar set cg_shadows 0
+      cvar set cg_skybox 1
+      cvar set timescale 1
+      cvar set bg_viewheight_standing 60
+      cvar set bg_viewheight_crouched 40
+      cvar set bg_viewheight_prone 11
+      cvar set bg_ladder_yawcap 100
+      cvar set bg_prone_yawcap 85
+      cvar set bg_lmg_yawcap 80
+      cvar set bg_foliagesnd_minspeed 40
+      cvar set bg_foliagesnd_maxspeed 180
+      cvar set bg_foliagesnd_slowinterval 1500
+      cvar set bg_foliagesnd_fastinterval 500
+      cvar set bg_foliagesnd_resetinterval 500
+      cvar set bg_fallDamageMinHeight 256
+      cvar set bg_fallDamageMaxHeight 480
+      cvar set bg_debugWeaponAnim 0
+      cvar set bg_debugWeaponState 0
+      cvar set cm_noCurves 0
+      cvar set cm_playerCurveClip 1
+2 merged lightmaps from 6 original lightmaps
+Loading surfaces...
+Loading cull groups...
+Loading visibility info...
+Loading models and entities...
+Loading lights...
+      cvar set r_sunsprite_shader gfx/sun/moon_full
+      cvar set r_sunsprite_size 32
+      cvar set r_sunflare_shader gfx/sun/moon_flare
+      cvar set r_sunflare_min_size 0
+      cvar set r_sunflare_min_angle 45
+      cvar set r_sunflare_max_size 120
+      cvar set r_sunflare_max_angle 2
+      cvar set r_sunflare_max_alpha 1
+      cvar set r_sunflare_fadein 1
+      cvar set r_sunflare_fadeout .2
+      cvar set r_sunblind_min_angle 1
+      cvar set r_sunblind_max_angle 5
+      cvar set r_sunblind_max_darken .01
+      cvar set r_sunblind_fadein .9
+      cvar set r_sunblind_fadeout 3
+      cvar set r_sunglare_min_angle 30
+      cvar set r_sunglare_max_angle 5
+      cvar set r_sunglare_max_lighten .005
+      cvar set r_sunglare_fadein .1
+      cvar set r_sunglare_fadeout .1
+WARNING: sound file 'vehicles/c47_flyby01.wav' used as streamed in alias 'fighter_flyover_03' and loaded in alias 'c47_fly_by'
+WARNING: sound file 'vehicles/c47_flyby02.wav' used as streamed in alias 'fighter_flyover_04' and loaded in alias 'c47_fly_by'
+^5---------- Fx System Initialization ---------
+^5----- Fx System Initialization Complete -----
+^3WARNING: Couldn't load image 'gfx/misc/railcorethin_mono.tga' in shader railCore
+WARNING: image 'gfx/efx_assets/smoke/smk_p_none_wht_a.dds' changed type from effect to f/x .
+      cvar set cg_shock_screenBlendTime 0.7
+      cvar set cg_shock_screenBlendFadeTime 1
+      cvar set cg_shock_viewKickPeriod 00000
+      cvar set cg_shock_viewKickRadius .00000
+      cvar set cg_shock_viewKickFadeTime 0
+      cvar set cg_shock_sound 1
+      cvar set cg_shock_soundFadeInTime 2.0
+      cvar set cg_shock_soundFadeOutTime 2.5
+      cvar set cg_shock_soundLoopFadeTime 1.5
+      cvar set cg_shock_soundLoopEndDelay -9999
+      cvar set cg_shock_soundRoomType underwater
+      cvar set cg_shock_soundWetLevel 0.5
+      cvar set cg_shock_soundModEndDelay -.75
+      cvar set cg_shock_volume_auto 0.1
+      cvar set cg_shock_volume_menu 1.0
+      cvar set cg_shock_volume_weapon 0.5
+      cvar set cg_shock_volume_voice 0.2
+      cvar set cg_shock_volume_item 0.1
+      cvar set cg_shock_volume_body 0.1
+      cvar set cg_shock_volume_local 1.0
+      cvar set cg_shock_volume_music 1.0
+      cvar set cg_shock_volume_announcer 1.0
+      cvar set cg_shock_volume_shellshock 1.0
+      cvar set cg_shock_mouse 0
+      cvar set cg_shock_mouse_maxpitchspeed 900000
+      cvar set cg_shock_mouse_maxyawspeed 90000
+      cvar set cg_shock_mouse_sensitivityscale 1
+      cvar set cg_shock_mouse_fadeTime 0
+      cvar set cg_shock_screenBlendTime 0.4
+      cvar set cg_shock_screenBlendFadeTime 1
+      cvar set cg_shock_viewKickPeriod .75
+      cvar set cg_shock_viewKickRadius .05
+      cvar set cg_shock_viewKickFadeTime 3
+      cvar set cg_shock_sound 1
+      cvar set cg_shock_soundFadeInTime .25
+      cvar set cg_shock_soundFadeOutTime 2.5
+      cvar set cg_shock_soundLoopFadeTime 2
+      cvar set cg_shock_soundLoopEndDelay -1.5
+      cvar set cg_shock_soundRoomType underwater
+      cvar set cg_shock_soundWetLevel 0.5
+      cvar set cg_shock_soundModEndDelay -.75
+      cvar set cg_shock_volume_auto 0.1
+      cvar set cg_shock_volume_menu 1.0
+      cvar set cg_shock_volume_weapon 0.5
+      cvar set cg_shock_volume_voice 0.2
+      cvar set cg_shock_volume_item 0.1
+      cvar set cg_shock_volume_body 0.1
+      cvar set cg_shock_volume_local .1
+      cvar set cg_shock_volume_music .1
+      cvar set cg_shock_volume_announcer 1
+      cvar set cg_shock_volume_shellshock 1.0
+      cvar set cg_shock_mouse 1
+      cvar set cg_shock_mouse_maxpitchspeed 90
+      cvar set cg_shock_mouse_maxyawspeed 90
+      cvar set cg_shock_mouse_sensitivityscale 0.5
+      cvar set cg_shock_mouse_fadeTime 2
+WARNING: image 'gfx/efx_assets/smoke/smk_p_top_wht_a.dds' changed type from effect to f/x .
+^3Unknown key parsing an effect primitive: [
+UI menu load time = 10 milli seconds
+      cvar set cg_thirdPerson 0
+      cvar set ui_scriptMenuAllowResponse 0
+      cvar set ui_scriptMenu 
+      cvar set ui_scriptMenuIndex -1
+      cvar set ui_newScriptMenu 
+      cvar set ui_newScriptMenuIndex -1
+      cvar set ui_waitingScriptMenu 
+      cvar set ui_waitingScriptMenuIndex -1
+      cvar set ui_waitingScriptMenuNoMouse 0
+      cvar set ui_scriptMenuAllowResponse 1
+CL_InitCGame:  2.47 seconds
+      cvar set g_reloading 1
+      cvar set g_reloading 0
+      cvar set ui_coop_paused 1
+      cvar set cg_shock_soundFadeInTime 0.25
+      cvar set cg_shock_soundLoopEndDelay -3.0
+      cvar set cg_shock_soundLoopFadeTime 1.5
+      cvar set cg_shock_soundModEndDelay 2
+      cvar set cg_shock_volume_announcer 1.0
+      cvar set cg_shock_volume_local 1.0
+      cvar set cg_shock_volume_music 1.0
+      cvar set cl_paused 1
+      cvar set coop_actor_0_state ELIGIBLE
+      cvar set coop_owner_bank_count 0
+      cvar set coop_owner_bank_overflow 0
+----- CL_Shutdown -----
+      cvar set r_uiFullScreen 1
+      cvar set cl_paused 0
+RE_Shutdown( 1 )
+Shutting down OpenGL subsystem
+...wglMakeCurrent( NULL, NULL ): success
+...deleting GL context: success
+...releasing DC: success
+...destroying window
+...shutting down QGL
+...unloading OpenGL DLL
+      cvar set cl_running 0
+-----------------------
+----- Server Shutdown -----
+      cvar set sv_running 0
+---------------------------
+Hunk_Clear: reset the hunk ok

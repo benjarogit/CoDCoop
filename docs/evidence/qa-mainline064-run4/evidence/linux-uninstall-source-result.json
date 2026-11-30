@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "original_files_verified": 45,
+  "personal_files_verified": 2,
+  "completed_transactions_uninstalled": 2,
+  "managed_menu_and_icon_removed": true,
+  "backend": "source install-linux.py with the extracted frozen 0.6.4 payload"
+}

@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "validatedVariants": [
+    "cod1",
+    "sp_improved",
+    "united_fronts",
+    "uo"
+  ],
+  "originalHashes": 36,
+  "personalHashes": 2,
+  "legacyJournalRejected": true,
+  "legacyJournalMessage": "CoDCoop: Rollback could not complete. Personal settings and saves are retained.\nNo verified setup backup is available. Legacy changes require manual recovery. Repairing with the current setup records a new backup. Keep any existing backup files.",
+  "legacyJournalPreserved": true,
+  "legacyReferencePreserved": true,
+  "unverifiedUninstallRefused": true,
+  "repairRolledBack": true,
+  "setupSha": "ebd76247f1a7ecae590a57fa377d39bcf0ec8bd3f9fa0785091483e6a055c63b",
+  "originalShortcutRestored": true,
+  "candidate": 25,
+  "scope": "Native Windows 11 QEMU legacy journal repair and rollback with local CoD1 and UO inputs",
+  "windows_archive_sha256": "26d2cedc088897b7137e01bf34293c20892444cd86c33d12d9e9a715e92d34eb",
+  "temporaryRemoved": true
+}

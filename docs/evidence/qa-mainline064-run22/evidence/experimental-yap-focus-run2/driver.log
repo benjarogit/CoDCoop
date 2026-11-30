@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 35, in <module>
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run26/source/tools/coop_suite.py", line 357, in seal_installation
+    files = collect(game, manifest, manifest_hash, names=names, lock=lock)
+  File "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run26/source/tools/coop_suite.py", line 281, in collect
+    raise ValueError("wrong runtime module: " + name)
+ValueError: wrong runtime module: coop/variants.json

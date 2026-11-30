@@ -1,0 +1,7 @@
+876abc335d66d811036cffdc8a1bb5a95f961d7a
+Disable sending WM_INPUT messages to unfocused window
+
+Also removed rendundant zero initialization of RAWINPUTDEVICE structure since the following code initializes all members.
+
+(cherry picked from commit 9fb1b1e567d293263e06901217615a3e6b4a5571)
+

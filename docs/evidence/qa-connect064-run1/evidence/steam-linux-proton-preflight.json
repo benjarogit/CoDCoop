@@ -1,0 +1,12 @@
+{
+  "steam_authenticated": true,
+  "worker_exit": 0,
+  "events": [
+    "app 480 (480 = Spacewar)",
+    "account ready",
+    "overlay unavailable",
+    "relay availability=2",
+    "join presence cleared"
+  ],
+  "game_lock_removed": true
+}

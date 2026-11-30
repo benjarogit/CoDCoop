@@ -1,0 +1,53 @@
+{
+  "candidate": 31,
+  "passed": true,
+  "scope": "Two installed Linux/Wine launcher windows on private Xvfb displays, same-namespace loopback UDP Pathfinder",
+  "artifact_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "package_source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "session": [
+    {
+      "variant": "sp_improved",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 2,
+      "tick": 79155539,
+      "map": "pathfinder",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    {
+      "variant": "sp_improved",
+      "role": "joiner",
+      "joined": true,
+      "render_ready": true,
+      "live_players": 0,
+      "tick": 79155435,
+      "map": "pathfinder",
+      "mainline_finished": false,
+      "reserved_members": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    }
+  ],
+  "ui_actions": [
+    "Starting mission",
+    "Start campaign",
+    "Join a game",
+    "Host address",
+    "Join campaign"
+  ],
+  "gui_session_stop_verified": true,
+  "temporary_removed": true
+}

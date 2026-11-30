@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "retained": [
+    "packaging/licenses/LICENSE.txt",
+    "pkg-1.dist-info/licenses/COPYING"
+  ],
+  "excluded": [
+    "packaging/licenses/__pycache__/module.cpython-310.pyc",
+    "packaging/licenses/legacy.PYO",
+    "packaging/README.txt"
+  ],
+  "scope": "isolated collect_notices fixture; package rebuild pending"
+}

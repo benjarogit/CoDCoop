@@ -1,0 +1,3 @@
+exit 0
+{"archiveBytes":1452539212,"stage":true,"windowsProcesses":[{"Id":5620,"Name":"powershell","CPU":6.234375,"StartTime":"\/Date(1795956647433)\/"},{"Id":6764,"Name":"powershell","CPU":0.6875,"StartTime":"\/Date(1795957789379)\/"},{"Id":8068,"Name":"powershell","CPU":4.5,"StartTime":"\/Date(1795957434814)\/"},{"Id":6984,"Name":"tar","CPU":0.53125,"StartTime":"\/Date(1795957677639)\/"}],"freeBytes":3548188672}
+

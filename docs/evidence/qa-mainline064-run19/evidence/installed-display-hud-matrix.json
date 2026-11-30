@@ -1,0 +1,25 @@
+{
+  "graph": "428bbb6a67781b33ffb95d53833aae7c341c1aef68ff3fd7d6b7c2bb816f9765",
+  "environment": "Linux/Wine, Xvfb, Mesa llvmpipe",
+  "all_runs_passed": true,
+  "runs": [
+    {
+      "mode": "3440x1440",
+      "ready_seconds": 31.81,
+      "click_attempts": 1,
+      "briefing_dismissed": true
+    },
+    {
+      "mode": "3840x2160",
+      "ready_seconds": 112.11,
+      "click_attempts": 1,
+      "briefing_dismissed": true
+    },
+    {
+      "mode": "5120x1440",
+      "ready_seconds": 19.16,
+      "click_attempts": 1,
+      "briefing_dismissed": true
+    }
+  ]
+}

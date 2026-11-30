@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "round": 1,
+      "seconds": 3.7824329999999997,
+      "suiteVersion": "0.6.4",
+      "ok": true,
+      "reused": true,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "seconds": 3.7782712,
+      "suiteVersion": "0.6.4",
+      "ok": true,
+      "reused": true,
+      "errors": []
+    }
+  ],
+  "launcherSha256": "7e1ac3f353ee5a34e504cbe86be63deabc99fd9897d5b0a6df2b956c746bfab5",
+  "candidate": 20,
+  "scope": "unmodified installed Windows fixture, command-line quick check timing inside QEMU"
+}

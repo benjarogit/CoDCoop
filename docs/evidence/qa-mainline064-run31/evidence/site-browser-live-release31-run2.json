@@ -1,0 +1,45 @@
+{
+  "commit": "d45b237d5ab7abf3954a8c7e313bbab35b7a3f87",
+  "scope": "Local Pages build with real public GitHub API responses in Chromium",
+  "locales": {
+    "en": {
+      "api_status": 200,
+      "tag": "v0.6.3",
+      "assets": {
+        "Install-CoD-Coop-Linux-x86_64.AppImage": {
+          "url": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.3/Install-CoD-Coop-Linux-x86_64.AppImage",
+          "download_count": 2
+        },
+        "Install-CoD-Coop-Windows-x86_64.zip": {
+          "url": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.3/Install-CoD-Coop-Windows-x86_64.zip",
+          "download_count": 8
+        },
+        "SHA256SUMS": {
+          "url": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.3/SHA256SUMS"
+        }
+      },
+      "date": "Nov 27, 2026",
+      "localized_release_summary_visible": true
+    },
+    "de": {
+      "api_status": 200,
+      "tag": "v0.6.3",
+      "assets": {
+        "Install-CoD-Coop-Linux-x86_64.AppImage": {
+          "url": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.3/Install-CoD-Coop-Linux-x86_64.AppImage",
+          "download_count": 2
+        },
+        "Install-CoD-Coop-Windows-x86_64.zip": {
+          "url": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.3/Install-CoD-Coop-Windows-x86_64.zip",
+          "download_count": 8
+        },
+        "SHA256SUMS": {
+          "url": "https://github.com/benjarogit/CoDCoop/releases/download/v0.6.3/SHA256SUMS"
+        }
+      },
+      "date": "27.11.2026",
+      "localized_release_summary_visible": true
+    }
+  },
+  "passed": true
+}

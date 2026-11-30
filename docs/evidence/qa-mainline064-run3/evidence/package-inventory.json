@@ -1,0 +1,35 @@
+{
+  "launcher_graph": "9256bdc2",
+  "scope": "release-game suite inventories for the existing QA packages",
+  "matches": {
+    "windows": {
+      "suite_files": 395,
+      "original_engine_inputs_present": [
+        "CoDSP.exe",
+        "CoDUOSP.exe",
+        "cgamex86.dll",
+        "gamex86.dll",
+        "uix86.dll",
+        "uo_cgamex86.dll",
+        "uo_gamex86.dll",
+        "uo_uix86.dll"
+      ],
+      "unowned_files": []
+    },
+    "linux": {
+      "suite_files": 556,
+      "original_engine_inputs_present": [
+        "CoDSP.exe",
+        "CoDUOSP.exe",
+        "cgamex86.dll",
+        "gamex86.dll",
+        "uix86.dll",
+        "uo_cgamex86.dll",
+        "uo_gamex86.dll",
+        "uo_uix86.dll"
+      ],
+      "unowned_files": []
+    }
+  },
+  "redistribution_review": "open"
+}

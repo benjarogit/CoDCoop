@@ -1,0 +1,15 @@
+{
+  "branch": "release/0.6.4-candidate28-qa",
+  "base": "c78c8991eabe4131e175b3cea17816fae2bd19e1",
+  "commit": "7be358c1b29c35ec6be75db7be4238f935516f48",
+  "package_base": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "test_sha256": {
+    "tests/test_launch_difficulty.py": "16796713ea5845f304111070e091c0ab8152fbcb875c58f04bdbea1230b78bb9",
+    "tests/test_launch_gui.py": "ae278195b5fc21214e5de1c0242e91186ebf3c1f22af3b0f4856d8a10341f75c",
+    "tests/test_qa_ui_languages.py": "79ba3fbd9c351ceb5cbdf151844611a58368e5239abe8860bb3e5a85a6066577",
+    "tests/test_party_native_bridge.py": "a8497432a7069c8930ec31768b4a05afb712fdb736f8648e2f0bb6bb08283a46"
+  },
+  "full_windows_scope": "Prior bridge-reader variant; same package source and other three test files",
+  "targeted_windows_scope": "Final 300-request fixture tested separately on the same package source",
+  "publication": "local only"
+}

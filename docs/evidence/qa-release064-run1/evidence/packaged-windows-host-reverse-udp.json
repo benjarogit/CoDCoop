@@ -1,0 +1,78 @@
+{
+  "package_build": "2023f201",
+  "transport": "local QEMU UDP forwarding",
+  "initial_windows_host_join": "PASS",
+  "switch_transaction": 726378572,
+  "automatic_switch": "interrupted by test runner during reconnect",
+  "linux_last_before_interruption": {
+    "variant": "united_fronts",
+    "role": "joiner",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 43461066,
+    "map": "training",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "windows_supervisor_before": "{\"phase\": \"running\", \"variant\": \"sp_improved\", \"pid\": 10608, \"recovering\": false}\r\n{\"phase\": \"verifying\", \"variant\": \"united_fronts\", \"transaction\": 726378572}\r\n{\"phase\": \"prepared\", \"variant\": \"united_fronts\", \"transaction\": 726378572}\r\n{\"phase\": \"restarting\", \"variant\": \"united_fronts\"}\r\n{\"phase\": \"game_stopped\", \"pid\": 10608, \"code\": 0, \"forced\": false}\r\n{\"phase\": \"running\", \"variant\": \"united_fronts\", \"pid\": 1072, \"recovering\": true}\r\n{\"phase\": \"reconnecting\", \"variant\": \"united_fronts\", \"pid\": 1072, \"committed\": true}",
+  "windows_before": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 37726656,
+    "map": "training",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "rejoin": "PASS",
+  "linux_after": {
+    "variant": "united_fronts",
+    "role": "joiner",
+    "joined": true,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 43590236,
+    "map": "training",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "windows_after": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 2,
+    "tick": 37790281,
+    "map": "training",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "windows_supervisor_after": "{\"phase\": \"running\", \"variant\": \"sp_improved\", \"pid\": 10608, \"recovering\": false}\r\n{\"phase\": \"verifying\", \"variant\": \"united_fronts\", \"transaction\": 726378572}\r\n{\"phase\": \"prepared\", \"variant\": \"united_fronts\", \"transaction\": 726378572}\r\n{\"phase\": \"restarting\", \"variant\": \"united_fronts\"}\r\n{\"phase\": \"game_stopped\", \"pid\": 10608, \"code\": 0, \"forced\": false}\r\n{\"phase\": \"running\", \"variant\": \"united_fronts\", \"pid\": 1072, \"recovering\": true}\r\n{\"phase\": \"reconnecting\", \"variant\": \"united_fronts\", \"pid\": 1072, \"committed\": true}\r\n{\"phase\": \"recovery_waiting\", \"variant\": \"united_fronts\", \"committed\": true, \"error\": \"Reconnection is taking longer than expected. The game remains open. Retry this session or leave; saved progress is kept.\"}\r\n{\"phase\": \"resumed\", \"variant\": \"united_fronts\"}"
+}

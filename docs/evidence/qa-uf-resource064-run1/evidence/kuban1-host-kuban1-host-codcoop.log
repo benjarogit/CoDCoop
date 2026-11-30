@@ -1,0 +1,77 @@
+18:16:24.908 codcoop build v0.6.3-9-g629ea8f7-dirty (Nov 29 2026 17:33:24)
+18:16:24.908 codcoop cargado en "Z:\mnt\daten\.codcoop-uf-resource064-run1.zc4x78l7\kuban1-host\CoDUOSP.exe" +set fs_basepath /mnt/daten/.codcoop-uf-resource064-run1.zc4x78l7/kuban1-host +set fs_homepath /mnt/daten/.codcoop-uf-resource064-run1.zc4x78l7/kuban1-host +set fs_cdpath /mnt/daten/.codcoop-uf-resource064-run1.zc4x78l7/kuban1-host +set fs_game UnitedFronts +set com_introplayed 1 +set coop_mainline 0 +set coop_mainline_handoff 0 +set coop_mainline_finished 0 +set r_fullscreen 0 +set g_gameskill 1 +set g_player_maxhealth 600 +set coop_expected_players 1 +spmap kuban1 +coophost 28981 +set r_fullscreen 0 +set r_mode -1 +set r_customwidth 640 +set r_customheight 480 +set r_mode_auto 0 +set logfile 2 +set com_hunkmegs 256 +set com_maxfps 30, exe base 00400000
+18:16:28.892 YAP: loaded Z:\mnt\daten\.codcoop-uf-resource064-run1.zc4x78l7\kuban1-host\plugins\yap\DDRAW.dll at 78490000 before coop hooks (process lifetime)
+18:16:28.900 ganchos (UO): send 05fd0000 getloop 05fe0000 sendmsgs 05ff0000 svframe 06000000
+18:16:32.983 memory: pre-init lifecycle=1 QA deferred=0
+18:16:32.984 nucleo listo (rol 0, estado nuevo)
+18:16:32.984 nucleo cargado: Z:\mnt\daten\.codcoop-uf-resource064-run1.zc4x78l7\kuban1-host\codcoop_tmp\core_284_1.dll (estado nuevo)
+18:16:32.984 reliable command transport enganchado
+18:16:32.996 memory: pre-init lifecycle=1 QA deferred=0
+18:16:33.001 inventory: fresh role ticket slot=0 ticket=1
+18:16:33.001 socket UDP en puerto 28981
+18:16:33.940 memory: native MT reset epoch=2 queued_old_trees=0
+18:16:34.529 modulo de juego cargado en 20000000
+18:16:34.530 checkpoint: carga tambien a los remotos guardados
+18:16:34.535 QA native GAME_INIT engine=uo arg1=23682479 arg2=0 save_intent=0 level_time=-930526424
+18:16:34.535 inventory: observed native init serial=1 intent=0 map=kuban1 native_world=23680890 hosting=1
+18:16:34.535 inventory: fresh role ticket slot=0 ticket=2
+18:16:39.120 getent: con varios jugadores devuelve el primero
+18:16:39.121 disparadores del nivel: los activa solo el host
+18:16:39.121 disparadores del nivel: el remoto no los pisa
+18:16:39.121 G_Damage enganchado en 2001a940
+18:16:39.121 rules: host sequence 1 sprint=1.60000002 multiplier=0.666666687 jumpshot=0
+18:16:39.122 lobby: 1 players
+18:16:39.134 inventory: completed native init serial=1 native_world=23680890
+18:16:39.134 inventory: disposition slot=0 state=FRESH ticket=2 world=2
+18:16:39.136 lobby: 0 players
+18:16:48.308 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:48.308 QA resource export failure: BootExport source line 117
+18:16:49.133 stats 5s: snaps=0 ents=0 recv=0 ctrl=2 cls.state=2 serverMsgSeq=1 cl.snap(time=300 num=1)
+18:16:49.133   cgame 19470000: cg.snap=196c9550 serverTime=300 nextSnap=196c9550
+18:16:49.272 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:50.023 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:50.783 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:51.521 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:52.275 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:53.026 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:53.785 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:53.785 QA resource export failure: BootExport source line 117
+18:16:54.133 stats 5s: snaps=0 ents=0 recv=0 ctrl=7 cls.state=2 serverMsgSeq=1 cl.snap(time=300 num=1)
+18:16:54.133   cgame 19470000: cg.snap=196c9550 serverTime=300 nextSnap=196c9550
+18:16:54.524 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:55.278 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:56.030 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:56.788 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:57.527 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:58.280 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:59.033 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:16:59.033 QA resource export failure: BootExport source line 117
+18:16:59.133 stats 5s: snaps=0 ents=0 recv=0 ctrl=7 cls.state=2 serverMsgSeq=1 cl.snap(time=300 num=1)
+18:16:59.133   cgame 19470000: cg.snap=196c9550 serverTime=300 nextSnap=196c9550
+18:16:59.791 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:00.530 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:01.283 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:02.036 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:02.794 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:03.533 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:04.133 stats 5s: snaps=0 ents=0 recv=0 ctrl=6 cls.state=2 serverMsgSeq=1 cl.snap(time=300 num=1)
+18:17:04.133   cgame 19470000: cg.snap=196c9550 serverTime=300 nextSnap=196c9550
+18:17:04.286 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:04.286 QA resource export failure: BootExport source line 117
+18:17:05.038 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:05.798 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:06.536 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:07.289 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:08.041 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:08.800 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:09.132 stats 5s: snaps=0 ents=0 recv=0 ctrl=7 cls.state=2 serverMsgSeq=1 cl.snap(time=300 num=1)
+18:17:09.132   cgame 19470000: cg.snap=196c9550 serverTime=300 nextSnap=196c9550
+18:17:09.538 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:09.538 QA resource export failure: BootExport source line 117
+18:17:10.291 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:11.049 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:11.803 QA rejected model raw=xmodel\v_ge_lnd_halftrack sanitized= current_count=90
+18:17:12.529 cmd: quit
+
+
+18:17:12.588 modulo de juego descargado en 20000000

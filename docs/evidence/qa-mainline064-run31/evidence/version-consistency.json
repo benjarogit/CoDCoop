@@ -1,0 +1,19 @@
+{
+  "version": "0.6.4",
+  "candidate_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "platforms": {
+    "linux": {
+      "version": "0.6.4",
+      "build": "6822d3fc",
+      "sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+      "bytecode_python": "3.10.12"
+    },
+    "windows": {
+      "version": "0.6.4",
+      "build": "6822d3fc",
+      "sha256": "f178a3ec7599d767e2f10ca346969bf974ef2fd0e40e88363746e005be77d690",
+      "bytecode_python": "3.12.16"
+    }
+  },
+  "scope": "Embedded launcher identity, exact package runtime locks, and release documentation at the candidate commit"
+}

@@ -1,0 +1,260 @@
+{
+  "candidate": 26,
+  "legacy_profile_candidate": false,
+  "scope": "single owned native game in Windows 11 QEMU, windowed Pathfinder, experimental YAP build resealed in scratch",
+  "alternate_yap_sha256": "75a26220fe9770fffc67bbbd7bd6418ad7370079238e38543bd66fc8ed78c92f",
+  "initial_mouse": {
+    "index": 1,
+    "name": "vdagent mouse",
+    "current": true,
+    "absolute": true
+  },
+  "initial_window": {
+    "process": 6436,
+    "foreground": true,
+    "iconic": false,
+    "bounds": [
+      0,
+      0,
+      806,
+      629
+    ],
+    "cursor": [
+      403,
+      314
+    ],
+    "display": [
+      1280,
+      800
+    ],
+    "utc": 1796002518214
+  },
+  "m_rawinput": 1,
+  "vdagent": {
+    "before": [
+      0.0,
+      29.998169,
+      0.0
+    ],
+    "after": [
+      0.0,
+      29.998169,
+      0.0
+    ],
+    "input": [
+      418,
+      317
+    ],
+    "cursor_before": [
+      403,
+      314
+    ],
+    "cursor_after": [
+      403,
+      314
+    ],
+    "yaw_delta": 0.0,
+    "pitch_delta": 0.0
+  },
+  "keys": {
+    "w": {
+      "before": [
+        -973.762,
+        -155.2,
+        -191.971
+      ],
+      "after": [
+        -798.398,
+        -53.961,
+        -191.971
+      ],
+      "planar_distance": 202.48917901211405,
+      "expected_direction_projection": 202.48917901211334,
+      "vertical_change": 0.0
+    },
+    "s": {
+      "before": [
+        -798.398,
+        -53.961,
+        -191.971
+      ],
+      "after": [
+        -897.602,
+        -111.232,
+        -191.971
+      ],
+      "planar_distance": 114.54868422203718,
+      "expected_direction_projection": 114.54868422186524,
+      "vertical_change": 0.0
+    },
+    "d": {
+      "before": [
+        -897.602,
+        -111.232,
+        -191.971
+      ],
+      "after": [
+        -831.605,
+        -225.551,
+        -191.971
+      ],
+      "planar_distance": 132.00165820928157,
+      "expected_direction_projection": 132.0016582091254,
+      "vertical_change": 0.0
+    },
+    "a": {
+      "before": [
+        -831.605,
+        -225.551,
+        -191.971
+      ],
+      "after": [
+        -896.691,
+        -112.809,
+        -191.971
+      ],
+      "planar_distance": 130.18043616457888,
+      "expected_direction_projection": 130.18043616264058,
+      "vertical_change": 0.0
+    }
+  },
+  "minimized": {
+    "process": 6436,
+    "foreground": false,
+    "iconic": true,
+    "bounds": [
+      -32000,
+      -32000,
+      -31840,
+      -31972
+    ],
+    "cursor": [
+      403,
+      314
+    ],
+    "display": [
+      1280,
+      800
+    ],
+    "utc": 1796002539108
+  },
+  "restored": {
+    "process": 6436,
+    "foreground": true,
+    "iconic": false,
+    "bounds": [
+      0,
+      0,
+      806,
+      629
+    ],
+    "cursor": [
+      403,
+      314
+    ],
+    "display": [
+      1280,
+      800
+    ],
+    "utc": 1796002541014
+  },
+  "vdagent_after_restore": {
+    "before": [
+      0.0,
+      29.998169,
+      0.0
+    ],
+    "after": [
+      0.0,
+      29.998169,
+      0.0
+    ],
+    "input": [
+      418,
+      317
+    ],
+    "cursor_before": [
+      403,
+      314
+    ],
+    "cursor_after": [
+      403,
+      314
+    ],
+    "yaw_delta": 0.0,
+    "pitch_delta": 0.0
+  },
+  "tablet_device": {
+    "index": 4,
+    "name": "QEMU HID Tablet",
+    "current": true,
+    "absolute": true
+  },
+  "tablet": {
+    "before": [
+      0.0,
+      29.998169,
+      0.0
+    ],
+    "after": [
+      0.0,
+      29.998169,
+      0.0
+    ],
+    "input": [
+      418,
+      317
+    ],
+    "cursor_before": [
+      403,
+      314
+    ],
+    "cursor_after": [
+      403,
+      314
+    ],
+    "yaw_delta": 0.0,
+    "pitch_delta": 0.0
+  },
+  "relative_device": {
+    "index": 3,
+    "name": "QEMU PS/2 Mouse",
+    "current": true,
+    "absolute": false
+  },
+  "ps2": {
+    "before": [
+      0.0,
+      29.998169,
+      0.0
+    ],
+    "after": [
+      0.0,
+      26.482544,
+      0.0
+    ],
+    "input": [
+      24,
+      0
+    ],
+    "cursor_before": [
+      403,
+      314
+    ],
+    "cursor_after": [
+      403,
+      314
+    ],
+    "yaw_delta": 3.515625,
+    "pitch_delta": 0.0
+  },
+  "measurements_complete": true,
+  "restored_input_device": {
+    "index": 1,
+    "name": "vdagent mouse",
+    "current": true,
+    "absolute": true
+  },
+  "temporary_removed": true,
+  "native_exit_clean": true
+}

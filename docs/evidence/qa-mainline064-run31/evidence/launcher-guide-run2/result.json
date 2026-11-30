@@ -1,0 +1,51 @@
+{
+  "candidate": 31,
+  "scope": "Archive-verified Linux launcher host, join and Tailscale views on private Xvfb in an isolated network namespace",
+  "launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "source_graph_sha256": "6822d3fc5b4bbc2863a51110ea297b493253d83c328152fbd37b3562e580b86c",
+  "captures": {
+    "coop-launcher-host-en.png": {
+      "sha256": "35e80176db3f7bf3fc9b1b7f1054d2416a3ab6713146cbb410ae7b8b2b7690d0",
+      "pixels": [
+        740,
+        650
+      ]
+    },
+    "coop-launcher-join-en.png": {
+      "sha256": "c5dff529d4a706298a7366a822dfa3e971fd5e58b529530c49de016220f2c85c",
+      "pixels": [
+        740,
+        650
+      ]
+    },
+    "coop-launcher-tailscale-en.png": {
+      "sha256": "1662b9ddc4c78cff64c57d164adc6a2606c6305f2524c8c3ef3c184e468642cf",
+      "pixels": [
+        740,
+        710
+      ]
+    },
+    "coop-launcher-host-de.png": {
+      "sha256": "992fe44cace70a1e7d0cfbd699379d1dcd89c47cf38f44a16e0c8143293577b8",
+      "pixels": [
+        740,
+        650
+      ]
+    },
+    "coop-launcher-join-de.png": {
+      "sha256": "ccc3a8c7e2ba01f2a59d0d5f9f74bcb8f816a996cfdcfa6ef888bdc299404319",
+      "pixels": [
+        740,
+        650
+      ]
+    },
+    "coop-launcher-tailscale-de.png": {
+      "sha256": "f94a82b39a89f78cbf6b8811475b592549d6d46606efacc7983b586ae8856f4a",
+      "pixels": [
+        740,
+        710
+      ]
+    }
+  },
+  "temporary_removed": true
+}

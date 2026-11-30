@@ -1,0 +1,153 @@
+{
+  "commit": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "case_count": 36,
+  "fixtures": {
+    "test_suite_protocol": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_anim_fragments": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_cinematics": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_patch_ownership": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_pregame_gate": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_host_rules": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_archive_rules": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_reload_delivery": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_qa_renderer_preload": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_qa_deferred_models": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_tree_ownership": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_mt_epoch": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_qa_dobj_mapping_barrier": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_world_wire": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_host_body_ownership": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_host_body_policy": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_teammate_nameplate": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_peer_inventory": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_peer_pose": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_party_native_bridge": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_peer_vitals": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_save_provenance": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_spawn_ticket": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_weapon_selection": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_asset_bootstrap": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_resource_bootstrap_state": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_resource_mapping_barrier": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_resource_model_shadow": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_first_use_resources": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_resource_approval_save": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_inventory_preservation": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_saved_remote_patch": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_actor_eligibility": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_input_frame_clock": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_saved_ghost_cleanup": {
+      "compile_exit": 0,
+      "test_exit": 0
+    },
+    "test_near_body_draw": {
+      "compile_exit": 0,
+      "test_exit": 0
+    }
+  },
+  "compiler": "g++ (GCC) 16.2.1 20261122",
+  "temporary_removed": true,
+  "passed": true
+}

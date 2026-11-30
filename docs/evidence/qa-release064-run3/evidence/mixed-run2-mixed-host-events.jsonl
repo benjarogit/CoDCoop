@@ -1,0 +1,9 @@
+{"phase": "running", "variant": "sp_improved", "pid": 5556, "recovering": false}
+{"phase": "verifying", "variant": "united_fronts", "transaction": 363409357}
+{"phase": "prepared", "variant": "united_fronts", "transaction": 363409357}
+{"phase": "restarting", "variant": "united_fronts"}
+{"phase": "game_stopped", "pid": 5556, "code": 0, "forced": false}
+{"phase": "running", "variant": "united_fronts", "pid": 488, "recovering": true}
+{"phase": "reconnecting", "variant": "united_fronts", "pid": 488, "committed": true}
+{"phase": "game_stopped", "pid": 488, "code": 1, "forced": true}
+{"phase": "stopped"}

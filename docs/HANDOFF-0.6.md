@@ -50,9 +50,9 @@ unverändert im Archiv, damit ihre Nachweisverweise auflösbar bleiben.
 Work in `/mnt/intern-1tb/Projekte - Vibe Coding/call-of-duty-coop-mod`.
 The move from the previous project path preserved local refs, the worktree
 state and the release files.
-[Relocation evidence](../run/qa-mainline064-run31/evidence/project-relocation.json) ·
-[Entrypoint checks in the new directory](../run/qa-mainline064-run31/evidence/project-relocation-smoke.json) ·
-[Legacy archive inventory](../run/legacy-home-cleanup-run1/evidence/relocation.json)
+[Relocation evidence](evidence/qa-mainline064-run31/evidence/project-relocation.json) ·
+[Entrypoint checks in the new directory](evidence/qa-mainline064-run31/evidence/project-relocation-smoke.json) ·
+[Legacy archive inventory](evidence/legacy-home-cleanup-run1/evidence/relocation.json)
 Read [AGENTS.md](../AGENTS.md). The master objective is available on this
 host at `~/.codex/attachments/1dccf353-a9a5-4d64-a23c-de81b7b31ee4/goal-objective.md`.
 Use the installed Orqen skill at `~/.agents/skills/orqen/SKILL.md`.
@@ -79,8 +79,8 @@ independent reviews supply acceptance evidence.
   `SHA256SUMS`. The large files are hard links to the verified packages.
   Treat them as read-only and recheck hashes against the inventory if
   selecting files for eventual publication.
-  [Asset inventory](../run/qa-mainline064-run31/evidence/candidate-artifact-inventory31.json) ·
-  [Checksum verification](../run/qa-mainline064-run31/evidence/release-assets-sha256sum.log)
+  [Asset inventory](evidence/qa-mainline064-run31/evidence/candidate-artifact-inventory31.json) ·
+  [Checksum verification](evidence/qa-mainline064-run31/evidence/release-assets-sha256sum.log)
 
 ## Website automation
 
@@ -173,19 +173,19 @@ the acceptance-tested candidate 31 artefacts, and their hashes match
   rollback passed on both platforms with personal test files retained.
   Linux also passed German graphical setup via the extracted AppImage’s
   AppRun and opened the installed launcher on private Xvfb.
-  [Installer rebuild](../run/qa-mainline064-run31/evidence/installer-rebuild.json) ·
-  [Linux upgrade](../run/qa-mainline064-run31/evidence/linux-upgrade-063/result.json) ·
-  [Windows upgrade](../run/qa-mainline064-run31/evidence/windows-upgrade-063/result.json) ·
-  [Linux graphical setup](../run/qa-mainline064-run31/evidence/linux-appimage-gui-first-use/result.json)
+  [Installer rebuild](evidence/qa-mainline064-run31/evidence/installer-rebuild.json) ·
+  [Linux upgrade](evidence/qa-mainline064-run31/evidence/linux-upgrade-063/result.json) ·
+  [Windows upgrade](evidence/qa-mainline064-run31/evidence/windows-upgrade-063/result.json) ·
+  [Linux graphical setup](evidence/qa-mainline064-run31/evidence/linux-appimage-gui-first-use/result.json)
 - All four local direct-UDP Windows/Linux host–guest combinations passed.
   Linux-only used four players. The mixed runs used the Windows 11 QEMU VM
   and a Linux/Wine guest or host. This evidence covers local play.
-  [Local platform matrix](../run/qa-mainline064-run31/evidence/local-platform-matrix31.json)
+  [Local platform matrix](evidence/qa-mainline064-run31/evidence/local-platform-matrix31.json)
 - The installed UO-engine startup recovery passed in native Windows and
   under Linux/Wine with existing settings retained. The original CoD
   hardware-change path still needs its own runtime check.
-  [Windows recovery](../run/qa-mainline064-run31/evidence/windows-hardware-recovery.json) ·
-  [Linux recovery](../run/qa-mainline064-run31/evidence/startup-recovery-linux-run2/result.json)
+  [Windows recovery](evidence/qa-mainline064-run31/evidence/windows-hardware-recovery.json) ·
+  [Linux recovery](evidence/qa-mainline064-run31/evidence/startup-recovery-linux-run2/result.json)
 - The corrected packaged nameplate checks passed on both platforms. The
   Linux/Wine retry drew teammate labels from 450 through 1,150 game units,
   skipped the label at the occluded 1,400-unit placement and at the
@@ -193,41 +193,41 @@ the acceptance-tested candidate 31 artefacts, and their hashes match
   slot 2 with both name slots synchronized. The native Windows 11 QEMU
   runtime passed the same geometry, restart and slot checks at 800×600. All
   game processes exited normally and both fixtures were removed.
-  [Linux retry](../run/qa-mainline064-run31/evidence/nameplate-geometry-retry/result.json) ·
-  [Windows runtime](../run/qa-mainline064-run31/evidence/windows-nameplate-runtime/result.json)
+  [Linux retry](evidence/qa-mainline064-run31/evidence/nameplate-geometry-retry/result.json) ·
+  [Windows runtime](evidence/qa-mainline064-run31/evidence/windows-nameplate-runtime/result.json)
 - The Linux checkpoint save/reload and the Windows guided first-use retry
   passed on candidate 31. The host reloaded the saved UO Training
   checkpoint and the guest rejoined the restored session. The guided
   Windows setup advanced with Next and Back, installed, completed through
   Open CoDCoop, opened the exact packaged launcher, retained two personal
   test files and restored the original shortcuts.
-  [Checkpoint](../run/qa-mainline064-run31/evidence/installed-checkpoint/result.json) ·
-  [Guided first use](../run/qa-mainline064-run31/evidence/windows-guided-first-use-retry.json)
+  [Checkpoint](evidence/qa-mainline064-run31/evidence/installed-checkpoint/result.json) ·
+  [Guided first use](evidence/qa-mainline064-run31/evidence/windows-guided-first-use-retry.json)
 - The mixed Windows-host UO credits handoff passed. The host reported the
   end of the credits after 621.0 s, both workers restarted in 5.3 s and
   both players were ready in the United Fronts Intro after 24.2 s. All four
   game processes exited normally and both fixtures were removed. The first
   attempt had timed out only because a concurrent unit held the shared
   Linux fixture lock.
-  [Mixed credits](../run/qa-mainline064-run31/evidence/windows-host-credits/mixed-credits-reconnect.json)
+  [Mixed credits](evidence/qa-mainline064-run31/evidence/windows-host-credits/mixed-credits-reconnect.json)
 - The installed Linux launcher passed the launcher-to-play path through
   the packaged GUI. One launcher started Pathfinder with Start campaign, a
   second launcher joined with Join a game at `127.0.0.1:28960`, the host
   reported two players, both games were render-ready and Leave session
   stopped both. The test used the exact AppImage and installed launcher
   hashes on private Xvfb displays with loopback UDP.
-  [Launcher to play](../run/qa-mainline064-run31/evidence/launcher-to-play-retry31/result.json)
+  [Launcher to play](evidence/qa-mainline064-run31/evidence/launcher-to-play-retry31/result.json)
 - The packaged Linux launcher kept Skip preliminary check available while
   the quick check was paused. The click handed over to the session worker,
   which reported Checking the game files required to start…, started
   Pathfinder, and stopped through Leave session with the lock removed. The
   fixture was removed and the frame with the verification status is kept
   as evidence.
-  [Skip check](../run/qa-mainline064-run31/evidence/skip-preliminary-linux31/result.json)
+  [Skip check](evidence/qa-mainline064-run31/evidence/skip-preliminary-linux31/result.json)
 - Local Linux source tests ran 472 cases with 55 skips. The
   [release-readiness report](release-readiness-0.6.4.md) links detailed
   evidence and documents checked platforms, builds and remaining cases.
-  [Exact source test](../run/qa-mainline064-run31/evidence/exact-qa-followup-linux/result.json)
+  [Exact source test](evidence/qa-mainline064-run31/evidence/exact-qa-followup-linux/result.json)
 
 ## Running work and next actions
 
@@ -238,7 +238,7 @@ Weg vom installierten Linux-Launcher ins Spiel bestand mit zwei
 Launcher-Fenstern (Pathfinder hosten und beitreten). Der Paketnachtest
 für „Vorprüfung überspringen“ bestand ebenfalls: Der Launcher prüfte die
 erforderlichen Spieldateien beim Sitzungsstart und startete Pathfinder.
-[Dauertest](../run/qa-mainline064-run31/evidence/installed-session-soak/result.json)
+[Dauertest](evidence/qa-mainline064-run31/evidence/installed-session-soak/result.json)
 
 The existing units are sequential. Check their authoritative state first.
 Start a retry only after confirming the existing job has stopped and
@@ -274,7 +274,7 @@ tail -1 run/qa-mainline064-run31/evidence/installed-session-soak/samples.jsonl
    the guest game closed through successful mission arrival. Earlier
    preview tests are recorded. The latest candidate route check found
    a single wired egress and Windows QEMU over host NAT.
-   [External preflight](../run/qa-mainline064-run31/evidence/external-connectivity-preflight.json)
+   [External preflight](evidence/qa-mainline064-run31/evidence/external-connectivity-preflight.json)
 4. **Closed / Geschlossen.** The distribution question is decided and
    recorded in [licenses and distribution](provenance-0.6.4.md). Benny
    confirmed on 2026-11-30 that the licenses for all bundled third-party
@@ -284,9 +284,9 @@ tail -1 run/qa-mainline064-run31/evidence/installed-session-soak/samples.jsonl
    corresponding source for CoDUO-YAP, and the launcher, Qt and CPython
    notices. The shipped campaign PK3s still match the GitHub Extras ZIP
    members by SHA-256 and the complete GitHub ZIP matches its pinned digest.
-   [GitHub fallback digest comparison](../run/qa-mainline064-run31/evidence/campaign-mod-fallback-sha25631.json) ·
-   [Third-party inventory](../run/qa-mainline064-run31/evidence/candidate31-distribution-input-groups.json) ·
-   [Runtime locks](../run/qa-mainline064-run31/evidence/runtime-lock-windows.json)
+   [GitHub fallback digest comparison](evidence/qa-mainline064-run31/evidence/campaign-mod-fallback-sha25631.json) ·
+   [Third-party inventory](evidence/qa-mainline064-run31/evidence/candidate31-distribution-input-groups.json) ·
+   [Runtime locks](evidence/qa-mainline064-run31/evidence/runtime-lock-windows.json)
 5. **Done / Erledigt.** The published packages are the tested candidate 31
    artefacts built from `aaca7ff9`; their SHA-256 values are unchanged and
    were re-verified against `SHA256SUMS` before the tag. `master` carries
@@ -317,11 +317,11 @@ hidden. The release notes link to
 setup headings on `master`, so those guides must be available there when
 the notes become public. Keep player documentation and screenshots
 aligned in German and English as UI changes.
-[Browser evidence](../run/qa-mainline064-run31/evidence/site-browser-release-notes-exact.json) ·
+[Browser evidence](evidence/qa-mainline064-run31/evidence/site-browser-release-notes-exact.json) ·
 [Pages build](../.github/workflows/pages.yml)
 The local Chromium test also verified both languages against the live
 GitHub API for v0.6.3 after the move.
-[Live API test](../run/qa-mainline064-run31/evidence/site-browser-live-release31-run2.json)
+[Live API test](evidence/qa-mainline064-run31/evidence/site-browser-live-release31-run2.json)
 
 The normal player path is the combined improved campaign through Call of
 Duty, United Offensive and United Fronts. The user wants the fully

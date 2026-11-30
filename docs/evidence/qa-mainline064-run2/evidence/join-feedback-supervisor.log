@@ -1,0 +1,25 @@
+test_all_real_process_lifetimes_require_zero_nonforced_exit (test_switch_supervisor.NativeShutdownTests.test_all_real_process_lifetimes_require_zero_nonforced_exit) ... ok
+test_poisoned_library_path_cannot_pass_gate (test_switch_supervisor.RunnerEnvironmentTests.test_poisoned_library_path_cannot_pass_gate) ... ok
+test_pyinstaller_private_state_cannot_pass_gate (test_switch_supervisor.RunnerEnvironmentTests.test_pyinstaller_private_state_cannot_pass_gate) ... ok
+test_realistic_clean_runner_retains_owned_prefix (test_switch_supervisor.RunnerEnvironmentTests.test_realistic_clean_runner_retains_owned_prefix) ... ok
+test_auto_advance_requires_the_host_and_completed_uo_credits (test_switch_supervisor.SupervisorLifetimeTests.test_auto_advance_requires_the_host_and_completed_uo_credits) ... ok
+test_join_is_reported_once_after_the_engine_connects_and_renders (test_switch_supervisor.SupervisorLifetimeTests.test_join_is_reported_once_after_the_engine_connects_and_renders) ... ok
+test_supervisor_loop_clears_previous_quit_before_restart (test_switch_supervisor.SupervisorLifetimeTests.test_supervisor_loop_clears_previous_quit_before_restart) ... ok
+test_supervisor_queues_one_native_united_fronts_switch (test_switch_supervisor.SupervisorLifetimeTests.test_supervisor_queues_one_native_united_fronts_switch) ... ok
+test_difficulty_reads_actual_colored_engine_output (test_switch_supervisor.SwitchGateTests.test_difficulty_reads_actual_colored_engine_output) ... ok
+test_disconnected_joiner_is_not_success (test_switch_supervisor.SwitchGateTests.test_disconnected_joiner_is_not_success) ... ok
+test_health_requires_actual_named_engine_response (test_switch_supervisor.SwitchGateTests.test_health_requires_actual_named_engine_response) ... ok
+test_memory_reads_actual_engine_value (test_switch_supervisor.SwitchGateTests.test_memory_reads_actual_engine_value) ... ok
+test_missing_query_fails (test_switch_supervisor.SwitchGateTests.test_missing_query_fails) ... ok
+test_no_restart_is_not_success (test_switch_supervisor.SwitchGateTests.test_no_restart_is_not_success) ... ok
+test_not_initially_joined_is_not_success (test_switch_supervisor.SwitchGateTests.test_not_initially_joined_is_not_success) ... ok
+test_only_one_restart_is_not_success (test_switch_supervisor.SwitchGateTests.test_only_one_restart_is_not_success) ... ok
+test_real_transition_shape_accepted (test_switch_supervisor.SwitchGateTests.test_real_transition_shape_accepted) ... ok
+test_reserved_slot_without_live_peer_is_not_success (test_switch_supervisor.SwitchGateTests.test_reserved_slot_without_live_peer_is_not_success) ... ok
+test_uninitialized_renderer_is_not_success (test_switch_supervisor.SwitchGateTests.test_uninitialized_renderer_is_not_success) ... ok
+test_wrong_map_is_not_success (test_switch_supervisor.SwitchGateTests.test_wrong_map_is_not_success) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.044s
+
+OK

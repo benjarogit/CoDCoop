@@ -1,0 +1,35 @@
+{
+  "commit": "c78c8991eabe4131e175b3cea17816fae2bd19e1",
+  "scope": "Local Pages build in Chromium using the recorded input revision and overlays. GitHub release response mocked.",
+  "static_references": 278,
+  "locales": {
+    "en": {
+      "pages": [
+        "home",
+        "guide/",
+        "guide/connect/",
+        "guide/linux/"
+      ],
+      "interactions": {
+        "release_assets_counts_and_missing_asset_fallback": true,
+        "copy_terminal_text": true,
+        "anchor_active_and_viewer_focus_restore": true
+      }
+    },
+    "de": {
+      "pages": [
+        "home",
+        "guide/",
+        "guide/connect/",
+        "guide/linux/"
+      ],
+      "interactions": {
+        "release_assets_counts_and_missing_asset_fallback": true,
+        "copy_terminal_text": true,
+        "anchor_active_and_viewer_focus_restore": true
+      }
+    }
+  },
+  "issues": [],
+  "ok": true
+}

@@ -1,0 +1,20 @@
+{
+  "candidate": 21,
+  "baseline": 20,
+  "suite_version": "0.6.4",
+  "source_checkout_head": "44c38d1414a8fb2271cbf58f65db55cce79949f6",
+  "source_snapshot_sha256": "d86bdde8e6603c88d0a48c3f13ca015484b3cf49d175e2d78998a5d9a213d484",
+  "launcher_graph": "b1c507ac5728bf29ecda8a223682e91450b292bdd730c560f87c87860fed930b",
+  "artifacts": {
+    "Install-CoD-Coop.exe": "f83b62595029ff37e1b2b7d3f0695974a731e532562b3e18ee5a51e83ca5f6aa",
+    "Install-CoD-Coop-Linux-x86_64.AppImage": "9d7e590d3b9beff8a43bd1c1197474329ce8dd1834d19a44daa9e5a149c3917f",
+    "Install-CoD-Coop-Windows-x86_64.zip": "b6596ade93bec05614eee9d0bfcaab3afab4d2ae44453ad3b807752705dbba5a",
+    "CoDUO-YAP-cfb01070-source.zip": "bfb3eb5e16495d43aaae3f384698f06c0019a07b81d4b6b7fa6e8c59789a7653"
+  },
+  "package_contents_verified": true,
+  "play_acceptance_pending": true,
+  "distribution_review_pending": true,
+  "notice_collector_cache_files_absent": true,
+  "linux_setup_matches_scaling_test": true,
+  "shared_game_lock_changes": []
+}

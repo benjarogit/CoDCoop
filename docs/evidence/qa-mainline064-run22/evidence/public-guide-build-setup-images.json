@@ -1,0 +1,30 @@
+{
+  "candidate": 22,
+  "scope": "Local Pages generation and static HTML reference validation",
+  "markdown_it": "4.2.0",
+  "guides": [
+    "de/guide/connect/index.html",
+    "de/guide/index.html",
+    "de/guide/linux/index.html",
+    "guide/connect/index.html",
+    "guide/index.html",
+    "guide/linux/index.html"
+  ],
+  "issues": [],
+  "linux_setup_image_sha256": {
+    "en": "53716d111653edde3f586db03e743317b401681b2657628a7677ad1151192600",
+    "de": "56e81868abfa98517455306ad021f67a3170d6686ae15db7ec8cceda14d5ba8b"
+  },
+  "checked_local_references": 258,
+  "html_pages": 8,
+  "guide_source_sha256": {
+    "setup.md": "c91c84575141dc13fa1ca103617da7907523da7205d90280c25c04d719e952a3",
+    "setup.de.md": "559f258d20879c6770d4492e224b21ecb72fd9a7df3532398cc7a2b02ca129fc",
+    "connect.md": "5c3ab476dfdbb68eaf19e23023a19526bc9bb7a892d9623b9a68e6a09922db0c",
+    "connect.de.md": "1960a4b9279da30121a78de492cd61c4df98c0870865eacf71cf3ce0b473aaed",
+    "linux.md": "00f661cffa5e4b30cfc042ea99281c0dfac9eae2dc855eba4ce5adae6217f59a",
+    "linux.de.md": "dc529ebb1b97462d334077e3f7a6722859d1653bc88c0646bf002b96f091fc17"
+  },
+  "temporary_removed": true,
+  "ok": true
+}

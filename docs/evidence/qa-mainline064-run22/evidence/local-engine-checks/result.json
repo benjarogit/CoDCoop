@@ -1,0 +1,227 @@
+{
+  "candidate": 22,
+  "scope": "Local Linux C++ sanitizer fixtures from development workflow",
+  "compiler": "g++ (GCC) 16.2.1 20261122",
+  "workflow_sha256": "f7c3381e36453787c74a472332083ae2205bf0481ba3e1af1ad91c9061290f41",
+  "checks": [
+    {
+      "name": "test_suite_protocol",
+      "source_sha256": "9cf1f559e45df5b007b8c5f63c6d28b95b1f7931f026c2523e916bc9402d2f80",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_anim_fragments",
+      "source_sha256": "8bf978a0fee7595c836e11a0285403fbff568193749991ae8cf816138b5d10a8",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_cinematics",
+      "source_sha256": "e97a8c47f7ec41ae635c5e7b0776efcddaa1a03101a92b05de0b59a33d0f8b0b",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_patch_ownership",
+      "source_sha256": "578d356999e24bc105e4d4bd5a112d734f74d880c97f2b8b7f4fac5f65b75268",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_pregame_gate",
+      "source_sha256": "f0fa4119cf2d380e7689672626488c0895c573cbc6d068b8c090d4c084856887",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_host_rules",
+      "source_sha256": "29fea33fc3d123efcbf7890844c1884b933bd0354b376b7d8f14367b1f9387f3",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_archive_rules",
+      "source_sha256": "177421bdc0dac3937e48be2a9743b21e02b0740e310e5d37da1d6e32d05b9870",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_reload_delivery",
+      "source_sha256": "a569f17b9fb1ffdd1d880bf13c7ba524300f50f2217ca4a332610b341d39a69a",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_qa_renderer_preload",
+      "source_sha256": "55db0463e80bcd654609f5476711f246e2b99ac4ad0de4cad5e8842da98cbdfc",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_qa_deferred_models",
+      "source_sha256": "ce5c3f0ca714e0391d91554c69d1f5d9615993fe64b796f2e7165a6d2682eb24",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_tree_ownership",
+      "source_sha256": "5f65a1669785e8e2c0bfadb9d414d722ca9b54570ec20bff81e2844191a8f0e0",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_mt_epoch",
+      "source_sha256": "c49a3493d5474dd4c58bffdb5d3326331436b6c4ee564fee71446cf435d9fb58",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_qa_dobj_mapping_barrier",
+      "source_sha256": "909c741dc55aced5c9034df8be0a6ded00dac4dcd0305a286593473840e05266",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_world_wire",
+      "source_sha256": "2d80f6a72f13bf569aaa5d72233520f862fa68e1079f6ed285ed9528273aa551",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_host_body_ownership",
+      "source_sha256": "3c809a1da2222479d06c64463da8b609cf2b13d73af9919f76fcde12907bc183",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_host_body_policy",
+      "source_sha256": "6e3a994cb6571ebf72897c76b1ffec776c3e109921cb42add7b1723fd54c51e6",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_teammate_nameplate",
+      "source_sha256": "0c2c02b4a9c2fb58b20a79a69b978b527eccf2d55b4785248a5581ef211bf968",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_peer_inventory",
+      "source_sha256": "f0ac0eab21143858b5af1c6cfe996ac912aa669ad3507b28ff2238c55ca97ef2",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_peer_pose",
+      "source_sha256": "f89022d2b5bd671ad3e8200ac052472a253fc18aca6cd4cf4914a4ef5fd2ad3d",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_party_native_bridge",
+      "source_sha256": "a12a0c8e8cf451e8759389948018a354c921e25dbf941999937a3b61e33ae087",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_peer_vitals",
+      "source_sha256": "35e26a1f163a78573b9a6fcfb0526656837679f2feca5e2ec8b53be2259e4baa",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_save_provenance",
+      "source_sha256": "392e8a16eeb03a486556bea4369e05c5fd950115314932dcb4969859e7dd9d79",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_spawn_ticket",
+      "source_sha256": "83a2acc4df9734ee2c1e7bb38c601c1d8abd7141889b90c23590a18e7717dff1",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_weapon_selection",
+      "source_sha256": "79e2922d82838e537c9d33e67dc2f784b909b56b7b100319ee54aec10a5998bf",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_asset_bootstrap",
+      "source_sha256": "fabd05b2c02a622f8d3b09c7246ebbfc0f786f2df7d9618e536ca7398c5b10c7",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_resource_bootstrap_state",
+      "source_sha256": "a4bf98bdd2cbd39f9641c97da86de4b7cefdbc40de7f937320eebf9e5810a0a2",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_resource_mapping_barrier",
+      "source_sha256": "1141a875d380a5042d17233a01d0bdd5eb80829c6eb990e1a5eb274ace7d6f97",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_resource_model_shadow",
+      "source_sha256": "bf52f09afec0e26500346a531ac5ed5eed26d92f37c0cf0b4a7d69d8cd9a1581",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_first_use_resources",
+      "source_sha256": "9cc7e126cc380360cc914d0d436749a1ba34b63fb11a099e0827cc81779703ff",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_resource_approval_save",
+      "source_sha256": "c0297c078ca2a0b121a744149ad2c953538d652985f5992d7b10c2286cd27e7a",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_inventory_preservation",
+      "source_sha256": "7ce5f6f092a080c9a4ef5ff4f53c06bd6849eb4fe3b2c7222d9e2860197a8965",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_saved_remote_patch",
+      "source_sha256": "10c6378ebee45f5287d27757d0339b3a786e1e4ffd19c74e6f9a9b7cd3fe8188",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_actor_eligibility",
+      "source_sha256": "9efa0a0be71f8734f3e0fb5db7a74c1d694258d3a87bf633af2afef466962d4f",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_input_frame_clock",
+      "source_sha256": "688946d773a1875a3277e0eed1549915cdde0e29778d0cba01bbc383e20b3a92",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_saved_ghost_cleanup",
+      "source_sha256": "d73798b51d3d131ee5037a311c32ca94d2e811199e377a7307225fdbfbcf3090",
+      "build_exit": 0,
+      "test_exit": 0
+    },
+    {
+      "name": "test_near_body_draw",
+      "source_sha256": "2585465ffdf13ed2c9086cff5b076b895d73a83e7381cb48ea9ece1058ae5874",
+      "build_exit": 0,
+      "test_exit": 0
+    }
+  ],
+  "temporary_removed": true,
+  "passed": 36,
+  "ok": true
+}

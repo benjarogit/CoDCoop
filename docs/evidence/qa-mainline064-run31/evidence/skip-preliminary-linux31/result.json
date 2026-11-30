@@ -1,0 +1,55 @@
+{
+  "candidate": 31,
+  "passed": true,
+  "scope": "Installed Linux/Wine launcher, preliminary check skipped, Pathfinder session start",
+  "artifact_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "package_source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "preliminary_checker": {
+    "pid": 1806936,
+    "command": "/mnt/daten/.codcoop-skip-check31.su32npzm/game/coop/launcher/CoD-Coop-Launcher --internal-command suite check --game /mnt/daten/.codcoop-skip-check31.su32npzm/game --quick",
+    "state": "T"
+  },
+  "ui_actions": [
+    "Starting mission",
+    "Start campaign",
+    "Skip preliminary check"
+  ],
+  "session_check_frame": "launch-check-00",
+  "session_check_observed": "launch_check_status",
+  "state": {
+    "variant": "sp_improved",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 79647320,
+    "map": "pathfinder",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "session_lock_removed": true,
+  "stopped": true,
+  "checks": [
+    {
+      "phase": "checker_paused",
+      "pid": 1806936,
+      "state": "T"
+    },
+    {
+      "phase": "skip_visible",
+      "left": 948,
+      "top": 862
+    },
+    {
+      "phase": "skip_clicked"
+    }
+  ],
+  "temporary_removed": true
+}

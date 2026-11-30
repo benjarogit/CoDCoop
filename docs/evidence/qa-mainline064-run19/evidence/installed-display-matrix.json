@@ -1,0 +1,48 @@
+{
+  "graph": "428bbb6a67781b33ffb95d53833aae7c341c1aef68ff3fd7d6b7c2bb816f9765",
+  "environment": "Linux/Wine, Xvfb, Mesa llvmpipe",
+  "scope": "Pathfinder reaches rendered briefing and retains its display configuration on clean exit",
+  "all_passed": true,
+  "runs": [
+    {
+      "mode": "1920x1080",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 15.15
+    },
+    {
+      "mode": "1920x1200",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 15.61
+    },
+    {
+      "mode": "2560x1440",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 16.67
+    },
+    {
+      "mode": "3440x1440",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 17.64
+    },
+    {
+      "mode": "3840x2160",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 107.98
+    },
+    {
+      "mode": "5120x1440",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 19.19
+    },
+    {
+      "mode": "800x600",
+      "restarted_from_saved_profile": true,
+      "ready_seconds": 14.1
+    },
+    {
+      "mode": "800x600",
+      "restarted_from_saved_profile": false,
+      "ready_seconds": 29.21
+    }
+  ]
+}

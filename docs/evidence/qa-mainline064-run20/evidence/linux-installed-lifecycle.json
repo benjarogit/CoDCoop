@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "original_files_verified": 45,
+  "personal_files_verified": 2,
+  "managed_files_verified_after_uninstall": 553,
+  "completed_transactions_uninstalled": 2,
+  "managed_menu_and_icon_removed": true,
+  "backend": "extracted exact candidate 20 CoDCoop 0.6.4 AppImage",
+  "checked_launcher_variant_count": 4,
+  "staged_lock_file_count": 554,
+  "candidate": 20,
+  "raw_report_label": "extracted exact candidate 19 CoDCoop 0.6.4 AppImage",
+  "raw_report_sha256": "79a85765e1d9bf14826f538b8fbdbf3d65e81ad32918fad89977cef96cf94276",
+  "appimage_sha256": "490669b7a935f45929d5d99b2a0aa940bdb354862aafc41e2db946b71c7480f3",
+  "runtime_lock_sha256": "9d6937bbf87c72fc37706a26b81d477b290cd6551f2c2861f597f756577e245c",
+  "temporary_removed": true
+}

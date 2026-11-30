@@ -1,0 +1,13 @@
+{
+  "run": 2,
+  "sha256": "9aaee9367d7a7f1908e0827a0022de5e5eb6df3795942fb3145c1c966e47d0f2",
+  "result": {
+    "exit": 0,
+    "stdout": "YAP Win32 pointer dispatch: relative, absolute, malformed, focus and preference cases passed",
+    "stderr": ""
+  },
+  "scope": "YAP Win32 dispatch functions with controlled API results on Windows 11 QEMU",
+  "commit": "f96ddcc901ff427f94b2a6810779f79c65e5cf99",
+  "retrieved_after_winrm_observer_stalled": true,
+  "fixture_removed": true
+}

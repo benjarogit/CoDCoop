@@ -1,0 +1,7 @@
+{
+  "windows_role": "host",
+  "passed": true,
+  "report": "windows-host-late-join/mixed-package-late-join.json",
+  "linux_fixture_removed": true,
+  "windows_fixture": "removed"
+}

@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "candidate": 22,
+  "display": ":99",
+  "scope": "Standalone host on Linux/Wine using private Xvfb",
+  "window_manager": null,
+  "error": "CalledProcessError(4, ['wine', '/mnt/daten/.codcoop-display064-run22.vbimxY/focus-companion.exe', 'game'])"
+}

@@ -1,0 +1,15 @@
+{
+  "suite_version": "0.6.4",
+  "linux_locked_files": 554,
+  "windows_locked_files": 393,
+  "identical_shared_files": 136,
+  "exact_runtime_digests_verified": true,
+  "archive_runtime_inventories_exact": true,
+  "linux_approved_localizations_outside_lock": [
+    "Main/localized_english_codcoop_ui.pk3"
+  ],
+  "windows_approved_localizations_outside_lock": [
+    "Main/localized_english_codcoop_ui.pk3"
+  ],
+  "linux_setup_matches_scaling_test": true
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "Read-only QMP inventory of the running CoDCoop Windows 11 test VM",
+  "status": {
+    "status": "running",
+    "running": true
+  },
+  "mouse_devices": [
+    {
+      "index": 3,
+      "name": "QEMU PS/2 Mouse",
+      "current": false,
+      "absolute": false
+    },
+    {
+      "index": 4,
+      "name": "QEMU HID Tablet",
+      "current": false,
+      "absolute": true
+    },
+    {
+      "index": 1,
+      "name": "vdagent mouse",
+      "current": true,
+      "absolute": true
+    }
+  ],
+  "input_sent": false,
+  "input_device_changed": false
+}

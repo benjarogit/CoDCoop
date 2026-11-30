@@ -1,0 +1,174 @@
+test_actual_backend_offline_repair_transaction_and_rollback_on_tiny_fixture (test_coop_locale_install.CoopLocaleInstall.test_actual_backend_offline_repair_transaction_and_rollback_on_tiny_fixture) ... CoDCoop 0.6.4 setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmp0h_19let/game
+Overlay: /tmp/tmpaf7itd0a
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 51
+CoDSP.exe
+  installed  CoDSP.exe
+  installed  CoDUOSP.exe
+  installed  Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 4 / 51
+pak0.pk3
+  installed  Main/pak0.pk3
+  installed  Main/pak1.pk3
+  installed  Main/pak2.pk3
+Checking and copying Co-op files · file 7 / 51
+pak3.pk3
+  installed  Main/pak3.pk3
+  installed  Main/pak4.pk3
+Checking and copying Co-op files · file 9 / 51
+pak5.pk3
+  installed  Main/pak5.pk3
+  installed  Main/pak6.pk3
+  installed  Main/pak8.pk3
+Checking and copying Co-op files · file 12 / 51
+pak9.pk3
+  installed  Main/pak9.pk3
+  installed  Main/paka.pk3
+Checking and copying Co-op files · file 14 / 51
+pakz_coop.pk3
+  installed  Main/pakz_coop.pk3
+  installed  Main/zzz_patch.pk3
+  installed  Main/zzzz_coop_triggers.pk3
+Checking and copying Co-op files · file 17 / 51
+zzzzzzz_kar98k_firing_anim_fix.pk3
+  installed  Main/zzzzzzz_kar98k_firing_anim_fix.pk3
+  installed  UnitedFronts/ZUnitedFronts_1.1_beta.pk3
+Checking and copying Co-op files · file 19 / 51
+zzzz_codcoop.pk3
+  installed  UnitedFronts/zzzz_codcoop.pk3
+  installed  UnitedFronts/zzzz_coop_triggers.pk3
+  installed  cgamex86.dll
+Checking and copying Co-op files · file 22 / 51
+codcoop_core.dll
+  installed  codcoop_core.dll
+  installed  coop/languages/de/Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 24 / 51
+localized_english_codcoop_ui.pk3
+  installed  coop/languages/en/Main/localized_english_codcoop_ui.pk3
+  installed  coop/languages/en/manifest.json
+  installed  coop/launcher/CoD-Coop-Launcher
+Checking and copying Co-op files · file 27 / 51
+runtime-lock.json
+  installed  coop/runtime-lock.json
+  installed  coop/variants.json
+  installed  ddraw.dll
+Checking and copying Co-op files · file 30 / 51
+gamex86.dll
+  installed  gamex86.dll
+  installed  plugins/yap/DDRAW.dll
+Checking and copying Co-op files · file 32 / 51
+sp_improved_1.5.pk3
+  installed  sp_improved/sp_improved_1.5.pk3
+  installed  sp_improved/zzzz_codcoop.pk3
+  installed  sp_improved/zzzz_coop_triggers.pk3
+Checking and copying Co-op files · file 35 / 51
+zzzzzz_codcoop_mainline.pk3
+  installed  sp_improved/zzzzzz_codcoop_mainline.pk3
+  installed  steam_api.dll
+Checking and copying Co-op files · file 37 / 51
+uix86.dll
+  installed  uix86.dll
+  installed  uo/pakuo00.pk3
+  installed  uo/pakuo01.pk3
+Checking and copying Co-op files · file 40 / 51
+pakuo02.pk3
+  installed  uo/pakuo02.pk3
+  installed  uo/pakuo03.pk3
+Checking and copying Co-op files · file 42 / 51
+pakuo04.pk3
+  installed  uo/pakuo04.pk3
+  installed  uo/pakuo05.pk3
+  installed  uo/pakuo06.pk3
+Checking and copying Co-op files · file 45 / 51
+pakuo06_lowres.pk3
+  installed  uo/pakuo06_lowres.pk3
+  installed  uo/pakuo07.pk3
+Checking and copying Co-op files · file 47 / 51
+pakz_coop.pk3
+  installed  uo/pakz_coop.pk3
+  installed  uo/zzzz_coop_triggers.pk3
+  installed  uo_cgamex86.dll
+Checking and copying Co-op files · file 50 / 51
+uo_gamex86.dll
+  installed  uo_gamex86.dll
+Checking and copying Co-op files · file 51 / 51
+uo_uix86.dll
+  installed  uo_uix86.dll
+Installing English language files
+  installed  Main/localized_english_codcoop_ui.pk3
+Verifying the installation
+CoDCoop: seal complete
+CoDCoop added to the application menu.
+INSTALLATION COMPLETE: required suite files verified. Gameplay acceptance is tracked separately.
+CoDCoop 0.6.4 setup: full suite, English/German, original + UO + SP Improved + United Fronts + YAP.
+Target: /tmp/tmp0h_19let/game
+Overlay: /tmp/tmpaf7itd0a
+Game language: en
+Base/extras downloads, when required: 1,036,938,510 / 922,302,300 bytes. German: 657,419,767 bytes.
+Checking and copying Co-op files · file 1 / 51
+CoDSP.exe
+  installed  Main/localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 4 / 51
+pak0.pk3
+Checking and copying Co-op files · file 7 / 51
+pak3.pk3
+Checking and copying Co-op files · file 9 / 51
+pak5.pk3
+Checking and copying Co-op files · file 12 / 51
+pak9.pk3
+Checking and copying Co-op files · file 14 / 51
+pakz_coop.pk3
+Checking and copying Co-op files · file 17 / 51
+zzzzzzz_kar98k_firing_anim_fix.pk3
+Checking and copying Co-op files · file 19 / 51
+zzzz_codcoop.pk3
+Checking and copying Co-op files · file 22 / 51
+codcoop_core.dll
+Checking and copying Co-op files · file 24 / 51
+localized_english_codcoop_ui.pk3
+Checking and copying Co-op files · file 27 / 51
+runtime-lock.json
+Checking and copying Co-op files · file 30 / 51
+gamex86.dll
+Checking and copying Co-op files · file 32 / 51
+sp_improved_1.5.pk3
+Checking and copying Co-op files · file 35 / 51
+zzzzzz_codcoop_mainline.pk3
+Checking and copying Co-op files · file 37 / 51
+uix86.dll
+Checking and copying Co-op files · file 40 / 51
+pakuo02.pk3
+Checking and copying Co-op files · file 42 / 51
+pakuo04.pk3
+Checking and copying Co-op files · file 45 / 51
+pakuo06_lowres.pk3
+Checking and copying Co-op files · file 47 / 51
+pakz_coop.pk3
+Checking and copying Co-op files · file 50 / 51
+uo_gamex86.dll
+Checking and copying Co-op files · file 51 / 51
+uo_uix86.dll
+Installing English language files
+  installed  Main/localized_english_codcoop_ui.pk3
+Verifying the installation
+CoDCoop: seal complete
+CoDCoop added to the application menu.
+INSTALLATION COMPLETE: required suite files verified. Gameplay acceptance is tracked separately.
+Installation restored from backup: 20261129-194553-1085071-1795977953288766747
+ok
+test_bank_read_is_bounded_and_rejects_changes_during_read (test_coop_locale_install.CoopLocaleInstall.test_bank_read_is_bounded_and_rejects_changes_during_read) ... ok
+test_english_inventory_accepts_generated_bank_independent_of_archive (test_coop_locale_install.CoopLocaleInstall.test_english_inventory_accepts_generated_bank_independent_of_archive) ... ok
+test_even_rehashed_extra_resource_and_unsafe_active_symlink_are_refused (test_coop_locale_install.CoopLocaleInstall.test_even_rehashed_extra_resource_and_unsafe_active_symlink_are_refused) ... ok
+test_generated_banks_default_en_without_any_ready_zip (test_coop_locale_install.CoopLocaleInstall.test_generated_banks_default_en_without_any_ready_zip) ... ok
+test_language_swap_repair_update_rollback_preserves_personal_files (test_coop_locale_install.CoopLocaleInstall.test_language_swap_repair_update_rollback_preserves_personal_files) ... ok
+test_missing_mutated_or_added_resource_fails_before_installer_transaction (test_coop_locale_install.CoopLocaleInstall.test_missing_mutated_or_added_resource_fails_before_installer_transaction) ... ok
+test_runtime_lock_pins_both_banks_without_freezing_active_language (test_coop_locale_install.CoopLocaleInstall.test_runtime_lock_pins_both_banks_without_freezing_active_language) ... ok
+test_accepts_reviewed_active_or_saved_local_bytes_without_archive (test_coop_locale_install.EnglishSourceStaging.test_accepts_reviewed_active_or_saved_local_bytes_without_archive) ... ok
+test_missing_local_bytes_require_exact_legacy_archive_and_member (test_coop_locale_install.EnglishSourceStaging.test_missing_local_bytes_require_exact_legacy_archive_and_member) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.400s
+
+OK

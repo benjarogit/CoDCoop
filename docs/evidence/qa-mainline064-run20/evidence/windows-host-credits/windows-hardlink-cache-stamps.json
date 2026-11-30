@@ -1,0 +1,29 @@
+{
+  "before": {
+    "Created": 134404587289208548,
+    "Access": 134404587289814970,
+    "Write": 134404587289208548,
+    "Change": 134404587289208548,
+    "Attributes": 32
+  },
+  "linked": {
+    "Created": 134404587289208548,
+    "Access": 134404587289814970,
+    "Write": 134404587289208548,
+    "Change": 134404587293247385,
+    "Attributes": 32
+  },
+  "unlinked": {
+    "Created": 134404587289208548,
+    "Access": 134404587289814970,
+    "Write": 134404587289208548,
+    "Change": 134404587296426592,
+    "Attributes": 32
+  },
+  "sameContent": true,
+  "temporaryRemoved": true,
+  "link_changed_identity_timestamp": true,
+  "unlink_changed_identity_timestamp": true,
+  "last_file_write_unchanged": true,
+  "scope": "Controlled Windows VM test with a separate small QA file; no game files or package state were modified."
+}

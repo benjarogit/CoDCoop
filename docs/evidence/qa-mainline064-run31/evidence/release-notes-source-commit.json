@@ -1,0 +1,9 @@
+{
+  "commit": "d45b237d5ab7abf3954a8c7e313bbab35b7a3f87",
+  "parent": "88e157c30703663e61dea74147d1c3755d43ede1",
+  "ref": "refs/heads/release/0.6.4-candidate31-release-notes",
+  "paths": [
+    "docs/release-0.6.4.md",
+    "CHANGELOG.md"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "entry": "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run21/linux-data/applications/codcoop.desktop",
+  "icon": "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run21/linux-data/icons/hicolor/256x256/apps/codcoop.png",
+  "target": "/mnt/daten/.codcoop-mainline064-guest-run2/Start-CoD-Coop.sh",
+  "scope": "isolated XDG application menu"
+}

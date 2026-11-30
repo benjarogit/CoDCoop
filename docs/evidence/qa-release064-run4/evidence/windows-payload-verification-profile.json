@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "reused": false,
+  "check_seconds": 18.21647299999995,
+  "map_seconds": 0.10805099999993217,
+  "map_found": true,
+  "calls": {
+    "resolve": {
+      "calls": 1295,
+      "seconds": 1.589904500001012
+    },
+    "installed_content_names": {
+      "calls": 2,
+      "seconds": 0.0645183999999972
+    },
+    "installation_snapshot": {
+      "calls": 2,
+      "seconds": 1.0665690000000723
+    },
+    "collect": {
+      "calls": 1,
+      "seconds": 16.02614679999988
+    },
+    "fingerprints": {
+      "calls": 1,
+      "seconds": 0.0073164999998880376
+    },
+    "local_save_summary": {
+      "calls": 1,
+      "seconds": 0.005670199999940451
+    }
+  }
+}

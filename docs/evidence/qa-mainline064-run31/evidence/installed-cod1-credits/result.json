@@ -1,0 +1,52 @@
+{
+  "candidate": 31,
+  "passed": true,
+  "scope": "two packaged Linux/Wine players, targeted original credits to Bastogne over loopback UDP at normal engine time",
+  "phases": {
+    "post_intro_movement": [
+      {
+        "slot": 0,
+        "action": "back",
+        "distance": 19.096
+      },
+      {
+        "slot": 1,
+        "action": "back",
+        "distance": 17.767
+      }
+    ],
+    "transition": {
+      "from": "coop_cod1_credits",
+      "to": "bastogne1",
+      "transition_seconds_after_guest_ready": 350.15,
+      "processes_unchanged": true,
+      "host_population": 2,
+      "both_controllable_after_intro": true
+    },
+    "guest_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1745244,
+        "code": 0,
+        "forced": false
+      }
+    ],
+    "host_exit": [
+      {
+        "phase": "game_stopped",
+        "pid": 1744904,
+        "code": 0,
+        "forced": false
+      }
+    ]
+  },
+  "artifact_sha256": "15237b2470b05da9f3b512f829038dcde049aa77f680680d5279d8684c597fb3",
+  "package_source_commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "verified_installed_launcher_sha256": "ac01585de43bdaab3cd0b536807415ce1f793b7032b33f41fb19d7e94ea2bd91",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "plugins/yap/DDRAW.dll": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+  },
+  "temporary_removed": true
+}

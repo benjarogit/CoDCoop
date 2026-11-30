@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-28",
+  "build": "v0.6.4-preview",
+  "test": "native save and checkpoint reload",
+  "result": "PASS",
+  "host": "Linux",
+  "guest": "Windows VM",
+  "map": "pathfinder",
+  "transport": "local QEMU UDP",
+  "steam_setup_blocker": "Hotspot unavailable and Windows Steam relay endpoint timed out before test",
+  "save_size": 59512,
+  "save_sha256": "7f2f50bacc53c3cb98e30605654ae3f4b2b3832e1dee296e3250e4c98a9b6cd0",
+  "native_host_init": "17:23:29.612 inventory: observed native init serial=2 intent=1 map=pathfinder native_world=37334471 hosting=1",
+  "host_players_after_load": 2,
+  "host_advanced_after_rejoin": true,
+  "windows_guest": {
+    "pid": 7564,
+    "tick": 32432453,
+    "map": "pathfinder",
+    "joined": true,
+    "render_ready": true,
+    "reload": "17:23:34.215 joiner: native map pathfinder ready, generation 32351499 -> 32426342; rejoin now",
+    "automatic_rejoin": "17:23:34.370 joiner: conectado al host como slot 2 en pathfinder",
+    "pre_reload_join": "17:22:19.538 joiner: conectado al host como slot 2 en pathfinder"
+  },
+  "guest_join_command_sent_after_load": false
+}

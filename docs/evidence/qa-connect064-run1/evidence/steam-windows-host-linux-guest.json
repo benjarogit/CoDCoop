@@ -1,0 +1,42 @@
+{
+  "steam_id_matches_windows_host": true,
+  "windows": {
+    "state": {
+      "variant": "sp_improved",
+      "role": "host",
+      "joined": false,
+      "render_ready": true,
+      "live_players": 1,
+      "tick": 20917640,
+      "map": "pathfinder",
+      "mainline_finished": false,
+      "switch": {
+        "transaction": 0,
+        "phase": 0,
+        "retry_round": 0,
+        "waiting": false
+      }
+    },
+    "presence_published": true,
+    "relay_failed": true,
+    "peer_seen": false,
+    "routes": [
+      {
+        "adapter": "Ethernet 2",
+        "metric": 25
+      }
+    ],
+    "dns": true,
+    "steam_config_probe": "The operation has timed out."
+  },
+  "linux": {
+    "steam_app_480": true,
+    "relay_ready": true,
+    "timeouts_5003": 11
+  },
+  "topology": {
+    "windows_default_route": "hotspot0 via Ethernet 2",
+    "linux_hotspot_wifi_connected": false,
+    "saved_hotspot_seen_in_scan": false
+  }
+}

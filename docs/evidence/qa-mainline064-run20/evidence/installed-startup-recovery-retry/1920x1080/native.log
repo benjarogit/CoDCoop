@@ -1,0 +1,19 @@
+21:10:18.562 CoDCoop 0.6.4 (source 44c38d1414a8-dirty)
+21:10:18.562 codcoop cargado en "Z:\mnt\daten\.codcoop-display064-run20.2x00Cf\game\CoDUOSP.exe" +set fs_basepath /mnt/daten/.codcoop-display064-run20.2x00Cf/game +set fs_homepath /mnt/daten/.codcoop-display064-run20.2x00Cf/game +set fs_cdpath /mnt/daten/.codcoop-display064-run20.2x00Cf/game +set fs_game sp_improved +set com_introplayed 1 +set coop_mainline 1 +set coop_mainline_handoff 0 +set coop_mainline_finished 0 +set r_fullscreen 0 +set r_mode -1 +set r_mode_auto 0 +set r_customwidth 1920 +set r_customheight 1080 +set g_gameskill 1 +set g_player_maxhealth 600 +set coop_expected_players 1 +spmap pathfinder +set logfile 2 +set com_maxfps 30, exe base 00400000
+21:10:22.495 YAP: loaded Z:\mnt\daten\.codcoop-display064-run20.2x00Cf\game\plugins\yap\DDRAW.dll at 77c10000 before coop hooks (process lifetime)
+21:10:22.495 ganchos (UO): send 05fd0000 getloop 05fe0000 sendmsgs 05ff0000 svframe 06000000
+21:10:23.567 Startup hardware change: continued with existing settings.
+21:10:26.466 memory: pre-init lifecycle=1 QA deferred=0
+21:10:26.466 nucleo listo (rol 0, estado nuevo)
+21:10:26.466 nucleo cargado: Z:\mnt\daten\.codcoop-display064-run20.2x00Cf\game\codcoop_tmp\core_284_1.dll (estado nuevo)
+21:10:26.466 reliable command transport enganchado
+21:10:28.117 modulo de juego cargado en 20000000
+21:10:28.117 checkpoint: carga tambien a los remotos guardados
+21:10:28.121 QA native GAME_INIT engine=uo arg1=34116065 arg2=0 save_intent=0 level_time=528609864
+21:10:28.121 inventory: observed native init serial=1 intent=0 map=pathfinder native_world=34114397 hosting=0
+21:10:32.862 inventory: completed native init serial=1 native_world=34114397
+21:10:33.364 cmd: writeconfig uoconfig.cfg
+quit
+
+
+21:10:33.394 modulo de juego descargado en 20000000

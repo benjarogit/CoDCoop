@@ -1,0 +1,9 @@
+{
+  "byte_identical_repackages": true,
+  "normalized_zip_sha256": "2371c0e4850dc596a25bef1a450c60475ef52ff400034462edea893cd3c05a60",
+  "contents": {
+    "same_payload_as_candidate19": true,
+    "members": 396,
+    "all_entry_timestamps_fixed": true
+  }
+}

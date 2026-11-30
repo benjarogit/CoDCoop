@@ -1,0 +1,16 @@
+{
+  "candidate": 28,
+  "passed": false,
+  "scope": "four packaged Linux/Wine players, loopback UDP in UO Training",
+  "phases": {},
+  "artifact_sha256": "1b523e630c910e0d636134d33a483ea204604a12c507a4c2b8e916750c0e4ba1",
+  "package_source_commit": "c9951af9c6058939f9b970f262a74725a6b119f1",
+  "verified_installed_launcher_sha256": "3b94aa45218af461860d2b7072f5a8613ce16ef1c5c42bf28df1490cf919fce0",
+  "runtime": {
+    "codcoop_core.dll": "ab96116ca9851ce8b8670fdf932bba2fa5dde06ce561b885d900b5d3a1e972da",
+    "ddraw.dll": "54532aead257df86a70986fb9b3d600e238fa9e023d12a746cabbca110c3305c",
+    "plugins/yap/DDRAW.dll": "f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d"
+  },
+  "error": "TimeoutError('host renders Training')",
+  "temporary_removed": true
+}

@@ -1,0 +1,27 @@
+{
+  "candidate": 22,
+  "scope": "Read-only uplink readiness check while native setup is running",
+  "timestamp_utc": "2026-11-29T22:53:35.085087+00:00",
+  "linux_ipv4_default_route_interfaces": [
+    "enp2s0"
+  ],
+  "linux_wifi": [
+    {
+      "interface": "wlan0",
+      "state": "disconnected"
+    }
+  ],
+  "windows_guest": {
+    "connectedAdapters": [
+      {
+        "ifIndex": 10,
+        "InterfaceDescription": "Intel(R) PRO/1000 MT Network Connection"
+      }
+    ],
+    "ipv4DefaultRouteInterfaces": [
+      10
+    ]
+  },
+  "distinct_public_egress_verified": false,
+  "packet_or_game_transport_checked": false
+}

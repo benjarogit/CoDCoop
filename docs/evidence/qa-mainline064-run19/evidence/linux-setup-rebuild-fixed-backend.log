@@ -1,0 +1,46 @@
+usage: CoDCoop-Setup [-h] [--game GAME] [--suite-source SUITE_SOURCE]
+                     [--source SOURCE] [--archive ARCHIVE]
+                     [--extras-source EXTRAS_SOURCE]
+                     [--extras-archive EXTRAS_ARCHIVE]
+                     [--german-archive GERMAN_ARCHIVE] [--check]
+                     [--rollback [ROLLBACK]] [--uninstall] [--repair]
+                     [--configure] [--dry-run] [--yes] [--language {en,de}]
+                     [--name NAME] [--resolution RESOLUTION] [--fov FOV]
+                     [--quality {niedrig,mittel,hoch}] [--fullscreen]
+                     [--windowed]
+
+CoDCoop 0.6 full-suite setup (development)
+
+options:
+  -h, --help            show this help message and exit
+  --game GAME           existing Call of Duty installation
+  --suite-source SUITE_SOURCE
+                        complete pinned 0.6 overlay laid out as a game root
+  --source SOURCE       offline base package directory containing game/
+  --archive ARCHIVE     pinned v0.5.4 base archive (used only as base game
+                        data)
+  --extras-source EXTRAS_SOURCE
+                        offline directory containing sp_improved and
+                        UnitedFronts
+  --extras-archive EXTRAS_ARCHIVE
+                        pinned SP extras archive
+  --german-archive GERMAN_ARCHIVE
+                        pinned German language archive
+  --check
+  --rollback [ROLLBACK]
+                        restore a completed installation backup (default:
+                        latest)
+  --uninstall           restore the game before its first recorded CoDCoop
+                        install
+  --repair              preserve all personal settings
+  --configure           explicitly apply the chosen settings to existing
+                        configs
+  --dry-run
+  --yes, -y
+  --language {en,de}
+  --name NAME
+  --resolution RESOLUTION
+  --fov FOV
+  --quality {niedrig,mittel,hoch}
+  --fullscreen
+  --windowed

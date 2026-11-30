@@ -1,0 +1,22 @@
+{
+  "candidate": 21,
+  "source": "https://github.com/benjarogit/CoDCoop/releases/expanded_assets/v0.5.4",
+  "scope": "Public release asset metadata compared with exact candidate 21 source pins; no archive download, installation or redistribution determination.",
+  "assets": {
+    "Call-of-Duty-UO-Coop-Ready.zip": {
+      "github_published_sha256": "c5f22a300a4186ad07755e704606bde9e2dfc9fbb3c15ac214ea7d96ec5b2f3d",
+      "candidate21_linux_pin_matches": true,
+      "candidate21_windows_pin_matches": true
+    },
+    "CoD-SP-Extras.zip": {
+      "github_published_sha256": "9630d73e2e87331f8a115816cfda38636c10917211419a11d0d72b49c1366d3c",
+      "candidate21_linux_pin_matches": true,
+      "candidate21_windows_pin_matches": true
+    },
+    "CoD-UO-German-Language.zip": {
+      "github_published_sha256": "5f1113e82aa11c12c3769275a5048a5e3d0fe5e38fb5929c1305883cdf515b5c",
+      "candidate21_linux_pin_matches": true,
+      "candidate21_windows_pin_matches": true
+    }
+  }
+}

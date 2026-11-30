@@ -1,0 +1,28 @@
+{
+  "source": "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run19/suite-windows",
+  "manifest_sha256": "0a55894f9f00d514b0e005236d4a5581c4ce53f979e3a6d3bb475e37e0589a5e",
+  "files": {
+    "CoDSP.exe": "c755c7da411c87039ade462a2299402c3c4ca5c4fc4f1ae5cea6e25b05c69f47",
+    "Main/pakz_coop.pk3": "10528c31c6134a086ff73c2937ce0e30bb10ef1b9096db2b6490b3433965f6ae",
+    "uo/pakz_coop.pk3": "8bae74da2cf932e636bf2de04a44b19a8d8620841d30cd5f3bd8b83a0003d5e9",
+    "build/ddraw.dll": "6b43450bc06859f52e9c49c094dc90bcab3b99bd3951406deb080d86082ac643",
+    "build/codcoop_core.dll": "d22de680bf8150a15dd81430ca691ccdb3e5e4f01c04f800e4524c6c8a46ec42",
+    "build/steam_api.dll": "e0ccfcdde7bbba55dba4c19007299018a2cf86f92c7bc1df4af134c65dbf8003"
+  },
+  "resource_record": "staged runtime lock",
+  "runtime_source": "/mnt/intern-1tb/.cod-work/CoDCoop/run/qa-mainline064-run19/runtime",
+  "setup_sha256": "0b724c12684b1e23637c45fd7c50c2ed8678032e5af11d836a2c01d7441ba81c",
+  "sources": {
+    "installer/installer.cpp": "e3985ac418fa10e2d9943e28349c89176fdbedd9e71c190830a4fedb08be5fec",
+    "installer/setup_discovery.h": "8a3271c910780df1b68cd01553b51c0f3ba0e360530f43c79d424a36a8dfe901",
+    "installer/installer_rollback.h": "f7e4e3477325a1363c7d86853aac1076748cbdf155f5a04390089d6075db4ca1",
+    "installer/suite_check.h": "2abd4bcee664b2b70cb90bb611113e32aa02da785167452db7f426d8c47b8e80",
+    "installer/vendor/json.hpp": "aaf127c04cb31c406e5b04a63f1ae89369fccde6d8fa7cdda1ed4f32dfc5de63",
+    "src/suite_protocol.h": "7802cfd1fc2df253de0be28f7ba371e750b97964641be2466f9dc7b73b6d014b",
+    "installer/installer.rc": "a9afbbd49215eb9a8ce9a96b1cbd5db5e092cdf129d02ed366a903e9660bf7f9",
+    "installer/installer.manifest": "e61c5ea3de0472ec44c1206cacf9d243f8dd710a9ef9addbae4054bec53b6335",
+    "installer/codcoop.ico": "1b483dc46df01a600eb5e7b8d2663cc8db485b7d1576197e6e0b39d827e225f0",
+    "installer/README.txt": "6716d7411ff675811ccebc452f6a339b5e53d59a3cdcb8fa79ef5bb9b65cf778",
+    "tools/build-installer.py": "b3904759e02a00e563e0b36f6d47f3ae6a797d73f61fe3e20a1a7ddff95edcf2"
+  }
+}

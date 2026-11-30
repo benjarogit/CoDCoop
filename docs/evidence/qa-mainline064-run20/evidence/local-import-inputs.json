@@ -1,0 +1,302 @@
+{
+  "candidate": 20,
+  "scope": "Existing local folders and registered Steam library manifests. No installation, download, or confirmation of purchase or redistribution rights.",
+  "steam_libraries_examined": 3,
+  "steam_app_manifests_found": [],
+  "steam_app_installations_found": [],
+  "sources": {
+    "separate_cod1_folder": {
+      "compatible_files": 8,
+      "categories": {
+        "original_executables_and_engine_modules": {
+          "CoDSP.exe": [
+            {
+              "path": "CoDSP.exe",
+              "result": "exact"
+            }
+          ],
+          "CoDUOSP.exe": [
+            {
+              "result": "missing"
+            }
+          ],
+          "gamex86.dll": [
+            {
+              "path": "gamex86.dll",
+              "result": "exact"
+            }
+          ],
+          "cgamex86.dll": [
+            {
+              "path": "cgamex86.dll",
+              "result": "exact"
+            }
+          ],
+          "uix86.dll": [
+            {
+              "path": "uix86.dll",
+              "result": "exact"
+            }
+          ],
+          "uo_gamex86.dll": [
+            {
+              "result": "missing"
+            }
+          ],
+          "uo_cgamex86.dll": [
+            {
+              "result": "missing"
+            }
+          ],
+          "uo_uix86.dll": [
+            {
+              "result": "missing"
+            }
+          ],
+          "binkw32.dll": [
+            {
+              "result": "missing"
+            }
+          ],
+          "steam_api.dll": [
+            {
+              "result": "missing"
+            }
+          ]
+        },
+        "english_game_language_archives": {
+          "coop/languages/en/Main/localized_english_pak0.pk3": [
+            {
+              "path": "Main/localized_english_pak0.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/Main/localized_english_pak1.pk3": [
+            {
+              "path": "Main/localized_english_pak1.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/Main/localized_english_pak3.pk3": [
+            {
+              "path": "Main/localized_english_pak3.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/Main/localized_english_pak5.pk3": [
+            {
+              "path": "Main/localized_english_pak5.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/uo/localized_english_pakuo00.pk3": [
+            {
+              "result": "missing"
+            }
+          ],
+          "coop/languages/en/uo/localized_english_pakuo01.pk3": [
+            {
+              "result": "missing"
+            }
+          ],
+          "coop/languages/en/uo/localized_english_pakuo02.pk3": [
+            {
+              "result": "missing"
+            }
+          ]
+        },
+        "original_campaign_mod_archives": {
+          "sp_improved/sp_improved_1.5.pk3": [
+            {
+              "result": "missing"
+            }
+          ],
+          "UnitedFronts/ZUnitedFronts_1.1_beta.pk3": [
+            {
+              "result": "missing"
+            }
+          ]
+        },
+        "additional_visual_mod_archives": {
+          "Main/zzz_patch.pk3": [
+            {
+              "result": "missing"
+            }
+          ],
+          "Main/zzzzzzz_kar98k_firing_anim_fix.pk3": [
+            {
+              "result": "missing"
+            }
+          ]
+        }
+      }
+    },
+    "existing_codcoop_game_folder": {
+      "compatible_files": 21,
+      "categories": {
+        "original_executables_and_engine_modules": {
+          "CoDSP.exe": [
+            {
+              "path": "CoDSP.exe",
+              "result": "exact"
+            }
+          ],
+          "CoDUOSP.exe": [
+            {
+              "path": "CoDUOSP.exe",
+              "result": "exact"
+            }
+          ],
+          "gamex86.dll": [
+            {
+              "path": "gamex86.dll",
+              "result": "exact"
+            }
+          ],
+          "cgamex86.dll": [
+            {
+              "path": "cgamex86.dll",
+              "result": "exact"
+            }
+          ],
+          "uix86.dll": [
+            {
+              "path": "uix86.dll",
+              "result": "exact"
+            }
+          ],
+          "uo_gamex86.dll": [
+            {
+              "path": "uo_gamex86.dll",
+              "result": "exact"
+            }
+          ],
+          "uo_cgamex86.dll": [
+            {
+              "path": "uo_cgamex86.dll",
+              "result": "exact"
+            }
+          ],
+          "uo_uix86.dll": [
+            {
+              "path": "uo_uix86.dll",
+              "result": "exact"
+            }
+          ],
+          "binkw32.dll": [
+            {
+              "path": "binkw32.dll",
+              "result": "exact"
+            }
+          ],
+          "steam_api.dll": [
+            {
+              "path": "steam_api.dll",
+              "result": "exact"
+            }
+          ]
+        },
+        "english_game_language_archives": {
+          "coop/languages/en/Main/localized_english_pak0.pk3": [
+            {
+              "path": "Main/localized_english_pak0.pk3",
+              "result": "exact"
+            },
+            {
+              "path": "coop/languages/en/Main/localized_english_pak0.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/Main/localized_english_pak1.pk3": [
+            {
+              "path": "Main/localized_english_pak1.pk3",
+              "result": "exact"
+            },
+            {
+              "path": "coop/languages/en/Main/localized_english_pak1.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/Main/localized_english_pak3.pk3": [
+            {
+              "path": "Main/localized_english_pak3.pk3",
+              "result": "exact"
+            },
+            {
+              "path": "coop/languages/en/Main/localized_english_pak3.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/Main/localized_english_pak5.pk3": [
+            {
+              "path": "Main/localized_english_pak5.pk3",
+              "result": "exact"
+            },
+            {
+              "path": "coop/languages/en/Main/localized_english_pak5.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/uo/localized_english_pakuo00.pk3": [
+            {
+              "path": "uo/localized_english_pakuo00.pk3",
+              "result": "exact"
+            },
+            {
+              "path": "coop/languages/en/uo/localized_english_pakuo00.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/uo/localized_english_pakuo01.pk3": [
+            {
+              "path": "uo/localized_english_pakuo01.pk3",
+              "result": "exact"
+            },
+            {
+              "path": "coop/languages/en/uo/localized_english_pakuo01.pk3",
+              "result": "exact"
+            }
+          ],
+          "coop/languages/en/uo/localized_english_pakuo02.pk3": [
+            {
+              "path": "uo/localized_english_pakuo02.pk3",
+              "result": "exact"
+            },
+            {
+              "path": "coop/languages/en/uo/localized_english_pakuo02.pk3",
+              "result": "exact"
+            }
+          ]
+        },
+        "original_campaign_mod_archives": {
+          "sp_improved/sp_improved_1.5.pk3": [
+            {
+              "path": "sp_improved/sp_improved_1.5.pk3",
+              "result": "exact"
+            }
+          ],
+          "UnitedFronts/ZUnitedFronts_1.1_beta.pk3": [
+            {
+              "path": "UnitedFronts/ZUnitedFronts_1.1_beta.pk3",
+              "result": "exact"
+            }
+          ]
+        },
+        "additional_visual_mod_archives": {
+          "Main/zzz_patch.pk3": [
+            {
+              "path": "Main/zzz_patch.pk3",
+              "result": "exact"
+            }
+          ],
+          "Main/zzzzzzz_kar98k_firing_anim_fix.pk3": [
+            {
+              "path": "Main/zzzzzzz_kar98k_firing_anim_fix.pk3",
+              "result": "exact"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

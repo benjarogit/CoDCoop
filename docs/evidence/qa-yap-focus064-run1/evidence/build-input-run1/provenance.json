@@ -1,0 +1,19 @@
+{
+  "baseline": "cfb01070cea05ab7055684fa340070731026252b",
+  "focus": "876abc335d66d811036cffdc8a1bb5a95f961d7a",
+  "revision": "1dc413dbc81faef42265f7e6dc5cb7c7270edb31",
+  "changed_paths": [
+    "src/rinput.cpp"
+  ],
+  "source_file_count": 62,
+  "source_file_hashes_verified": true,
+  "independent_archive_export_byte_identical": true,
+  "artifact_sha256": {
+    "CoDUO-YAP-1dc413db-source.zip": "b6f2d758ac1bbc1cbf78d17e2d97502156c7fa5cbb5eb1de8e40645f13d8bc54",
+    "yap-focus-and-absolute-input.mbox": "2b06d612437563a9b8e57c1eb7fa885521ccb034bb7ebe46135f73ebfafb2216"
+  },
+  "complete_native_dll_built": false,
+  "patch_count": 3,
+  "verified_patch_tree": "b4b3c2b02d7afbbcdd1a5ececdfd299f7db65f28",
+  "independent_patch_replay_matches_archive_tree": true
+}

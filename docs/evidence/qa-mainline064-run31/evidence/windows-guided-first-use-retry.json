@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "installerSha256": "7186a3d7cd850f4dab95d43b45ed921e15222d8aba6f52199eed61aacb42fb41",
+  "launcherSha256": "f178a3ec7599d767e2f10ca346969bf974ef2fd0e40e88363746e005be77d690",
+  "session": 1,
+  "nextLabel": "Next",
+  "installLabel": "Install",
+  "completionLabel": "Open CoDCoop",
+  "nextAndBackVerified": true,
+  "settingsControlsInsideDialog": true,
+  "workArea": [
+    1280,
+    752
+  ],
+  "dialog": [
+    704,
+    571
+  ],
+  "installationCreated": true,
+  "openedExactLauncher": true,
+  "personalFiles": 2,
+  "shortcutsVerified": true,
+  "originalShortcutRestored": true,
+  "temporaryRemoved": true,
+  "candidate": 31,
+  "commit": "aaca7ff93f164504d2152654a2f6c767b74753eb",
+  "windows_zip_sha256": "c4d32e5ab32edfe8158d33a8b48713235f0ce090b6851c60887b7da714c41413",
+  "scope": "Native Windows 11 QEMU setup guided install to installed launcher, using direct control messages to the QA dialog"
+}

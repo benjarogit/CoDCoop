@@ -1,0 +1,36 @@
+{
+  "host": {
+    "variant": "united_fronts",
+    "role": "host",
+    "joined": false,
+    "render_ready": true,
+    "live_players": 2,
+    "tick": 18108250,
+    "map": "intro",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  },
+  "guest": {
+    "variant": "united_fronts",
+    "role": "joiner",
+    "joined": true,
+    "render_ready": true,
+    "live_players": 0,
+    "tick": 18444815,
+    "map": "intro",
+    "mainline_finished": false,
+    "reserved_members": false,
+    "switch": {
+      "transaction": 0,
+      "phase": 0,
+      "retry_round": 0,
+      "waiting": false
+    }
+  }
+}

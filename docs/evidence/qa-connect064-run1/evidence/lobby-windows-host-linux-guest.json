@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-28",
+  "mode": "manual",
+  "host_os": "Windows 11 VM",
+  "guest_os": "Linux",
+  "transport": "Tailscale IPv4",
+  "game_build": "v0.6.4-preview",
+  "host_log": [
+    "13:22:22.898 codcoop build v0.6.4-preview (Nov 27 2026 17:06:22)",
+    "13:26:37.131 lobby: 2 players",
+    "13:28:32.434 inventory: observed native init serial=1 intent=0 map=pathfinder native_world=18327994 hosting=1",
+    "13:28:35.597 lobby: 0 players"
+  ],
+  "guest_log": [
+    "13:26:29.565 codcoop build v0.6.4-preview (Nov 27 2026 17:06:22)",
+    "13:26:39.089 lobby: 2 players",
+    "13:28:53.301 joiner: native map pathfinder ready, generation 0 -> 24145346; rejoin now",
+    "13:28:53.517 joiner: conectado al host como slot 1 en pathfinder"
+  ]
+}

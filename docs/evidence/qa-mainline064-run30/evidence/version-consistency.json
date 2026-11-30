@@ -1,0 +1,19 @@
+{
+  "version": "0.6.4",
+  "candidate_commit": "1d2db0ec65922578d2177254a055f82cd71a79fe",
+  "platforms": {
+    "linux": {
+      "version": "0.6.4",
+      "build": "9844d79f",
+      "sha256": "aa99ecea70786626e4bd5c64122798b040ea15af9993ccc3b185bce9936430e3",
+      "bytecode_python": "3.10.12"
+    },
+    "windows": {
+      "version": "0.6.4",
+      "build": "9844d79f",
+      "sha256": "617f27ce58ddf22722618aee50e890e1f0a9405983433786b4aed1e7eb3df04b",
+      "bytecode_python": "3.12.16"
+    }
+  },
+  "scope": "Embedded launch metadata, staged runtime locks, changelog and release notes"
+}
