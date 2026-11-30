@@ -14,6 +14,11 @@
 - **DE:** Unter Windows verarbeiten Kampagnen mit der United-Offensive-Engine
   absolute Mauskoordinaten virtueller Tablets ohne plötzliche Kamerasprünge.
   Reguläre Mäuse verwenden weiterhin relative Eingaben.
+- **EN:** Run setup on the existing game folder to update CoDCoop. Rollback
+  restores the previous installation and preserves your saves and settings.
+- **DE:** Wähle zum Aktualisieren den vorhandenen Spielordner im Setup.
+  Beim Zurücknehmen bleiben Spielstände und Einstellungen erhalten,
+  während die vorige CoDCoop-Installation wiederhergestellt wird.
 - **EN:** Windows setup explains how to handle legacy backup records.
   Repair keeps the old record and creates a new backup for the repair.
 - **DE:** Das Windows-Setup erklärt den Umgang mit alten Sicherungsprotokollen.
@@ -76,6 +81,11 @@
   intro after the United Offensive credits.
 - **DE:** In der kombinierten Kampagne beginnt United Fronts nach dem
   United-Offensive-Abspann mit seinem Kampagnenintro.
+- **EN:** When a game using the United Offensive engine was interrupted,
+  the launcher shows a short notice and starts with your existing settings.
+- **DE:** Nach einem unterbrochenen Spiel mit der United-Offensive-Engine
+  zeigt der Launcher einen kurzen Hinweis und startet mit deinen
+  vorhandenen Einstellungen.
 - **EN:** Starting a game through the CoDCoop launcher keeps your settings
   when the game detects different hardware. The game skips its prompt to apply recommended settings.
 - **DE:** Beim Start über den CoDCoop-Launcher bleiben deine Einstellungen

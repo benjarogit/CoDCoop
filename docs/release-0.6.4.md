@@ -27,6 +27,8 @@ open as the group moves into United Fronts.
 - Both installers guide you through choosing the existing game folder,
   reviewing settings, and installing. After setup, open **CoDCoop** from
   the completion screen or the system application menu.
+- To update, run the new setup on your existing game folder. Rolling back
+  restores the previous CoDCoop installation and keeps your saves and settings.
 - In setup, **Uninstall…** uses the recorded installation history to verify
   and restore original files while keeping your settings and saves.
 - On Windows, setup keeps legacy backup records when you repair an older
@@ -39,6 +41,8 @@ open as the group moves into United Fronts.
   smaller displays at high scaling. On Linux, United Offensive profiles can
   start with their saved custom window size.
 - On Linux, scrolling the setup form leaves closed lists and number fields unchanged.
+- If a campaign using the United Offensive engine was interrupted, the
+  launcher shows a short notice and starts with your existing settings.
 - Under Windows, campaigns using the United Offensive engine handle
   absolute mouse coordinates from virtual tablets without sudden camera
   jumps. Regular mice retain relative input.
@@ -61,6 +65,7 @@ The corresponding source for the bundled CoDUO-YAP plugin is supplied as
 `CoDUO-YAP-633d5517-source.zip`.
 
 [Installation guide](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.md) ·
+[Update and rollback](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.md#update-or-repair-codcoop) ·
 [Connection guide](https://github.com/benjarogit/CoDCoop/blob/master/docs/connect.md) ·
 [Full changelog](https://github.com/benjarogit/CoDCoop/blob/master/CHANGELOG.md) ·
 [Campaign compatibility and known limits](https://github.com/benjarogit/CoDCoop/blob/master/docs/campaign-compatibility.md)
@@ -91,6 +96,9 @@ anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
 - Beide Installer führen durch die Wahl des vorhandenen Spielordners, die
   Einstellungen und die Installation. Öffnet **CoDCoop** danach auf der
   Abschlussseite oder im Anwendungsmenü des Systems.
+- Zum Aktualisieren wählst du im neuen Setup den vorhandenen Spielordner.
+  Beim Zurücknehmen stellt das Setup die vorige CoDCoop-Installation
+  wieder her. Deine Spielstände und Einstellungen bleiben erhalten.
 - **Deinstallieren …** prüft den aufgezeichneten Installationsverlauf und
   stellt die Originaldateien wieder her. Eure Einstellungen und Spielstände
   bleiben erhalten.
@@ -105,6 +113,9 @@ anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
   bei hoher Skalierung sichtbar. United-Offensive-Profile können unter Linux
   in ihrer gespeicherten benutzerdefinierten Fenstergröße starten.
 - Beim Scrollen durch das Linux-Setup bleiben geschlossene Auswahllisten und Zahlenfelder unverändert.
+- Nach einem unterbrochenen Spiel mit der United-Offensive-Engine
+  zeigt der Launcher einen kurzen Hinweis und startet mit deinen
+  vorhandenen Einstellungen.
 - Unter Windows verarbeiten Kampagnen mit der United-Offensive-Engine
   absolute Mauskoordinaten virtueller Tablets ohne plötzliche Kamerasprünge.
   Reguläre Mäuse verwenden weiterhin relative Eingaben.
@@ -129,6 +140,7 @@ Der Quellcode des mitgelieferten CoDUO-YAP-Plugins liegt als
 `CoDUO-YAP-633d5517-source.zip` bei.
 
 [Installationsanleitung](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.de.md) ·
+[Aktualisieren und Installation zurücknehmen](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.de.md#codcoop-aktualisieren-oder-reparieren) ·
 [Verbindungsanleitung](https://github.com/benjarogit/CoDCoop/blob/master/docs/connect.de.md) ·
 [Vollständiges Änderungsprotokoll](https://github.com/benjarogit/CoDCoop/blob/master/CHANGELOG.md) ·
 [Kampagnenkompatibilität und bekannte Grenzen](https://github.com/benjarogit/CoDCoop/blob/master/docs/campaign-compatibility.md)
