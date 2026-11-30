@@ -3,6 +3,7 @@
 
 import argparse
 from html import escape
+import json
 from pathlib import Path
 import posixpath
 import re
@@ -134,6 +135,17 @@ def render_guide(parser, template, output, language, topic, published):
     destination.write_text(html, encoding="utf-8")
 
 
+def copy_asset(target, source, output, suite_version):
+    destination = output / target
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if destination.suffix.lower() == ".html":
+        text = (ROOT / source).read_text(encoding="utf-8")
+        destination.write_text(text.replace("{{suite_version}}", suite_version),
+                               encoding="utf-8")
+    else:
+        shutil.copyfile(ROOT / source, destination)
+
+
 def main():
     arguments = argparse.ArgumentParser(description=__doc__)
     arguments.add_argument("output", type=Path, help="New or empty output directory")
@@ -141,10 +153,9 @@ def main():
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         arguments.error(f"Output must be a new or empty directory: {output}")
 
+    suite_version = json.loads((ROOT / "content/variants.json").read_text(encoding="utf-8"))["suite_version"]
     for target, source in FILES.items():
-        destination = output / target
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / source, destination)
+        copy_asset(target, source, output, suite_version)
     (output / ".nojekyll").touch()
 
     published = {source: target for target, source in FILES.items()}

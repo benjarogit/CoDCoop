@@ -20,6 +20,16 @@ async function refreshRelease() {
 
   latest.href = release.html_url;
   latest.textContent = german ? `Release ${release.tag_name} auf GitHub` : `Release ${release.tag_name} on GitHub`;
+  const suiteVersion = document.querySelector("[data-suite-version]")?.textContent.trim();
+  const suiteNote = document.querySelector("[data-suite-note]");
+  if (suiteNote && suiteVersion && release.tag_name.replace(/^v/, "") !== suiteVersion) {
+    suiteNote.textContent = german
+      ? `Nächste Version ${suiteVersion} in Test.`
+      : `Next version ${suiteVersion} in testing.`;
+    suiteNote.hidden = false;
+  } else if (suiteNote) {
+    suiteNote.hidden = true;
+  }
   const notes = document.querySelector("[data-release-summary]");
   const summary = releaseSummary(release.body);
   if (notes && summary) {
