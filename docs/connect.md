@@ -38,9 +38,11 @@ When the launcher starts the join, it passes the address to the game. Enter the 
 
 </details>
 
-![A teammate on the United Offensive training range](screenshots/coop-training.jpg)
+![A teammate named Jäger in the United Offensive training mission](screenshots/coop-training.jpg)
 
-*Two-player CoDCoop test in United Offensive, seen from one player's perspective.*
+*Two-player CoDCoop 0.6.4 test in United Offensive, seen from the guest's perspective.*
+
+To hide the labels on your screen, turn off **Teammate names** in the game's **Co-op** menu.
 
 ## On the same home network
 

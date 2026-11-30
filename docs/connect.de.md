@@ -38,9 +38,11 @@ Beim Beitritt über den Launcher übergibt er die Adresse direkt an das Spiel. D
 
 </details>
 
-![Ein Mitspieler auf dem Trainingsplatz von United Offensive](screenshots/coop-training.jpg)
+![Ein Mitspieler namens Jäger in der Trainingsmission von United Offensive](screenshots/coop-training.jpg)
 
-*CoDCoop-Test mit zwei Spielern in United Offensive aus Sicht eines Spielers.*
+*CoDCoop-0.6.4-Test mit zwei Spielern in United Offensive aus Sicht des Gasts.*
+
+Schalte im **Co-op**-Menü des Spiels **Mitspielernamen** aus, um die Namen auf deinem Bildschirm auszublenden.
 
 ## Im selben Heimnetz
 
