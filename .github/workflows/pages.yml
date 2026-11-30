@@ -1,6 +1,39 @@
 name: CoDCoop GitHub Pages
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'site/**'
+      - 'docs/setup.md'
+      - 'docs/setup.de.md'
+      - 'docs/connect.md'
+      - 'docs/connect.de.md'
+      - 'docs/linux.md'
+      - 'docs/linux.de.md'
+      - 'docs/screenshots/**'
+      - 'docs/release-*.md'
+      - 'CHANGELOG.md'
+      - 'content/variants.json'
+      - 'tools/build-project-site.py'
+      - 'tools/check-project-site.py'
+  pull_request:
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'site/**'
+      - 'docs/setup.md'
+      - 'docs/setup.de.md'
+      - 'docs/connect.md'
+      - 'docs/connect.de.md'
+      - 'docs/linux.md'
+      - 'docs/linux.de.md'
+      - 'docs/screenshots/**'
+      - 'docs/release-*.md'
+      - 'CHANGELOG.md'
+      - 'content/variants.json'
+      - 'tools/build-project-site.py'
+      - 'tools/check-project-site.py'
   workflow_dispatch:
 
 permissions:
@@ -12,7 +45,6 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -24,12 +56,15 @@ jobs:
           python3 -m venv "${RUNNER_TEMP}/codcoop-pages"
           "${RUNNER_TEMP}/codcoop-pages/bin/python" -m pip install -r site/requirements.txt
           "${RUNNER_TEMP}/codcoop-pages/bin/python" tools/build-project-site.py _site
+      - name: Check links, assets, screenshots and versions
+        run: python3 tools/check-project-site.py _site
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: _site
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
     permissions:
       pages: write
       id-token: write
@@ -42,3 +77,22 @@ jobs:
       - name: Deploy the project website
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - name: Verify the published site
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          test -n "$PAGE_URL"
+          for path in "" "de/" "guide/connect/" "de/guide/connect/"; do
+            url="${PAGE_URL%/}/$path"
+            attempt=1
+            until curl -fsS --max-time 20 "$url" >/dev/null; do
+              if [ "$attempt" -ge 6 ]; then
+                echo "published page failed: $url" >&2
+                exit 1
+              fi
+              attempt=$((attempt + 1))
+              sleep 10
+            done
+            echo "published: $url"
+          done

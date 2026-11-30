@@ -51,11 +51,62 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview_dir/public"
 ## GitHub Pages
 
 Set the publishing source to **GitHub Actions** under **Settings → Pages**.
-Run **CoDCoop GitHub Pages** on the repository's default branch to publish the
-site. The workflow is manual. New published stable releases appear on the
+The workflow builds and checks every pull request that touches the website,
+the guides, the screenshots or the version files. A push to the default
+branch builds, checks and deploys automatically. `workflow_dispatch` remains
+available for a manual redeploy. New published stable releases appear on the
 live website through GitHub's release links and API.
 
-Unter **Settings → Pages** die Quelle **GitHub Actions** einstellen und
-**CoDCoop GitHub Pages** auf dem Standardbranch ausführen. Der Workflow
-veröffentlicht die Website. Neue veröffentlichte stabile Releases erscheinen
-über die GitHub-Release-Links und die API automatisch auf der Seite.
+The build runs `tools/check-project-site.py`: internal links and anchors,
+English/German guide parity, required pages, release asset names, image
+integrity, the screenshot manifest, private paths and the suite version.
+
+Unter **Settings → Pages** die Quelle **GitHub Actions** einstellen. Der
+Workflow baut und prüft jeden Pull Request, der Website, Anleitungen,
+Screenshots oder Versionsdateien ändert. Ein Push auf den Standardbranch
+baut, prüft und veröffentlicht automatisch. `workflow_dispatch` bleibt für
+eine manuelle Neuveröffentlichung verfügbar. Neue veröffentlichte stabile
+Releases erscheinen über die GitHub-Release-Links und die API automatisch auf
+der Seite.
+
+Der Build führt `tools/check-project-site.py` aus: interne Links und Anker,
+Parität der englischen und deutschen Anleitungen, Pflichtseiten,
+Asset-Namen der Releases, Bildintegrität, das Screenshot-Manifest, private
+Pfade und die Suite-Version.
+
+## Guide screenshots
+
+`docs/screenshots/manifest.json` records the launcher build, the suite
+version and every capture with its screen, language and date. The launcher
+views are reproducible on Linux:
+
+```sh
+python3 tools/capture-guide-screenshots.py \
+  --launcher /path/to/coop/launcher/CoD-Coop-Launcher \
+  --game '/path/to/Call of Duty' \
+  --output "$(mktemp -d)" \
+  --launcher-build 6822d3fc --suite-version 0.6.4 \
+  --manifest docs/screenshots/manifest.json
+```
+
+The script needs Xvfb, xdotool and ImageMagick. Setup and in-game captures
+still require the matching Windows/Linux setup and a game session. Replace
+the English and German images in the same change as the UI or guide step.
+
+`docs/screenshots/manifest.json` hält Launcher-Build, Suite-Version und jede
+Aufnahme mit Bildschirm, Sprache und Datum fest. Die Launcher-Ansichten
+lassen sich unter Linux reproduzieren:
+
+```sh
+python3 tools/capture-guide-screenshots.py \
+  --launcher /pfad/zu/coop/launcher/CoD-Coop-Launcher \
+  --game '/pfad/zu/Call of Duty' \
+  --output "$(mktemp -d)" \
+  --launcher-build 6822d3fc --suite-version 0.6.4 \
+  --manifest docs/screenshots/manifest.json
+```
+
+Das Skript braucht Xvfb, xdotool und ImageMagick. Setup- und Spielaufnahmen
+benötigen weiterhin das passende Windows-/Linux-Setup und eine Spielsitzung.
+Ersetze die englischen und deutschen Bilder in derselben Änderung wie den
+UI- oder Anleitungsschritt.
