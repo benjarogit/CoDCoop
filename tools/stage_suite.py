@@ -116,7 +116,20 @@ def runtime_files(output):
                      and not path.is_relative_to(output / 'coop/languages'))}
 
 
-def stage(game, output, yap_archive, yap_extras, include_base=False, launcher_source=None, base_archive=None, runtime_source=None, checker_prefix=None, source_graph=None):
+def reviewed_yap_dll(manifest, archive, override=None):
+    pin = next((entry.get('sha256') for entry in manifest['required']
+                if entry['path'] == 'plugins/yap/DDRAW.dll'), None)
+    if override is None:
+        with zipfile.ZipFile(archive) as bundled:
+            data = bundled.read('ddraw.dll')
+    else:
+        data = Path(override).read_bytes()
+    if hashlib.sha256(data).hexdigest() != pin:
+        raise ValueError('YAP DLL does not match the suite manifest; supply its reviewed build with --yap-dll')
+    return data
+
+
+def stage(game, output, yap_archive, yap_extras, include_base=False, launcher_source=None, base_archive=None, runtime_source=None, checker_prefix=None, source_graph=None, *, yap_dll=None):
     game, output = Path(game).resolve(), Path(output).resolve()
     if output.exists():
         raise ValueError('output already exists; choose a fresh payload directory')
@@ -137,6 +150,7 @@ def stage(game, output, yap_archive, yap_extras, include_base=False, launcher_so
     provenance.assert_sources(ROOT,expected_graph)
     launcher_source=Path(launcher_source or ROOT/"build/launcher/CoD-Coop-Launcher")
     provenance.require_launcher(launcher_source,expected_graph,manifest["protocol"],required_feature_mask(manifest),checker_prefix)
+    plugin = reviewed_yap_dll(manifest, yap_archive, yap_dll)
     for relative in ('Main/pakz_coop.pk3', 'uo/pakz_coop.pk3'):
         path = resolve(game, relative)
         if not path.is_file():
@@ -218,12 +232,13 @@ def stage(game, output, yap_archive, yap_extras, include_base=False, launcher_so
         locale['files']['Main/localized_english_codcoop_ui.pk3']=generated
         (temporary/'coop/languages/en/manifest.json').write_bytes(canonical(locale)+b'\n')
         with zipfile.ZipFile(yap_archive) as archive:
+            destination = resolve(temporary, 'plugins/yap/DDRAW.dll')
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(plugin)
             for name in archive.namelist():
                 if name.endswith('/'):
                     continue
-                if name=='ddraw.dll':
-                    rel='plugins/yap/DDRAW.dll'
-                elif name.startswith(('menuwide/','uo/ui/','YAP_raw/')):
+                if name.startswith(('menuwide/','uo/ui/','YAP_raw/')):
                     rel=name
                 else:
                     continue
@@ -261,6 +276,7 @@ def main():
     parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--yap-archive',type=Path,default=ROOT/'run/yap-r169.zip')
     parser.add_argument('--yap-extras',type=Path,default=ROOT/'run/yap-extras-r169.7z')
+    parser.add_argument('--yap-dll',type=Path,help='reviewed YAP build matching the DLL checksum in the suite manifest')
     parser.add_argument('--launcher-source',type=Path,help='native target-OS launcher bundle directory')
     parser.add_argument('--include-base',action='store_true',help='include base PK3s plus reviewed English localization for a local offline payload')
     parser.add_argument('--base-archive',type=Path,default=ROOT/'run/base-ready-v054.zip',help='pinned Ready ZIP fallback for missing or different English UO files')
@@ -270,8 +286,8 @@ def main():
     args=parser.parse_args()
     args.output.parent.mkdir(parents=True,exist_ok=True)
     try:
-        lock=stage(args.game_source,args.output,args.yap_archive,args.yap_extras,args.include_base,args.launcher_source,args.base_archive,args.runtime_source,args.checker_prefix,args.source_graph)
-    except (OSError,ValueError,subprocess.SubprocessError,zipfile.BadZipFile) as error:
+        lock=stage(args.game_source,args.output,args.yap_archive,args.yap_extras,args.include_base,args.launcher_source,args.base_archive,args.runtime_source,args.checker_prefix,args.source_graph,yap_dll=args.yap_dll)
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError,zipfile.BadZipFile) as error:
         parser.exit(1,'CoDCoop payload failed: '+str(error)+'\n')
     print('Local payload prepared:',args.output)
     print('Pinned files:',len(lock['files']))
