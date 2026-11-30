@@ -6,6 +6,12 @@
 
 [Release notes / Versionshinweise](docs/release-0.6.4.md)
 
+- **EN:** Under Windows, campaigns using the United Offensive engine handle
+  absolute mouse coordinates from virtual tablets without sudden camera
+  jumps. Regular mice retain relative input.
+- **DE:** Unter Windows verarbeiten Kampagnen mit der United-Offensive-Engine
+  absolute Mauskoordinaten virtueller Tablets ohne plötzliche Kamerasprünge.
+  Reguläre Mäuse verwenden weiterhin relative Eingaben.
 - **EN:** Windows setup explains how to handle legacy backup records.
   Repair keeps the old record and creates a new backup for the repair.
 - **DE:** Das Windows-Setup erklärt den Umgang mit alten Sicherungsprotokollen.

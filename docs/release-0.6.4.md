@@ -38,6 +38,9 @@ open as the group moves into United Fronts.
 - The launcher keeps the start and installation check buttons visible on
   smaller displays at high scaling. On Linux, United Offensive profiles can
   start with their saved custom window size.
+- Under Windows, campaigns using the United Offensive engine handle
+  absolute mouse coordinates from virtual tablets without sudden camera
+  jumps. Regular mice retain relative input.
 - Fixes a join failure on model paths used in Beyond Rostov and Market Garden.
   United Fronts gets a larger game memory pool on both platforms so larger
   missions have room to load.
@@ -54,7 +57,7 @@ open as the group moves into United Fronts.
   display name can be shown in its character set.
 
 The corresponding source for the bundled CoDUO-YAP plugin is supplied as
-`CoDUO-YAP-cfb01070-source.zip`.
+`CoDUO-YAP-633d5517-source.zip`.
 
 [Installation guide](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.md) ·
 [Connection guide](https://github.com/benjarogit/CoDCoop/blob/master/docs/connect.md) ·
@@ -100,6 +103,9 @@ anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
 - Der Launcher hält die Start- und Prüfknöpfe auch auf kleineren Bildschirmen
   bei hoher Skalierung sichtbar. United-Offensive-Profile können unter Linux
   in ihrer gespeicherten benutzerdefinierten Fenstergröße starten.
+- Unter Windows verarbeiten Kampagnen mit der United-Offensive-Engine
+  absolute Mauskoordinaten virtueller Tablets ohne plötzliche Kamerasprünge.
+  Reguläre Mäuse verwenden weiterhin relative Eingaben.
 - Korrigiert einen Beitrittsfehler bei Modellpfaden in Beyond Rostov und
   Market Garden. United Fronts erhält auf beiden Plattformen mehr
   Spielspeicher, damit auch größere Missionen laden.
@@ -118,7 +124,7 @@ anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
   gar nicht darstellen, erscheint dein eingestellter Spielername.
 
 Der Quellcode des mitgelieferten CoDUO-YAP-Plugins liegt als
-`CoDUO-YAP-cfb01070-source.zip` bei.
+`CoDUO-YAP-633d5517-source.zip` bei.
 
 [Installationsanleitung](https://github.com/benjarogit/CoDCoop/blob/master/docs/setup.de.md) ·
 [Verbindungsanleitung](https://github.com/benjarogit/CoDCoop/blob/master/docs/connect.de.md) ·

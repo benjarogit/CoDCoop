@@ -4,6 +4,33 @@ YAP is required for the UO-based profiles. The original `CoDSP.exe` profile
 does not load it. SP Improved and United Fronts are PK3 data/script mods;
 their presence is not a reason to disable the Co-op engine hooks.
 
+## CoDCoop 0.6.4 candidate 27
+
+Candidate 27 bundles the CoDCoop YAP build from
+`633d551790227b7a1cc9a8e13e9883e5e0c38ee9`. It preserves relative mouse input
+and uses the cursor position for absolute mouse input from virtual tablets.
+Both platform packages contain the same DLL with SHA-256
+`f9126b51f0abd78389504ba3eafc6f423b5881ba76644a7cd07a26d0a982ce6d`.
+They retain the pinned r169 support files described below.
+
+The matching source asset is `CoDUO-YAP-633d5517-source.zip`. Extract it and
+follow `BUILD-COOP.md`. On Linux, the included
+`python3 build-codcoop-yap-x86.py` command builds and checks the DLL using
+the toolchain recorded in `codcoop-build-inputs.json`. A build from the
+extracted archive reproduced the DLL in both candidate packages.
+
+**Deutsch.** Kandidat 27 enthält den CoDCoop-YAP-Build aus
+`633d551790227b7a1cc9a8e13e9883e5e0c38ee9`. Relative Mauseingaben bleiben
+erhalten. Bei absoluten Eingaben virtueller Tablets verwendet der Build die
+Zeigerposition. Beide Pakete enthalten dieselbe DLL mit der oben angegebenen
+SHA-256-Prüfsumme und die unten beschriebenen Begleitdateien von r169.
+
+Das passende Quellarchiv heißt `CoDUO-YAP-633d5517-source.zip`. Entpacke
+es und folge `BUILD-COOP.md`. Unter Linux baut und prüft
+`python3 build-codcoop-yap-x86.py` die DLL mit der in
+`codcoop-build-inputs.json` festgehaltenen Toolchain. Der Nachbau aus dem
+entpackten Archiv reproduzierte die DLL aus beiden Kandidatenpaketen.
+
 ## Pinned upstream build
 
 - Project: [Clippy95/CoDUO-YAP](https://github.com/Clippy95/CoDUO-YAP).
@@ -16,8 +43,8 @@ their presence is not a reason to disable the Co-op engine hooks.
 - `EXTRAS_CODUO-YAP.7z`, 2,156 bytes, SHA-256
   `3e1fba1bbb7a71bdc5dd2532b7a366eb961dfe7372bd670ba3fcf241a45a74b2`.
 
-The DLL bundled for 0.6.4 matches the official r169 release asset byte for
-byte on both platforms. Its embedded metadata records **r171**, commit
+The DLL in the earlier candidate packages matches the official r169 release
+asset byte for byte on both platforms. Its embedded metadata records **r171**, commit
 `cfb0107` and 09:33:54 UTC on 19 February 2026. The tag points to that
 commit, the revision count is 171 and the timestamp falls within the
 successful upstream build of that commit. The five bundled support files
@@ -25,8 +52,8 @@ also match the source tree after normalizing text line endings. The
 independent MSBuild reproduction remains open.
 [Upstream build](https://github.com/Clippy95/CoDUO-YAP/actions/runs/22176230688)
 
-`CoDUO-YAP-cfb01070-source.zip` is prepared as a separate source asset for
-0.6.4. It contains all 62 files from the exact upstream tree, including the
+`CoDUO-YAP-cfb01070-source.zip` was prepared as the matching source archive
+for those earlier candidates. It contains all 62 files from the exact upstream tree, including the
 license, Visual Studio solution, vendored sources and build script. To build
 from a Git checkout, use the official tag and the x86 C++ build tools
 (MSVC v143, Windows SDK and MASM) in a Visual Studio developer shell. The
@@ -42,8 +69,8 @@ msbuild CoDUO-YAP.sln /m /p:Configuration=Release /p:Platform=x86
 The commit printed must be `cfb01070cea05ab7055684fa340070731026252b`. The
 current build timestamp is generated at compile time.
 
-**Deutsch.** Die in beiden 0.6.4-Paketen enthaltene DLL ist bytegleich mit
-dem offiziellen Release-Artefakt r169. Die DLL nennt r171 als Build-Nummer,
+**Deutsch.** Die DLL in beiden früheren Kandidatenpaketen ist bytegleich
+mit dem offiziellen Release-Artefakt r169. Die DLL nennt r171 als Build-Nummer,
 `cfb0107` als Commit und 09:33:54 UTC am 19. Februar 2026 als Build-Zeit.
 Zum Tag gehören genau dieser Commit und 171 Revisionen. Die Build-Zeit
 liegt innerhalb des erfolgreichen Upstream-Builds. Auch die fünf
@@ -52,8 +79,8 @@ Textzeilenenden mit dem Quellstand überein. Ein unabhängiger Nachbau mit
 MSBuild steht aus.
 [Upstream-Build](https://github.com/Clippy95/CoDUO-YAP/actions/runs/22176230688)
 
-`CoDUO-YAP-cfb01070-source.zip` ist als separates Quellpaket für 0.6.4
-vorbereitet. Es enthält alle 62 Dateien des geprüften Upstream-Quellstands,
+`CoDUO-YAP-cfb01070-source.zip` war das passende Quellarchiv für diese
+früheren Kandidaten. Es enthält alle 62 Dateien des geprüften Upstream-Quellstands,
 einschließlich Lizenz, Visual-Studio-Projektmappe, eingebundener
 Drittquellen und Build-Skript. Zum Kompilieren die oben gezeigten Befehle
 in einer Visual-Studio-Entwicklerkonsole mit x86-C++-Build-Tools
@@ -82,9 +109,8 @@ Distribution/source requirements are recorded in
 compares its own filename case-sensitively to `L"DDRAW.dll"`. With lowercase
 `ddraw.dll` or `coduo_yap.dll`, it opens a modal warning about a missing ASI
 loader. Keeping the original basename in a separate directory avoids that
-warning without pretending to implement Ultimate ASI Loader or modifying the
-upstream binary. Co-op verifies that the returned module path is the requested
-plugin and not the root proxy.
+warning. Co-op verifies the returned module path against the requested plugin
+path.
 
 The system DirectDraw exports still go to the system library. YAP is not the
 export-forwarding destination of our proxy. No renderer, input or gameplay
