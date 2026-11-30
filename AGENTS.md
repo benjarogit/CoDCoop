@@ -9,11 +9,28 @@ release notes bilingual.
 
 ## Upstream integration
 
-For each development or release cycle, review incoming commits from
-`TheTiranix/CoDCoop`. Cherry-pick applicable features, bug fixes, and required
-dependencies. Adapt conflicting patches to the fork and record the source
-commit. Keep the existing player workflows and compatibility checks covered by
-regression tests. Record the platforms, transport, and build actually tested.
+For each development or release cycle, run `tools/upstream_check.sh` and review
+incoming commits from these sources:
+
+- [TheTiranix/CoDCoop](https://github.com/TheTiranix/CoDCoop) is the direct upstream.
+- [Clippy95/CoDUO-YAP](https://github.com/Clippy95/CoDUO-YAP) is the United Offensive plugin upstream. Compare with the pinned integration.
+- [opencoduo/coduomp](https://github.com/opencoduo/coduomp) is a related United Offensive multiplayer engine. Review its fixes and tests for applicability to campaign co-op.
+
+Cherry-pick compatible commits and necessary dependencies with `-x` where
+the code and licensing apply. Port compatible fixes when the runtime boundary
+differs and record the source commit. Keep YAP changes under the component's
+license and record matching-source provenance for any binary change. Check
+license coverage before reusing source from a related project. Record review
+decisions, any affected player workflows, and the exact platforms, transport,
+and builds actually tested.
+
+## Release acceptance
+
+Add user-reported findings to the current release section in `docs/HANDOFF-0.6.md`
+as they are reported. Record the observed build, platform, reproduction steps or
+evidence, and whether a fix and packaged retest are still pending. Keep the
+connection test result with its actual host, guest, transport, and topology.
+Update this handoff before planning the release.
 
 ## Disk space and QA cleanup
 
