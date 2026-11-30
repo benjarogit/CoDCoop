@@ -27,8 +27,11 @@ open as the group moves into United Fronts.
 - Both installers guide you through choosing the existing game folder,
   reviewing settings, and installing. After setup, open **CoDCoop** from
   the completion screen or the system application menu.
-- In setup, **Uninstall…** removes CoDCoop and restores original files
-  while keeping your settings and saves.
+- In setup, **Uninstall…** uses the recorded installation history to verify
+  and restore original files while keeping your settings and saves.
+- On Windows, setup keeps legacy backup records when you repair an older
+  installation. You can roll back the repair. Full uninstall requires
+  a verifiable original installation.
 - **Skip preliminary check** continues to game startup. CoDCoop reuses a
   successful check when the files are unchanged and checks the required
   files when needed. The launcher version appears below the title.
@@ -84,8 +87,12 @@ anschließend zu United Fronts. Lasst den Launcher für den Wechsel offen.
 - Beide Installer führen durch die Wahl des vorhandenen Spielordners, die
   Einstellungen und die Installation. Öffnet **CoDCoop** danach auf der
   Abschlussseite oder im Anwendungsmenü des Systems.
-- **Deinstallieren …** entfernt CoDCoop im Setup und stellt die Originaldateien
-  wieder her. Eure Einstellungen und Spielstände bleiben erhalten.
+- **Deinstallieren …** prüft den aufgezeichneten Installationsverlauf und
+  stellt die Originaldateien wieder her. Eure Einstellungen und Spielstände
+  bleiben erhalten.
+- Unter Windows bewahrt das Setup bei der Reparatur einer älteren Installation
+  die alten Sicherungsprotokolle auf. Die Reparatur lässt sich zurücknehmen.
+  Eine vollständige Deinstallation setzt einen prüfbaren Originalzustand voraus.
 - **Vorprüfung überspringen** setzt den Spielstart fort. CoDCoop nutzt eine
   erfolgreiche Prüfung erneut, solange die Dateien unverändert sind, und
   prüft die nötigen Dateien bei Bedarf. Die Launcher-Version steht unter

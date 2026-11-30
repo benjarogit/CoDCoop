@@ -6,6 +6,11 @@
 
 [Release notes / Versionshinweise](docs/release-0.6.4.md)
 
+- **EN:** Windows setup explains how to handle legacy backup records.
+  Repair keeps the old record and creates a new backup for the repair.
+- **DE:** Das Windows-Setup erklärt den Umgang mit alten Sicherungsprotokollen.
+  Die Reparatur bewahrt das alte Protokoll auf und legt eine neue Sicherung
+  für die Reparatur an.
 - **EN:** Unsupported Steam characters no longer turn into question marks.
   If the name is unusable in the game font, CoDCoop uses the configured
   name or the existing player label.

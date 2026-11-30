@@ -64,6 +64,32 @@ class PublicRollback(unittest.TestCase):
   self.assertEqual((self.game/'ddraw.dll').read_bytes(),b'installed:ddraw.dll')
   self.assertEqual(sha(self.game/'ddraw.dll'),repaired_before['ddraw.dll'])
   self.assertEqual(saved[0].read_bytes(),legacy)
+ def test_unknown_journal_is_preserved_when_recording_a_current_repair(self):
+  for old in (b'{"schema":4,"state":"complete"}\n', b'truncated {\n'):
+   with self.subTest(old=old):
+    self.journal_path.write_bytes(old)
+    code,result=self.call('record-repair')
+    self.assertEqual(code,0,result)
+    archived=self.journal_path.parent.glob('last-install-backup.json.coop-backup.*')
+    self.assertIn(old,[item.read_bytes() for item in archived])
+    self.assertFalse(json.loads(self.journal_path.read_bytes())['verified_baseline'])
+ def test_legacy_repair_rollback_and_second_repair_keep_original_baseline_unverified(self):
+  self.journal_path.write_bytes(b'[]')
+  receipt=self.game/'coop/install.json'
+  self.assertFalse(receipt.exists())
+  code,result=self.call('record-with-receipt')
+  self.assertEqual(code,0,result)
+  self.assertTrue(receipt.exists())
+  code,result=self.call('rollback')
+  self.assertEqual(code,0,result)
+  self.assertFalse(receipt.exists())
+  code,result=self.call('record-with-receipt')
+  self.assertEqual(code,0,result)
+  self.assertTrue(receipt.exists())
+  self.assertFalse(json.loads(self.journal_path.read_bytes())['verified_baseline'])
+  code,result=self.call('uninstall-preview')
+  self.assertEqual(code,1,result)
+  self.assertIn('no verified original baseline',result['error'])
  def test_legacy_recovery_guidance_is_localized(self):
   self.journal_path.write_bytes(b'[]')
   before=self.tree()

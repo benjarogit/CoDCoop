@@ -134,10 +134,14 @@ static std::runtime_error GuardedBackupRequired() {
       "Keep any existing backup files.")));
 }
 
+static bool SupportedSetupJournal(const suite::Json &journal) {
+  return journal.is_object() && journal.contains("schema") &&
+         journal.at("schema").is_number_integer() &&
+         (journal.at("schema") == 2 || journal.at("schema") == 3);
+}
+
 static suite::Json SingleInstallJournal(suite::Json journal) {
-  if (!journal.is_object() || !journal.contains("schema") ||
-      !journal.at("schema").is_number_integer() ||
-      (journal.at("schema") != 2 && journal.at("schema") != 3))
+  if (!SupportedSetupJournal(journal))
     throw GuardedBackupRequired();
   if (journal.at("schema") == 3) {
     if (!journal.at("earlier").is_array() ||
@@ -193,25 +197,31 @@ static void SaveInstallJournal(const std::wstring &folder) {
   bool baseline = ContainsInstallBaseline(journal);
   if (Exists(path)) {
     const auto previousBytes = suite::Read(path);
-    auto previous = suite::Json::parse(previousBytes);
-    if (previous.is_array()) {
-      // Older installers wrote arrays without a verified original baseline.
-      const auto backup = BackupExistingFile(path, g_changes.size());
-      if (suite::Read(backup) != previousBytes)
-        throw std::runtime_error("previous setup journal changed while backing it up");
-      baseline = false;
-    } else if (previous.value("state", std::string()) == "complete" &&
-        (previous.value("schema", 0) == 2 || previous.value("schema", 0) == 3)) {
+    const auto previous = suite::Json::parse(previousBytes, nullptr, false);
+    const auto state = SupportedSetupJournal(previous) && previous.contains("state") &&
+                             previous.at("state").is_string()
+                       ? previous.at("state").get<std::string>() : std::string();
+    if (state == "complete" || state == "rolled_back" || state == "uninstalled") {
       auto prior = SingleInstallJournal(previous);
       if (_wcsicmp(suite::Wide(prior.at("root")).c_str(), root.c_str()))
         throw std::runtime_error("existing setup history belongs to another installation");
-      if (previous.at("schema") == 3) {
+      if (state != "complete") {
+        // A repair rollback may remove install.json without restoring a pristine baseline.
+        baseline = baseline && previous.at("schema") == 3 &&
+                   previous.at("verified_baseline").get<bool>();
+      } else if (previous.at("schema") == 3) {
         earlier = previous.at("earlier");
         baseline = previous.at("verified_baseline").get<bool>();
       } else {
         baseline = ContainsInstallBaseline(prior);
       }
-      earlier.push_back(std::move(prior));
+      if (state == "complete")
+        earlier.push_back(std::move(prior));
+    } else {
+      const auto backup = BackupExistingFile(path, g_changes.size());
+      if (suite::Read(backup) != previousBytes)
+        throw std::runtime_error("previous setup journal changed while backing it up");
+      baseline = false;
     }
   }
   suite::Write(path, suite::Canonical(WithInstallHistory(

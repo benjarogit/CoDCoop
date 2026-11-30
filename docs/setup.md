@@ -105,6 +105,7 @@ You can test a mission alone. Coop teammate slots are for other players.
 <summary>Rollback, tested campaigns and development</summary>
 
 - **Windows:** Choose **Roll back last install** in setup.
+- **If Windows setup reports an old backup format in 0.6.4:** Keep the old backup files. Repair with the current setup to record a new backup. Rolling back the repair restores the state before that repair. Use the original backups for manual recovery of older changes. Full uninstall requires an installation history that can verify the original files.
 - **Linux:** Run the terminal installer with `--game "/path/to/Call of Duty" --rollback latest`. [Terminal options](linux.md#terminal-setup-with-installsh)
 - **Full uninstall in 0.6.4:** On 0.6.3, use the rollback option above. Close the game and launcher. Open setup, select your game folder and choose **Uninstall …**. Confirm the path shown in the dialog. Setup checks the recorded installs before restoring original files. It keeps personal settings, saves and backup records.
 - **Uninstall preview in 0.6.4:** On Windows, run `.\Install-CoD-Coop.exe --yes --game "C:\Games\Call of Duty" --uninstall --dry-run` in PowerShell with your game path. On Linux, use `--uninstall --dry-run` with the terminal installer. Run again without `--dry-run` after the preview passes.
