@@ -231,6 +231,22 @@ the acceptance-tested candidate 31 artefacts, and their hashes match
 
 ## Running work and next actions
 
+**QA trees purged / QA-Bäume gelöscht.** After the release, the disposable
+trees under `run/` were deleted: 447 runs, about 264 GB. Every document now
+cites its proof under [docs/evidence](evidence) with size and SHA-256 in the
+[manifest](evidence/manifest.json), and the candidate 31 reproduction scripts
+are kept in [qa/0.6.4](../qa/0.6.4/README.md). Older cycle documents still
+name `run/...` paths in prose; those trees are gone by design. Free space on
+`/mnt/intern-1tb` after the purge: 481 GB.
+
+Nach dem Release wurden die flüchtigen Bäume unter `run/` gelöscht: 447 Läufe,
+rund 264 GB. Jedes Dokument verweist jetzt auf seinen Nachweis unter
+[docs/evidence](evidence) mit Größe und SHA-256 im
+[Manifest](evidence/manifest.json); die Reproduktionsskripte von Kandidat 31
+liegen in [qa/0.6.4](../qa/0.6.4/README.md). Ältere Zyklusdokumente nennen
+weiterhin `run/...`-Pfade im Fließtext; diese Bäume sind bewusst entfernt.
+Freier Speicher auf `/mnt/intern-1tb` nach dem Aufräumen: 481 GB.
+
 **Übergabestand.** Der 45-Minuten-Dauertest mit Kandidat 31 ist bestanden.
 Beide Spieler blieben während 270 Messpunkten in der lokalen Mission.
 Beide Spielprozesse endeten regulär, die Testumgebung wurde entfernt. Der
